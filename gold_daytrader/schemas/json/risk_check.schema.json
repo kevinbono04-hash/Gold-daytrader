@@ -1,0 +1,173 @@
+{
+  "$defs": {
+    "RuleResult": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "minLength": 1,
+          "title": "Detail",
+          "type": "string"
+        },
+        "rule": {
+          "description": "Ex. 'min_reward_risk', 'news_blackout', 'max_spread'",
+          "minLength": 1,
+          "title": "Rule",
+          "type": "string"
+        },
+        "verdict": {
+          "enum": [
+            "PASS",
+            "WARN",
+            "BLOCK"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule",
+        "verdict",
+        "detail"
+      ],
+      "title": "RuleResult",
+      "type": "object"
+    },
+    "ScenarioRiskCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "position_size_lots": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Position Size Lots"
+        },
+        "reward_risk": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reward Risk"
+        },
+        "risk_amount": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Risk Amount"
+        },
+        "rules": {
+          "items": {
+            "$ref": "#/$defs/RuleResult"
+          },
+          "minItems": 1,
+          "title": "Rules",
+          "type": "array"
+        },
+        "scenario_id": {
+          "pattern": "^S\\d+$",
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "stop_distance_points": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stop Distance Points"
+        },
+        "verdict": {
+          "enum": [
+            "PASS",
+            "WARN",
+            "BLOCK"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "verdict",
+        "rules"
+      ],
+      "title": "ScenarioRiskCheck",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "account_currency": {
+      "title": "Account Currency",
+      "type": "string"
+    },
+    "as_of": {
+      "format": "date-time",
+      "title": "As Of",
+      "type": "string"
+    },
+    "daily_rules": {
+      "items": {
+        "$ref": "#/$defs/RuleResult"
+      },
+      "title": "Daily Rules",
+      "type": "array"
+    },
+    "run_id": {
+      "format": "date-time",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "scenarios": {
+      "items": {
+        "$ref": "#/$defs/ScenarioRiskCheck"
+      },
+      "title": "Scenarios",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "run_id",
+    "as_of",
+    "account_currency"
+  ],
+  "title": "RiskCheckReport",
+  "type": "object"
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "agent": "macro-event-risk",
+  "run_id": "2026-12-02T06:30:00+01:00",
+  "as_of": "2026-12-02T06:30:00+01:00",
+  "status": "degraded",
+  "data_quality": {
+    "sources": [
+      {"name": "FRED:DFII10", "timestamp": "2026-12-01T00:00:00+00:00", "proxy": false, "status": "ok"},
+      {"name": "consensus:ISM Services", "timestamp": null, "proxy": false, "status": "not_found"}
+    ],
+    "missing": ["consensus ISM Services : not_found"],
+    "warnings": []
+  },
+  "findings": [{
+    "id": "MAC-01",
+    "statement": "Le taux réel 10 ans a baissé de 12 pb sur 5 séances",
+    "type": "fact",
+    "xau_implication": "bullish",
+    "strength": 2,
+    "evidence": [{"source": "FRED:DFII10", "value": "-0.12", "timestamp": "2026-12-01T00:00:00+00:00", "url": "https://fred.stlouisfed.org/series/DFII10"}],
+    "depends_on_data": ["FRED:DFII10"]
+  }],
+  "events": [{
+    "time_paris": "2026-12-02T16:00:00+01:00",
+    "name": "ISM Services PMI",
+    "tier": 2,
+    "consensus": {"status": "not_found", "note": "aucune source gratuite consultée"},
+    "previous": {"status": "found", "value": 52.4, "source": "ISM", "timestamp": "2026-11-05T15:00:00+00:00"},
+    "revision": {"status": "not_found"},
+    "scenarios": {"above": "Dollar soutenu, pression sur l'or", "inline": "Peu d'effet", "below": "Soutien à l'or"},
+    "xau_volatility_risk": "medium",
+    "blackout": {"start": "2026-12-02T15:55:00+01:00", "end": "2026-12-02T16:05:00+01:00"}
+  }],
+  "levels": [],
+  "invalidations": ["Remontée du DFII10 au-dessus de son plus haut de 5 séances"],
+  "challenges": [],
+  "summary": "Taux réels en baisse, plutôt favorable à l'or. Consensus ISM introuvable."
+}

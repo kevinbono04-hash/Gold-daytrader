@@ -1,0 +1,14 @@
+account_currency: EUR
+risk_per_trade_pct: 2.0        # demandé par l'utilisateur ; le rapport rappelle que c'est élevé pour du scalping
+max_daily_loss_pct: 4.0
+max_trades_per_day: 4
+min_reward_risk: 1.5
+news_blackout:
+  tier1: { before_min: 15, after_min: 15 }   # NFP, CPI, FOMC...
+  tier2: { before_min: 5,  after_min: 5 }
+max_spread_points: 40          # à calibrer sur ton broker
+slippage_assumption_points: 10
+contract:                      # à remplir avec les specs de ton broker
+  symbol: XAUUSD
+  contract_size: 100
+  tick_size: 0.01

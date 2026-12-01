@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gold-daytrader"
+version = "0.0.1"
+description = "Aide à la décision pour le day trading de l'or (XAUUSD). Aucune exécution d'ordre."
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.6,<3",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "mypy>=1.10", "ruff>=0.5", "types-PyYAML"]
+
+[tool.setuptools.packages.find]
+include = ["gold_daytrader*"]
+
+[tool.setuptools.package-data]
+"gold_daytrader.schemas" = ["json/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["gold_daytrader", "tests"]
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # accents et apostrophes françaises

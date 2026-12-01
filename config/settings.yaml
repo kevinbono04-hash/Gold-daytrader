@@ -1,0 +1,36 @@
+# Paramètres généraux. Heures stockées en UTC, affichées dans display_timezone.
+display_timezone: Europe/Paris
+storage_timezone: UTC
+
+symbols:
+  primary: XAUUSD
+  futures: [GC, MGC]          # stub en phase 1
+  dxy: DXY                    # instrument à confirmer (doit être l'indice)
+
+timeframes: ["1D", "4H", "1H", "15m", "5m"]
+
+# Chaque session est définie dans SON fuseau local : les décalages DST US/EU
+# sont gérés automatiquement par zoneinfo.
+sessions:
+  asia:   { timezone: Asia/Tokyo,       start: "09:00", end: "15:00" }
+  london: { timezone: Europe/London,    start: "08:00", end: "16:30" }
+  new_york: { timezone: America/New_York, start: "08:00", end: "17:00" }
+
+lbma_fixings:
+  am: { timezone: Europe/London, time: "10:30" }
+  pm: { timezone: Europe/London, time: "15:00" }
+
+report:
+  schedule_paris: "07:00"     # À CONFIRMER avec l'utilisateur
+  formats: [md, html]
+
+quant:
+  min_occurrences_significant: 30   # sous ce seuil : jamais présenté comme significatif
+
+# Registre des agents LLM. Ajouter un agent = un fichier .claude/agents/<name>.md + une ligne ici.
+agents:
+  - { name: macro-event-risk, stage: analysis,   enabled: true }
+  - { name: gold-drivers,     stage: analysis,   enabled: true }
+  - { name: market-structure, stage: analysis,   enabled: true }
+  - { name: order-flow,       stage: analysis,   enabled: true }
+  - { name: contrarian,       stage: contrarian, enabled: true }

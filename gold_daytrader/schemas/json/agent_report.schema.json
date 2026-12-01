@@ -1,0 +1,667 @@
+{
+  "$defs": {
+    "Challenge": {
+      "additionalProperties": false,
+      "properties": {
+        "argument": {
+          "minLength": 1,
+          "title": "Argument",
+          "type": "string"
+        },
+        "evidence": {
+          "description": "Aucune objection sans preuve",
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "finding_id": {
+          "pattern": "^[A-Z]{2,4}-\\d{2,}$",
+          "title": "Finding Id",
+          "type": "string"
+        },
+        "target_agent": {
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+          "title": "Target Agent",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target_agent",
+        "finding_id",
+        "argument",
+        "evidence"
+      ],
+      "title": "Challenge",
+      "type": "object"
+    },
+    "DataQualityBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "missing": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing",
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "title": "DataQualityBlock",
+      "type": "object"
+    },
+    "EventScenarios": {
+      "additionalProperties": false,
+      "properties": {
+        "above": {
+          "description": "Chiffre au-dessus du consensus",
+          "minLength": 1,
+          "title": "Above",
+          "type": "string"
+        },
+        "below": {
+          "minLength": 1,
+          "title": "Below",
+          "type": "string"
+        },
+        "inline": {
+          "minLength": 1,
+          "title": "Inline",
+          "type": "string"
+        }
+      },
+      "required": [
+        "above",
+        "inline",
+        "below"
+      ],
+      "title": "EventScenarios",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "description": "Preuve citée : toujours une source et un horodatage (règle 'pas de chiffre inventé').",
+      "properties": {
+        "proxy": {
+          "default": false,
+          "title": "Proxy",
+          "type": "boolean"
+        },
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "source",
+        "timestamp"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "depends_on_data": {
+          "description": "Flux de données sous-jacents ; sert au Director à repérer les preuves non indépendantes.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Depends On Data",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[A-Z]{2,4}-\\d{2,}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "strength": {
+          "description": "0 = nulle, 1 = faible, 2 = moyenne, 3 = forte",
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Strength",
+          "type": "integer"
+        },
+        "type": {
+          "enum": [
+            "fact",
+            "expectation",
+            "hypothesis"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "xau_implication": {
+          "enum": [
+            "bullish",
+            "bearish",
+            "neutral",
+            "unclear"
+          ],
+          "title": "Xau Implication",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "statement",
+        "type",
+        "xau_implication",
+        "strength"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "Found": {
+      "additionalProperties": false,
+      "description": "Valeur trouvée : valeur + source + horodatage obligatoires.",
+      "properties": {
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "status": {
+          "const": "found",
+          "default": "found",
+          "title": "Status",
+          "type": "string"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "value",
+        "source",
+        "timestamp"
+      ],
+      "title": "Found",
+      "type": "object"
+    },
+    "LevelRef": {
+      "additionalProperties": false,
+      "description": "Niveau cité par un agent : recopié depuis computed/*.json, jamais calculé par le LLM.",
+      "properties": {
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "price": {
+          "exclusiveMinimum": 0,
+          "title": "Price",
+          "type": "number"
+        },
+        "source_ref": {
+          "description": "Ex. 'computed/liquidity.json#eqh_15m_1'",
+          "minLength": 1,
+          "title": "Source Ref",
+          "type": "string"
+        },
+        "timeframe": {
+          "anyOf": [
+            {
+              "enum": [
+                "1D",
+                "4H",
+                "1H",
+                "15m",
+                "5m"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timeframe"
+        }
+      },
+      "required": [
+        "label",
+        "price",
+        "source_ref"
+      ],
+      "title": "LevelRef",
+      "type": "object"
+    },
+    "MacroEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "blackout": {
+          "$ref": "#/$defs/TimeWindow"
+        },
+        "consensus": {
+          "discriminator": {
+            "mapping": {
+              "found": "#/$defs/Found",
+              "not_found": "#/$defs/NotFound"
+            },
+            "propertyName": "status"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Found"
+            },
+            {
+              "$ref": "#/$defs/NotFound"
+            }
+          ],
+          "title": "Consensus"
+        },
+        "market_probabilities": {
+          "items": {
+            "$ref": "#/$defs/MarketProbability"
+          },
+          "title": "Market Probabilities",
+          "type": "array"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "previous": {
+          "discriminator": {
+            "mapping": {
+              "found": "#/$defs/Found",
+              "not_found": "#/$defs/NotFound"
+            },
+            "propertyName": "status"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Found"
+            },
+            {
+              "$ref": "#/$defs/NotFound"
+            }
+          ],
+          "title": "Previous"
+        },
+        "revision": {
+          "discriminator": {
+            "mapping": {
+              "found": "#/$defs/Found",
+              "not_found": "#/$defs/NotFound"
+            },
+            "propertyName": "status"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Found"
+            },
+            {
+              "$ref": "#/$defs/NotFound"
+            }
+          ],
+          "title": "Revision"
+        },
+        "scenarios": {
+          "$ref": "#/$defs/EventScenarios"
+        },
+        "tier": {
+          "enum": [
+            1,
+            2,
+            3
+          ],
+          "title": "Tier",
+          "type": "integer"
+        },
+        "time_paris": {
+          "format": "date-time",
+          "title": "Time Paris",
+          "type": "string"
+        },
+        "xau_volatility_risk": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Xau Volatility Risk",
+          "type": "string"
+        }
+      },
+      "required": [
+        "time_paris",
+        "name",
+        "tier",
+        "consensus",
+        "previous",
+        "revision",
+        "scenarios",
+        "xau_volatility_risk",
+        "blackout"
+      ],
+      "title": "MacroEvent",
+      "type": "object"
+    },
+    "MarketProbability": {
+      "additionalProperties": false,
+      "description": "Probabilité implicite issue d'une donnée de marché citée (ex. FedWatch). Jamais estimée.",
+      "properties": {
+        "outcome": {
+          "minLength": 1,
+          "title": "Outcome",
+          "type": "string"
+        },
+        "probability_pct": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Probability Pct",
+          "type": "number"
+        },
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "outcome",
+        "probability_pct",
+        "source",
+        "timestamp"
+      ],
+      "title": "MarketProbability",
+      "type": "object"
+    },
+    "NotFound": {
+      "additionalProperties": false,
+      "description": "Valeur introuvable : on l'écrit, on ne l'estime jamais.",
+      "properties": {
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "status": {
+          "const": "not_found",
+          "default": "not_found",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "title": "NotFound",
+      "type": "object"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "description": "Une source de données consultée, avec son état.",
+      "properties": {
+        "name": {
+          "description": "Ex. 'FRED:DFII10', 'broker:XAUUSD:5m'",
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "proxy": {
+          "default": false,
+          "title": "Proxy",
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "stale",
+            "not_found"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timestamp"
+        }
+      },
+      "required": [
+        "name",
+        "status"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    },
+    "TimeWindow": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "format": "date-time",
+          "title": "End",
+          "type": "string"
+        },
+        "start": {
+          "format": "date-time",
+          "title": "Start",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "TimeWindow",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "agent": {
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "title": "Agent",
+      "type": "string"
+    },
+    "as_of": {
+      "format": "date-time",
+      "title": "As Of",
+      "type": "string"
+    },
+    "challenges": {
+      "items": {
+        "$ref": "#/$defs/Challenge"
+      },
+      "title": "Challenges",
+      "type": "array"
+    },
+    "data_quality": {
+      "$ref": "#/$defs/DataQualityBlock"
+    },
+    "events": {
+      "items": {
+        "$ref": "#/$defs/MacroEvent"
+      },
+      "title": "Events",
+      "type": "array"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "invalidations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Invalidations",
+      "type": "array"
+    },
+    "levels": {
+      "items": {
+        "$ref": "#/$defs/LevelRef"
+      },
+      "title": "Levels",
+      "type": "array"
+    },
+    "run_id": {
+      "format": "date-time",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "degraded",
+        "failed"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "summary": {
+      "maxLength": 800,
+      "minLength": 1,
+      "title": "Summary",
+      "type": "string"
+    }
+  },
+  "required": [
+    "agent",
+    "run_id",
+    "as_of",
+    "status",
+    "data_quality",
+    "summary"
+  ],
+  "title": "AgentReport",
+  "type": "object"
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-12-02T06:30:00+01:00",
+  "as_of": "2026-12-02T06:30:00+01:00",
+  "bias": "bullish",
+  "confidence_pct": 55,
+  "confidence_rationale": "Taux réels en baisse ; structure 4H haussière ; preuves partiellement dépendantes.",
+  "evidence_for": ["MAC-01", "MS-02"],
+  "evidence_against": ["GD-03"],
+  "unresolved_conflicts": ["1H baissier contre 4H haussier"],
+  "scenarios": [{
+    "id": "S1",
+    "name": "bullish",
+    "zone_of_interest": [2640.5, 2645.0],
+    "trigger": "Sweep du plus bas asiatique puis réintégration de la zone",
+    "confirmation": "Clôture 5m au-dessus du plus haut de la bougie de sweep",
+    "invalidation": 2636.0,
+    "targets": [2660.0, 2672.5],
+    "reward_risk": null,
+    "risk_check_ref": "risk_check.json#S1"
+  }],
+  "scalping_zones": [{"zone": [2640.5, 2645.0], "required_confirmation": "Rejet + clôture 5m", "valid_window_paris": ["09:00", "11:30"]}],
+  "abstention": {"active": false, "reasons": []},
+  "abstain_when": ["Spread > 40 points"],
+  "plan_invalidated_if": ["Clôture 1H sous 2636.0"]
+}

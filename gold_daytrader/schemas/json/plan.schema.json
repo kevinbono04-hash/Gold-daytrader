@@ -1,0 +1,277 @@
+{
+  "$defs": {
+    "Abstention": {
+      "additionalProperties": false,
+      "properties": {
+        "active": {
+          "title": "Active",
+          "type": "boolean"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "active"
+      ],
+      "title": "Abstention",
+      "type": "object"
+    },
+    "ScalpingZone": {
+      "additionalProperties": false,
+      "properties": {
+        "required_confirmation": {
+          "minLength": 1,
+          "title": "Required Confirmation",
+          "type": "string"
+        },
+        "valid_window_paris": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+              "type": "string"
+            },
+            {
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+              "type": "string"
+            }
+          ],
+          "title": "Valid Window Paris",
+          "type": "array"
+        },
+        "zone": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Zone",
+          "type": "array"
+        }
+      },
+      "required": [
+        "zone",
+        "required_confirmation",
+        "valid_window_paris"
+      ],
+      "title": "ScalpingZone",
+      "type": "object"
+    },
+    "Scenario": {
+      "additionalProperties": false,
+      "properties": {
+        "confirmation": {
+          "description": "Confirmation explicite : un niveau seul n'est jamais un signal",
+          "minLength": 1,
+          "title": "Confirmation",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^S\\d+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "invalidation": {
+          "exclusiveMinimum": 0,
+          "title": "Invalidation",
+          "type": "number"
+        },
+        "name": {
+          "enum": [
+            "bullish",
+            "bearish",
+            "neutral"
+          ],
+          "title": "Name",
+          "type": "string"
+        },
+        "reward_risk": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rempli par le Risk Manager (script), jamais par le LLM",
+          "title": "Reward Risk"
+        },
+        "risk_check_ref": {
+          "anyOf": [
+            {
+              "pattern": "^risk_check\\.json#S\\d+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Risk Check Ref"
+        },
+        "targets": {
+          "items": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "minItems": 1,
+          "title": "Targets",
+          "type": "array"
+        },
+        "trigger": {
+          "description": "Condition de déclenchement explicite",
+          "minLength": 1,
+          "title": "Trigger",
+          "type": "string"
+        },
+        "zone_of_interest": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Zone Of Interest",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "zone_of_interest",
+        "trigger",
+        "confirmation",
+        "invalidation",
+        "targets"
+      ],
+      "title": "Scenario",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "abstain_when": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Abstain When",
+      "type": "array"
+    },
+    "abstention": {
+      "$ref": "#/$defs/Abstention"
+    },
+    "as_of": {
+      "format": "date-time",
+      "title": "As Of",
+      "type": "string"
+    },
+    "bias": {
+      "enum": [
+        "bullish",
+        "bearish",
+        "neutral",
+        "undecided"
+      ],
+      "title": "Bias",
+      "type": "string"
+    },
+    "confidence_pct": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Confidence Pct",
+      "type": "integer"
+    },
+    "confidence_rationale": {
+      "minLength": 1,
+      "title": "Confidence Rationale",
+      "type": "string"
+    },
+    "evidence_against": {
+      "items": {
+        "pattern": "^[A-Z]{2,4}-\\d{2,}$",
+        "type": "string"
+      },
+      "title": "Evidence Against",
+      "type": "array"
+    },
+    "evidence_for": {
+      "items": {
+        "pattern": "^[A-Z]{2,4}-\\d{2,}$",
+        "type": "string"
+      },
+      "title": "Evidence For",
+      "type": "array"
+    },
+    "plan_invalidated_if": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Plan Invalidated If",
+      "type": "array"
+    },
+    "run_id": {
+      "format": "date-time",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "scalping_zones": {
+      "items": {
+        "$ref": "#/$defs/ScalpingZone"
+      },
+      "title": "Scalping Zones",
+      "type": "array"
+    },
+    "scenarios": {
+      "items": {
+        "$ref": "#/$defs/Scenario"
+      },
+      "title": "Scenarios",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "unresolved_conflicts": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unresolved Conflicts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "run_id",
+    "as_of",
+    "bias",
+    "confidence_pct",
+    "confidence_rationale",
+    "abstention"
+  ],
+  "title": "Plan",
+  "type": "object"
+}
