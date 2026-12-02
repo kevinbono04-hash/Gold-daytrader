@@ -146,7 +146,10 @@ def evaluate_stage2(
     for a, b in (("C", "A"), ("C", "B"), ("B", "A")):
         if not common:
             break
-        sq = lambda s: [(r[s]["p_up"] - r["y"]) ** 2 for r in common]  # noqa: E731
+
+        def sq(s: str) -> list[float]:
+            return [float((r[s]["p_up"] - r["y"]) ** 2) for r in common]
+
         res["comparaisons"][f"{a}-{b}"] = {
             "diff_brier (négatif = {a} meilleur)".replace("{a}", a): paired_diff_ci(sq(a), sq(b)),
             "diff_r_par_jour (positif = {a} meilleur)".replace("{a}", a): paired_diff_ci(
