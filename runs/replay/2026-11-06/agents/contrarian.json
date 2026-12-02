@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-11-06T07:00:00+01:00",
+  "as_of": "2026-11-06T07:00:00+01:00",
+  "status": "degraded",
+  "summary": "Le biais undecided et la confiance de 30 % sont cohérents avec un seul groupe de preuves indépendant (G5) ; je ne les conteste pas. Le scénario sous-estimé est la continuation baissière sans retest : acceptation sous le plus bas Asie 4036.73063 vers les swing lows 1H/4H 4029.90986 / 4029.62988 / 4028.01402, absents du plan, alors que le niveau du CHoCH 1D 4081.96587 est déjà perdu. Faiblesses du brouillon : MS-02 contre MS-01 dans le même groupe G5, invalidation de S1 posée sur le pool que MS-05 désigne comme première cible, lecture « volatilité épuisée » (MS-07) contredite par l'ATR 1D, les ranges de session récents et le NFP, risk_check.json absent.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé sous-estimé (continuation baissière sans retest) : 1H et 15m sont baissiers (BOS sous 4076.84128 à 02:00Z puis sous 4057.85971 à 03:15Z), le PDL 4058.44156 a été balayé puis cassé à la baisse, et le prix de référence 4039.15605 est sous la valeur de la veille (VAL 4103.5). Une acceptation en clôtures 15m sous le plus bas Asie 4036.73063 ouvrirait la liquidité sell-side suivante : swing bas 1H 4029.90986 et swing bas 4H 4029.62988 / 4028.01402. Ces niveaux ne figurent ni dans le plan ni dans le rapport market-structure, et le scénario S2 n'envisage qu'une entrée sur retest de 4058.44156, qui peut ne jamais avoir lieu. Contre-argument honnête : la session Asie a déjà couru 70.24 (moyenne 20 j 44.26), ce qui joue contre une extension immédiate.",
+      "type": "hypothesis",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#last_break_1h", "timestamp": "2026-11-06T02:00:00Z", "value": 4076.84128, "proxy": true},
+        {"source": "computed/structure.json#last_break_15m", "timestamp": "2026-11-06T03:15:00Z", "value": 4057.85971, "proxy": true},
+        {"source": "computed/sessions.json#asia_low", "timestamp": "2026-11-06T06:00:00Z", "value": 4036.73063, "proxy": true},
+        {"source": "computed/structure.json#swing_low_1h_5", "timestamp": "2026-11-04T19:00:00Z", "value": 4029.90986, "proxy": true},
+        {"source": "computed/structure.json#swing_low_4h_5", "timestamp": "2026-10-29T05:00:00Z", "value": 4029.62988, "proxy": true},
+        {"source": "computed/structure.json#swing_low_4h_7", "timestamp": "2026-10-28T17:00:00Z", "value": 4028.01402, "proxy": true},
+        {"source": "computed/volatility.json (session_ranges asia last_range / mean_range)", "timestamp": "2026-11-06T06:00:00Z", "value": "70.23974 / 44.2633955", "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "computed/sessions.json", "computed/volatility.json", "twelvedata:XAU/USD:M5", "twelvedata:XAU/USD:H1"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Le niveau du CHoCH haussier 1D (4081.96587, clôture 1D 4089.34369 le 2026-11-05T22:00Z) est déjà repassé à la baisse : le prix de référence 4039.15605 est sous ce niveau, sous la clôture de la veille 4089.34369 et sous l'ouverture du jour 4088.5916. Le « 1D bullish » de MS-01 repose sur une seule clôture journalière, non confirmée par la séance en cours.",
+      "type": "fact",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#last_break_1d", "timestamp": "2026-11-05T22:00:00Z", "value": 4081.96587, "proxy": true},
+        {"source": "computed/sessions.json#pdc", "timestamp": "2026-11-05T22:00:00Z", "value": 4089.34369, "proxy": true},
+        {"source": "computed/sessions.json#day_open", "timestamp": "2026-11-05T22:00:00Z", "value": 4088.5916, "proxy": true},
+        {"source": "computed/sessions.json (reference_price)", "timestamp": "2026-11-06T06:00:00Z", "value": 4039.15605, "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "computed/sessions.json", "twelvedata:XAU/USD:M5", "twelvedata:XAU/USD:H1"]
+    },
+    {
+      "id": "CTR-03",
+      "statement": "Hypothèse volatilité : l'environnement n'est pas en contraction. ATR 1D 84.57 au-dessus de l'ADR 20 j 77.45 ; derniers ranges Londres 62.94 (moyenne 20 j 52.13) et New York 58.47 (moyenne 20 j 51.29) ; GVZ 24,11 en hausse sur 5 j (+1,21 pt) ; NFP rang 1 à 14:30 Paris. Une extension au-delà des bornes Asie (dans un sens ou l'autre) reste plausible, surtout autour et après le NFP.",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/volatility.json (atr 1D)", "timestamp": "2026-11-06T06:00:00Z", "value": 84.56927264190651, "proxy": true},
+        {"source": "computed/volatility.json (adr_20)", "timestamp": "2026-11-06T06:00:00Z", "value": 77.44785149999989, "proxy": true},
+        {"source": "computed/volatility.json (session_ranges london last_range / mean_range)", "timestamp": "2026-11-06T06:00:00Z", "value": "62.93606 / 52.128533", "proxy": true},
+        {"source": "computed/volatility.json (session_ranges new_york last_range / mean_range)", "timestamp": "2026-11-06T06:00:00Z", "value": "58.46597 / 51.292507", "proxy": true},
+        {"source": "computed/rates.json#GVZCLS", "timestamp": "2026-11-05T22:00:00Z", "value": 24.11},
+        {"source": "computed/calendar.json (calendar:calendar_manual.yaml) NFP", "timestamp": "2026-11-01T00:00:00Z", "value": "2026-11-06T13:30:00Z"}
+      ],
+      "depends_on_data": ["computed/volatility.json", "FRED:GVZCLS", "computed/calendar.json", "twelvedata:XAU/USD:H1"]
+    }
+  ],
+  "levels": [
+    {"label": "Plus bas Asie (invalidation S1, pool sell-side intact)", "price": 4036.73063, "source_ref": "computed/sessions.json#asia_low"},
+    {"label": "Swing bas 1H (liquidité sell-side sous l'Asia low)", "price": 4029.90986, "source_ref": "computed/structure.json#swing_low_1h_5", "timeframe": "1H"},
+    {"label": "Swing bas 4H", "price": 4029.62988, "source_ref": "computed/structure.json#swing_low_4h_5", "timeframe": "4H"},
+    {"label": "Swing bas 4H", "price": 4028.01402, "source_ref": "computed/structure.json#swing_low_4h_7", "timeframe": "4H"},
+    {"label": "LVN 5 jours (entre le prix et la zone S2)", "price": 4052.5, "source_ref": "computed/volume_profile.json#lvn_last_5_days_0"},
+    {"label": "LVN jour en développement (entre le prix et la zone S2)", "price": 4055.5, "source_ref": "computed/volume_profile.json#lvn_today_developing_0"},
+    {"label": "Niveau du CHoCH haussier 1D (repassé à la baisse)", "price": 4081.96587, "source_ref": "computed/structure.json#last_break_1d", "timeframe": "1D"}
+  ],
+  "challenges": [
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-02",
+      "argument": "Faux équilibre / double comptage : le brouillon met MS-02 en evidence_for et MS-01 en evidence_against, alors que les deux sont dans le même groupe G5 (mêmes bougies XAU/USD) et que MS-02 est une simple relecture des trend_conflicts dérivés de MS-01. Ce n'est pas un débat entre deux preuves mais une seule preuve. La confiance de 30 % reste cohérente (le rationale le dit), mais evidence_for/evidence_against ne doivent pas suggérer deux sources indépendantes.",
+      "evidence": [
+        {"source": "evidence_matrix.json#groups.G5 (findings MS-01..MS-07, data xau_bars)", "timestamp": "2026-11-06T06:00:00Z", "value": "G5"},
+        {"source": "computed/structure.json (trend_conflicts)", "timestamp": "2026-11-06T06:00:00Z", "value": "6 conflits", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-01",
+      "argument": "Le 1D « bullish » est utilisé comme contrepoids au 1H/15m baissiers, alors que le niveau du CHoCH 1D 4081.96587 a déjà été repassé à la baisse en séance (prix de référence 4039.15605, sous la clôture de la veille 4089.34369). La lecture haute est donc plus fragile que la présentation « 1D/4H haussiers contre 1H/15m baissiers » le laisse penser.",
+      "evidence": [
+        {"source": "computed/structure.json#last_break_1d", "timestamp": "2026-11-05T22:00:00Z", "value": 4081.96587, "proxy": true},
+        {"source": "computed/sessions.json#pdc", "timestamp": "2026-11-05T22:00:00Z", "value": 4089.34369, "proxy": true},
+        {"source": "computed/sessions.json (reference_price)", "timestamp": "2026-11-06T06:00:00Z", "value": 4039.15605, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-05",
+      "argument": "Incohérence de construction de S1 : MS-05 désigne le pool sous le plus bas Asie 4036.73063 comme « cible évidente » du premier mouvement de Londres, et le scénario de retournement haussier de MS-05 commence précisément par un sweep de ce niveau. Or le brouillon place l'invalidation de S1 exactement à 4036.73063, juste sous la VAL 4037.5 dont le trigger exige une mèche en dessous. Le scénario le plus probable selon MS-05 (sweep puis réintégration) invaliderait S1 avant que sa confirmation ne puisse se produire. De plus la zone S1 est déclarée comme zone de scalping sans reward_risk calculé (null) et risk_check.json est absent du run.",
+      "evidence": [
+        {"source": "computed/sessions.json#asia_low", "timestamp": "2026-11-06T06:00:00Z", "value": 4036.73063, "proxy": true},
+        {"source": "computed/volume_profile.json#val_today_developing", "timestamp": "2026-11-06T06:00:00Z", "value": 4037.5, "proxy": true},
+        {"source": "computed/liquidity.json (pools asia_low status intact)", "timestamp": "2026-11-06T06:00:00Z", "value": "intact", "proxy": true},
+        {"source": "plan_draft.json#scenarios.S1.reward_risk", "timestamp": "2026-11-06T06:00:00Z", "value": null}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-03",
+      "argument": "S2 n'a qu'une seule voie d'entrée (retest du PDL 4058.44156, déjà balayé puis cassé). Entre le prix de référence et cette zone se trouvent le swing haut 15m/5m 4052.84915 et deux LVN (4052.5 sur 5 jours, 4055.5 sur le jour) : le retest n'est pas garanti, et une continuation directe sous 4036.73063 (CTR-01) ne serait couverte par aucun scénario. Le reward_risk de S2 est null lui aussi.",
+      "evidence": [
+        {"source": "computed/liquidity.json (sweeps pdl)", "timestamp": "2026-11-06T02:10:00Z", "value": 4058.44156, "proxy": true},
+        {"source": "computed/structure.json#swing_high_15m_0", "timestamp": "2026-11-06T06:00:00Z", "value": 4052.84915, "proxy": true},
+        {"source": "computed/volume_profile.json#lvn_last_5_days_0", "timestamp": "2026-11-05T22:00:00Z", "value": 4052.5, "proxy": true},
+        {"source": "computed/volume_profile.json#lvn_today_developing_0", "timestamp": "2026-11-06T06:00:00Z", "value": 4055.5, "proxy": true},
+        {"source": "plan_draft.json#scenarios.S2.reward_risk", "timestamp": "2026-11-06T06:00:00Z", "value": null}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-07",
+      "argument": "Biais de confirmation : MS-07 conclut qu'une extension forte est « moins probable sans catalyseur » en ne retenant que le range Asie. Il ignore que l'ATR 1D (84.57) dépasse l'ADR 20 j (77.45), que les derniers ranges Londres et New York dépassent leur moyenne 20 j, que le GVZ monte sur 5 j, et surtout qu'un catalyseur de rang 1 (NFP 14:30 Paris) est au calendrier. Le plan s'appuie implicitement sur cette lecture « bornes Asie » pour ses zones.",
+      "evidence": [
+        {"source": "computed/volatility.json (atr 1D)", "timestamp": "2026-11-06T06:00:00Z", "value": 84.56927264190651, "proxy": true},
+        {"source": "computed/volatility.json (adr_20)", "timestamp": "2026-11-06T06:00:00Z", "value": 77.44785149999989, "proxy": true},
+        {"source": "computed/volatility.json (session_ranges london last_range / mean_range)", "timestamp": "2026-11-06T06:00:00Z", "value": "62.93606 / 52.128533", "proxy": true},
+        {"source": "computed/rates.json#GVZCLS", "timestamp": "2026-11-05T22:00:00Z", "value": 24.11},
+        {"source": "computed/calendar.json (calendar:calendar_manual.yaml) NFP rang 1", "timestamp": "2026-11-01T00:00:00Z", "value": "2026-11-06T13:30:00Z"}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-03",
+      "argument": "Décalage temporel : les dernières valeurs FRED datent du 2026-11-04 (publiées 2026-11-05T22:00Z) et ne couvrent ni la séance du 05/11 (CHoCH baissier 1H à 15:00Z) ni la baisse nocturne du 06/11. Non périmé au sens du seuil (freshness ok), mais les variations de taux citées ne décrivent pas le mouvement de l'or des dernières 24 h ; elles ne doivent pas servir à interpréter la structure intraday.",
+      "evidence": [
+        {"source": "data_quality.json (freshness:DGS10)", "timestamp": "2026-11-05T22:00:00Z", "value": "dernière valeur 2026-11-04 = 4.9"},
+        {"source": "computed/structure.json (1H recent_events choch bearish 4111.48567)", "timestamp": "2026-11-05T15:00:00Z", "value": 4111.48567, "proxy": true},
+        {"source": "computed/structure.json#last_break_1h", "timestamp": "2026-11-06T02:00:00Z", "value": 4076.84128, "proxy": true}
+      ]
+    }
+  ],
+  "invalidations": [
+    "Plan réfuté côté baissier : clôtures 15m acceptées sous le plus bas Asie 4036.73063 sans réintégration rapide ; S1 est alors invalidé et S2 (retest de 4058.44156) peut ne jamais se déclencher : aucun scénario du brouillon ne couvre ce cas.",
+    "Plan réfuté côté haussier : clôture 1H au-dessus du dernier BOS baissier 1H 4076.84128 (S2 invalidé, lecture 1H/15m baissière caduque, CHoCH 1D 4081.96587 à nouveau en jeu).",
+    "S1 invalidé par construction si le sweep de l'Asia low anticipé par MS-05 se produit (mèche sous 4036.73063), même si un retournement haussier suit : le scénario serait correct sur le fond mais inexploitable tel que défini.",
+    "Si le prix n'a atteint aucune zone du plan avant 13:45 Paris, le plan du matin est caduc pour la séance : le NFP (14:30 Paris) redéfinit les niveaux.",
+    "Si risk_check.json reste absent ou si le reward_risk de S1/S2 calculé est défavorable, les deux scénarios ne sont pas exploitables."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "computed/structure.json", "status": "ok", "timestamp": "2026-11-06T06:00:00Z", "proxy": true},
+      {"name": "computed/sessions.json", "status": "ok", "timestamp": "2026-11-06T06:00:00Z", "proxy": true},
+      {"name": "computed/liquidity.json", "status": "ok", "timestamp": "2026-11-06T06:00:00Z", "proxy": true},
+      {"name": "computed/volume_profile.json", "status": "ok", "timestamp": "2026-11-06T06:00:00Z", "proxy": true},
+      {"name": "computed/volatility.json", "status": "ok", "timestamp": "2026-11-06T06:00:00Z", "proxy": true},
+      {"name": "computed/correlations.json", "status": "ok", "timestamp": "2026-11-06T06:00:00Z", "proxy": false},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "timestamp": "2026-11-05T22:00:00Z"},
+      {"name": "FRED:GVZCLS", "status": "ok", "timestamp": "2026-11-05T22:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "ok", "timestamp": "2026-11-01T00:00:00Z"},
+      {"name": "futures:GC", "status": "not_found"}
+    ],
+    "missing": [
+      "risk_check.json (référencé par plan_draft S1/S2, absent du run_dir et de computed/)",
+      "reward_risk S1 et S2 (null dans plan_draft.json)",
+      "Consensus / précédent / révision NFP (rejeu)",
+      "Spread broker : bid/ask non fournis, la règle d'abstention « spread > 40 points » n'est pas vérifiable",
+      "GC/MGC : écart XAUUSD vs GC non vérifié"
+    ],
+    "warnings": [
+      "Toutes les preuves de structure (y compris CTR-01 et CTR-02) proviennent des mêmes bougies XAU/USD Twelve Data (groupe G5, proxy OTC) : elles ne constituent pas une preuve indépendante supplémentaire.",
+      "Profil = TPO (pas de volume), profil du jour incomplet.",
+      "Data quality du run en statut degraded (spike H1 signalé le 17/06, spread et GC non vérifiés)."
+    ]
+  }
+}

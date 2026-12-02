@@ -1,0 +1,72 @@
+{
+  "run_id": "2026-11-05T07:00:00+01:00",
+  "as_of": "2026-11-05T07:00:00+01:00",
+  "bias": "bullish",
+  "confidence_pct": 45,
+  "confidence_rationale": "Une seule preuve fraîche et indépendante : la structure XAU (groupe market-structure). Macro : taux et corrélations or/taux faibles ou inversées, pas de poids directionnel ; consensus not_found en rejeu. 4H et 1H haussiers, 15m/5m en repli baissier, 1D baissier : biais haussier fragile, confiance 45 %. NFP demain.",
+  "evidence_for": [
+    "MS-01"
+  ],
+  "evidence_against": [],
+  "unresolved_conflicts": [],
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "bullish",
+      "zone_of_interest": [
+        4100.5,
+        4100.5
+      ],
+      "trigger": "Repli sur la VAL du jour avec rejet (mèche puis clôture 15m au-dessus)",
+      "confirmation": "CHoCH 5m haussier",
+      "invalidation": 4081.96587,
+      "targets": [
+        4136.5,
+        4147.60021
+      ],
+      "reward_risk": null,
+      "risk_check_ref": "risk_check.json#S1"
+    },
+    {
+      "id": "S2",
+      "name": "bearish",
+      "zone_of_interest": [
+        4122.59253,
+        4133.59788
+      ],
+      "trigger": "Retour dans la zone des CHoCH 15m/5m puis rejet (clôture 15m sous le CHoCH 15m)",
+      "confirmation": "Clôture 15m sous la VAL du jour",
+      "invalidation": 4147.60021,
+      "targets": [
+        4100.5,
+        4081.96587
+      ],
+      "reward_risk": null,
+      "risk_check_ref": "risk_check.json#S2"
+    }
+  ],
+  "scalping_zones": [
+    {
+      "zone": [
+        4100.5,
+        4100.5
+      ],
+      "required_confirmation": "Rejet + clôture 5m au-dessus de la VAL du jour",
+      "valid_window_paris": [
+        "09:00",
+        "12:00"
+      ]
+    }
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "NFP demain 14:30 Paris : réduire l'exposition en fin de journée",
+    "Spread broker > 40 points"
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H sous le plus haut de la semaine précédente après as_of"
+  ]
+}

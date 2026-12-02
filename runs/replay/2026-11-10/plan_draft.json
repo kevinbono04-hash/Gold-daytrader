@@ -1,0 +1,73 @@
+{
+  "run_id": "2026-11-10T07:00:00+01:00",
+  "as_of": "2026-11-10T07:00:00+01:00",
+  "bias": "bullish",
+  "confidence_pct": 55,
+  "confidence_rationale": "Une seule preuve fraîche et indépendante : la structure XAU (groupe market-structure). Macro : taux et corrélations or/taux faibles ou inversées, pas de poids directionnel ; consensus not_found en rejeu. 5 unités de temps haussières sans conflit : biais haussier, confiance 55 %. CPI à 14:30 Paris (blackout 14:15–14:45).",
+  "evidence_for": [
+    "MS-01"
+  ],
+  "evidence_against": [],
+  "unresolved_conflicts": [],
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "bullish",
+      "zone_of_interest": [
+        4117.25955,
+        4122.5
+      ],
+      "trigger": "Repli sur le CHoCH 15m / POC de la veille puis clôture 15m au-dessus du POC",
+      "confirmation": "Clôture 15m au-dessus du BOS 1H",
+      "invalidation": 4108.12822,
+      "targets": [
+        4141.87742,
+        4149.00711
+      ],
+      "reward_risk": null,
+      "risk_check_ref": "risk_check.json#S1"
+    },
+    {
+      "id": "S2",
+      "name": "bearish",
+      "zone_of_interest": [
+        4141.87742,
+        4141.87742
+      ],
+      "trigger": "Dépassement du plus haut Asie puis clôture 15m de retour en dessous",
+      "confirmation": "Clôture 15m sous le POC de la veille",
+      "invalidation": 4149.00711,
+      "targets": [
+        4122.5,
+        4110.5
+      ],
+      "reward_risk": null,
+      "risk_check_ref": "risk_check.json#S2"
+    }
+  ],
+  "scalping_zones": [
+    {
+      "zone": [
+        4117.25955,
+        4122.5
+      ],
+      "required_confirmation": "Rejet + clôture 5m au-dessus du POC de la veille",
+      "valid_window_paris": [
+        "09:00",
+        "13:45"
+      ]
+    }
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "14:15–14:45 Paris : CPI (rang 1)",
+    "Après le CPI : attendre une mise à jour intraday",
+    "Spread broker > 40 points"
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H sous le plus bas asiatique après as_of"
+  ]
+}

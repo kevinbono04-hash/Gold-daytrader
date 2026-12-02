@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "agent": "macro-event-risk",
+  "run_id": "2026-11-05T07:00:00+01:00",
+  "as_of": "2026-11-05T07:00:00+01:00",
+  "status": "degraded",
+  "summary": "Seul événement des 48 h : NFP (rang 1) le 06/11 à 14:30 Paris, blackout 14:15-14:45 Paris, consensus, précédent et révision not_found (rejeu sans web) ; aucun événement du calendrier le 05/11. Taux réels 10 ans à 2,65 % (+3 pb sur 1 j, -30 pb sur 20 j), GVZ à 25,82 (+3,24 pts sur 5 j). La corrélation or/taux est inversée sur 20 j et faible sur 60 j : la lecture « taux réels en baisse = or haussier » n'est pas fiable actuellement.",
+  "events": [
+    {
+      "time_paris": "2026-11-06T14:30:00+01:00",
+      "name": "Employment Situation (NFP) - US - période 2026-10",
+      "tier": 1,
+      "consensus": {"status": "not_found", "note": "Mode rejeu : aucune recherche web autorisée"},
+      "previous": {"status": "not_found", "note": "Mode rejeu : aucune recherche web autorisée"},
+      "revision": {"status": "not_found", "note": "Mode rejeu : aucune recherche web autorisée"},
+      "scenarios": {
+        "above": "Emplois et/ou salaires au-dessus du consensus : lecture habituelle = hausse des taux et du dollar, pression baissière sur l'or ; à relativiser car la corrélation or/taux est actuellement inversée ou faible.",
+        "inline": "Conforme au consensus : réaction généralement limitée après le pic de volatilité initial, l'or retrouve ses moteurs antérieurs.",
+        "below": "En dessous du consensus : lecture habituelle = baisse des taux et du dollar, soutien à l'or ; même réserve sur la fiabilité actuelle du lien or/taux."
+      },
+      "xau_volatility_risk": "high",
+      "blackout": {
+        "start": "2026-11-06T13:15:00Z",
+        "end": "2026-11-06T13:45:00Z"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "MAC-01",
+      "statement": "Calendrier 48 h : un seul événement, l'Employment Situation (NFP) US de rang 1, période 2026-10, publié le 2026-11-06 à 13:30 UTC (14:30 Paris) ; blackout calculé 13:15-13:45 UTC (14:15-14:45 Paris). Aucun événement du calendrier saisi ne tombe le 2026-11-05.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 3,
+      "evidence": [
+        {"source": "computed/calendar.json (calendar:calendar_manual.yaml)", "timestamp": "2026-11-01T00:00:00Z", "url": "https://www.bls.gov/schedule/2026/home.htm", "value": "NFP 2026-11-06T13:30:00Z, blackout 13:15Z-13:45Z"}
+      ],
+      "depends_on_data": ["computed/calendar.json", "calendar:calendar_manual.yaml"]
+    },
+    {
+      "id": "MAC-02",
+      "statement": "Taux réel 10 ans (DFII10) : 2,65 % au 2026-11-03 ; variations +3 pb (1 j), +1 pb (5 j), -30 pb (20 j). Détente nette sur 20 j, légère remontée à court terme. Implication pour l'or non lisible car la corrélation or/DFII10 est inversée sur 20 j et faible sur 60 j.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#DFII10", "timestamp": "2026-11-04T22:00:00Z", "value": "2.65 ; 1d +3.0 pb ; 5d +1.0 pb ; 20d -30.0 pb"}
+      ],
+      "depends_on_data": ["FRED:DFII10", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-03",
+      "statement": "Taux nominaux au 2026-11-03 : DGS10 4,95 % (+4 pb 1 j, -4 pb 5 j, -36 pb 20 j) ; DGS2 4,61 % (+2 pb 1 j, -9 pb 5 j, -23 pb 20 j). Baisse des taux sur 5 et 20 j, rebond léger sur la dernière séance.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#DGS10", "timestamp": "2026-11-04T22:00:00Z", "value": "4.95 ; 1d +4.0 pb ; 5d -4.0 pb ; 20d -36.0 pb"},
+        {"source": "computed/rates.json#DGS2", "timestamp": "2026-11-04T22:00:00Z", "value": "4.61 ; 1d +2.0 pb ; 5d -9.0 pb ; 20d -23.0 pb"}
+      ],
+      "depends_on_data": ["FRED:DGS10", "FRED:DGS2", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-04",
+      "statement": "Point mort d'inflation 10 ans (T10YIE) : 2,30 % au 2026-11-03 ; +1 pb (1 j), -5 pb (5 j), -6 pb (20 j). Anticipations d'inflation en léger repli, pas de signal fort.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#T10YIE", "timestamp": "2026-11-04T22:00:00Z", "value": "2.3 ; 1d +1.0 pb ; 5d -5.0 pb ; 20d -6.0 pb"}
+      ],
+      "depends_on_data": ["FRED:T10YIE", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-05",
+      "statement": "Volatilité implicite de l'or (GVZ) : 25,82 au 2026-11-03 ; +0,37 pt (1 j), +3,24 pts (5 j), +2,85 pts (20 j). Le marché d'options price davantage de volatilité à l'approche du NFP.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/rates.json#GVZCLS", "timestamp": "2026-11-04T22:00:00Z", "value": "25.82 ; 1d +0.37 ; 5d +3.24 ; 20d +2.85"}
+      ],
+      "depends_on_data": ["FRED:GVZCLS", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-06",
+      "statement": "Corrélation or/taux non conforme au schéma habituel : XAU vs DFII10 = +0,3224 sur 20 j (flag inverted) et -0,1659 sur 60 j (weak) ; XAU vs DGS2 = +0,4719 sur 20 j (inverted), -0,1903 sur 60 j (weak) ; XAU vs DGS10 weak sur 20 et 60 j. On ne peut pas supposer que l'or monte quand les taux réels baissent : les findings fondés sur les taux (MAC-02, MAC-03) sont rétrogradés en force 1.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/correlations.json", "timestamp": "2026-11-05T06:00:00Z", "proxy": true, "value": "DFII10 20j 0.3224 inverted / 60j -0.1659 weak ; DGS2 20j 0.4719 inverted / 60j -0.1903 weak ; DGS10 20j 0.2467 weak / 60j -0.1667 weak"}
+      ],
+      "depends_on_data": ["computed/correlations.json", "twelvedata:XAU/USD:H1", "FRED:DFII10", "FRED:DGS10", "FRED:DGS2"]
+    },
+    {
+      "id": "MAC-07",
+      "statement": "Fenêtre à risque : ne pas trader pendant le blackout NFP du 2026-11-06 (14:15-14:45 Paris) ; en l'absence de consensus sourcé, l'ampleur de la surprise ne pourra être jugée qu'après publication. La séance du 2026-11-05 ne comporte pas d'événement calendrier, mais la hausse du GVZ suggère un positionnement pré-NFP.",
+      "type": "hypothesis",
+      "xau_implication": "neutral",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/calendar.json", "timestamp": "2026-11-01T00:00:00Z", "value": "blackout 2026-11-06T13:15:00Z-13:45:00Z"},
+        {"source": "computed/rates.json#GVZCLS", "timestamp": "2026-11-04T22:00:00Z", "value": "5d +3.24"}
+      ],
+      "depends_on_data": ["computed/calendar.json", "FRED:GVZCLS", "computed/rates.json"]
+    }
+  ],
+  "levels": [],
+  "challenges": [],
+  "invalidations": [
+    "Événement macro non saisi dans calendar_manual.yaml publié le 05/11 (rejeu : aucun ajout possible sans source)",
+    "Retour de la corrélation or/DFII10 en territoire négatif significatif (rendrait les findings taux à nouveau exploitables)"
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "calendar:calendar_manual.yaml", "status": "ok", "timestamp": "2026-11-01T00:00:00Z"},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "timestamp": "2026-11-04T22:00:00Z"},
+      {"name": "FRED:GVZCLS", "status": "ok", "timestamp": "2026-11-04T22:00:00Z"},
+      {"name": "computed/correlations.json", "status": "ok", "timestamp": "2026-11-05T06:00:00Z", "proxy": true},
+      {"name": "web:consensus NFP", "status": "not_found"}
+    ],
+    "missing": [
+      "NFP 2026-10 : consensus (rejeu, pas de web)",
+      "NFP : précédent (rejeu, pas de web)",
+      "NFP : révision (rejeu, pas de web)",
+      "FedWatch / probabilités de marché",
+      "computed/data_quality.json (absent de run_dir)"
+    ],
+    "warnings": [
+      "Mode rejeu historique : aucune recherche web, consensus/précédent/révision = not_found",
+      "Dernière observation FRED datée du 2026-11-03 (séance du 2026-11-04 non disponible à as_of)",
+      "Corrélation or/taux inversée (20 j) ou faible (60 j) : findings taux en force réduite",
+      "Corrélations calculées sur prix XAU twelvedata (proxy: true)"
+    ]
+  }
+}

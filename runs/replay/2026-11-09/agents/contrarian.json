@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-11-09T07:00:00+01:00",
+  "as_of": "2026-11-09T07:00:00+01:00",
+  "status": "degraded",
+  "summary": "Scénario opposé le plus solide : retour vers la valeur de la veille (VAH 4076.5, clôture 4068.68621) après une séance d'Asie déjà étendue (range 78.14668 contre moyenne 46.355526, range du jour 78.83647 au-dessus de l'ADR20 77.5611289999999), sous une résistance asia_high / pwh / VAH 5 jours. Le brouillon repose sur un seul groupe de preuves indépendant (G5, bougies XAU) et ignore dans evidence_against les constats du même agent qui le contredisent (MS-02, MS-06) ; le déclencheur de S1 est quasiment déjà rempli au prix de référence et l'invalidation du plan s'appuie sur une VAL en développement. Pas de double comptage formel (evidence_for ne contient que MS-01), mais le calendrier qui fonde l'absence d'abstention est marqué stale.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Hypothèse opposée (retour à la valeur) : la journée a déjà produit un range de 78.83647, supérieur à l'ADR20 (77.5611289999999), et la séance d'Asie a fait 78.14668 contre une moyenne 20 jours de 46.355526 et une médiane de 43.14494500000001. Une extension haussière supplémentaire vers asia_high (4133.69595) puis pwh (4147.60021) exige que la journée dépasse nettement son range habituel ; un retour vers le POC/VAH de la veille (4064.5 / 4076.5) et la clôture de la veille (4068.68621) est au moins aussi plausible pendant Londres.",
+      "type": "hypothesis",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/volatility.json#today_range", "timestamp": "2026-11-09T06:00:00Z", "value": 78.83647000000019, "proxy": true},
+        {"source": "computed/volatility.json#adr_20", "timestamp": "2026-11-09T06:00:00Z", "value": 77.5611289999999, "proxy": true},
+        {"source": "computed/volatility.json#session_ranges[asia]", "timestamp": "2026-11-09T06:00:00Z", "value": "last 78.14668, mean 46.355526, median 43.144945", "proxy": true},
+        {"source": "computed/sessions.json#pdc", "timestamp": "2026-11-06T22:00:00Z", "value": 4068.68621, "proxy": true},
+        {"source": "computed/volume_profile.json#vah_prev_day", "timestamp": "2026-11-06T22:00:00Z", "value": 4076.5, "proxy": true}
+      ],
+      "depends_on_data": ["computed/volatility.json", "twelvedata:XAU/USD:H1", "twelvedata:XAU/USD:M5", "computed/sessions.json", "computed/volume_profile.json"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Hypothèse : le prix de référence (4123.53198) cote juste sous une confluence de liquidité/résistance — asia_high 4133.69595 et VAH du jour 4133.5, puis pwh 4147.60021 qui coïncide avec la VAH 5 jours 4147.5. Un balayage de asia_high ou pwh suivi d'une réintégration (le même schéma que le sweep du pdh à 01:00 UTC) fournirait un piège acheteur dans une structure 1D qui sort d'une séquence de BOS baissiers et dont la clôture de cassure (4089.34369) est restée proche du niveau cassé (4081.96587).",
+      "type": "hypothesis",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-11-09T06:00:00Z", "value": 4123.53198, "proxy": true},
+        {"source": "computed/sessions.json#asia_high", "timestamp": "2026-11-09T06:00:00Z", "value": 4133.69595, "proxy": true},
+        {"source": "computed/sessions.json#pwh", "timestamp": "2026-11-06T22:00:00Z", "value": 4147.60021, "proxy": true},
+        {"source": "computed/volume_profile.json#vah_last_5_days", "timestamp": "2026-11-06T22:00:00Z", "value": 4147.5, "proxy": true},
+        {"source": "computed/structure.json#timeframes[1D].recent_events", "timestamp": "2026-11-05T22:00:00Z", "value": "choch bullish 4081.96587, close 4089.34369", "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "computed/sessions.json", "computed/volume_profile.json", "twelvedata:XAU/USD:M5", "twelvedata:XAU/USD:H1"]
+    },
+    {
+      "id": "CTR-03",
+      "statement": "Ce scénario opposé partage la même source que le biais haussier (bougies XAU Twelve Data, groupe G5) : il ne constitue pas une preuve indépendante, il montre seulement que les mêmes données supportent deux lectures. Aucune donnée macro (G2, G3, G4) ne tranche : corrélation or / DFII10 inversée sur 20 j (0.3195) et faible sur 60 j (-0.1855).",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "evidence_matrix.json#independent_groups_by_direction", "timestamp": "2026-11-09T06:00:00Z", "value": "bullish 1, bearish 0, neutral 2, unclear 2"},
+        {"source": "computed/correlations.json (XAU vs DFII10, 20 j)", "timestamp": "2026-11-09T06:00:00Z", "value": 0.3195},
+        {"source": "computed/correlations.json (XAU vs DFII10, 60 j)", "timestamp": "2026-11-09T06:00:00Z", "value": -0.1855}
+      ],
+      "depends_on_data": ["twelvedata:XAU/USD:M5", "computed/correlations.json", "FRED:DFII10"]
+    }
+  ],
+  "levels": [
+    {"label": "Plus haut semaine précédente (résistance / liquidité)", "price": 4147.60021, "source_ref": "computed/sessions.json#pwh", "timeframe": "1D"},
+    {"label": "VAH TPO 5 derniers jours", "price": 4147.5, "source_ref": "computed/volume_profile.json#vah_last_5_days"},
+    {"label": "Plus haut Asie", "price": 4133.69595, "source_ref": "computed/sessions.json#asia_high"},
+    {"label": "Plus haut de la veille", "price": 4106.97037, "source_ref": "computed/sessions.json#pdh", "timeframe": "1D"},
+    {"label": "VAH TPO de la veille (cible du retour à la valeur)", "price": 4076.5, "source_ref": "computed/volume_profile.json#vah_prev_day"},
+    {"label": "Clôture de la veille", "price": 4068.68621, "source_ref": "computed/sessions.json#pdc", "timeframe": "1D"},
+    {"label": "POC TPO de la veille", "price": 4064.5, "source_ref": "computed/volume_profile.json#poc_prev_day"}
+  ],
+  "challenges": [
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-02",
+      "argument": "Biais de confirmation : le brouillon laisse evidence_against vide alors que MS-02 (même agent, même groupe G5) établit que le biais haussier unanime repose sur une structure récente et peu confirmée (séquence de BOS baissiers 1D du 28/09 au 30/10, BOS baissier 1H le 06/11, CHoCH baissier 5m à 03:00 UTC). Ces éléments devaient au minimum figurer dans evidence_against ou unresolved_conflicts.",
+      "evidence": [
+        {"source": "computed/structure.json#timeframes[1D].recent_events", "timestamp": "2026-11-05T22:00:00Z", "value": "choch bullish 4081.96587, close 4089.34369", "proxy": true},
+        {"source": "computed/structure.json#timeframes[1H].recent_events", "timestamp": "2026-11-06T02:00:00Z", "value": "bos bearish 4076.84128", "proxy": true},
+        {"source": "computed/structure.json#timeframes[5m].recent_events", "timestamp": "2026-11-09T03:00:00Z", "value": "choch bearish 4121.19403", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-06",
+      "argument": "Biais de confirmation : les cibles de S1 (asia_high puis pwh) supposent une extension au-delà d'un range du jour qui dépasse déjà l'ADR20 ; MS-06 signale explicitement que les extensions sont moins probables et les retours vers la valeur plus plausibles. Le brouillon ne mentionne pas ce constat.",
+      "evidence": [
+        {"source": "computed/volatility.json#today_range", "timestamp": "2026-11-09T06:00:00Z", "value": 78.83647000000019, "proxy": true},
+        {"source": "computed/volatility.json#adr_20", "timestamp": "2026-11-09T06:00:00Z", "value": 77.5611289999999, "proxy": true},
+        {"source": "computed/volatility.json#session_ranges[asia]", "timestamp": "2026-11-09T06:00:00Z", "value": "last 78.14668, mean 46.355526", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-01",
+      "argument": "Confiance incohérente avec l'indépendance des preuves : la justification « 5 unités de temps haussières sans conflit » additionne cinq lectures tirées des mêmes bougies (un seul groupe indépendant G5, le seul groupe haussier de la matrice). L'accord des timeframes n'est pas une confirmation indépendante ; avec 1 groupe haussier, 0 baissier, 2 neutres et 2 incertains, et une contradiction interne non résolue (MS-02), une confiance au-dessus de 50 % mérite d'être justifiée autrement ou le biais requalifié en undecided.",
+      "evidence": [
+        {"source": "evidence_matrix.json#independent_groups_by_direction", "timestamp": "2026-11-09T06:00:00Z", "value": "bullish 1, bearish 0, neutral 2, unclear 2"},
+        {"source": "evidence_matrix.json#groups[G5]", "timestamp": "2026-11-09T06:00:00Z", "value": "data xau_bars ; findings MS-01..MS-07"},
+        {"source": "computed/structure.json#last_break_1d", "timestamp": "2026-11-05T22:00:00Z", "value": 4081.96587, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-01",
+      "argument": "Fait périmé : la décision « abstention inactive aujourd'hui, seul risque = CPI demain » repose sur MAC-01, marqué stale: true dans la matrice (calendrier manuel daté du 2026-11-01, âge 198 h > seuil 168 h) et non revérifié en rejeu. Le contrôle de qualité ne compte aucun consensus et le calendrier n'est corroboré par aucune seconde source ; l'absence d'événement le 09/11 doit être présentée comme non vérifiée, pas comme acquise.",
+      "evidence": [
+        {"source": "evidence_matrix.json#rows[MAC-01]", "timestamp": "2026-11-01T00:00:00Z", "value": "stale true, age_hours 198.0, stale_after_hours 168.0"},
+        {"source": "data_quality.json#sources[calendar:calendar_manual.yaml]", "timestamp": "2026-11-01T00:00:00Z", "value": "status ok, source unique"}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-05",
+      "argument": "Zone / déclencheur peu discriminant et invalidation mobile : le déclencheur de S1 (« clôture 15m au-dessus du POC du jour ») est déjà quasiment réalisé au prix de référence 4123.53198 contre un POC 4122.5, et ce POC comme la VAL 4093.5 utilisée pour l'invalidation de S1 et pour plan_invalidated_if proviennent d'un profil TPO du jour incomplet (complete=false, statut degraded) qui va se déplacer pendant la séance. L'invalidation doit être ancrée sur un niveau figé (pdh 4106.97037 ou CHoCH 1H 4078.13711) plutôt que sur une VAL en développement.",
+      "evidence": [
+        {"source": "computed/volume_profile.json#poc_today_developing", "timestamp": "2026-11-09T06:00:00Z", "value": 4122.5, "proxy": true},
+        {"source": "computed/volume_profile.json#val_today_developing", "timestamp": "2026-11-09T06:00:00Z", "value": 4093.5, "proxy": true},
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-11-09T06:00:00Z", "value": 4123.53198, "proxy": true}
+      ]
+    }
+  ],
+  "invalidations": [
+    "Clôture 1H au-dessus de pwh (4147.60021) / VAH 5 jours (4147.5) : le scénario de retour à la valeur (CTR-01, CTR-02) est réfuté et l'extension haussière acceptée.",
+    "Clôture 1H sous le pdh (4106.97037) : la lecture haussière du brouillon (sweep absorbé, acceptation au-dessus de la veille) ne tient plus.",
+    "Rejet d'asia_high (4133.69595) avec clôture 15m de retour sous le POC du jour : S1 perd sa cible et le scénario CTR-02 prend le dessus.",
+    "Clôture 1H/4H sous pdl / equal lows 1H / swing bas 4H (4028.58706) : le biais haussier 4H et 1H est contredit.",
+    "Publication d'un événement non listé dans calendar_manual.yaml (calendrier stale) pendant la séance : la condition d'abstention doit être réévaluée."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "plan_draft.json", "status": "ok", "timestamp": "2026-11-09T06:00:00Z"},
+      {"name": "evidence_matrix.json", "status": "ok", "timestamp": "2026-11-09T06:00:00Z"},
+      {"name": "computed/volatility.json", "status": "ok", "proxy": true, "timestamp": "2026-11-09T06:00:00Z"},
+      {"name": "computed/sessions.json", "status": "ok", "proxy": true, "timestamp": "2026-11-09T06:00:00Z"},
+      {"name": "computed/structure.json", "status": "ok", "proxy": true, "timestamp": "2026-11-09T06:00:00Z"},
+      {"name": "computed/volume_profile.json", "status": "ok", "proxy": true, "timestamp": "2026-11-09T06:00:00Z"},
+      {"name": "computed/correlations.json", "status": "ok", "timestamp": "2026-11-09T06:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "stale", "timestamp": "2026-11-01T00:00:00Z"},
+      {"name": "futures:GC", "status": "not_found"}
+    ],
+    "missing": [
+      "Spread broker (bid/ask non fournis) : la condition d'abstention « spread > 40 points » du brouillon n'est pas vérifiable avec les données du run",
+      "Écart XAUUSD vs GC (futures non disponibles)",
+      "Consensus / précédent CPI 2026-10 (rejeu sans web)",
+      "Volume réel (profil TPO uniquement)"
+    ],
+    "warnings": [
+      "data_quality.json en statut degraded.",
+      "Le scénario opposé utilise les mêmes bougies XAU (G5) que le biais haussier : ce n'est pas une preuve indépendante.",
+      "reward_risk null pour S1 et S2 dans le brouillon : aucun ratio calculé par le contradicteur, se reporter à risk_check.json."
+    ]
+  }
+}

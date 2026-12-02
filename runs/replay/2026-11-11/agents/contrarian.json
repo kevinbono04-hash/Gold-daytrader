@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-11-11T07:00:00+01:00",
+  "as_of": "2026-11-11T07:00:00+01:00",
+  "status": "degraded",
+  "summary": "Le biais undecided et la confiance de 30 % sont cohérents avec un seul groupe de preuves indépendant (G5), mais les setups exploitables (S1, S2 et l'unique zone de scalping) sont tous à l'achat et reposent sur l'intraday MS-03 (force 1), alors que le scénario baissier S3 ne vise pas la liquidité vendeuse intacte (asia_low 4024.24327, PDL 4013.8075). Le scénario sous-estimé est l'échec du rebond asiatique au contact de asia_high 4065.2059 / LVN 4065.5, sous le niveau de cassure 1D 4081.96587, dans le CHoCH baissier 4H qui suit le sweep du PWH. Plusieurs invalidations du brouillon s'appuient sur des niveaux fragiles (pool déjà cassé, POC d'un profil incomplet) et le calendrier, périmé et vide, ne déclenche aucune clause d'abstention.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario sous-estimé : échec du rebond asiatique. Le dernier swing haut 5m 4065.2059 (= asia_high) est au contact du LVN TPO de la veille 4065.5 et sous l'ouverture de la semaine 4067.47996 ; le prix de référence 4059.61933 est sous le niveau du CHoCH haussier 1D 4081.96587 ; le 4H est baissier (CHoCH sous 4028.58706) après le sweep du PWH 4147.60021. En cas de rejet (clôture 1H sous le VAL de la veille 4049.5 puis sous le swing bas 15m 4040.85898, conditions déjà formulées par MS-08), les pools de liquidité vendeuse intacts les plus proches sont asia_low 4024.24327 puis PDL 4013.8075, avec le HVN de la veille 4030.5 en chemin. Le brouillon n'a qu'un scénario vendeur (S3), dont les cibles s'arrêtent à 4045.5 et 4028.58706, sans ces pools.",
+      "type": "hypothesis",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#swing_high_5m_0", "timestamp": "2026-11-11T05:50:00Z", "value": 4065.2059, "proxy": true},
+        {"source": "computed/volume_profile.json#lvn_prev_day_0", "timestamp": "2026-11-11T06:00:00Z", "value": 4065.5, "proxy": true},
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-11-11T06:00:00Z", "value": 4059.61933, "proxy": true},
+        {"source": "computed/structure.json#last_break_1d", "timestamp": "2026-11-11T06:00:00Z", "value": 4081.96587, "proxy": true},
+        {"source": "computed/structure.json#last_break_4h", "timestamp": "2026-11-11T06:00:00Z", "value": 4028.58706, "proxy": true},
+        {"source": "computed/liquidity.json#sweeps (pwh)", "timestamp": "2026-11-09T20:30:00Z", "value": 4147.60021, "proxy": true},
+        {"source": "computed/liquidity.json#pools (asia_low intact)", "timestamp": "2026-11-11T06:00:00Z", "value": 4024.24327, "proxy": true},
+        {"source": "computed/liquidity.json#pools (pdl intact)", "timestamp": "2026-11-11T06:00:00Z", "value": 4013.8075, "proxy": true},
+        {"source": "computed/volume_profile.json#hvn_prev_day_0", "timestamp": "2026-11-11T06:00:00Z", "value": 4030.5, "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "computed/liquidity.json", "computed/volume_profile.json", "computed/sessions.json", "twelvedata:XAU/USD:M5", "twelvedata:XAU/USD:H1"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Ce que le brouillon a bien fait : les deux lectures de timeframe supérieur sont toutes deux réintégrées. Le prix de référence 4059.61933 est revenu sous le niveau de cassure 1D 4081.96587 (MS-01 affaibli) et au-dessus du niveau du CHoCH baissier 4H 4028.58706 (MS-02 affaibli). Aucun des deux ne fournit de direction exploitable, ce qui soutient le bias undecided. Le scénario CTR-01 n'est donc pas un argument pour un biais baissier, seulement pour un traitement symétrique des setups.",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-11-11T06:00:00Z", "value": 4059.61933, "proxy": true},
+        {"source": "computed/structure.json#last_break_1d", "timestamp": "2026-11-11T06:00:00Z", "value": 4081.96587, "proxy": true},
+        {"source": "computed/structure.json#last_break_4h", "timestamp": "2026-11-11T06:00:00Z", "value": 4028.58706, "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "computed/sessions.json", "twelvedata:XAU/USD:H1", "twelvedata:XAU/USD:M5"]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-03",
+      "argument": "Asymétrie et biais de confirmation dans la partie exploitable du plan : le bias est undecided, mais S1 (neutre, déclencheur = rejet acheteur du VAL), S2 (haussier) et l'unique scalping_zone (4049.5, rejet acheteur) sont tous à l'achat. Ils reposent sur l'intraday MS-03, de force 1, que le brouillon ne cite ni dans evidence_for ni dans evidence_against. En face, les conflits de structure (MS-04) et la liquidité vendeuse intacte juste sous le prix (MS-05/MS-06) ne produisent qu'un scénario vendeur, sans zone de scalping vendeuse.",
+      "evidence": [
+        {"source": "computed/structure.json#last_break_1h", "timestamp": "2026-11-11T06:00:00Z", "value": 4054.67836, "proxy": true},
+        {"source": "computed/structure.json#trend_conflicts", "timestamp": "2026-11-11T06:00:00Z", "value": "1D bullish vs 4H bearish ; 4H bearish vs 1H bullish ; 4H bearish vs 15m bullish ; 4H bearish vs 5m bullish", "proxy": true},
+        {"source": "computed/liquidity.json#pools (asia_low, pdl intacts)", "timestamp": "2026-11-11T06:00:00Z", "value": "asia_low 4024.24327 intact ; pdl 4013.8075 intact", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-06",
+      "argument": "S3 (baissier) oublie les cibles de liquidité que MS-06 présente comme les plus proches si le rebond échoue : asia_low 4024.24327 et PDL 4013.8075, tous deux intacts. Ses cibles s'arrêtent à 4045.5 (POC d'un profil en développement) et 4028.58706 (niveau du CHoCH 4H, pas un pool). Les deux scénarios ne sont donc pas construits de façon symétrique.",
+      "evidence": [
+        {"source": "computed/liquidity.json#pools (asia_low)", "timestamp": "2026-11-11T06:00:00Z", "value": 4024.24327, "proxy": true},
+        {"source": "computed/liquidity.json#pools (pdl)", "timestamp": "2026-11-11T06:00:00Z", "value": 4013.8075, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-05",
+      "argument": "L'invalidation de S3 (4079.24689) est le pool d'equal highs 1H eqh_1h_0, que le module de liquidité marque déjà 'broken'. Ce n'est ni un swing structurel ni une liquidité intacte. Les références structurelles disponibles sont le niveau du CHoCH 1D 4081.96587 (au-dessus) et, pour la lecture baissière 4H, le swing haut 4H 4149.00711. Le choix de ce stop n'est pas justifié par une donnée calculée active.",
+      "evidence": [
+        {"source": "computed/liquidity.json#eqh_1h_0", "timestamp": "2026-11-11T06:00:00Z", "value": "4079.24689 status broken", "proxy": true},
+        {"source": "computed/structure.json#swing_high_4h_1", "timestamp": "2026-11-11T06:00:00Z", "value": 4149.00711, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-07",
+      "argument": "L'invalidation de S1 (4045.5) est le POC du profil TPO du jour en développement. Ce profil est incomplet (Asie seulement, module volume_profile 'degraded') et bougera pendant Londres : l'invalidation n'est donc pas fixe. MS-03 et MS-08 utilisent comme protection structurelle le swing bas 15m/5m 4040.85898, que le brouillon n'emploie pas.",
+      "evidence": [
+        {"source": "computed/volume_profile.json#poc_today_developing", "timestamp": "2026-11-11T06:00:00Z", "value": "4045.5 (profil incomplet, status degraded)", "proxy": true},
+        {"source": "computed/structure.json#swing_low_15m_0", "timestamp": "2026-11-11T05:30:00Z", "value": 4040.85898, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-02",
+      "argument": "plan_invalidated_if ne contient qu'une condition haussière : 'Clôture 4H au-dessus du CHoCH 1D' (4081.96587). Une telle clôture n'invalide pas la lecture baissière 4H : selon market-structure, il faut une clôture 4H au-dessus de 4149.00711. Il manque aussi la condition baissière symétrique (clôture 1H sous 4049.5 et sous 4040.85898), qui invalide pourtant S1, S2 et la zone de scalping.",
+      "evidence": [
+        {"source": "computed/structure.json#last_break_1d", "timestamp": "2026-11-11T06:00:00Z", "value": 4081.96587, "proxy": true},
+        {"source": "computed/structure.json#swing_high_4h_1", "timestamp": "2026-11-11T06:00:00Z", "value": 4149.00711, "proxy": true},
+        {"source": "computed/volume_profile.json#val_prev_day", "timestamp": "2026-11-11T06:00:00Z", "value": 4049.5, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-01",
+      "argument": "Fait périmé traité comme sûr : le plan ne prévoit aucune abstention liée au calendrier (abstention inactive, abstain_when limité au spread), alors que l'absence d'événement vient d'une source unique saisie à la main le 2026-11-01. evidence_matrix la marque stale: true (246 h), et l'exhaustivité n'a pas été vérifiée en rejeu. macro-event-risk signale aussi le Veterans Day US (11/11), absent du calendrier. Le 'pas de blackout' devrait figurer dans les conditions d'abstention ou de prudence, pas être tenu pour acquis.",
+      "evidence": [
+        {"source": "computed/calendar.json (calendar:calendar_manual.yaml)", "timestamp": "2026-11-01T00:00:00Z", "value": "events: [] ; horizon_hours: 48"},
+        {"source": "evidence_matrix.json#MAC-01", "timestamp": "2026-11-11T06:00:00Z", "value": "stale: true ; age_hours 246.0"}
+      ]
+    }
+  ],
+  "levels": [
+    {"label": "Plus haut Asie / swing haut 5m (zone de rejet CTR-01)", "price": 4065.2059, "source_ref": "computed/sessions.json#asia_high", "timeframe": "5m"},
+    {"label": "LVN TPO veille", "price": 4065.5, "source_ref": "computed/volume_profile.json#lvn_prev_day_0"},
+    {"label": "Ouverture de la semaine", "price": 4067.47996, "source_ref": "computed/sessions.json#week_open", "timeframe": "1D"},
+    {"label": "CHoCH haussier 1D (réintégré)", "price": 4081.96587, "source_ref": "computed/structure.json#last_break_1d", "timeframe": "1D"},
+    {"label": "Equal highs 1H cassés (invalidation S3 contestée)", "price": 4079.24689, "source_ref": "computed/liquidity.json#eqh_1h_0", "timeframe": "1H"},
+    {"label": "Swing haut 4H (invalidation de la lecture baissière 4H)", "price": 4149.00711, "source_ref": "computed/structure.json#swing_high_4h_1", "timeframe": "4H"},
+    {"label": "VAL TPO veille", "price": 4049.5, "source_ref": "computed/volume_profile.json#val_prev_day"},
+    {"label": "POC TPO jour en développement (incomplet)", "price": 4045.5, "source_ref": "computed/volume_profile.json#poc_today_developing"},
+    {"label": "Swing bas 15m (protection structurelle)", "price": 4040.85898, "source_ref": "computed/structure.json#swing_low_15m_0", "timeframe": "15m"},
+    {"label": "HVN TPO veille", "price": 4030.5, "source_ref": "computed/volume_profile.json#hvn_prev_day_0"},
+    {"label": "CHoCH baissier 4H", "price": 4028.58706, "source_ref": "computed/structure.json#last_break_4h", "timeframe": "4H"},
+    {"label": "Plus bas Asie (liquidité vendeuse intacte)", "price": 4024.24327, "source_ref": "computed/sessions.json#asia_low"},
+    {"label": "PDL (liquidité vendeuse externe intacte)", "price": 4013.8075, "source_ref": "computed/sessions.json#pdl", "timeframe": "1D"}
+  ],
+  "invalidations": [
+    "Clôture 1H sous le VAL de la veille 4049.5 puis sous le swing bas 15m 4040.85898 : S1, S2 et la zone de scalping long sont invalidés ; CTR-01 devient actif.",
+    "Acceptation clôturée (15m/1H) au-dessus de asia_high 4065.2059 / LVN 4065.5 et de l'ouverture de la semaine 4067.47996 : CTR-01 et S3 sont invalidés.",
+    "Balayage de asia_low 4024.24327 ou du PDL 4013.8075 suivi d'une réintégration rapide (sweep dans computed/liquidity.json) : la lecture vendeuse CTR-01 s'inverse.",
+    "Clôture 4H au-dessus du swing haut 4H 4149.00711 : la lecture baissière 4H (MS-02) est invalidée.",
+    "Publication d'un événement macro de rang 1 ou 2 absent de calendar_manual.yaml : l'absence de blackout du plan ne tient plus."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique)", "status": "ok", "proxy": true, "timestamp": "2026-11-11T06:00:00Z"},
+      {"name": "twelvedata:XAU/USD:H1 (historique)", "status": "ok", "proxy": true, "timestamp": "2026-11-11T06:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "stale", "proxy": false, "timestamp": "2026-11-01T00:00:00Z"},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "proxy": false, "timestamp": "2026-11-10T22:00:00Z"},
+      {"name": "futures:GC", "status": "not_found", "proxy": false}
+    ],
+    "missing": [
+      "risk_check.json : absent du run_dir, reward_risk null sur S1-S3 ; aucun ratio vérifiable",
+      "Spread broker : not_found (check 'spread' skipped, bid/ask non fournis)",
+      "Consensus macro : not_found (rejeu, web interdit)"
+    ],
+    "warnings": [
+      "La condition abstain_when 'Spread broker > 40 points' ne peut pas être vérifiée : data_quality.json indique spread 'skipped'.",
+      "Toutes les objections de structure viennent du même groupe G5 (bougies XAU/USD Twelve Data, OTC, proxy) : elles ne constituent pas des preuves indépendantes supplémentaires.",
+      "Macro (G2/G3) : corrélation or/taux inversée ou faible, aucun argument contradicteur directionnel n'en est tiré."
+    ]
+  }
+}

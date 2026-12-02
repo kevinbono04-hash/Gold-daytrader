@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "module": "orderflow",
+  "run_id": "2026-11-04T07:00:00+01:00",
+  "as_of": "2026-11-04T07:00:00+01:00",
+  "status": "not_available",
+  "inputs": [
+    {
+      "name": "twelvedata:XAU/USD:M5 (historique)",
+      "timestamp": "2026-11-04T06:00:00Z",
+      "proxy": true,
+      "status": "ok"
+    },
+    {
+      "name": "twelvedata:XAU/USD:H1 (historique)",
+      "timestamp": "2026-11-04T06:00:00Z",
+      "proxy": true,
+      "status": "ok"
+    }
+  ],
+  "method_notes": [
+    "CVD non calculable : la source de prix ne fournit ni volume ni ticks"
+  ],
+  "levels": [],
+  "proxy": true,
+  "method": "aucune donnée de volume dans la source de prix",
+  "cvd_last": null,
+  "cvd_change_session": null,
+  "divergences": [],
+  "needed_for_confirmation": [
+    "Time & Sales GC/MGC (CME) avec côté agresseur, pour un delta réel",
+    "Volume réel des futures (et non des ticks broker OTC)",
+    "Carnet d'ordres (DOM) pour confirmer une absorption"
+  ]
+}

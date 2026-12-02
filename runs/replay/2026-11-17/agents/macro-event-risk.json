@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "agent": "macro-event-risk",
+  "run_id": "2026-11-17T07:00:00+01:00",
+  "as_of": "2026-11-17T07:00:00+01:00",
+  "status": "degraded",
+  "summary": "Aucun événement macro saisi pour aujourd'hui 17/11 ; seul événement des 48 h : FOMC Minutes le 18/11 à 20:00 Paris (rang 2, blackout 19:55-20:05 Paris), consensus non disponible en mode rejeu. Les taux US ont fortement monté sur 5 séances (DFII10 +31 pb, DGS10 +31 pb, DGS2 +42 pb au 13/11), ce qui est en principe défavorable à l'or. Mais la corrélation or/taux réels est faible sur 20 et 60 jours (flag weak) : ce signal taux est de faible force et ne doit pas être surpondéré.",
+  "findings": [
+    {
+      "id": "MAC-01",
+      "statement": "Taux réel 10 ans US (DFII10) : dernière valeur 2.91 % au 2026-11-13 ; variations +5.0 pb (1 j), +31.0 pb (5 j), +13.0 pb (20 j). Hausse marquée des taux réels sur 5 séances, habituellement défavorable à l'or, mais la corrélation or / DFII10 est faible (flag weak sur 20 j et 60 j) : relation non confirmée sur la période récente.",
+      "type": "fact",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#DFII10", "timestamp": "2026-11-14T22:00:00Z", "value": 2.91},
+        {"source": "computed/rates.json#DFII10.change.5d (pb)", "timestamp": "2026-11-14T22:00:00Z", "value": 31.0},
+        {"source": "computed/correlations.json#XAU vs DFII10 20j (flag weak)", "timestamp": "2026-11-17T07:00:00+01:00", "value": -0.0337},
+        {"source": "computed/correlations.json#XAU vs DFII10 60j (flag weak)", "timestamp": "2026-11-17T07:00:00+01:00", "value": -0.2893}
+      ],
+      "depends_on_data": ["FRED:DFII10", "computed/rates.json", "computed/correlations.json"]
+    },
+    {
+      "id": "MAC-02",
+      "statement": "Taux nominaux US : DGS2 4.88 % (+2.0 pb 1 j, +42.0 pb 5 j, +11.0 pb 20 j) et DGS10 5.15 % (+5.0 pb 1 j, +31.0 pb 5 j, +5.0 pb 20 j) au 2026-11-13. La hausse plus forte du 2 ans traduit un repricing vers une Fed plus restrictive. Corrélation or / DGS2 et or / DGS10 conforme au signe attendu sur 60 j (as_expected) mais faible sur 20 j (weak) : pression baissière possible, non confirmée à court terme.",
+      "type": "fact",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#DGS2.change.5d (pb)", "timestamp": "2026-11-14T22:00:00Z", "value": 42.0},
+        {"source": "computed/rates.json#DGS10.change.5d (pb)", "timestamp": "2026-11-14T22:00:00Z", "value": 31.0},
+        {"source": "computed/correlations.json#XAU vs DGS2 60j (as_expected)", "timestamp": "2026-11-17T07:00:00+01:00", "value": -0.3313},
+        {"source": "computed/correlations.json#XAU vs DGS2 20j (weak)", "timestamp": "2026-11-17T07:00:00+01:00", "value": -0.0738},
+        {"source": "computed/correlations.json#XAU vs DGS10 60j (as_expected)", "timestamp": "2026-11-17T07:00:00+01:00", "value": -0.3325},
+        {"source": "computed/correlations.json#XAU vs DGS10 20j (weak)", "timestamp": "2026-11-17T07:00:00+01:00", "value": -0.0832}
+      ],
+      "depends_on_data": ["FRED:DGS2", "FRED:DGS10", "computed/rates.json", "computed/correlations.json"]
+    },
+    {
+      "id": "MAC-03",
+      "statement": "Point mort d'inflation 10 ans (T10YIE) : 2.24 % au 2026-11-13, inchangé sur 1 j et 5 j (0.0 pb), -8.0 pb sur 20 j. La hausse récente des taux nominaux provient donc des taux réels, pas des anticipations d'inflation.",
+      "type": "fact",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#T10YIE", "timestamp": "2026-11-14T22:00:00Z", "value": 2.24},
+        {"source": "computed/rates.json#T10YIE.change.20d (pb)", "timestamp": "2026-11-14T22:00:00Z", "value": -8.0}
+      ],
+      "depends_on_data": ["FRED:T10YIE", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-04",
+      "statement": "Volatilité implicite de l'or (GVZ) : 25.35 au 2026-11-13 ; -0.56 point (1 j), -0.62 point (5 j), +2.77 points (20 j). Niveau de volatilité implicite en hausse sur un mois, légèrement détendu sur la semaine.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#GVZCLS", "timestamp": "2026-11-14T22:00:00Z", "value": 25.35},
+        {"source": "computed/rates.json#GVZCLS.change.20d (points)", "timestamp": "2026-11-14T22:00:00Z", "value": 2.77}
+      ],
+      "depends_on_data": ["FRED:GVZCLS", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-05",
+      "statement": "Calendrier : aucun événement saisi le 17/11 ; seul événement des 48 h = FOMC Minutes (réunion des 27-28 octobre), rang 2, le 18/11 à 20:00 Paris, blackout calculé 18:55-19:05 UTC. Pas de fenêtre de blackout macro aujourd'hui selon le calendrier saisi (calendrier manuel daté du 2026-11-01, potentiellement incomplet).",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/calendar.json#FOMC Minutes", "timestamp": "2026-11-01T00:00:00Z", "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", "value": "2026-11-18T19:00:00Z"}
+      ],
+      "depends_on_data": ["computed/calendar.json"]
+    }
+  ],
+  "events": [
+    {
+      "time_paris": "2026-11-18T20:00:00+01:00",
+      "name": "FOMC Minutes (réunion des 27-28 octobre)",
+      "tier": 2,
+      "consensus": {"status": "not_found", "note": "Mode rejeu : recherche web interdite ; pas de consensus chiffré pour des minutes."},
+      "previous": {"status": "not_found", "note": "Mode rejeu : recherche web interdite."},
+      "revision": {"status": "not_found", "note": "Mode rejeu : recherche web interdite."},
+      "scenarios": {
+        "above": "Ton plus restrictif qu'attendu (préférence pour des taux élevés plus longtemps) : soutien aux taux et au dollar, pression baissière probable sur l'or, à confirmer par la réaction des taux vu la corrélation faible.",
+        "inline": "Minutes sans surprise : réaction limitée de l'or, retour aux facteurs dominants de la séance.",
+        "below": "Ton plus accommodant qu'attendu (ouverture à des baisses de taux) : détente des taux et du dollar, soutien probable à l'or, à confirmer par la réaction des taux."
+      },
+      "xau_volatility_risk": "medium",
+      "blackout": {
+        "start": "2026-11-18T18:55:00Z",
+        "end": "2026-11-18T19:05:00Z"
+      },
+      "market_probabilities": []
+    }
+  ],
+  "levels": [],
+  "challenges": [],
+  "invalidations": [
+    "Publication d'un événement macro non présent dans le calendrier manuel saisi le 2026-11-01.",
+    "Retournement des taux réels (DFII10) lors des prochaines publications FRED.",
+    "Corrélation or / taux qui redevient conforme (as_expected) sur 20 j : relèverait la force des findings taux."
+  ],
+  "data_quality": {
+    "missing": [
+      "consensus FOMC Minutes (mode rejeu, web interdit)",
+      "previous FOMC Minutes (mode rejeu, web interdit)",
+      "revision FOMC Minutes (mode rejeu, web interdit)",
+      "probabilités de marché FedWatch (mode rejeu, web interdit)"
+    ],
+    "warnings": [
+      "Dernières valeurs FRED au 2026-11-13 (aucune valeur pour la séance du 16/11 disponible à as_of).",
+      "Corrélation or / DFII10 faible (weak) sur 20 j et 60 j ; or / DGS2 et DGS10 faible sur 20 j : findings taux en force 1.",
+      "Calendrier issu d'une saisie manuelle du 2026-11-01, non vérifié en ligne ; d'éventuels événements du 17/11 peuvent manquer.",
+      "Prix XAU des corrélations issus de twelvedata (OTC, proxy)."
+    ],
+    "sources": [
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "timestamp": "2026-11-14T22:00:00Z", "proxy": false, "status": "ok"},
+      {"name": "FRED:GVZCLS", "timestamp": "2026-11-14T22:00:00Z", "proxy": false, "status": "ok"},
+      {"name": "calendar:calendar_manual.yaml", "timestamp": "2026-11-01T00:00:00Z", "proxy": false, "status": "ok"},
+      {"name": "twelvedata:XAU/USD:H1 (historique)", "timestamp": "2026-11-17T06:00:00Z", "proxy": true, "status": "ok"}
+    ]
+  }
+}

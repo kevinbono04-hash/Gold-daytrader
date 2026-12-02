@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "agent": "macro-event-risk",
+  "run_id": "2026-11-09T07:00:00+01:00",
+  "as_of": "2026-11-09T07:00:00+01:00",
+  "status": "degraded",
+  "summary": "Seul événement des 48 h : CPI US (rang 1, octobre 2026), le 10/11 à 14:30 Paris, blackout 14:15-14:45 Paris ; consensus, précédent et révision non trouvés (rejeu sans web). Les taux réels 10 ans (DFII10 2.63 %) remontent sur 1 et 5 jours après une baisse sur 20 jours, GVZ à 25.97. La corrélation or / taux réels est inversée sur 20 jours et faible sur 60 jours : les findings fondés sur les taux sont de force faible et d'implication incertaine.",
+  "events": [
+    {
+      "time_paris": "2026-11-10T14:30:00+01:00",
+      "name": "Consumer Price Index (CPI) US, période de référence 2026-10",
+      "tier": 1,
+      "consensus": {"status": "not_found", "note": "Rejeu historique : aucune recherche web autorisée"},
+      "previous": {"status": "not_found", "note": "Rejeu historique : aucune recherche web autorisée"},
+      "revision": {"status": "not_found", "note": "Rejeu historique : aucune recherche web autorisée"},
+      "scenarios": {
+        "above": "Inflation plus forte que le consensus : risque de hausse des taux nominaux et réels et du dollar, pression baissière habituelle sur l'or ; à relativiser car la corrélation or / taux réels est actuellement inversée (20 j) ou faible (60 j).",
+        "inline": "Chiffre conforme : réaction directionnelle probablement limitée, mais volatilité possible pendant la fenêtre de publication et selon les composantes (core).",
+        "below": "Inflation plus faible que le consensus : risque de baisse des taux et du dollar, soutien habituel pour l'or ; lien taux / or peu fiable actuellement (corrélation inversée ou faible)."
+      },
+      "xau_volatility_risk": "high",
+      "blackout": {"start": "2026-11-10T13:15:00Z", "end": "2026-11-10T13:45:00Z"},
+      "market_probabilities": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "MAC-01",
+      "statement": "Calendrier 48 h : un seul événement, CPI US (rang 1, référence 2026-10) le 2026-11-10 à 14:30 Paris (13:30 UTC), blackout calculé 13:15-13:45 UTC (14:15-14:45 Paris). Aucun événement listé pour la journée du 2026-11-09.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 3,
+      "evidence": [
+        {"source": "computed/calendar.json (calendar_manual.yaml, source officielle BLS)", "timestamp": "2026-11-01T00:00:00Z", "url": "https://www.bls.gov/schedule/2026/home.htm", "value": "2026-11-10T13:30:00Z"}
+      ],
+      "depends_on_data": ["computed/calendar.json", "calendar:calendar_manual.yaml"]
+    },
+    {
+      "id": "MAC-02",
+      "statement": "Taux réel 10 ans DFII10 : 2.63 % au 2026-11-06 ; variation +3 pb sur 1 jour, +3 pb sur 5 jours, -24 pb sur 20 jours. Lien avec l'or non fiable actuellement (corrélation 20 j inversée, 60 j faible).",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json (FRED:DFII10)", "timestamp": "2026-11-07T22:00:00Z", "value": 2.63}
+      ],
+      "depends_on_data": ["FRED:DFII10", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-03",
+      "statement": "Taux nominaux au 2026-11-06 : DGS10 4.86 % (+2 pb 1 j, -8 pb 5 j, -36 pb 20 j) ; DGS2 4.51 % (+5 pb 1 j, -5 pb 5 j, -24 pb 20 j). Corrélations or / DGS10 et or / DGS2 faibles sur 20 et 60 jours.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json (FRED:DGS10)", "timestamp": "2026-11-07T22:00:00Z", "value": 4.86},
+        {"source": "computed/rates.json (FRED:DGS2)", "timestamp": "2026-11-07T22:00:00Z", "value": 4.51}
+      ],
+      "depends_on_data": ["FRED:DGS10", "FRED:DGS2", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-04",
+      "statement": "Point mort d'inflation 10 ans T10YIE : 2.23 % au 2026-11-06 ; -1 pb sur 1 jour, -11 pb sur 5 jours, -12 pb sur 20 jours (attentes d'inflation en repli).",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json (FRED:T10YIE)", "timestamp": "2026-11-07T22:00:00Z", "value": 2.23}
+      ],
+      "depends_on_data": ["FRED:T10YIE", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-05",
+      "statement": "Volatilité implicite de l'or GVZ : 25.97 au 2026-11-06 ; +0.14 point sur 1 jour, -0.18 point sur 5 jours, +3.18 points sur 20 jours.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/rates.json (FRED:GVZCLS)", "timestamp": "2026-11-07T22:00:00Z", "value": 25.97}
+      ],
+      "depends_on_data": ["FRED:GVZCLS", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-06",
+      "statement": "Corrélation or / taux réels (DFII10) : pearson 0.3195 sur 20 jours (flag inverted, signe attendu négatif) et -0.1855 sur 60 jours (flag weak). Or / DGS10 et or / DGS2 : flag weak sur 20 et 60 jours. On ne peut pas supposer que l'or monte quand les taux réels baissent.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/correlations.json (XAU vs DFII10, 20 j)", "timestamp": "2026-11-09T06:00:00Z", "value": 0.3195},
+        {"source": "computed/correlations.json (XAU vs DFII10, 60 j)", "timestamp": "2026-11-09T06:00:00Z", "value": -0.1855}
+      ],
+      "depends_on_data": ["computed/correlations.json", "FRED:DFII10", "FRED:DGS10", "FRED:DGS2", "twelvedata:XAU/USD:H1"]
+    },
+    {
+      "id": "MAC-07",
+      "statement": "Hypothèse : en l'absence d'événement listé aujourd'hui, le principal risque macro est la publication du CPI demain ; un positionnement prudent avant le chiffre est plausible, mais sans consensus sourcé on ne peut pas qualifier la surprise.",
+      "type": "hypothesis",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/calendar.json", "timestamp": "2026-11-01T00:00:00Z", "url": "https://www.bls.gov/schedule/2026/home.htm"}
+      ],
+      "depends_on_data": ["computed/calendar.json"]
+    }
+  ],
+  "levels": [],
+  "challenges": [],
+  "invalidations": [
+    "Événement non listé dans calendar_manual.yaml publié pendant la séance (calendrier saisi manuellement, non vérifié en rejeu).",
+    "Retour de la corrélation or / taux réels au signe attendu (négatif) : les findings taux reprendraient du poids."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "computed/calendar.json", "status": "ok", "timestamp": "2026-11-01T00:00:00Z"},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "timestamp": "2026-11-07T22:00:00Z"},
+      {"name": "FRED:GVZCLS", "status": "ok", "timestamp": "2026-11-07T22:00:00Z"},
+      {"name": "computed/correlations.json", "status": "ok", "timestamp": "2026-11-09T06:00:00Z"}
+    ],
+    "missing": [
+      "CPI 2026-10 : consensus (rejeu sans web)",
+      "CPI 2026-10 : précédent (rejeu sans web)",
+      "CPI 2026-10 : révision (rejeu sans web)",
+      "FedWatch / probabilités de marché (rejeu sans web)",
+      "computed/data_quality.json absent du run_dir"
+    ],
+    "warnings": [
+      "Dernières valeurs FRED datées du 2026-11-06 (vendredi).",
+      "Corrélation or / DFII10 inversée (20 j) et faible (60 j) : findings fondés sur les taux à force faible.",
+      "time_paris du calendrier fourni sans fuseau ('2026-11-10 14:30') : reformaté en 2026-11-10T14:30:00+01:00, cohérent avec time_utc 13:30Z."
+    ]
+  }
+}

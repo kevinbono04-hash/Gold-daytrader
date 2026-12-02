@@ -1,0 +1,72 @@
+{
+  "run_id": "2026-11-09T07:00:00+01:00",
+  "as_of": "2026-11-09T07:00:00+01:00",
+  "bias": "bullish",
+  "confidence_pct": 55,
+  "confidence_rationale": "Une seule preuve fraîche et indépendante : la structure XAU (groupe market-structure). Macro : taux et corrélations or/taux faibles ou inversées, pas de poids directionnel ; consensus not_found en rejeu. 5 unités de temps haussières sans conflit : biais haussier, confiance 55 %. CPI demain.",
+  "evidence_for": [
+    "MS-01"
+  ],
+  "evidence_against": [],
+  "unresolved_conflicts": [],
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "bullish",
+      "zone_of_interest": [
+        4106.97037,
+        4122.5
+      ],
+      "trigger": "Repli entre le plus haut de la veille et le POC du jour puis clôture 15m au-dessus du POC",
+      "confirmation": "BOS 5m haussier",
+      "invalidation": 4093.5,
+      "targets": [
+        4133.69595,
+        4147.60021
+      ],
+      "reward_risk": null,
+      "risk_check_ref": "risk_check.json#S1"
+    },
+    {
+      "id": "S2",
+      "name": "bearish",
+      "zone_of_interest": [
+        4133.69595,
+        4133.69595
+      ],
+      "trigger": "Dépassement du plus haut Asie puis clôture 15m de retour en dessous",
+      "confirmation": "Clôture 15m sous le POC du jour",
+      "invalidation": 4147.60021,
+      "targets": [
+        4106.97037,
+        4093.5
+      ],
+      "reward_risk": null,
+      "risk_check_ref": "risk_check.json#S2"
+    }
+  ],
+  "scalping_zones": [
+    {
+      "zone": [
+        4106.97037,
+        4122.5
+      ],
+      "required_confirmation": "Rejet + clôture 5m au-dessus du POC du jour",
+      "valid_window_paris": [
+        "09:00",
+        "12:00"
+      ]
+    }
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "CPI demain 14:30 Paris",
+    "Spread broker > 40 points"
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H sous la VAL du jour après as_of"
+  ]
+}

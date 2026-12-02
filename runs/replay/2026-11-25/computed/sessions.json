@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0",
+  "module": "sessions",
+  "run_id": "2026-11-25T07:00:00+01:00",
+  "as_of": "2026-11-25T07:00:00+01:00",
+  "status": "ok",
+  "inputs": [
+    {
+      "name": "twelvedata:XAU/USD:M5 (historique)",
+      "timestamp": "2026-11-25T06:00:00Z",
+      "proxy": true,
+      "status": "ok"
+    },
+    {
+      "name": "twelvedata:XAU/USD:H1 (historique)",
+      "timestamp": "2026-11-25T06:00:00Z",
+      "proxy": true,
+      "status": "ok"
+    }
+  ],
+  "method_notes": [
+    "Journée de trading 17:00→17:00 New York ; sessions définies dans leur fuseau local",
+    "Prix des fixings LBMA : not_found (donnée sous licence) ; seules les heures sont publiées"
+  ],
+  "levels": [
+    {
+      "id": "asia_high",
+      "price": 3575.64561,
+      "kind": "session_high",
+      "timeframe": null,
+      "time": null,
+      "label": "Plus haut asia",
+      "status": "n/a"
+    },
+    {
+      "id": "asia_low",
+      "price": 3522.11891,
+      "kind": "session_low",
+      "timeframe": null,
+      "time": null,
+      "label": "Plus bas asia",
+      "status": "n/a"
+    },
+    {
+      "id": "pdh",
+      "price": 3681.19669,
+      "kind": "prev_day_high",
+      "timeframe": "1D",
+      "time": "2026-11-24T22:00:00Z",
+      "label": "Plus haut de la veille",
+      "status": "n/a"
+    },
+    {
+      "id": "pdl",
+      "price": 3547.15932,
+      "kind": "prev_day_low",
+      "timeframe": "1D",
+      "time": "2026-11-24T22:00:00Z",
+      "label": "Plus bas de la veille",
+      "status": "n/a"
+    },
+    {
+      "id": "pdc",
+      "price": 3556.2696,
+      "kind": "prev_day_close",
+      "timeframe": "1D",
+      "time": "2026-11-24T22:00:00Z",
+      "label": "Clôture de la veille",
+      "status": "n/a"
+    },
+    {
+      "id": "day_open",
+      "price": 3557.35125,
+      "kind": "day_open",
+      "timeframe": "1D",
+      "time": "2026-11-24T22:00:00Z",
+      "label": "Ouverture du jour (17:00 NY)",
+      "status": "n/a"
+    },
+    {
+      "id": "pwh",
+      "price": 3901.17794,
+      "kind": "prev_week_high",
+      "timeframe": "1D",
+      "time": "2026-11-20T22:00:00Z",
+      "label": "Plus haut semaine précédente",
+      "status": "n/a"
+    },
+    {
+      "id": "pwl",
+      "price": 3503.97701,
+      "kind": "prev_week_low",
+      "timeframe": "1D",
+      "time": "2026-11-20T22:00:00Z",
+      "label": "Plus bas semaine précédente",
+      "status": "n/a"
+    },
+    {
+      "id": "week_open",
+      "price": 3533.04581,
+      "kind": "week_open",
+      "timeframe": "1D",
+      "time": "2026-11-22T22:00:00Z",
+      "label": "Ouverture de la semaine",
+      "status": "n/a"
+    }
+  ],
+  "trading_day": "2026-11-25",
+  "windows": [
+    {
+      "name": "asia",
+      "start": "2026-11-25T00:00:00Z",
+      "end": "2026-11-25T06:00:00Z",
+      "start_paris": "01:00",
+      "end_paris": "07:00",
+      "state": "done",
+      "high": 3575.64561,
+      "low": 3522.11891
+    },
+    {
+      "name": "london",
+      "start": "2026-11-25T08:00:00Z",
+      "end": "2026-11-25T16:30:00Z",
+      "start_paris": "09:00",
+      "end_paris": "17:30",
+      "state": "upcoming",
+      "high": null,
+      "low": null
+    },
+    {
+      "name": "new_york",
+      "start": "2026-11-25T13:00:00Z",
+      "end": "2026-11-25T22:00:00Z",
+      "start_paris": "14:00",
+      "end_paris": "23:00",
+      "state": "upcoming",
+      "high": null,
+      "low": null
+    }
+  ],
+  "lbma_fixings_paris": {
+    "am": "11:30",
+    "pm": "16:00"
+  },
+  "dst_mismatch_us_eu": false,
+  "reference_price": 3525.20783,
+  "reference_time": "2026-11-25T06:00:00Z"
+}

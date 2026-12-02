@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "module": "calendar",
+  "run_id": "2026-11-11T07:00:00+01:00",
+  "as_of": "2026-11-11T07:00:00+01:00",
+  "status": "ok",
+  "inputs": [
+    {
+      "name": "calendar:calendar_manual.yaml",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "proxy": false,
+      "status": "ok"
+    }
+  ],
+  "method_notes": [
+    "Heures : calendriers officiels saisis dans config/calendar_manual.yaml",
+    "Blackout = risk.yaml (rang 1 et 2)"
+  ],
+  "levels": [],
+  "horizon_hours": 48,
+  "events": []
+}

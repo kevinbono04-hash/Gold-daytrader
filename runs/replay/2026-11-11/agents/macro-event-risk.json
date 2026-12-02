@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "agent": "macro-event-risk",
+  "run_id": "2026-11-11T07:00:00+01:00",
+  "as_of": "2026-11-11T07:00:00+01:00",
+  "status": "degraded",
+  "summary": "Aucun événement dans calendar.json sur l'horizon de 48 h, donc aucune fenêtre de blackout calculée ; cette absence n'a pas pu être vérifiée (pas de web en rejeu). Taux réel 10 ans (DFII10) à 2.66 % : +3 pb sur 1 jour, +4 pb sur 5 jours, -25 pb sur 20 jours ; GVZ à 24.93. La corrélation or / DFII10 est inversée sur 20 jours et faible sur 60 jours : le canal des taux réels n'est pas un guide fiable aujourd'hui.",
+  "events": [],
+  "findings": [
+    {
+      "id": "MAC-01",
+      "statement": "Calendrier : computed/calendar.json (horizon 48 h, source calendar_manual.yaml saisi le 2026-11-01) ne contient aucun événement, donc aucune fenêtre de blackout calculée. En rejeu sans web, l'exhaustivité de ce calendrier saisi n'est pas vérifiable.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/calendar.json (calendar:calendar_manual.yaml)",
+          "timestamp": "2026-11-01T00:00:00Z",
+          "value": "events: [] ; horizon_hours: 48"
+        }
+      ],
+      "depends_on_data": ["computed/calendar.json", "calendar:calendar_manual.yaml"]
+    },
+    {
+      "id": "MAC-02",
+      "statement": "Taux réel 10 ans DFII10 = 2.66 % (dernière observation 2026-11-09) ; variations +3.0 pb (1 j), +4.0 pb (5 j), -25.0 pb (20 j). Léger rebond court terme après une baisse sur 20 jours. Vu la corrélation inversée/faible (MAC-05), aucune implication directionnelle n'est tirée pour l'or.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/rates.json#DFII10 (FRED:DFII10)",
+          "timestamp": "2026-11-10T22:00:00Z",
+          "url": "https://fred.stlouisfed.org/series/DFII10",
+          "value": "last 2.66 ; 1d +3.0 pb ; 5d +4.0 pb ; 20d -25.0 pb"
+        }
+      ],
+      "depends_on_data": ["FRED:DFII10", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-03",
+      "statement": "Taux nominaux (dernière observation 2026-11-09) : DGS10 = 4.88 % (+2.0 pb 1 j, -3.0 pb 5 j, -36.0 pb 20 j) ; DGS2 = 4.56 % (+5.0 pb 1 j, -3.0 pb 5 j, -24.0 pb 20 j). Hausse sur la dernière séance, baisse sur 5 et 20 jours.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/rates.json#DGS10 (FRED:DGS10)",
+          "timestamp": "2026-11-10T22:00:00Z",
+          "url": "https://fred.stlouisfed.org/series/DGS10",
+          "value": "last 4.88 ; 1d +2.0 pb ; 5d -3.0 pb ; 20d -36.0 pb"
+        },
+        {
+          "source": "computed/rates.json#DGS2 (FRED:DGS2)",
+          "timestamp": "2026-11-10T22:00:00Z",
+          "url": "https://fred.stlouisfed.org/series/DGS2",
+          "value": "last 4.56 ; 1d +5.0 pb ; 5d -3.0 pb ; 20d -24.0 pb"
+        }
+      ],
+      "depends_on_data": ["FRED:DGS10", "FRED:DGS2", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-04",
+      "statement": "Point mort d'inflation 10 ans T10YIE = 2.22 % (dernière observation 2026-11-09) ; -1.0 pb (1 j), -7.0 pb (5 j), -11.0 pb (20 j) : anticipations d'inflation en repli, ce qui retire un soutien de couverture inflation à l'or ; lien non vérifié par une corrélation calculée.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/rates.json#T10YIE (FRED:T10YIE)",
+          "timestamp": "2026-11-10T22:00:00Z",
+          "url": "https://fred.stlouisfed.org/series/T10YIE",
+          "value": "last 2.22 ; 1d -1.0 pb ; 5d -7.0 pb ; 20d -11.0 pb"
+        }
+      ],
+      "depends_on_data": ["FRED:T10YIE", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-05",
+      "statement": "Corrélation or / taux : XAU vs DFII10 = 0.3191 sur 20 j (signe attendu négatif, flag 'inverted') et -0.183 sur 60 j (flag 'weak') ; XAU vs DGS10 = 0.1699 (20 j) et -0.232 (60 j), XAU vs DGS2 = 0.2792 (20 j) et -0.2301 (60 j), tous 'weak'. On ne peut PAS supposer que l'or monte quand les taux réels baissent : les findings fondés sur les taux (MAC-02 à MAC-04) sont déclassés en force 1.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 2,
+      "evidence": [
+        {
+          "source": "computed/correlations.json (XAU vs DFII10, 20 j)",
+          "timestamp": "2026-11-11T06:00:00Z",
+          "value": "pearson 0.3191 ; n 20 ; flag inverted"
+        },
+        {
+          "source": "computed/correlations.json (XAU vs DFII10, 60 j)",
+          "timestamp": "2026-11-11T06:00:00Z",
+          "value": "pearson -0.183 ; n 60 ; flag weak"
+        }
+      ],
+      "depends_on_data": ["computed/correlations.json", "FRED:DFII10", "FRED:DGS10", "FRED:DGS2", "twelvedata:XAU/USD:H1"]
+    },
+    {
+      "id": "MAC-06",
+      "statement": "Volatilité implicite de l'or GVZCLS = 24.93 (dernière observation 2026-11-09) ; -1.04 point (1 j), -0.52 point (5 j), +2.45 points (20 j) : en recul à court terme mais au-dessus de son niveau d'il y a 20 observations.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 2,
+      "evidence": [
+        {
+          "source": "computed/rates.json#GVZCLS (FRED:GVZCLS)",
+          "timestamp": "2026-11-10T22:00:00Z",
+          "url": "https://fred.stlouisfed.org/series/GVZCLS",
+          "value": "last 24.93 ; 1d -1.04 ; 5d -0.52 ; 20d +2.45 (points)"
+        }
+      ],
+      "depends_on_data": ["FRED:GVZCLS", "computed/rates.json"]
+    }
+  ],
+  "levels": [],
+  "challenges": [],
+  "invalidations": [
+    "Publication d'un événement macro de rang 1 ou 2 absent du calendrier saisi : la lecture 'pas de blackout' ne tiendrait plus.",
+    "Retour de la corrélation or / DFII10 au signe attendu (négatif) dans computed/correlations.json : les findings taux pourraient alors être relevés en force."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "calendar:calendar_manual.yaml", "status": "ok", "timestamp": "2026-11-01T00:00:00Z"},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "timestamp": "2026-11-10T22:00:00Z"},
+      {"name": "FRED:GVZCLS", "status": "ok", "timestamp": "2026-11-10T22:00:00Z"},
+      {"name": "computed/correlations.json", "status": "ok", "timestamp": "2026-11-11T06:00:00Z"},
+      {"name": "web:consensus", "status": "not_found", "timestamp": null}
+    ],
+    "missing": [
+      "computed/data_quality.json (fichier absent de run_dir)",
+      "consensus / previous / revision : non recherchés (mode rejeu, web interdit)"
+    ],
+    "warnings": [
+      "Mode rejeu historique : aucune recherche web ; l'absence d'événement dans calendar.json n'est pas vérifiée.",
+      "Dernière observation FRED datée du 2026-11-09 (décalage habituel de publication FRED) : la séance du 2026-11-10 n'est pas incluse.",
+      "Le 11 novembre est le Veterans Day américain ; un éventuel effet sur la séance obligataire US n'est pas dans calendar.json, à vérifier.",
+      "Corrélation or / DFII10 inversée sur 20 j : canal des taux réels non fiable aujourd'hui."
+    ]
+  }
+}

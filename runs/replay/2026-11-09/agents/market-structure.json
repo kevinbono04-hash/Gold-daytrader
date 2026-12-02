@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "agent": "market-structure",
+  "run_id": "2026-11-09T07:00:00+01:00",
+  "as_of": "2026-11-09T07:00:00+01:00",
+  "status": "degraded",
+  "summary": "Les cinq timeframes (1D, 4H, 1H, 15m, 5m) sont classés haussiers par le compute engine, sans trend_conflicts, mais la structure 1D sort d'une série de BOS baissiers et le CHoCH haussier 1D date du 05/11 : la tendance de fond reste fragile. Le prix de référence (4123.53198) cote au-dessus de la zone de valeur TPO de la veille et sous la liquidité intacte asia_high (4133.69595) puis pwh (4147.60021) ; côté vendeur, asia_low (4055.54927) puis pdl/equal lows 1H (4028.58706). La séance d'Asie a déjà produit un range de 78.14668 contre une moyenne de 46.355526 et le range du jour (78.83647) dépasse l'ADR20 (77.5611289999999) : prudence sur les extensions.",
+  "findings": [
+    {
+      "id": "MS-01",
+      "statement": "Biais par timeframe : 1D, 4H, 1H, 15m et 5m sont tous 'bullish' et trend_conflicts est vide. Derniers événements : CHoCH haussier 1D à 4081.96587 (clôture 05/11 22:00 UTC), CHoCH haussier 4H à 3969.19902 (04/11 06:00 UTC), CHoCH haussier 1H à 4078.13711 (09/11 01:00 UTC), CHoCH haussier 15m à 4074.36925 (09/11 00:45 UTC), BOS haussier 5m à 4123.3497 (09/11 04:30 UTC).",
+      "type": "fact",
+      "xau_implication": "bullish",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/structure.json#last_break_1d", "timestamp": "2026-11-05T22:00:00Z", "value": 4081.96587, "proxy": true},
+        {"source": "computed/structure.json#last_break_4h", "timestamp": "2026-11-04T06:00:00Z", "value": 3969.19902, "proxy": true},
+        {"source": "computed/structure.json#last_break_1h", "timestamp": "2026-11-09T01:00:00Z", "value": 4078.13711, "proxy": true},
+        {"source": "computed/structure.json#last_break_15m", "timestamp": "2026-11-09T00:45:00Z", "value": 4074.36925, "proxy": true},
+        {"source": "computed/structure.json#last_break_5m", "timestamp": "2026-11-09T04:30:00Z", "value": 4123.3497, "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "twelvedata:XAU/USD:M5", "twelvedata:XAU/USD:H1"]
+    },
+    {
+      "id": "MS-02",
+      "statement": "Contradictions de fond non signalées par trend_conflicts : en 1D, le CHoCH haussier du 05/11 suit une séquence de BOS baissiers (4238.36569, 4111.79963, 4073.81757, 3975.82697 entre le 28/09 et le 30/10) et la clôture de cassure (4089.34369) est restée proche du niveau cassé ; en 1H, CHoCH et BOS baissiers les 05-06/11 (4111.48567, 4076.84128) avant le CHoCH haussier du 09/11 ; en 5m, CHoCH baissier à 4121.19403 (03:00 UTC) avant un retour haussier. Le biais haussier unanime repose donc sur une structure récente et encore peu confirmée sur les grands timeframes.",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/structure.json#timeframes[1D].recent_events", "timestamp": "2026-11-05T22:00:00Z", "value": "choch bullish 4081.96587, close 4089.34369", "proxy": true},
+        {"source": "computed/structure.json#timeframes[1H].recent_events", "timestamp": "2026-11-06T02:00:00Z", "value": "bos bearish 4076.84128", "proxy": true},
+        {"source": "computed/structure.json#timeframes[5m].recent_events", "timestamp": "2026-11-09T03:00:00Z", "value": "choch bearish 4121.19403", "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "twelvedata:XAU/USD:M5", "twelvedata:XAU/USD:H1"]
+    },
+    {
+      "id": "MS-03",
+      "statement": "Liquidité au-dessus (buy-side, intacte) : asia_high 4133.69595 (aussi swing haut 1H/15m), puis pwh 4147.60021 (externe, aussi swing haut 4H). Liquidité au-dessous (sell-side, intacte) : asia_low 4055.54927 (interne), pdl 4028.58706 qui coïncide avec les equal lows 1H eql_1h_0 (2 touches, interne), puis pwl 3866.02108 (externe, lointain). Les equal highs 1H à 4079.24689 sont 'broken'.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/liquidity.json#asia_high", "timestamp": "2026-11-09T06:00:00Z", "value": 4133.69595, "proxy": true},
+        {"source": "computed/liquidity.json#pwh", "timestamp": "2026-11-06T22:00:00Z", "value": 4147.60021, "proxy": true},
+        {"source": "computed/liquidity.json#asia_low", "timestamp": "2026-11-09T06:00:00Z", "value": 4055.54927, "proxy": true},
+        {"source": "computed/liquidity.json#eql_1h_0", "timestamp": "2026-11-06T18:00:00Z", "value": 4028.58706, "proxy": true},
+        {"source": "computed/liquidity.json#pwl", "timestamp": "2026-11-06T22:00:00Z", "value": 3866.02108, "proxy": true}
+      ],
+      "depends_on_data": ["computed/liquidity.json", "computed/sessions.json", "twelvedata:XAU/USD:M5", "twelvedata:XAU/USD:H1"]
+    },
+    {
+      "id": "MS-04",
+      "statement": "Sweep du pdh (4106.97037) en 5m à 01:00 UTC, extrême 4108.63224, réintégration à 01:05 UTC. Le prix de référence de 06:00 UTC (4123.53198) cote pourtant au-dessus du pdh : le sweep n'a pas débouché sur un retournement, ce qui suggère une prise de liquidité absorbée par un flux acheteur plutôt qu'un rejet. L'aimant suivant le plus proche côté acheteur serait asia_high puis pwh.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/liquidity.json#sweeps[pdh]", "timestamp": "2026-11-09T01:05:00Z", "value": "level 4106.97037, extreme 4108.63224", "proxy": true},
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-11-09T06:00:00Z", "value": 4123.53198, "proxy": true}
+      ],
+      "depends_on_data": ["computed/liquidity.json", "computed/sessions.json", "twelvedata:XAU/USD:M5"]
+    },
+    {
+      "id": "MS-05",
+      "statement": "Zones de valeur (profil TPO, temps passé par prix, pas de volume) : veille VAL 4044.5 / POC 4064.5 / VAH 4076.5 ; 5 derniers jours VAL 3945.5 / POC 4064.5 / VAH 4147.5 ; jour en développement (incomplet) VAL 4093.5 / POC 4122.5 / VAH 4133.5. Le prix de référence (4123.53198) est au-dessus de la VAH de la veille et près du POC du jour en développement : le marché construit de la valeur plus haut que la veille, sous le VAH 5 jours qui coïncide avec pwh.",
+      "type": "fact",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/volume_profile.json#vah_prev_day", "timestamp": "2026-11-06T22:00:00Z", "value": 4076.5, "proxy": true},
+        {"source": "computed/volume_profile.json#poc_today_developing", "timestamp": "2026-11-09T06:00:00Z", "value": 4122.5, "proxy": true},
+        {"source": "computed/volume_profile.json#vah_last_5_days", "timestamp": "2026-11-06T22:00:00Z", "value": 4147.5, "proxy": true}
+      ],
+      "depends_on_data": ["computed/volume_profile.json", "twelvedata:XAU/USD:M5"]
+    },
+    {
+      "id": "MS-06",
+      "statement": "Volatilité : ATR14 1D 84.1145565536481, 4H 39.15047558992891, 1H 17.992735883999437, 15m 7.897951588650978, 5m 3.595121572948028 ; ADR20 77.5611289999999 ; range du jour déjà 78.83647. Range Asie 78.14668 contre moyenne 46.355526 et médiane 43.14494500000001 sur 20 jours. La journée a déjà consommé l'équivalent de son range moyen avant Londres : les extensions supplémentaires sont statistiquement moins probables et les retours vers la valeur plus plausibles (interprétation, pas un calcul).",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/volatility.json#adr_20", "timestamp": "2026-11-09T06:00:00Z", "value": 77.5611289999999, "proxy": true},
+        {"source": "computed/volatility.json#today_range", "timestamp": "2026-11-09T06:00:00Z", "value": 78.83647000000019, "proxy": true},
+        {"source": "computed/volatility.json#session_ranges[asia]", "timestamp": "2026-11-09T06:00:00Z", "value": "last 78.14668, mean 46.355526", "proxy": true}
+      ],
+      "depends_on_data": ["computed/volatility.json", "twelvedata:XAU/USD:M5", "twelvedata:XAU/USD:H1"]
+    },
+    {
+      "id": "MS-07",
+      "statement": "Zones de réaction candidates (aucune n'est un signal). Au-dessus : asia_high/VAH du jour — ne compte comme résistance qu'avec un rejet (mèche au-dessus et clôture 15m de retour dessous) ; une clôture 1H au-dessus ouvrirait pwh/VAH 5 jours. Au-dessous : swing bas 15m 4114.37976 puis le pdh 4106.97037 — un maintien avec clôtures 15m au-dessus confirmerait l'acceptation au-dessus de la veille ; une clôture 1H sous le pdh invaliderait la lecture du sweep absorbé. Plus bas : CHoCH 1H 4078.13711 / VAH veille 4076.5, puis asia_low et pdl/eql 4028.58706 dont la cassure en clôture 1H/4H contredirait le biais haussier 4H (swing bas 4H au même prix).",
+      "type": "hypothesis",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/sessions.json#asia_high", "timestamp": "2026-11-09T06:00:00Z", "value": 4133.69595, "proxy": true},
+        {"source": "computed/structure.json#swing_low_15m_1", "timestamp": "2026-11-09T04:45:00Z", "value": 4114.37976, "proxy": true},
+        {"source": "computed/structure.json#swing_low_4h_0", "timestamp": "2026-11-09T02:00:00Z", "value": 4028.58706, "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "computed/sessions.json", "computed/volume_profile.json", "computed/liquidity.json", "twelvedata:XAU/USD:M5", "twelvedata:XAU/USD:H1"]
+    }
+  ],
+  "levels": [
+    {"label": "Plus haut semaine précédente (liquidité externe intacte)", "price": 4147.60021, "source_ref": "computed/sessions.json#pwh", "timeframe": "1D"},
+    {"label": "VAH TPO 5 derniers jours", "price": 4147.5, "source_ref": "computed/volume_profile.json#vah_last_5_days"},
+    {"label": "Plus haut Asie (liquidité intacte)", "price": 4133.69595, "source_ref": "computed/sessions.json#asia_high"},
+    {"label": "VAH TPO du jour (en développement)", "price": 4133.5, "source_ref": "computed/volume_profile.json#vah_today_developing"},
+    {"label": "POC TPO du jour (en développement)", "price": 4122.5, "source_ref": "computed/volume_profile.json#poc_today_developing"},
+    {"label": "Swing bas 15m", "price": 4114.37976, "source_ref": "computed/structure.json#swing_low_15m_1", "timeframe": "15m"},
+    {"label": "Plus haut de la veille (balayé 01:00 UTC)", "price": 4106.97037, "source_ref": "computed/sessions.json#pdh", "timeframe": "1D"},
+    {"label": "VAL TPO du jour (en développement)", "price": 4093.5, "source_ref": "computed/volume_profile.json#val_today_developing"},
+    {"label": "Dernier CHoCH haussier 1H", "price": 4078.13711, "source_ref": "computed/structure.json#last_break_1h", "timeframe": "1H"},
+    {"label": "VAH TPO de la veille", "price": 4076.5, "source_ref": "computed/volume_profile.json#vah_prev_day"},
+    {"label": "Ouverture du jour / de la semaine", "price": 4067.47996, "source_ref": "computed/sessions.json#day_open", "timeframe": "1D"},
+    {"label": "POC TPO de la veille", "price": 4064.5, "source_ref": "computed/volume_profile.json#poc_prev_day"},
+    {"label": "Plus bas Asie (liquidité interne intacte)", "price": 4055.54927, "source_ref": "computed/sessions.json#asia_low"},
+    {"label": "Plus bas de la veille", "price": 4028.58706, "source_ref": "computed/sessions.json#pdl", "timeframe": "1D"},
+    {"label": "Equal lows 1H (2 touches, intacts)", "price": 4028.58706, "source_ref": "computed/liquidity.json#eql_1h_0", "timeframe": "1H"},
+    {"label": "Plus bas semaine précédente (liquidité externe)", "price": 3866.02108, "source_ref": "computed/sessions.json#pwl", "timeframe": "1D"}
+  ],
+  "invalidations": [
+    "Clôture 1H sous le pdh (4106.97037) : la lecture 'sweep absorbé / acceptation au-dessus de la veille' ne tient plus.",
+    "Clôture 1H/4H sous pdl / equal lows 1H / swing bas 4H (4028.58706) : le biais haussier 4H et 1H est contredit.",
+    "Rejet net d'asia_high (4133.69595) avec clôture 15m de retour sous le POC du jour : la poursuite vers pwh devient moins probable."
+  ],
+  "challenges": [],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5", "status": "ok", "proxy": true, "timestamp": "2026-11-09T06:00:00Z"},
+      {"name": "twelvedata:XAU/USD:H1", "status": "ok", "proxy": true, "timestamp": "2026-11-09T06:00:00Z"},
+      {"name": "computed/structure.json", "status": "ok", "proxy": true, "timestamp": "2026-11-09T06:00:00Z"},
+      {"name": "computed/liquidity.json", "status": "ok", "proxy": true, "timestamp": "2026-11-09T06:00:00Z"},
+      {"name": "computed/sessions.json", "status": "ok", "proxy": true, "timestamp": "2026-11-09T06:00:00Z"},
+      {"name": "computed/volume_profile.json", "status": "ok", "proxy": true, "timestamp": "2026-11-09T06:00:00Z"},
+      {"name": "computed/volatility.json", "status": "ok", "proxy": true, "timestamp": "2026-11-09T06:00:00Z"},
+      {"name": "computed/data_quality.json", "status": "not_found"}
+    ],
+    "missing": [
+      "computed/data_quality.json (absent du dossier de rejeu)",
+      "Volume réel : profil en TPO uniquement (la source ne fournit pas de volume)",
+      "Prix des fixings LBMA (donnée sous licence)",
+      "Niveaux de session London (session à venir)"
+    ],
+    "warnings": [
+      "computed/volume_profile.json en statut 'degraded' : TPO (temps passé par prix), pas de volume.",
+      "Profil du jour incomplet (today_developing, complete=false).",
+      "Toutes les constatations proviennent des mêmes bougies XAU/USD Twelve Data : une seule preuve au sens de l'indépendance."
+    ]
+  }
+}

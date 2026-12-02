@@ -1,0 +1,74 @@
+{
+  "run_id": "2026-11-06T07:00:00+01:00",
+  "as_of": "2026-11-06T07:00:00+01:00",
+  "bias": "undecided",
+  "confidence_pct": 30,
+  "confidence_rationale": "Une seule preuve fraîche et indépendante : la structure XAU (groupe market-structure). Macro : taux et corrélations or/taux faibles ou inversées, pas de poids directionnel ; consensus not_found en rejeu. 4H haussier contre 1H/15m baissiers : pas de biais. NFP à 14:30 Paris (blackout 14:15–14:45).",
+  "evidence_for": [
+    "MS-02"
+  ],
+  "evidence_against": [
+    "MS-01"
+  ],
+  "unresolved_conflicts": [],
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "neutral",
+      "zone_of_interest": [
+        4037.5,
+        4043.5
+      ],
+      "trigger": "Rejet du bas de la valeur du jour (mèche sous la VAL puis clôture 15m au-dessus)",
+      "confirmation": "Clôture 5m au-dessus du POC du jour",
+      "invalidation": 4036.73063,
+      "targets": [
+        4058.44156
+      ],
+      "reward_risk": null,
+      "risk_check_ref": "risk_check.json#S1"
+    },
+    {
+      "id": "S2",
+      "name": "bearish",
+      "zone_of_interest": [
+        4058.44156,
+        4058.44156
+      ],
+      "trigger": "Retest de l'ex-support (plus bas de la veille) et rejet en clôture 15m",
+      "confirmation": "CHoCH 5m baissier",
+      "invalidation": 4076.84128,
+      "targets": [
+        4043.5,
+        4036.73063
+      ],
+      "reward_risk": null,
+      "risk_check_ref": "risk_check.json#S2"
+    }
+  ],
+  "scalping_zones": [
+    {
+      "zone": [
+        4037.5,
+        4043.5
+      ],
+      "required_confirmation": "Rejet + clôture 5m dans la valeur",
+      "valid_window_paris": [
+        "09:00",
+        "13:45"
+      ]
+    }
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "14:15–14:45 Paris : NFP (rang 1)",
+    "Après le NFP : attendre une mise à jour intraday",
+    "Spread broker > 40 points"
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H sous le plus bas asiatique après as_of"
+  ]
+}

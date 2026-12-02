@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-11-05T07:00:00+01:00",
+  "as_of": "2026-11-05T07:00:00+01:00",
+  "status": "degraded",
+  "summary": "Le biais haussier du brouillon ne s'appuie sur aucun groupe de preuves indépendant haussier (matrice : bullish 0, G5 mixed) et cite comme preuve favorable MS-01, dont l'implication est unclear, tout en laissant evidence_against vide malgré MS-03 baissier. Scénario opposé le plus sous-estimé : repli de Londres après une séance asiatique ayant déjà dépassé l'ADR20, prix sous le CHoCH 15m, VAL du jour en construction posée sur un LVN, avec retour possible vers asia_low / pdh. Un biais undecided (ou une confiance nettement abaissée) serait plus cohérent avec une seule source de preuves (bougies twelvedata, proxy).",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé (baissier intraday) : 15m et 5m sont baissiers (CHoCH 15m sous 4122.59253 à 05:45 UTC, CHoCH 5m sous 4133.59788 à 05:15 UTC) et le prix de référence 4115.72556 (06:00 UTC) est sous le CHoCH 15m ; le 1D reste baissier (dernier BOS baissier 3975.82697) et son swing haut 4081.96587 n'est pas cassé sur barre 1D complète selon MS-02. La séance asiatique a déjà produit un range de 85.69679999999971 contre une moyenne 20 j de 44.043517499999986, et le range du jour 89.1586499999994 dépasse l'ADR20 75.0999859999999 : une extension haussière supplémentaire à Londres est moins probable qu'un retour vers la valeur, avec pour cibles asia_low 4061.90341 (pool sell-side intact) et le retest de pdh 4070.45747.",
+      "type": "hypothesis",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#last_break_15m", "timestamp": "2026-11-05T05:45:00Z", "value": 4122.59253, "proxy": true},
+        {"source": "computed/structure.json#last_break_5m", "timestamp": "2026-11-05T05:15:00Z", "value": 4133.59788, "proxy": true},
+        {"source": "computed/structure.json#last_break_1d", "timestamp": "2026-10-30T21:00:00Z", "value": 3975.82697, "proxy": true},
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-11-05T06:00:00Z", "value": 4115.72556, "proxy": true},
+        {"source": "computed/volatility.json#session_ranges", "timestamp": "2026-11-05T06:00:00Z", "value": "asia last_range 85.69679999999971 vs mean_range 44.043517499999986 ; adr_20 75.0999859999999 ; today_range 89.1586499999994", "proxy": true},
+        {"source": "computed/liquidity.json#asia_low", "timestamp": "2026-11-05T06:00:00Z", "value": "4061.90341 intact", "proxy": true}
+      ],
+      "depends_on_data": ["twelvedata:XAU/USD:M5", "twelvedata:XAU/USD:H1", "computed/structure.json", "computed/volatility.json", "computed/liquidity.json", "computed/sessions.json"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "La zone S1 (VAL du jour 4100.5) est fragile : elle provient d'un profil TPO incomplet (today_developing, complete=false) qui va se déplacer pendant Londres, et elle est immédiatement adossée à un LVN 4099.5, suivi d'autres LVN 4080.5 et 4074.5 puis d'un HVN 4063.5 proche d'asia_low 4061.90341. Une acceptation sous 4100.5 traverserait donc une zone peu traitée vers la valeur basse de la nuit, ce qui rapproche directement l'invalidation de S1 (4081.96587).",
+      "type": "hypothesis",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/volume_profile.json#profiles.today_developing", "timestamp": "2026-11-05T07:00:00+01:00", "value": "complete=false ; VAL 4100.5 ; LVN 4074.5 / 4080.5 / 4099.5 ; HVN 4063.5 / 4113.5 / 4128.5", "proxy": true},
+        {"source": "computed/sessions.json#asia_low", "timestamp": "2026-11-05T06:00:00Z", "value": 4061.90341, "proxy": true}
+      ],
+      "depends_on_data": ["twelvedata:XAU/USD:M5", "computed/volume_profile.json", "computed/sessions.json"]
+    }
+  ],
+  "levels": [
+    {"label": "CHoCH baissier 15m : prix sous ce niveau = repli intraday actif", "price": 4122.59253, "source_ref": "computed/structure.json#last_break_15m", "timeframe": "15m"},
+    {"label": "Dernier swing bas 5m : clôture sous = continuation du repli", "price": 4111.48567, "source_ref": "computed/structure.json#swing_low_5m_0", "timeframe": "5m"},
+    {"label": "VAL TPO du jour en construction (zone S1, profil incomplet)", "price": 4100.5, "source_ref": "computed/volume_profile.json#val_today_developing", "timeframe": null},
+    {"label": "LVN du jour en construction juste sous la VAL", "price": 4099.5, "source_ref": "computed/volume_profile.json#lvn_today_developing_2", "timeframe": null},
+    {"label": "Swing haut 1D non cassé sur barre complète (= pwh, invalidation S1)", "price": 4081.96587, "source_ref": "computed/structure.json#swing_high_1d_1", "timeframe": "1D"},
+    {"label": "Plus haut de la veille (retest)", "price": 4070.45747, "source_ref": "computed/sessions.json#pdh", "timeframe": "1D"},
+    {"label": "Plus bas Asie (pool sell-side intact, cible du scénario opposé)", "price": 4061.90341, "source_ref": "computed/sessions.json#asia_low", "timeframe": "5m"},
+    {"label": "Plus haut Asie (pool buy-side intact, invalide le scénario opposé si cassé)", "price": 4147.60021, "source_ref": "computed/sessions.json#asia_high", "timeframe": "15m"}
+  ],
+  "challenges": [
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-01",
+      "argument": "Confiance incohérente avec les groupes indépendants : le brouillon fonde un biais bullish à 45 % sur evidence_for = [MS-01], alors que MS-01 a une implication unclear (1D bearish, 15m/5m bearish, six conflits de timeframe). La matrice compte 0 groupe indépendant haussier et classe G5 (seul groupe directionnel) en mixed ; les groupes macro G1-G4 sont neutral/unclear. Aucune preuve indépendante ne soutient le côté haussier : undecided, ou une confiance nettement plus basse, serait cohérent.",
+      "evidence": [
+        {"source": "evidence_matrix.json#independent_groups_by_direction", "timestamp": "2026-11-05T06:00:00Z", "value": "bullish 0 ; bearish 0 ; neutral 3 ; unclear 1 ; mixed 1"},
+        {"source": "evidence_matrix.json#groups.G5", "timestamp": "2026-11-05T06:00:00Z", "value": "direction mixed ; implications bearish, bullish, neutral, unclear"},
+        {"source": "computed/structure.json#trend_conflicts", "timestamp": "2026-11-05T06:00:00Z", "value": "1D bearish vs 4H bullish ; 1D bearish vs 1H bullish ; 4H bullish vs 15m bearish ; 4H bullish vs 5m bearish ; 1H bullish vs 15m bearish ; 1H bullish vs 5m bearish", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-03",
+      "argument": "Biais de confirmation : evidence_against est vide alors que MS-03 (bearish) décrit le CHoCH 15m et le CHoCH 5m les plus récents, et que le prix de référence est déjà sous le CHoCH 15m. La seule lecture haussière (MS-02) est plus ancienne (BOS 1H 01:00 UTC) que le basculement baissier 15m/5m (05:15-05:45 UTC). La matrice signale explicitement le désaccord G5, non reporté dans unresolved_conflicts.",
+      "evidence": [
+        {"source": "computed/structure.json#last_break_15m", "timestamp": "2026-11-05T05:45:00Z", "value": "CHoCH bearish 4122.59253, close 4118.70272", "proxy": true},
+        {"source": "computed/structure.json#last_break_1h", "timestamp": "2026-11-05T01:00:00Z", "value": "BOS bullish 4070.45747, close 4092.21283", "proxy": true},
+        {"source": "evidence_matrix.json#disagreements", "timestamp": "2026-11-05T06:00:00Z", "value": "G5 (MS-01..MS-07) : implications contradictoires"}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-06",
+      "argument": "La zone S1 et la zone de scalping reposent sur une VAL issue d'un profil incomplet (complete=false), qui peut se déplacer d'ici la fenêtre 09:00-12:00 Paris ; la zone est un point unique [4100.5, 4100.5] posé sur un LVN 4099.5. Un déclencheur et une confirmation sont bien fournis, mais reward_risk est null et risk_check.json est absent du run : la viabilité du rapport gain/risque entre cette entrée, l'invalidation 4081.96587 et les cibles 4136.5 / 4147.60021 n'est pas vérifiée par le code.",
+      "evidence": [
+        {"source": "computed/volume_profile.json#profiles.today_developing", "timestamp": "2026-11-05T07:00:00+01:00", "value": "complete=false ; VAL 4100.5 ; LVN 4099.5", "proxy": true},
+        {"source": "plan_draft.json#scenarios.S1.reward_risk", "timestamp": "2026-11-05T06:00:00Z", "value": "null ; risk_check_ref risk_check.json#S1 (fichier absent du run_dir)"}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-07",
+      "argument": "Preuve contraire ignorée : MS-07 signale que le range Asie et le range du jour dépassent déjà l'ADR20 (risque de faux départs et de mean-reversion à Londres), mais le brouillon n'en tire aucune conséquence (ni sur la confiance, ni dans abstain_when) alors qu'il vise des cibles haussières au-dessus du prix pendant Londres.",
+      "evidence": [
+        {"source": "computed/volatility.json#session_ranges", "timestamp": "2026-11-05T06:00:00Z", "value": "asia last_range 85.69679999999971 vs mean_range 44.043517499999986", "proxy": true},
+        {"source": "computed/volatility.json#adr_20", "timestamp": "2026-11-05T06:00:00Z", "value": "adr_20 75.0999859999999 ; today_range 89.1586499999994", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-01",
+      "argument": "Fait à source unique traité comme sûr : « aucun événement le 05/11 » provient uniquement d'un calendrier saisi à la main et daté du 2026-11-01, sans corroboration (aucune recherche web en rejeu). Le brouillon désactive l'abstention et ne prévoit aucune réserve pour la séance US du 05/11 ; or le 05/11/2026 est un jeudi, jour habituel des inscriptions hebdomadaires au chômage US, absentes du calendrier saisi : à vérifier, non confirmé dans les données du run. L'agent macro liste lui-même cet oubli possible parmi ses invalidations.",
+      "evidence": [
+        {"source": "calendar:calendar_manual.yaml", "timestamp": "2026-11-01T00:00:00Z", "value": "seul événement à 48 h : NFP 2026-11-06T13:30:00Z"},
+        {"source": "data_quality.json#upcoming_events", "timestamp": "2026-11-05T06:00:00Z", "value": "0 événement(s) dans les 24 h dont 0 de rang 1"}
+      ]
+    }
+  ],
+  "invalidations": [
+    "Plan haussier réfuté : clôture 15m sous le swing bas 5m 4111.48567 puis acceptation sous la VAL du jour 4100.5 (pas de réintégration à la clôture 15m suivante).",
+    "Plan haussier réfuté : clôture 1H sous 4081.96587 (pwh / swing haut 1D), qui laisserait aussi le BOS baissier 1D intact.",
+    "Plan haussier réfuté : prix atteignant asia_low 4061.90341 ou échec du retest de pdh 4070.45747.",
+    "Swing haussier intermédiaire réfuté : clôture 4H sous 3969.19902.",
+    "Scénario opposé (CTR-01) réfuté : clôture 15m au-dessus de 4122.59253 puis de 4144.56233, ou cassure clôturée 1H au-dessus d'asia_high 4147.60021."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "plan_draft.json", "status": "ok", "timestamp": "2026-11-05T06:00:00Z"},
+      {"name": "evidence_matrix.json", "status": "ok", "timestamp": "2026-11-05T06:00:00Z"},
+      {"name": "computed/structure.json", "status": "ok", "proxy": true, "timestamp": "2026-11-05T06:00:00Z"},
+      {"name": "computed/liquidity.json", "status": "ok", "proxy": true, "timestamp": "2026-11-05T06:00:00Z"},
+      {"name": "computed/sessions.json", "status": "ok", "proxy": true, "timestamp": "2026-11-05T06:00:00Z"},
+      {"name": "computed/volume_profile.json", "status": "ok", "proxy": true, "timestamp": "2026-11-05T06:00:00Z"},
+      {"name": "computed/volatility.json", "status": "ok", "proxy": true, "timestamp": "2026-11-05T06:00:00Z"},
+      {"name": "data_quality.json", "status": "ok", "timestamp": "2026-11-05T06:00:00Z"},
+      {"name": "risk_check.json", "status": "not_found"}
+    ],
+    "missing": [
+      "risk_check.json (référencé par S1/S2, absent du run_dir et de computed/) : reward_risk non vérifié",
+      "Consensus NFP et calendrier corroboré (rejeu sans web)"
+    ],
+    "warnings": [
+      "CTR-01 et CTR-02 dérivent des mêmes bougies twelvedata:XAU/USD (groupe G5) : ils ne constituent pas une preuve indépendante du brouillon, seulement une lecture opposée des mêmes données.",
+      "Profil du jour TPO incomplet (complete=false), sans volume réel (proxy).",
+      "Pas de double comptage détecté dans le brouillon (une seule preuve citée) ni de fait périmé (aucun stale: true)."
+    ]
+  }
+}

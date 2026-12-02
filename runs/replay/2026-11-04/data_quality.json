@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-11-04T07:00:00+01:00",
+  "as_of": "2026-11-04T07:00:00+01:00",
+  "status": "degraded",
+  "checks": [
+    {
+      "name": "availability",
+      "feed": "xauusd_bars",
+      "status": "ok",
+      "detail": "1644 barres (twelvedata:XAU/USD:M5 (historique))",
+      "metric": null,
+      "threshold": null
+    },
+    {
+      "name": "duplicates",
+      "feed": "xauusd_bars",
+      "status": "ok",
+      "detail": "aucun doublon, ordre croissant",
+      "metric": null,
+      "threshold": null
+    },
+    {
+      "name": "ohlc_sanity",
+      "feed": "xauusd_bars",
+      "status": "ok",
+      "detail": "0 barre(s) incohérente(s)",
+      "metric": 0.0,
+      "threshold": null
+    },
+    {
+      "name": "freshness",
+      "feed": "xauusd_bars",
+      "status": "ok",
+      "detail": "retard 0 min (marché ouvert)",
+      "metric": 0.0,
+      "threshold": 20.0
+    },
+    {
+      "name": "gaps",
+      "feed": "xauusd_bars",
+      "status": "ok",
+      "detail": "0/816 barres manquantes (0.0 %), plus long trou 0 min — jours fériés non modélisés",
+      "metric": 0.0,
+      "threshold": 2.0
+    },
+    {
+      "name": "tz_alignment",
+      "feed": "xauusd_bars",
+      "status": "ok",
+      "detail": "0 barre(s) hors séance",
+      "metric": 0.0,
+      "threshold": 2.0
+    },
+    {
+      "name": "spikes",
+      "feed": "xauusd_bars",
+      "status": "warn",
+      "detail": "1 saut(s) de clôture > 15.0 × médiane (1.56) : 28/10 18:35 UTC (écart 30.32)",
+      "metric": 1.0,
+      "threshold": null
+    },
+    {
+      "name": "spread",
+      "feed": "xauusd_bars",
+      "status": "skipped",
+      "detail": "bid/ask non fournis par la source",
+      "metric": null,
+      "threshold": null
+    },
+    {
+      "name": "availability",
+      "feed": "xauusd_bars_h1",
+      "status": "ok",
+      "detail": "2468 barres (twelvedata:XAU/USD:H1 (historique))",
+      "metric": null,
+      "threshold": null
+    },
+    {
+      "name": "duplicates",
+      "feed": "xauusd_bars_h1",
+      "status": "ok",
+      "detail": "aucun doublon, ordre croissant",
+      "metric": null,
+      "threshold": null
+    },
+    {
+      "name": "ohlc_sanity",
+      "feed": "xauusd_bars_h1",
+      "status": "ok",
+      "detail": "0 barre(s) incohérente(s)",
+      "metric": 0.0,
+      "threshold": null
+    },
+    {
+      "name": "freshness",
+      "feed": "xauusd_bars_h1",
+      "status": "ok",
+      "detail": "retard 0 min (marché ouvert)",
+      "metric": 0.0,
+      "threshold": 75.0
+    },
+    {
+      "name": "gaps",
+      "feed": "xauusd_bars_h1",
+      "status": "ok",
+      "detail": "0/68 barres manquantes (0.0 %), plus long trou 0 min — jours fériés non modélisés",
+      "metric": 0.0,
+      "threshold": 2.0
+    },
+    {
+      "name": "tz_alignment",
+      "feed": "xauusd_bars_h1",
+      "status": "ok",
+      "detail": "0 barre(s) hors séance",
+      "metric": 0.0,
+      "threshold": 2.0
+    },
+    {
+      "name": "spikes",
+      "feed": "xauusd_bars_h1",
+      "status": "warn",
+      "detail": "1 saut(s) de clôture > 15.0 × médiane (6.29) : 17/06 18:00 UTC (écart 95.16)",
+      "metric": 1.0,
+      "threshold": null
+    },
+    {
+      "name": "spread",
+      "feed": "xauusd_bars_h1",
+      "status": "skipped",
+      "detail": "bid/ask non fournis par la source",
+      "metric": null,
+      "threshold": null
+    },
+    {
+      "name": "freshness:DGS2",
+      "feed": "us_rates",
+      "status": "ok",
+      "detail": "DGS2 : dernière valeur 2026-11-02 = 4.59",
+      "metric": 2.25,
+      "threshold": 5.0
+    },
+    {
+      "name": "freshness:DGS10",
+      "feed": "us_rates",
+      "status": "ok",
+      "detail": "DGS10 : dernière valeur 2026-11-02 = 4.91",
+      "metric": 2.25,
+      "threshold": 5.0
+    },
+    {
+      "name": "freshness:DFII10",
+      "feed": "us_rates",
+      "status": "ok",
+      "detail": "DFII10 : dernière valeur 2026-11-02 = 2.62",
+      "metric": 2.25,
+      "threshold": 5.0
+    },
+    {
+      "name": "freshness:T10YIE",
+      "feed": "us_rates",
+      "status": "ok",
+      "detail": "T10YIE : dernière valeur 2026-11-02 = 2.29",
+      "metric": 2.25,
+      "threshold": 5.0
+    },
+    {
+      "name": "freshness:GVZCLS",
+      "feed": "gold_drivers",
+      "status": "ok",
+      "detail": "GVZCLS : dernière valeur 2026-11-02 = 25.45",
+      "metric": 2.25,
+      "threshold": 5.0
+    },
+    {
+      "name": "upcoming_events",
+      "feed": "economic_calendar",
+      "status": "ok",
+      "detail": "0 événement(s) dans les 24 h dont 0 de rang 1 ; 0 consensus not_found",
+      "metric": 0.0,
+      "threshold": null
+    },
+    {
+      "name": "xau_vs_gc",
+      "feed": "futures",
+      "status": "skipped",
+      "detail": "GC/MGC non disponible : écart XAUUSD vs GC non vérifié",
+      "metric": null,
+      "threshold": null
+    },
+    {
+      "name": "dst_offset",
+      "feed": "sessions",
+      "status": "ok",
+      "detail": "pas de décalage DST US/EU",
+      "metric": null,
+      "threshold": null
+    }
+  ],
+  "sources": [
+    {
+      "name": "twelvedata:XAU/USD:M5 (historique)",
+      "timestamp": "2026-11-04T06:00:00Z",
+      "proxy": true,
+      "status": "ok"
+    },
+    {
+      "name": "twelvedata:XAU/USD:H1 (historique)",
+      "timestamp": "2026-11-04T06:00:00Z",
+      "proxy": true,
+      "status": "ok"
+    },
+    {
+      "name": "FRED:DGS2+DGS10+DFII10+T10YIE",
+      "timestamp": "2026-11-03T22:00:00Z",
+      "proxy": false,
+      "status": "ok"
+    },
+    {
+      "name": "FRED:GVZCLS",
+      "timestamp": "2026-11-03T22:00:00Z",
+      "proxy": false,
+      "status": "ok"
+    },
+    {
+      "name": "calendar:calendar_manual.yaml",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "proxy": false,
+      "status": "ok"
+    },
+    {
+      "name": "futures:GC",
+      "timestamp": null,
+      "proxy": false,
+      "status": "not_found"
+    }
+  ]
+}

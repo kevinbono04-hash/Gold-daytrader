@@ -1,0 +1,217 @@
+{
+  "schema_version": "1.0",
+  "module": "liquidity",
+  "run_id": "2026-11-05T07:00:00+01:00",
+  "as_of": "2026-11-05T07:00:00+01:00",
+  "status": "ok",
+  "inputs": [
+    {
+      "name": "twelvedata:XAU/USD:M5 (historique)",
+      "timestamp": "2026-11-05T06:00:00Z",
+      "proxy": true,
+      "status": "ok"
+    },
+    {
+      "name": "twelvedata:XAU/USD:H1 (historique)",
+      "timestamp": "2026-11-05T06:00:00Z",
+      "proxy": true,
+      "status": "ok"
+    }
+  ],
+  "method_notes": [
+    "Equal highs/lows : tolérance 0.1×ATR, fenêtre 96 barres",
+    "Sweep : dépassement > 0.05×ATR puis clôture de retour en ≤ 3 barres"
+  ],
+  "levels": [
+    {
+      "id": "eqh_15m_0",
+      "price": 4049.07479,
+      "kind": "equal_highs",
+      "timeframe": "15m",
+      "time": "2026-11-04T11:15:00Z",
+      "label": "Equal highs 15m (2 touches)",
+      "status": "swept"
+    },
+    {
+      "id": "eql_15m_0",
+      "price": 4032.09548,
+      "kind": "equal_lows",
+      "timeframe": "15m",
+      "time": "2026-11-04T14:30:00Z",
+      "label": "Equal lows 15m (2 touches)",
+      "status": "swept"
+    },
+    {
+      "id": "eqh_1h_0",
+      "price": 3964.47827,
+      "kind": "equal_highs",
+      "timeframe": "1H",
+      "time": "2026-11-04T05:00:00Z",
+      "label": "Equal highs 1H (2 touches)",
+      "status": "broken"
+    },
+    {
+      "id": "eqh_1h_1",
+      "price": 3969.9869,
+      "kind": "equal_highs",
+      "timeframe": "1H",
+      "time": "2026-11-03T17:00:00Z",
+      "label": "Equal highs 1H (2 touches)",
+      "status": "broken"
+    }
+  ],
+  "pools": [
+    {
+      "id": "eqh_15m_0",
+      "side": "buy_side",
+      "price": 4049.07479,
+      "timeframe": "15m",
+      "source": "equal_highs",
+      "touches": 2,
+      "scope": "internal",
+      "status": "swept",
+      "formed_at": "2026-11-04T11:15:00Z"
+    },
+    {
+      "id": "eql_15m_0",
+      "side": "sell_side",
+      "price": 4032.09548,
+      "timeframe": "15m",
+      "source": "equal_lows",
+      "touches": 2,
+      "scope": "internal",
+      "status": "swept",
+      "formed_at": "2026-11-04T14:30:00Z"
+    },
+    {
+      "id": "eqh_1h_0",
+      "side": "buy_side",
+      "price": 3964.47827,
+      "timeframe": "1H",
+      "source": "equal_highs",
+      "touches": 2,
+      "scope": "internal",
+      "status": "broken",
+      "formed_at": "2026-11-04T05:00:00Z"
+    },
+    {
+      "id": "eqh_1h_1",
+      "side": "buy_side",
+      "price": 3969.9869,
+      "timeframe": "1H",
+      "source": "equal_highs",
+      "touches": 2,
+      "scope": "internal",
+      "status": "broken",
+      "formed_at": "2026-11-03T17:00:00Z"
+    },
+    {
+      "id": "pdh",
+      "side": "buy_side",
+      "price": 4070.45747,
+      "timeframe": "1D",
+      "source": "prev_day_high",
+      "touches": 1,
+      "scope": "external",
+      "status": "swept",
+      "formed_at": "2026-11-04T22:00:00Z"
+    },
+    {
+      "id": "pwh",
+      "side": "buy_side",
+      "price": 4081.96587,
+      "timeframe": "1D",
+      "source": "prev_week_high",
+      "touches": 1,
+      "scope": "external",
+      "status": "broken",
+      "formed_at": "2026-10-30T21:00:00Z"
+    },
+    {
+      "id": "pdl",
+      "side": "sell_side",
+      "price": 3919.72405,
+      "timeframe": "1D",
+      "source": "prev_day_low",
+      "touches": 1,
+      "scope": "external",
+      "status": "intact",
+      "formed_at": "2026-11-04T22:00:00Z"
+    },
+    {
+      "id": "pwl",
+      "side": "sell_side",
+      "price": 3871.18522,
+      "timeframe": "1D",
+      "source": "prev_week_low",
+      "touches": 1,
+      "scope": "external",
+      "status": "swept",
+      "formed_at": "2026-10-30T21:00:00Z"
+    },
+    {
+      "id": "asia_high",
+      "side": "buy_side",
+      "price": 4147.60021,
+      "timeframe": "5m",
+      "source": "asia_high",
+      "touches": 1,
+      "scope": "external",
+      "status": "intact",
+      "formed_at": "2026-11-05T06:00:00Z"
+    },
+    {
+      "id": "asia_low",
+      "side": "sell_side",
+      "price": 4061.90341,
+      "timeframe": "5m",
+      "source": "asia_low",
+      "touches": 1,
+      "scope": "internal",
+      "status": "intact",
+      "formed_at": "2026-11-05T06:00:00Z"
+    }
+  ],
+  "sweeps": [
+    {
+      "pool_id": "eqh_15m_0",
+      "side": "buy_side",
+      "level": 4049.07479,
+      "extreme": 4050.31428,
+      "penetration": 1.2394899999999325,
+      "sweep_time": "2026-11-04T12:30:00Z",
+      "reclaim_time": "2026-11-04T12:45:00Z",
+      "timeframe": "15m"
+    },
+    {
+      "pool_id": "eql_15m_0",
+      "side": "sell_side",
+      "level": 4032.09548,
+      "extreme": 4029.90986,
+      "penetration": 2.1856199999997443,
+      "sweep_time": "2026-11-04T15:15:00Z",
+      "reclaim_time": "2026-11-04T15:30:00Z",
+      "timeframe": "15m"
+    },
+    {
+      "pool_id": "pdh",
+      "side": "buy_side",
+      "level": 4070.45747,
+      "extreme": 4071.3297,
+      "penetration": 0.872229999999945,
+      "sweep_time": "2026-11-04T23:50:00Z",
+      "reclaim_time": "2026-11-04T23:55:00Z",
+      "timeframe": "5m"
+    },
+    {
+      "pool_id": "pwl",
+      "side": "sell_side",
+      "level": 3871.18522,
+      "extreme": 3866.02108,
+      "penetration": 5.164139999999861,
+      "sweep_time": "2026-11-01T23:00:00Z",
+      "reclaim_time": "2026-11-01T23:05:00Z",
+      "timeframe": "5m"
+    }
+  ]
+}
