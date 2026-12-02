@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 import urllib.parse
 from datetime import UTC, datetime, timedelta
 from typing import Any
@@ -67,6 +68,7 @@ class TwelveDataPriceAdapter(DataAdapter):
         default_lookback: timedelta = timedelta(days=5),
         fetcher: Fetcher = http_get,
         keep_off_hours: bool = False,
+        request_pause_s: float = 0.0,
     ) -> None:
         if granularity not in INTERVALS:
             raise ValueError(f"Twelve Data : granularité non prise en charge {granularity}")
@@ -77,6 +79,7 @@ class TwelveDataPriceAdapter(DataAdapter):
         self.default_lookback = default_lookback
         self.fetcher = fetcher
         self.keep_off_hours = keep_off_hours
+        self.request_pause_s = request_pause_s  # offre gratuite : quota d'appels par minute
 
     def _request(self, start: datetime, end: datetime) -> dict[str, Any]:
         fmt = "%Y-%m-%d %H:%M:%S"
@@ -108,6 +111,8 @@ class TwelveDataPriceAdapter(DataAdapter):
         frames: list[pd.DataFrame] = []
         t = start
         while t < as_of:
+            if frames and self.request_pause_s:
+                time.sleep(self.request_pause_s)
             end = min(t + chunk, as_of)
             frames.append(parse_time_series(self._request(t, end)))
             t = end

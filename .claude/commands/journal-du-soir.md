@@ -1,6 +1,13 @@
 ---
-description: Journal du soir — comparaison plan vs réalité et scoring (Phase 5, pas encore disponible).
+description: Journal du soir — plan du jour contre réalité (biais, scénarios, Brier), puis évaluation cumulée.
+argument-hint: "[date AAAA-MM-JJ, défaut = aujourd'hui]"
 ---
 
-Cette commande sera construite en **Phase 5** (journal, score de Brier, rejeu historique).
-Pour l'instant : réponds qu'elle n'est pas disponible et ne produis aucun chiffre.
+Tu es le Trading Director. `RUN` = `runs/<date>` (défaut : aujourd'hui, heure de Paris).
+
+1. `python -m gold_daytrader.journal --run RUN` (prix jusqu'à 17:00 New York, ou maintenant).
+2. Lis `RUN/journal.md` et résume en 5 lignes maximum : biais juste/faux, scénarios déclenchés,
+   objectifs atteints ou invalidations, ce que le plan aurait dû voir. Aucun chiffre de tête :
+   uniquement ceux du journal.
+3. Rappelle que la calibration se juge sur des dizaines de jours (`python -m gold_daytrader.replay evaluate`),
+   jamais sur une seule séance.

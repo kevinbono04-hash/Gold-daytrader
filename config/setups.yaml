@@ -1,0 +1,28 @@
+# Paramètres des setups (docs/setups.md). "grid" = valeurs testées pour la sensibilité ;
+# la première valeur de chaque grille est le réglage de référence.
+common:
+  atr_period: 14
+  swing_n: 3
+  slippage_points: 10            # 0,10 $ à l'entrée et à la sortie
+  spread_assumption_points: 20   # HYPOTHÈSE (pas de bid/ask) : 0,20 $ par aller-retour
+  max_hold_bars: 48              # 4 h en barres 5m
+  significance_ci: 0.95
+  bootstrap_samples: 2000
+  oos_months: 2                  # derniers mois = hors échantillon
+setups:
+  eq_sweep:
+    enabled: true
+    params: { eq_lookback_bars: 32, eq_tolerance_atr: 0.10, sweep_pen_atr: 0.05, reclaim_bars: 3, trigger_window_bars: 12, stop_buffer_atr: 0.10, target_r: 2.0 }
+    grid: { eq_tolerance_atr: [0.10, 0.05, 0.20], sweep_pen_atr: [0.05, 0.10], target_r: [2.0, 1.5, 3.0] }
+  va_rejection:
+    enabled: true
+    params: { pen_atr: 0.05, stop_buffer_atr: 0.10, min_rr: 1.0 }
+    grid: { pen_atr: [0.05, 0.10, 0.20], stop_buffer_atr: [0.10, 0.25], min_rr: [1.0, 0.5, 1.5] }
+  asia_break:
+    enabled: true
+    params: { break_pen_atr: 0.05, window_minutes: 60, stop_buffer_atr: 0.10, target_r: 2.0 }
+    grid: { break_pen_atr: [0.05, 0.10, 0.20], window_minutes: [60, 120], target_r: [2.0, 1.5, 3.0] }
+  bos_retest:
+    enabled: true
+    params: { retest_window_bars: 16, retest_tol_atr: 0.10, fail_atr: 0.25, stop_buffer_atr: 0.10, target_r: 2.0 }
+    grid: { retest_tol_atr: [0.10, 0.05, 0.20], fail_atr: [0.25, 0.50], target_r: [2.0, 1.5, 3.0] }

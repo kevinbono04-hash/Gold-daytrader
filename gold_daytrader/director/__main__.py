@@ -31,7 +31,7 @@ def _reports(run_dir: str, names: list[str]) -> dict[str, AgentReport]:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser()
-    p.add_argument("cmd", choices=["validate", "matrix", "check-plan", "report", "levels", "abstention"])
+    p.add_argument("cmd", choices=["validate", "matrix", "check-plan", "report", "levels", "abstention", "brief"])
     p.add_argument("--run", required=True)
     p.add_argument("--config", default="config")
     p.add_argument("--agents", nargs="*")
@@ -41,6 +41,11 @@ def main(argv: list[str] | None = None) -> int:
     run = load_run(a.run)
     analysis = [x.name for x in cfg.settings.agents if x.enabled and x.stage == "analysis"]
 
+    if a.cmd == "brief":
+        from .brief import brief
+
+        print(brief(run))
+        return 0
     if a.cmd == "levels":
         for ref, (_, lv) in run.levels().items():
             print(f"{lv.price:>10.2f}  {ref}  — {lv.label}")

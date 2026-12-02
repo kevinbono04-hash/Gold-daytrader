@@ -1,1 +1,1 @@
-"""Phase à venir — voir docs/SPEC.md."""
+"""Moteur de backtest des setups (docs/setups.md)."""

@@ -33,6 +33,10 @@ Liste-les. Si un point décisif est ambigu, pose **une** question ciblée à **u
 (un seul tour), puis revalide.
 
 ## 6. Brouillon → contrarian → plan
+Consulte d'abord `docs/examples/backtest/backtest.md` (statistiques des setups) : ne présente
+pas comme fiable un type de scénario dont le backtest est négatif ou non significatif ; dis-le
+dans `confidence_rationale`. (En rejeu historique, ne l'utilise PAS : il contient l'avenir.)
+
 1. Écris `RUN/plan_draft.json` (schéma `gold_daytrader/schemas/json/plan.schema.json`) :
    - pas de vote : pèse chaque **groupe** par qualité, fraîcheur et indépendance ;
    - `bias: "undecided"` si les preuves ne suffisent pas ; abstention si pas de scénario neutre ;

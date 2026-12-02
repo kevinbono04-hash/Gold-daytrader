@@ -40,7 +40,7 @@ def capture_fred(series: list[str], start: str, out: Path) -> None:
 
 def capture_bars(provider: str, start: datetime, end: datetime, out: Path, granularity: str = "M5") -> None:
     adapter: DataAdapter = (
-        TwelveDataPriceAdapter(granularity=granularity)
+        TwelveDataPriceAdapter(granularity=granularity, request_pause_s=9.0)
         if provider == "twelvedata"
         else OandaPriceAdapter(granularity=granularity)
     )
@@ -48,8 +48,9 @@ def capture_bars(provider: str, start: datetime, end: datetime, out: Path, granu
     out.parent.mkdir(parents=True, exist_ok=True)
     df = res.data.drop(columns=["available_at"]).copy()
     df["time"] = df["time"].dt.strftime("%Y-%m-%dT%H:%M:%SZ")
-    df.to_csv(out, index=False)
-    out.with_suffix(".capture.json").write_text(res.meta.model_dump_json(indent=2) + "\n")
+    df.to_csv(out, index=False)  # .csv.gz → compressé automatiquement
+    meta_path = out.parent / (out.name.split(".")[0] + ".capture.json")
+    meta_path.write_text(res.meta.model_dump_json(indent=2) + "\n")
     print(f"{provider} {res.meta.rows} barres → {out}")
 
 

@@ -1,0 +1,35 @@
+# Rejeu historique (Phase 5) : uniquement des données figées, aucune source réseau.
+feeds:
+  xauusd_bars:
+    - adapter: csv
+      provider: twelvedata_capture
+      priority: 1
+      proxy_volume: true
+      options: { path: tests/fixtures/xauusd/history_XAUUSD_M5.csv.gz, granularity: M5, drop_off_hours: true, source: "twelvedata:XAU/USD:M5 (historique)" }
+  xauusd_bars_h1:
+    - adapter: csv
+      provider: twelvedata_capture
+      priority: 1
+      proxy_volume: true
+      options: { path: tests/fixtures/xauusd/twelvedata_XAUUSD_H1.csv, granularity: H1, drop_off_hours: true, lookback_days: 150, source: "twelvedata:XAU/USD:H1 (historique)" }
+  us_rates:
+    - adapter: fred
+      provider: FRED
+      priority: 1
+      series: [DGS2, DGS10, DFII10, T10YIE]
+      options: { fixture_dir: tests/fixtures/fred, lookback_days: 150 }
+  gold_drivers:
+    - adapter: fred
+      provider: FRED
+      priority: 1
+      series: [GVZCLS]
+      options: { fixture_dir: tests/fixtures/fred, lookback_days: 150 }
+  economic_calendar:
+    - adapter: calendar
+      provider: manual_yaml
+      priority: 1
+      options: { path: config/calendar_manual.yaml }
+  futures:
+    - adapter: futures
+      provider: stub
+      priority: 1
