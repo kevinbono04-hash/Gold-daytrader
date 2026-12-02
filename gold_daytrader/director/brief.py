@@ -79,9 +79,10 @@ def brief(run: Run) -> str:
         out.append(f"matrice: {m.independent_groups_by_direction}")
         for g in m.groups:
             out.append(f"  {g.id} {g.direction} s{g.max_strength}: " + ", ".join(g.findings))
-        for r in m.rows:
+        for row in m.rows:
+            stale = "/PÉRIMÉ" if row.stale else ""
             out.append(
-                f"    {r.finding_id} [{r.type}/{r.implication}/s{r.strength}{'/PÉRIMÉ' if r.stale else ''}] {r.statement[:160]}"
+                f"    {row.finding_id} [{row.type}/{row.implication}/s{row.strength}{stale}] {row.statement[:160]}"
             )
     val = run.dir / "agents" / "_validation.json"
     if val.exists():
