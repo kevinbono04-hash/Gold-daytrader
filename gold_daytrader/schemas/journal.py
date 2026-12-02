@@ -8,7 +8,9 @@ from pydantic import AwareDatetime, Field
 
 from .common import SCHEMA_VERSION, StrictModel
 
-ScenarioOutcome = Literal["objectif atteint", "invalidé", "ouvert", "non déclenché", "déjà caduc"]
+ScenarioOutcome = Literal[
+    "objectif atteint", "invalidé", "ouvert", "non déclenché", "déjà caduc", "sortie temps", "abstention", "refusé"
+]
 
 
 class ScenarioReview(StrictModel):
@@ -19,6 +21,14 @@ class ScenarioReview(StrictModel):
     resolved_at: AwareDatetime | None = None
     hypothetical_r: float | None = Field(default=None, description="+R:R1 si objectif, −1 si invalidé, None sinon")
     risk_verdict: str | None = None
+    # v1.1 : trade évalué par le code (catalogue)
+    setup_id: str | None = None
+    status_detail: str | None = None
+    conditions: list[tuple[str, str]] = Field(default_factory=list)
+    entry: float | None = None
+    stop: float | None = None
+    target: float | None = None
+    exit_price: float | None = None
 
 
 class JournalEntry(StrictModel):
@@ -36,6 +46,8 @@ class JournalEntry(StrictModel):
     range_after_atr_1d: float | None = None
     bias_outcome: Literal["juste", "faux", "non évalué"]
     brier: float | None = None
+    p_up: float | None = Field(default=None, description="v1.1 : probabilité de hausse implicite (None si undecided)")
+    decision: str | None = None
     scenarios: list[ScenarioReview] = Field(default_factory=list)
     notes: list[str] = Field(default_factory=list)
 

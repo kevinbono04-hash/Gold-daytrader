@@ -108,3 +108,69 @@ def review_day(
         scenarios=[_scenario(s, bars, rc) for s in plan.scenarios] if len(bars) else [],  # type: ignore[arg-type]
         notes=notes,
     )
+
+
+def review_catalog_day(
+    run: Run,
+    plan: Plan,
+    bars: pd.DataFrame,
+    until: datetime,
+    setups_cfg: object,
+    catalog: dict[str, dict[str, object]],
+    tick: float,
+    settings: object,
+) -> JournalEntry:
+    """Plan v1.1 : chaque scénario du catalogue est évalué par le moteur (trade = conditions observées)."""
+    from ..quant.market import load_market
+    from ..quant.setups import detect
+    from ..research.engine import evaluate_scenario, index_signals
+
+    base = review_day(run, plan, bars.loc[bars["time"] >= pd.Timestamp(run.as_of)], until, None)
+    mk = load_market(bars.loc[bars["available_at"] <= pd.Timestamp(until)], setups_cfg.common.atr_period)  # type: ignore[attr-defined]
+    c = setups_cfg.common  # type: ignore[attr-defined]
+    reviews: list[ScenarioReview] = []
+    mapping = {
+        "target": "objectif atteint",
+        "stop": "invalidé",
+        "time": "sortie temps",
+        "weekend": "sortie temps",
+        "data_end": "ouvert",
+    }
+    for sc in plan.catalog_scenarios:
+        params = setups_cfg.setups[sc.setup_id].params if sc.setup_id in setups_cfg.setups else {}  # type: ignore[attr-defined]
+        sig = detect(sc.setup_id, mk, params, c.swing_n, settings) if params else []  # type: ignore[arg-type]
+        o = evaluate_scenario(
+            sc.setup_id,
+            sc.direction,
+            run.as_of,
+            until,
+            index_signals(sig, mk.m5),
+            mk.m5,
+            catalog,
+            c.max_hold_bars,
+            c.slippage_points * tick,
+            c.spread_assumption_points * tick,
+        )
+        outcome = (
+            mapping.get(o.exit_reason or "", "ouvert") if o.status == "trade"
+            else "non déclenché" if o.status == "pas de déclencheur"
+            else "abstention" if o.status.startswith("abstention") else "refusé"
+        )  # fmt: skip
+        reviews.append(
+            ScenarioReview(
+                id=sc.id, name=sc.direction, outcome=outcome, setup_id=sc.setup_id, status_detail=o.status,  # type: ignore[arg-type]
+                conditions=o.conditions, entry=o.entry, stop=o.stop, target=o.target, exit_price=o.exit_price,
+                hypothetical_r=o.r, touched_at=None,
+            )
+        )  # fmt: skip
+    pu = plan.p_up
+    return base.model_copy(
+        update={
+            "scenarios": reviews,
+            "p_up": pu,
+            "decision": plan.decision,
+            "notes": [
+                "v1.1 : trade compté uniquement si déclencheur et confirmations observés par le code (coûts inclus)"
+            ],
+        }
+    )

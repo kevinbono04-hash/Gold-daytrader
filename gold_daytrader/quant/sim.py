@@ -18,6 +18,7 @@ class Signal:
     entry: float  # clôture de la barre de déclenchement (avant glissement)
     stop: float
     target: float
+    trace: tuple[tuple[str, str], ...] = ()  # (condition du catalogue, horodatage ISO UTC où elle est observée)
 
 
 @dataclass(frozen=True)

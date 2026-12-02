@@ -21,6 +21,42 @@
       "title": "Abstention",
       "type": "object"
     },
+    "CatalogScenario": {
+      "additionalProperties": false,
+      "description": "Scénario v1.1 : un setup du catalogue + une direction. Les prix (déclencheur, stop, objectifs)\nsont déterminés par le CODE au moment où les conditions sont observées, jamais par le LLM.",
+      "properties": {
+        "direction": {
+          "enum": [
+            "long",
+            "short"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^S\\d+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        },
+        "setup_id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Setup Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "setup_id",
+        "direction"
+      ],
+      "title": "CatalogScenario",
+      "type": "object"
+    },
     "ScalpingZone": {
       "additionalProperties": false,
       "properties": {
@@ -168,6 +204,36 @@
       ],
       "title": "Scenario",
       "type": "object"
+    },
+    "StatisticalProbability": {
+      "additionalProperties": false,
+      "description": "Probabilité calculée par le code (taux historique), jamais saisie par un agent.",
+      "properties": {
+        "sample_n": {
+          "minimum": 0,
+          "title": "Sample N",
+          "type": "integer"
+        },
+        "source": {
+          "description": "Ex. 'regle_A:entrainement', 'backtest:va_rejection'",
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "value_pct": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Value Pct",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value_pct",
+        "source",
+        "sample_n"
+      ],
+      "title": "StatisticalProbability",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -197,6 +263,13 @@
       "title": "Bias",
       "type": "string"
     },
+    "catalog_scenarios": {
+      "items": {
+        "$ref": "#/$defs/CatalogScenario"
+      },
+      "title": "Catalog Scenarios",
+      "type": "array"
+    },
     "confidence_pct": {
       "maximum": 100,
       "minimum": 0,
@@ -207,6 +280,24 @@
       "minLength": 1,
       "title": "Confidence Rationale",
       "type": "string"
+    },
+    "decision": {
+      "anyOf": [
+        {
+          "enum": [
+            "bullish",
+            "bearish",
+            "neutral",
+            "no_trade"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Decision"
     },
     "evidence_against": {
       "items": {
@@ -251,10 +342,24 @@
       "type": "array"
     },
     "schema_version": {
-      "const": "1.0",
       "default": "1.0",
+      "enum": [
+        "1.0",
+        "1.1"
+      ],
       "title": "Schema Version",
       "type": "string"
+    },
+    "statistical_probability": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StatisticalProbability"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "unresolved_conflicts": {
       "items": {

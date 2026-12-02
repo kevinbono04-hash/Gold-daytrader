@@ -1,0 +1,45 @@
+# Catalogue des setups (Phase 5b). Le Director ne peut proposer QUE ces setups (statut ≠ quarantined).
+# Chaque condition porte un identifiant vérifié par le code (gold_daytrader/research/engine.py) ;
+# les seuils numériques sont ceux de config/setups.yaml (choisis en walk-forward).
+setups:
+  va_rejection:
+    status: exploratory
+    title: Rejet de la zone de valeur de la veille
+    market_conditions: ["profil TPO de la veille disponible (prev_day_profile)"]
+    trigger: "barre 15m dont la mèche dépasse VAH (vente) ou VAL (achat) de pen_atr × ATR15 (wick_beyond_edge)"
+    confirmations: ["clôture de cette barre 15m de retour à l'intérieur de la zone de valeur (close_back_inside)", "R:R vers le POC ≥ min_rr (rr_to_poc)"]
+    invalidation: "plus haut (vente) / plus bas (achat) de la barre de déclenchement ± stop_buffer_atr × ATR15"
+    stop: "= invalidation"
+    targets: ["POC de la veille"]
+    abstain: ["entrée dans une fenêtre de blackout rang 1 ou 2 (blackout)", "un seul trade par côté et par jour"]
+  asia_break:
+    status: exploratory
+    title: Cassure du range asiatique à l'ouverture de Londres
+    market_conditions: ["range Asie complet, ≥ 12 barres 5m (asia_range)"]
+    trigger: "clôture 15m au-delà du plus haut (achat) ou plus bas (vente) asiatique de plus de break_pen_atr × ATR15, dans les window_minutes premières minutes de Londres (break_close)"
+    confirmations: ["la clôture de cassure elle-même (break_close)"]
+    invalidation: "extrême opposé de la barre de cassure ∓ stop_buffer_atr × ATR15"
+    stop: "= invalidation"
+    targets: ["target_r × risque"]
+    abstain: ["entrée dans une fenêtre de blackout (blackout)", "un trade par jour"]
+  eq_sweep:
+    status: exploratory
+    title: Sweep d'equal highs / equal lows (15m)
+    market_conditions: ["pool d'equal highs/lows confirmé (pool)"]
+    trigger: "barre 15m qui dépasse le pool de sweep_pen_atr × ATR15 (sweep)"
+    confirmations: ["clôture 15m de retour sous/sur le pool en ≤ reclaim_bars barres (reclaim)", "clôture 5m au-delà de l'extrême opposé de la barre de sweep en ≤ trigger_window_bars (trigger_close)"]
+    invalidation: "extrême du sweep ± stop_buffer_atr × ATR15"
+    stop: "= invalidation"
+    targets: ["target_r × risque"]
+    abstain: ["entrée dans une fenêtre de blackout (blackout)"]
+  bos_retest:
+    status: quarantined
+    title: Retest après cassure de structure (15m → 5m)
+    quarantine_reason: "Backtest Phase 5 (juin–déc. 2026) : R moyen −0,15 (IC 95 % −0,26 ; −0,04), 0 % de la grille positive. À réévaluer avec des confirmations plus strictes."
+    market_conditions: ["BOS ou CHoCH 15m (bos)"]
+    trigger: "retour d'une barre 5m à moins de retest_tol_atr × ATR15 du niveau cassé (retest)"
+    confirmations: ["clôture 5m du bon côté du niveau après le retest (close_back)"]
+    invalidation: "extrême du retest ∓ stop_buffer_atr × ATR15"
+    stop: "= invalidation"
+    targets: ["target_r × risque"]
+    abstain: ["clôture 5m au-delà du niveau de plus de fail_atr × ATR15 avant l'entrée (fail)", "entrée dans une fenêtre de blackout (blackout)"]

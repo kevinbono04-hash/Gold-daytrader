@@ -19,6 +19,10 @@ from .sim import Signal
 P = Mapping[str, float]
 
 
+def _iso(t: object) -> str:
+    return pd.Timestamp(t).isoformat()  # type: ignore[arg-type]
+
+
 def _atr(mk: Market, k: int) -> float:
     return float(mk.atr15[k]) if k >= 0 and not np.isnan(mk.atr15[k]) else float("nan")
 
@@ -66,7 +70,13 @@ def eq_sweep(mk: Market, p: P, swing_n: int) -> list[Signal]:
                                 stop = extreme + buf if d == -1 else extreme - buf
                                 entry = float(c5[j])
                                 tgt = entry + d * p["target_r"] * abs(entry - stop)
-                                out.append(Signal("eq_sweep", j, d, entry, stop, tgt))
+                                trace = (
+                                    ("pool", _iso(m15["end"].iloc[max(q.idx for q in recent) + swing_n])),
+                                    ("sweep", _iso(m15["time"].iloc[k])),
+                                    ("reclaim", _iso(m15["end"].iloc[m])),
+                                    ("trigger_close", _iso(m5["end"].iloc[j])),
+                                )
+                                out.append(Signal("eq_sweep", j, d, entry, stop, tgt, trace))
                                 break
                         break
     return out
@@ -105,7 +115,14 @@ def va_rejection(mk: Market, p: P) -> list[Signal]:
                 stop = h + p["stop_buffer_atr"] * atr if d == -1 else lo - p["stop_buffer_atr"] * atr
                 rr = (c - prof.poc) / (stop - c) if d == -1 else (prof.poc - c) / (c - stop)
                 if rr >= p["min_rr"]:
-                    out.append(Signal("va_rejection", int(mk.m5_last_of_15[k]), d, c, stop, prof.poc))
+                    t_end = _iso(m15["end"].iloc[k])
+                    trace = (
+                        ("prev_day_profile", _iso(m15["time"].iloc[k])),
+                        ("wick_beyond_edge", t_end),
+                        ("close_back_inside", t_end),
+                        ("rr_to_poc", t_end),
+                    )
+                    out.append(Signal("va_rejection", int(mk.m5_last_of_15[k]), d, c, stop, prof.poc, trace))
                     done[d] = True
     return out
 
@@ -139,8 +156,9 @@ def asia_break(mk: Market, p: P, settings: Settings) -> list[Signal]:
                 if d == 1
                 else float(m15["high"].iloc[k]) + p["stop_buffer_atr"] * atr
             )
+            trace = (("asia_range", _iso(a1)), ("break_close", _iso(m15["end"].iloc[k])))
             out.append(
-                Signal("asia_break", int(mk.m5_last_of_15[k]), d, c, stop, c + d * p["target_r"] * abs(c - stop))
+                Signal("asia_break", int(mk.m5_last_of_15[k]), d, c, stop, c + d * p["target_r"] * abs(c - stop), trace)
             )
             break
     return out
@@ -162,6 +180,7 @@ def bos_retest(mk: Market, p: P, swing_n: int) -> list[Signal]:
         start = mk.m5_index_at(pd.Timestamp(ev.break_time))
         stop_at = start + int(p["retest_window_bars"]) * 3
         touched = False
+        t_retest: str | None = None
         ext: float | None = None  # ext : extrême du retest (plus bas en achat, plus haut en vente)
         for j in range(start, min(stop_at, len(m5))):
             if (d == 1 and c5[j] < lvl - p["fail_atr"] * atr) or (d == -1 and c5[j] > lvl + p["fail_atr"] * atr):
@@ -169,6 +188,8 @@ def bos_retest(mk: Market, p: P, swing_n: int) -> list[Signal]:
             if (d == 1 and lo5[j] <= lvl + p["retest_tol_atr"] * atr) or (
                 d == -1 and hi5[j] >= lvl - p["retest_tol_atr"] * atr
             ):
+                if not touched:
+                    t_retest = _iso(m5["time"].iloc[j])
                 touched = True
                 if d == 1:
                     ext = float(lo5[j]) if ext is None else min(ext, float(lo5[j]))
@@ -178,7 +199,14 @@ def bos_retest(mk: Market, p: P, swing_n: int) -> list[Signal]:
                 assert ext is not None
                 stop = float(ext) - p["stop_buffer_atr"] * atr if d == 1 else float(ext) + p["stop_buffer_atr"] * atr
                 entry = float(c5[j])
-                out.append(Signal("bos_retest", j, d, entry, stop, entry + d * p["target_r"] * abs(entry - stop)))
+                trace = (
+                    ("bos", _iso(ev.break_time)),
+                    ("retest", t_retest or ""),
+                    ("close_back", _iso(m5["end"].iloc[j])),
+                )
+                out.append(
+                    Signal("bos_retest", j, d, entry, stop, entry + d * p["target_r"] * abs(entry - stop), trace)
+                )
                 break
     return out
 

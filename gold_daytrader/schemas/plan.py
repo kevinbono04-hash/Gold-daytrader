@@ -74,8 +74,26 @@ class Abstention(StrictModel):
         return self
 
 
+class CatalogScenario(StrictModel):
+    """Scénario v1.1 : un setup du catalogue + une direction. Les prix (déclencheur, stop, objectifs)
+    sont déterminés par le CODE au moment où les conditions sont observées, jamais par le LLM."""
+
+    id: Annotated[str, Field(pattern=r"^S\d+$")]
+    setup_id: str = Field(pattern=r"^[a-z][a-z0-9_]*$")
+    direction: Literal["long", "short"]
+    note: str = ""
+
+
+class StatisticalProbability(StrictModel):
+    """Probabilité calculée par le code (taux historique), jamais saisie par un agent."""
+
+    value_pct: float = Field(ge=0, le=100)
+    source: str = Field(min_length=1, description="Ex. 'regle_A:entrainement', 'backtest:va_rejection'")
+    sample_n: int = Field(ge=0)
+
+
 class Plan(StrictModel):
-    schema_version: Literal["1.0"] = SCHEMA_VERSION
+    schema_version: Literal["1.0", "1.1"] = SCHEMA_VERSION
     run_id: AwareDatetime
     as_of: AwareDatetime
     bias: Bias
@@ -89,9 +107,15 @@ class Plan(StrictModel):
     abstention: Abstention
     abstain_when: list[str] = Field(default_factory=list)
     plan_invalidated_if: list[str] = Field(default_factory=list)
+    # --- v1.1 (Phase 5b) : biais, confiance, probabilité statistique et décision séparés
+    decision: Literal["bullish", "bearish", "neutral", "no_trade"] | None = None
+    statistical_probability: StatisticalProbability | None = None
+    catalog_scenarios: list[CatalogScenario] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _consistency(self) -> Plan:
+        if self.schema_version == "1.1":
+            return self._check_v11()
         ids = [s.id for s in self.scenarios]
         if len(ids) != len(set(ids)):
             raise ValueError("identifiants de scénarios dupliqués")
@@ -107,6 +131,40 @@ class Plan(StrictModel):
         ):
             raise ValueError("biais 'undecided' sans scénario neutre exploitable → abstention obligatoire")
         return self
+
+    def _check_v11(self) -> Plan:
+        """Règles v1.1 : confiance = P(biais juste) ; biais directionnel ⇔ confiance ≥ 50 %."""
+        directional = self.bias in ("bullish", "bearish")
+        if directional and self.confidence_pct < 50:
+            raise ValueError("v1.1 : biais directionnel avec une confiance < 50 % → le biais doit être 'undecided'")
+        if self.bias == "neutral":
+            raise ValueError("v1.1 : le biais est bullish, bearish ou undecided ; 'neutral' est une décision")
+        if self.decision is None:
+            raise ValueError("v1.1 : 'decision' est obligatoire")
+        if self.scenarios:
+            raise ValueError("v1.1 : scénarios libres interdits, utiliser catalog_scenarios")
+        if self.decision in ("bullish", "bearish") and self.decision != self.bias:
+            raise ValueError("v1.1 : une décision directionnelle doit suivre le biais")
+        if self.decision == "no_trade" and self.catalog_scenarios:
+            raise ValueError("v1.1 : décision no_trade sans scénario")
+        if self.abstention.active and self.decision != "no_trade":
+            raise ValueError("v1.1 : abstention active ⇒ décision no_trade")
+        wanted = {"bullish": {"long"}, "bearish": {"short"}, "neutral": {"long", "short"}, "no_trade": set()}[
+            self.decision
+        ]
+        for s in self.catalog_scenarios:
+            if s.direction not in wanted:
+                raise ValueError(f"{s.id} : direction {s.direction} incompatible avec la décision {self.decision}")
+        ids = [s.id for s in self.catalog_scenarios]
+        if len(ids) != len(set(ids)):
+            raise ValueError("identifiants de scénarios dupliqués")
+        return self
+
+    @property
+    def p_up(self) -> float | None:
+        """Probabilité de hausse implicite (None si undecided : la climatologie s'applique)."""
+        c = self.confidence_pct / 100
+        return c if self.bias == "bullish" else (1 - c) if self.bias == "bearish" else None
 
     def all_prices(self) -> list[tuple[str, float]]:
         """Tous les prix cités, avec leur emplacement (pour la vérification contre computed/)."""

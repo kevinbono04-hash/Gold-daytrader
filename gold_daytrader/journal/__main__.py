@@ -41,7 +41,17 @@ def main(argv: list[str] | None = None) -> int:
     plan = Plan.model_validate_json((run.dir / "plan.json").read_text())
     rc_path = run.dir / "risk_check.json"
     risk = RiskCheckReport.model_validate_json(rc_path.read_text()) if rc_path.exists() else None
-    j = review_day(run, plan, bars, until, risk)
+    if plan.schema_version == "1.1":
+        from ..quant.run import load_setups
+        from ..research.engine import load_catalog
+        from .review import review_catalog_day
+
+        hist = build_adapter(entry, "xauusd_bars").get(as_of=until, start=run.as_of - timedelta(days=10)).data
+        j = review_catalog_day(
+            run, plan, hist, until, load_setups(), load_catalog(), cfg.risk.contract.tick_size, cfg.settings
+        )
+    else:
+        j = review_day(run, plan, bars, until, risk)
     (run.dir / "journal.json").write_text(j.model_dump_json(indent=2) + "\n", encoding="utf-8")
     lines = [
         f"# Journal — {run.as_of:%d/%m/%Y}",
