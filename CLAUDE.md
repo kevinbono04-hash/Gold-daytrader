@@ -41,4 +41,6 @@ pytest                                   # tests
 mypy                                     # typage strict
 ruff check . && ruff format --check .    # lint
 python -m gold_daytrader.schemas.export  # régénère les JSON Schema après modif d'un modèle
+python -m gold_daytrader.compute --as-of 2026-12-01T07:00:00+01:00 \
+    --sources tests/fixtures/sources.fixtures.yaml   # Steward + compute sur fixtures réelles
 ```

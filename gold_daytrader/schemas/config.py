@@ -77,6 +77,29 @@ class StewardThresholds(StrictModel):
         return self
 
 
+class ComputeConfig(StrictModel):
+    swing_lookback: dict[Timeframe, int]
+    structure_history: int = Field(ge=1)
+    atr_period: int = Field(ge=1)
+    eq_tolerance_atr: float = Field(gt=0)
+    eq_lookback_bars: int = Field(ge=2)
+    sweep_min_penetration_atr: float = Field(ge=0)
+    sweep_max_bars: int = Field(ge=1)
+    liquidity_timeframes: list[Timeframe] = Field(min_length=1)
+    profile_bin_usd: float = Field(gt=0)
+    value_area_pct: float = Field(gt=0, le=100)
+    profile_nodes: int = Field(ge=0)
+    corr_windows_days: list[int] = Field(min_length=1)
+    corr_weak_abs: float = Field(ge=0, le=1)
+    plan_price_tolerance_usd: float = Field(ge=0)
+
+    @model_validator(mode="after")
+    def _lookbacks(self) -> ComputeConfig:
+        if any(v < 1 for v in self.swing_lookback.values()):
+            raise ValueError("swing_lookback >= 1")
+        return self
+
+
 class Settings(StrictModel):
     display_timezone: str
     storage_timezone: Literal["UTC"]
@@ -87,6 +110,7 @@ class Settings(StrictModel):
     report: ReportConfig
     quant: QuantConfig
     steward: StewardThresholds
+    compute: ComputeConfig
     agents: list[AgentEntry]
 
     _check_tz = field_validator("display_timezone")(_tz)

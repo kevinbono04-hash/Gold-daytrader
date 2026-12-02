@@ -210,5 +210,5 @@ def test_twelvedata_drops_off_hours_quotes() -> None:
     df = pd.read_csv(ROOT / "tests" / "fixtures" / "xauusd" / "twelvedata_XAUUSD_M5.csv")
     df["time"] = pd.to_datetime(df["time"], utc=True)
     kept, n = drop_off_hours(df)
-    sat = kept["time"].dt.tz_convert("America/New_York").dt.weekday == 5
+    sat = kept["time"].dt.tz_convert("America/New_York").dt.day_of_week == 5
     assert n > 0 and not sat.any()

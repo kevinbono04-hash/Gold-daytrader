@@ -1,0 +1,326 @@
+{
+  "$defs": {
+    "ComputedLevel": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "swing_high",
+            "swing_low",
+            "bos",
+            "choch",
+            "equal_highs",
+            "equal_lows",
+            "session_high",
+            "session_low",
+            "prev_day_high",
+            "prev_day_low",
+            "prev_day_close",
+            "prev_week_high",
+            "prev_week_low",
+            "day_open",
+            "week_open",
+            "poc",
+            "vah",
+            "val",
+            "hvn",
+            "lvn"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "price": {
+          "exclusiveMinimum": 0,
+          "title": "Price",
+          "type": "number"
+        },
+        "status": {
+          "default": "n/a",
+          "enum": [
+            "intact",
+            "swept",
+            "broken",
+            "n/a"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "time": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Instant de formation du niveau (UTC)",
+          "title": "Time"
+        },
+        "timeframe": {
+          "anyOf": [
+            {
+              "enum": [
+                "1D",
+                "4H",
+                "1H",
+                "15m",
+                "5m"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timeframe"
+        }
+      },
+      "required": [
+        "id",
+        "price",
+        "kind",
+        "label"
+      ],
+      "title": "ComputedLevel",
+      "type": "object"
+    },
+    "Divergence": {
+      "additionalProperties": false,
+      "properties": {
+        "cvd_points": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Cvd Points",
+          "type": "array"
+        },
+        "price_points": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Price Points",
+          "type": "array"
+        },
+        "times": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "format": "date-time",
+              "type": "string"
+            }
+          ],
+          "title": "Times",
+          "type": "array"
+        },
+        "type": {
+          "enum": [
+            "bearish",
+            "bullish"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "price_points",
+        "cvd_points",
+        "times"
+      ],
+      "title": "Divergence",
+      "type": "object"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "description": "Une source de données consultée, avec son état.",
+      "properties": {
+        "name": {
+          "description": "Ex. 'FRED:DFII10', 'broker:XAUUSD:5m'",
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "proxy": {
+          "default": false,
+          "title": "Proxy",
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "stale",
+            "not_found"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timestamp"
+        }
+      },
+      "required": [
+        "name",
+        "status"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "as_of": {
+      "format": "date-time",
+      "title": "As Of",
+      "type": "string"
+    },
+    "cvd_change_session": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cvd Change Session"
+    },
+    "cvd_last": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cvd Last"
+    },
+    "divergences": {
+      "items": {
+        "$ref": "#/$defs/Divergence"
+      },
+      "title": "Divergences",
+      "type": "array"
+    },
+    "inputs": {
+      "items": {
+        "$ref": "#/$defs/SourceRef"
+      },
+      "title": "Inputs",
+      "type": "array"
+    },
+    "levels": {
+      "items": {
+        "$ref": "#/$defs/ComputedLevel"
+      },
+      "title": "Levels",
+      "type": "array"
+    },
+    "method": {
+      "default": "",
+      "title": "Method",
+      "type": "string"
+    },
+    "method_notes": {
+      "description": "Méthode, paramètres, limites (ex. proxy)",
+      "items": {
+        "type": "string"
+      },
+      "title": "Method Notes",
+      "type": "array"
+    },
+    "module": {
+      "const": "orderflow",
+      "default": "orderflow",
+      "title": "Module",
+      "type": "string"
+    },
+    "needed_for_confirmation": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Needed For Confirmation",
+      "type": "array"
+    },
+    "proxy": {
+      "const": true,
+      "default": true,
+      "title": "Proxy",
+      "type": "boolean"
+    },
+    "run_id": {
+      "format": "date-time",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "degraded",
+        "not_available"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "as_of",
+    "status"
+  ],
+  "title": "OrderflowOutput",
+  "type": "object"
+}

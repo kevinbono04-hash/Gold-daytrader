@@ -13,7 +13,7 @@ from ..schemas.config import ProjectConfig
 from ..schemas.data_quality import DataQualityReport, QualityCheck
 from . import checks
 
-BAR_FEEDS = {"xauusd_bars": True}  # flux -> critique ?
+BAR_FEEDS = {"xauusd_bars": True, "xauusd_bars_h1": False}  # flux -> critique ?
 DAILY_FEEDS = ("us_rates", "gold_drivers")
 
 
@@ -31,8 +31,9 @@ def collect_feeds(cfg: ProjectConfig, as_of: datetime, lookback: timedelta | Non
         outcome = FeedOutcome(result=None)
         for entry in sorted((e for e in entries if e.enabled), key=lambda e: e.priority):
             label = f"{entry.adapter}/{entry.provider}"
+            lb = timedelta(days=float(entry.options["lookback_days"])) if "lookback_days" in entry.options else lookback
             try:
-                res = build_adapter(entry, feed).get(as_of=as_of, start=as_of - lookback)
+                res = build_adapter(entry, feed).get(as_of=as_of, start=as_of - lb)
             except Exception as e:  # réseau, format… : on enregistre et on passe au repli
                 outcome.attempts.append(f"{label} : erreur {type(e).__name__}: {e}")
                 continue

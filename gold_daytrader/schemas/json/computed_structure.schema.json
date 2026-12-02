@@ -1,0 +1,385 @@
+{
+  "$defs": {
+    "ComputedLevel": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "swing_high",
+            "swing_low",
+            "bos",
+            "choch",
+            "equal_highs",
+            "equal_lows",
+            "session_high",
+            "session_low",
+            "prev_day_high",
+            "prev_day_low",
+            "prev_day_close",
+            "prev_week_high",
+            "prev_week_low",
+            "day_open",
+            "week_open",
+            "poc",
+            "vah",
+            "val",
+            "hvn",
+            "lvn"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "price": {
+          "exclusiveMinimum": 0,
+          "title": "Price",
+          "type": "number"
+        },
+        "status": {
+          "default": "n/a",
+          "enum": [
+            "intact",
+            "swept",
+            "broken",
+            "n/a"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "time": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Instant de formation du niveau (UTC)",
+          "title": "Time"
+        },
+        "timeframe": {
+          "anyOf": [
+            {
+              "enum": [
+                "1D",
+                "4H",
+                "1H",
+                "15m",
+                "5m"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timeframe"
+        }
+      },
+      "required": [
+        "id",
+        "price",
+        "kind",
+        "label"
+      ],
+      "title": "ComputedLevel",
+      "type": "object"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "description": "Une source de données consultée, avec son état.",
+      "properties": {
+        "name": {
+          "description": "Ex. 'FRED:DFII10', 'broker:XAUUSD:5m'",
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "proxy": {
+          "default": false,
+          "title": "Proxy",
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "stale",
+            "not_found"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timestamp"
+        }
+      },
+      "required": [
+        "name",
+        "status"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    },
+    "StructureEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "break_time": {
+          "format": "date-time",
+          "title": "Break Time",
+          "type": "string"
+        },
+        "close": {
+          "exclusiveMinimum": 0,
+          "title": "Close",
+          "type": "number"
+        },
+        "direction": {
+          "enum": [
+            "bullish",
+            "bearish"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "level": {
+          "exclusiveMinimum": 0,
+          "title": "Level",
+          "type": "number"
+        },
+        "swing_time": {
+          "format": "date-time",
+          "title": "Swing Time",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "bos",
+            "choch"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "direction",
+        "level",
+        "swing_time",
+        "break_time",
+        "close"
+      ],
+      "title": "StructureEvent",
+      "type": "object"
+    },
+    "Swing": {
+      "additionalProperties": false,
+      "properties": {
+        "confirmed_at": {
+          "format": "date-time",
+          "title": "Confirmed At",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "high",
+            "low"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "price": {
+          "exclusiveMinimum": 0,
+          "title": "Price",
+          "type": "number"
+        },
+        "time": {
+          "format": "date-time",
+          "title": "Time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "price",
+        "time",
+        "confirmed_at"
+      ],
+      "title": "Swing",
+      "type": "object"
+    },
+    "TimeframeStructure": {
+      "additionalProperties": false,
+      "properties": {
+        "bars": {
+          "minimum": 0,
+          "title": "Bars",
+          "type": "integer"
+        },
+        "last_swing_high": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Swing"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "last_swing_low": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Swing"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "recent_events": {
+          "items": {
+            "$ref": "#/$defs/StructureEvent"
+          },
+          "title": "Recent Events",
+          "type": "array"
+        },
+        "recent_swings": {
+          "items": {
+            "$ref": "#/$defs/Swing"
+          },
+          "title": "Recent Swings",
+          "type": "array"
+        },
+        "timeframe": {
+          "enum": [
+            "1D",
+            "4H",
+            "1H",
+            "15m",
+            "5m"
+          ],
+          "title": "Timeframe",
+          "type": "string"
+        },
+        "trend": {
+          "enum": [
+            "bullish",
+            "bearish",
+            "undefined"
+          ],
+          "title": "Trend",
+          "type": "string"
+        }
+      },
+      "required": [
+        "timeframe",
+        "bars",
+        "trend"
+      ],
+      "title": "TimeframeStructure",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "as_of": {
+      "format": "date-time",
+      "title": "As Of",
+      "type": "string"
+    },
+    "inputs": {
+      "items": {
+        "$ref": "#/$defs/SourceRef"
+      },
+      "title": "Inputs",
+      "type": "array"
+    },
+    "levels": {
+      "items": {
+        "$ref": "#/$defs/ComputedLevel"
+      },
+      "title": "Levels",
+      "type": "array"
+    },
+    "method_notes": {
+      "description": "Méthode, paramètres, limites (ex. proxy)",
+      "items": {
+        "type": "string"
+      },
+      "title": "Method Notes",
+      "type": "array"
+    },
+    "module": {
+      "const": "structure",
+      "default": "structure",
+      "title": "Module",
+      "type": "string"
+    },
+    "run_id": {
+      "format": "date-time",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "degraded",
+        "not_available"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "timeframes": {
+      "items": {
+        "$ref": "#/$defs/TimeframeStructure"
+      },
+      "title": "Timeframes",
+      "type": "array"
+    },
+    "trend_conflicts": {
+      "description": "Paires de TF en désaccord (constat, pas d'avis)",
+      "items": {
+        "type": "string"
+      },
+      "title": "Trend Conflicts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "run_id",
+    "as_of",
+    "status"
+  ],
+  "title": "StructureOutput",
+  "type": "object"
+}

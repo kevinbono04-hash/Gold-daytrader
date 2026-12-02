@@ -1,0 +1,382 @@
+{
+  "$defs": {
+    "ComputedLevel": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "swing_high",
+            "swing_low",
+            "bos",
+            "choch",
+            "equal_highs",
+            "equal_lows",
+            "session_high",
+            "session_low",
+            "prev_day_high",
+            "prev_day_low",
+            "prev_day_close",
+            "prev_week_high",
+            "prev_week_low",
+            "day_open",
+            "week_open",
+            "poc",
+            "vah",
+            "val",
+            "hvn",
+            "lvn"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "price": {
+          "exclusiveMinimum": 0,
+          "title": "Price",
+          "type": "number"
+        },
+        "status": {
+          "default": "n/a",
+          "enum": [
+            "intact",
+            "swept",
+            "broken",
+            "n/a"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "time": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Instant de formation du niveau (UTC)",
+          "title": "Time"
+        },
+        "timeframe": {
+          "anyOf": [
+            {
+              "enum": [
+                "1D",
+                "4H",
+                "1H",
+                "15m",
+                "5m"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timeframe"
+        }
+      },
+      "required": [
+        "id",
+        "price",
+        "kind",
+        "label"
+      ],
+      "title": "ComputedLevel",
+      "type": "object"
+    },
+    "LiquidityPool": {
+      "additionalProperties": false,
+      "properties": {
+        "formed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Formed At"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "price": {
+          "exclusiveMinimum": 0,
+          "title": "Price",
+          "type": "number"
+        },
+        "scope": {
+          "enum": [
+            "internal",
+            "external"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "side": {
+          "description": "buy_side = au-dessus des sommets ; sell_side = sous les creux",
+          "enum": [
+            "buy_side",
+            "sell_side"
+          ],
+          "title": "Side",
+          "type": "string"
+        },
+        "source": {
+          "description": "equal_highs, prev_day_high, asia_high…",
+          "title": "Source",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "intact",
+            "swept",
+            "broken"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "timeframe": {
+          "anyOf": [
+            {
+              "enum": [
+                "1D",
+                "4H",
+                "1H",
+                "15m",
+                "5m"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Timeframe"
+        },
+        "touches": {
+          "minimum": 1,
+          "title": "Touches",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "side",
+        "price",
+        "timeframe",
+        "source",
+        "touches",
+        "scope",
+        "status"
+      ],
+      "title": "LiquidityPool",
+      "type": "object"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "description": "Une source de données consultée, avec son état.",
+      "properties": {
+        "name": {
+          "description": "Ex. 'FRED:DFII10', 'broker:XAUUSD:5m'",
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "proxy": {
+          "default": false,
+          "title": "Proxy",
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "stale",
+            "not_found"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timestamp"
+        }
+      },
+      "required": [
+        "name",
+        "status"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    },
+    "SweepEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "extreme": {
+          "exclusiveMinimum": 0,
+          "title": "Extreme",
+          "type": "number"
+        },
+        "level": {
+          "exclusiveMinimum": 0,
+          "title": "Level",
+          "type": "number"
+        },
+        "penetration": {
+          "minimum": 0,
+          "title": "Penetration",
+          "type": "number"
+        },
+        "pool_id": {
+          "title": "Pool Id",
+          "type": "string"
+        },
+        "reclaim_time": {
+          "format": "date-time",
+          "title": "Reclaim Time",
+          "type": "string"
+        },
+        "side": {
+          "enum": [
+            "buy_side",
+            "sell_side"
+          ],
+          "title": "Side",
+          "type": "string"
+        },
+        "sweep_time": {
+          "format": "date-time",
+          "title": "Sweep Time",
+          "type": "string"
+        },
+        "timeframe": {
+          "enum": [
+            "1D",
+            "4H",
+            "1H",
+            "15m",
+            "5m"
+          ],
+          "title": "Timeframe",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pool_id",
+        "side",
+        "level",
+        "extreme",
+        "penetration",
+        "sweep_time",
+        "reclaim_time",
+        "timeframe"
+      ],
+      "title": "SweepEvent",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "as_of": {
+      "format": "date-time",
+      "title": "As Of",
+      "type": "string"
+    },
+    "inputs": {
+      "items": {
+        "$ref": "#/$defs/SourceRef"
+      },
+      "title": "Inputs",
+      "type": "array"
+    },
+    "levels": {
+      "items": {
+        "$ref": "#/$defs/ComputedLevel"
+      },
+      "title": "Levels",
+      "type": "array"
+    },
+    "method_notes": {
+      "description": "Méthode, paramètres, limites (ex. proxy)",
+      "items": {
+        "type": "string"
+      },
+      "title": "Method Notes",
+      "type": "array"
+    },
+    "module": {
+      "const": "liquidity",
+      "default": "liquidity",
+      "title": "Module",
+      "type": "string"
+    },
+    "pools": {
+      "items": {
+        "$ref": "#/$defs/LiquidityPool"
+      },
+      "title": "Pools",
+      "type": "array"
+    },
+    "run_id": {
+      "format": "date-time",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "degraded",
+        "not_available"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "sweeps": {
+      "items": {
+        "$ref": "#/$defs/SweepEvent"
+      },
+      "title": "Sweeps",
+      "type": "array"
+    }
+  },
+  "required": [
+    "run_id",
+    "as_of",
+    "status"
+  ],
+  "title": "LiquidityOutput",
+  "type": "object"
+}

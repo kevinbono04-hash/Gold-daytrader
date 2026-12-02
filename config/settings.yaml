@@ -45,3 +45,21 @@ steward:
   break_bars_warn: 2             # barres pendant la pause 17:00-18:00 New York → fuseau suspect
   spike_factor: 15               # saut de clôture > 15 × médiane des variations → alerte
   daily_series_stale_days: 5     # FRED : dernière valeur de plus de 5 jours → stale
+
+# Paramètres du compute engine (Phase 2). Seuils exprimés en multiples d'ATR du timeframe
+# concerné quand c'est possible, pour s'adapter à la volatilité.
+compute:
+  swing_lookback: { "5m": 3, "15m": 3, "1H": 3, "4H": 2, "1D": 2 }   # barres de chaque côté (fractale)
+  structure_history: 8            # nb de swings / événements récents publiés par TF
+  atr_period: 14
+  eq_tolerance_atr: 0.10          # equal highs/lows : écart max = 0.10 × ATR(TF)
+  eq_lookback_bars: 96            # N : fenêtre de recherche (96 × 15m = 24 h)
+  sweep_min_penetration_atr: 0.05 # Y : dépassement minimal
+  sweep_max_bars: 3               # K : réintégration (clôture de l'autre côté) en K barres max
+  liquidity_timeframes: ["15m", "1H"]
+  profile_bin_usd: 1.0            # taille des cases du profil TPO
+  value_area_pct: 70
+  profile_nodes: 3                # nb max de HVN / LVN publiés
+  corr_windows_days: [20, 60]
+  corr_weak_abs: 0.3
+  plan_price_tolerance_usd: 0.5   # tolérance de recopie des prix dans plan.json

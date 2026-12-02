@@ -1,1 +1,1 @@
-"""Phase à venir — voir docs/SPEC.md."""
+"""Compute engine : niveaux et statistiques déterministes → computed/*.json."""

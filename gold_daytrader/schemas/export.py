@@ -9,6 +9,7 @@ from pathlib import Path
 from pydantic import BaseModel
 
 from .agent_report import AgentReport
+from .computed import COMPUTED_MODELS
 from .data_quality import DataQualityReport
 from .plan import Plan
 from .risk_check import RiskCheckReport
@@ -20,6 +21,7 @@ MODELS: dict[str, type[BaseModel]] = {
     "plan": Plan,
     "data_quality": DataQualityReport,
     "risk_check": RiskCheckReport,
+    **{f"computed_{k}": v for k, v in COMPUTED_MODELS.items()},
 }
 
 

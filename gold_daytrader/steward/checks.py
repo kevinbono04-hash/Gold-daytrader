@@ -81,7 +81,7 @@ def check_bars(
         ref_end = min(as_of, ref + timedelta(minutes=1))
         age_min = max(0.0, (ref_end - last_avail).total_seconds() / 60)
         open_now = market_is_open(as_of)
-        lim = th.freshness_max_minutes
+        lim = th.freshness_max_minutes + step.total_seconds() / 60  # une barre en cours ne compte pas
         status = "ok" if age_min <= lim else ("warn" if age_min <= 4 * lim else bad)
         ctx = "marché ouvert" if open_now else f"marché fermé, dernière cotation {ref:%Y-%m-%d %H:%M} UTC"
         out.append(_c("freshness", feed, status, f"retard {age_min:.0f} min ({ctx})", age_min, lim))

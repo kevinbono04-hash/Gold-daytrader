@@ -22,12 +22,19 @@ feeds:
       priority: 2
       proxy_volume: true
       options: { path: data_inbox/xauusd_m5.csv, granularity: M5, timezone: UTC }
+  xauusd_bars_h1:                         # historique long (1H, 4H, 1D, corrélations)
+    - adapter: twelvedata
+      provider: twelvedata
+      priority: 1
+      api_key_env: TWELVEDATA_API_KEY
+      proxy_volume: true
+      options: { symbol: XAU/USD, granularity: H1, lookback_days: 150 }
   us_rates:
     - adapter: fred
       provider: FRED
       priority: 1
       series: [DGS2, DGS10, DFII10, T10YIE]
-      options: { availability_lag_hours: 46 }   # CSV public FRED, sans clé
+      options: { availability_lag_hours: 46, lookback_days: 150 }   # CSV public FRED, sans clé
   gold_drivers:
     - adapter: fred
       provider: FRED
