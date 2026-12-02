@@ -121,3 +121,12 @@ troncature) ; aucune donnée inventée ; aucune significativité affirmée sans 
 ## Déviations
 
 *(vide à la date d'enregistrement)*
+
+- **2026-12-02, avant l'étape 1 — données** : contrôle qualité réussi (1,7 % de barres 5m
+  manquantes sur 3 ans, 0 doublon, 0 barre incohérente, reconstruction 5m → 1H exacte sur
+  18 266 heures). Panne du fournisseur du **14 au 17 avril 2025** (≈ 780 barres) : ces 4 jours
+  sont **exclus** de l'évaluation journalière (période d'entraînement ; le test n'est pas touché).
+  Résultat détaillé : `docs/phase5b/results/qc.json`.
+- **2026-12-02, avant l'étape 1 — précision (pas un changement)** : lorsque la règle A est
+  `undecided`, sa décision est `no_trade` (aucun setup du catalogue n'est « neutre ») ; elle n'a
+  donc des scénarios que les jours directionnels.

@@ -1,0 +1,12 @@
+{
+  "captured_at": "2026-12-02T15:05:23.451940+00:00",
+  "source": "https://fred.stlouisfed.org/graph/fredgraph.csv",
+  "series": [
+    "DGS2",
+    "DGS10",
+    "DFII10",
+    "T10YIE",
+    "GVZCLS"
+  ],
+  "start": "2023-01-01"
+}

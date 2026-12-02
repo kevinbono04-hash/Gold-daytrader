@@ -41,6 +41,9 @@ for k in range(1, 5):
     )
 
 
+EXCLUDED_DAYS = {date(2025, 4, 14), date(2025, 4, 15), date(2025, 4, 16), date(2025, 4, 17)}  # panne fournisseur (QC)
+
+
 def _in(ts: pd.Timestamp, span: tuple[date, date]) -> bool:
     return span[0] <= ts.date() <= span[1]
 
@@ -242,6 +245,7 @@ def run_stage1(
             "test_propre_mars_mai": trade_stats(r_clean),
         }
         (out / "progress.txt").write_text(f"setup {s} fait\n")
+    days_all = [d for d in days_all if d.day not in EXCLUDED_DAYS]
     train_days = [d for d in days_all if TRAIN[0] <= d.day <= TRAIN[1]]
     test_days = [d for d in days_all if TEST[0] <= d.day <= TEST[1]]
     p0, conf, n_dir = system_a(days_all, train_days)

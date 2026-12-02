@@ -1,0 +1,23 @@
+{
+ "barres_5m": 218481,
+ "periode": [
+  "2023-11-01 00:00:00+00:00",
+  "2026-12-02 05:55:00+00:00"
+ ],
+ "attendues": 222239,
+ "manquantes": 3759,
+ "manquantes_pct": 1.691,
+ "mois_les_plus_troues": {
+  "2025-04-01": 1055,
+  "2024-01-01": 443,
+  "2023-12-01": 410,
+  "2024-12-01": 332,
+  "2025-01-01": 309
+ },
+ "doublons": 0,
+ "ohlc_incoherents": 0,
+ "sauts_sup_15x_mediane": 1343,
+ "ecart_5m_vs_1H_mediane": 0.0,
+ "ecart_5m_vs_1H_p99": 0.0,
+ "heures_comparees": 18266
+}

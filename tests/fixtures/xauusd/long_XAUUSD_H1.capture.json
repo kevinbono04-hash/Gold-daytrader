@@ -1,0 +1,20 @@
+{
+  "source": "twelvedata:XAU/USD:H1",
+  "adapter": "twelvedata",
+  "provider": "twelvedata",
+  "as_of": "2026-12-02T06:00:00Z",
+  "retrieved_at": "2026-12-02T15:05:20.634559Z",
+  "timezone": "UTC",
+  "proxy": true,
+  "latency_ms": 56726.27578299989,
+  "status": "ok",
+  "rows": 20762,
+  "first_ts": "2023-06-01T00:00:00Z",
+  "last_ts": "2026-12-02T05:00:00Z",
+  "last_available_at": "2026-12-02T06:00:00Z",
+  "dropped_after_as_of": 1,
+  "notes": [
+    "Twelve Data : pas de bid/ask ; volume absent ou proxy fournisseur",
+    "3411 barre(s) hors séance (cotations indicatives) retirée(s)"
+  ]
+}
