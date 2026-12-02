@@ -232,3 +232,65 @@ def test_repo_calendar_is_valid() -> None:
 def test_futures_stub() -> None:
     res = FuturesStubAdapter().get(AS_OF)
     assert res.meta.status == "not_available" and res.meta.rows == 0
+
+
+# --- Twelve Data (format documenté, réseau simulé) ----------------------------------------
+
+
+class FakeTwelveData:
+    def __init__(self) -> None:
+        self.calls: list[str] = []
+
+    def __call__(self, url: str, headers: Mapping[str, str]) -> bytes:
+        from gold_daytrader.data.twelvedata_adapter import BASE_URL
+
+        self.calls.append(url)
+        assert url.startswith(f"{BASE_URL}/time_series?")
+        assert headers["Authorization"].startswith("apikey ")
+        q = parse_qs(urlparse(url).query)
+        assert q["timezone"] == ["UTC"] and q["symbol"] == ["XAU/USD"]
+        start = datetime.fromisoformat(q["start_date"][0]).replace(tzinfo=UTC)
+        end = datetime.fromisoformat(q["end_date"][0]).replace(tzinfo=UTC)
+        t = start.replace(minute=start.minute - start.minute % 5, second=0)
+        values = []
+        while t <= end:  # l'API renvoie aussi la barre en cours de formation
+            values.append(
+                {
+                    "datetime": t.strftime("%Y-%m-%d %H:%M:%S"),
+                    "open": "2650.1",
+                    "high": "2651",
+                    "low": "2649.5",
+                    "close": "2650.4",
+                }
+            )
+            t += timedelta(minutes=5)
+        return json.dumps({"meta": {"symbol": "XAU/USD"}, "values": values, "status": "ok"}).encode()
+
+
+def test_twelvedata_adapter_excludes_forming_bar(monkeypatch: pytest.MonkeyPatch) -> None:
+    from gold_daytrader.data.twelvedata_adapter import TwelveDataPriceAdapter
+
+    monkeypatch.delenv("TWELVEDATA_API_KEY", raising=False)
+    fake = FakeTwelveData()
+    as_of = datetime(2026, 11, 25, 7, 2, tzinfo=UTC)
+    res = TwelveDataPriceAdapter(fetcher=fake).get(as_of, start=as_of - timedelta(days=20))
+    assert len(fake.calls) >= 2
+    assert res.data["time"].max() == pd.Timestamp("2026-11-25T06:55Z")  # 07:00 en formation → exclue
+    assert res.data["time"].is_unique and res.meta.proxy is True
+    assert res.data["bid_close"].isna().all()
+
+
+def test_twelvedata_error_payload() -> None:
+    from gold_daytrader.data.twelvedata_adapter import TwelveDataError, parse_time_series
+
+    with pytest.raises(TwelveDataError, match="401"):
+        parse_time_series({"code": 401, "message": "invalid api key", "status": "error"})
+
+
+def test_disabled_source_is_skipped() -> None:
+    from gold_daytrader.schemas.config import load_config
+
+    cfg = load_config(ROOT / "config")
+    bars = cfg.sources.feeds["xauusd_bars"]
+    assert bars[0].adapter == "twelvedata"
+    assert next(e for e in bars if e.adapter == "api_price").enabled is False

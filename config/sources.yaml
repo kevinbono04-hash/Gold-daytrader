@@ -4,9 +4,16 @@
 # Ajouter une source = un fichier adapter dans gold_daytrader/data/ + une entrée ici.
 feeds:
   xauusd_bars:
+    - adapter: twelvedata
+      provider: twelvedata
+      priority: 1
+      api_key_env: TWELVEDATA_API_KEY      # clé injectée par le proxy de la session cloud
+      proxy_volume: true
+      options: { symbol: XAU/USD, granularity: M5 }
     - adapter: api_price
       provider: oanda
-      priority: 1
+      priority: 3
+      enabled: false                       # pas d'accès API sur le compte démo OANDA (France)
       api_key_env: OANDA_API_TOKEN
       proxy_volume: true
       options: { instrument: XAU_USD, granularity: M5, base_url: "https://api-fxpractice.oanda.com" }

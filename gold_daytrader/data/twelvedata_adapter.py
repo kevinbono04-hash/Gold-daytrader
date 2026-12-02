@@ -1,0 +1,115 @@
+"""Barres XAU/USD via l'API Twelve Data (endpoint `time_series`) — LECTURE SEULE.
+
+Authentification : en-tête `Authorization: apikey <clé>`. Dans la session cloud, le proxy
+réseau injecte la vraie clé ; côté code une valeur factice suffit. Variable d'environnement
+facultative : TWELVEDATA_API_KEY (usage hors cloud).
+
+Limites connues : pas de bid/ask (contrôle de spread = 'skipped'), volume souvent absent
+pour les métaux (et, s'il existe, c'est un proxy fournisseur). La barre en cours de formation
+est renvoyée par l'API : le filtre as_of de la base l'écarte (sa fin est postérieure à as_of).
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import urllib.parse
+from datetime import UTC, datetime, timedelta
+from typing import Any
+
+import pandas as pd
+
+from ..schemas.config import SourceEntry
+from .bars import granularity_delta, normalize_bars
+from .base import DataAdapter, FetchOutput, register
+from .http import Fetcher, http_get
+
+BASE_URL = "https://api.twelvedata.com"
+MAX_OUTPUT = 5000
+PROXY_INJECTED = "injected-by-proxy"
+INTERVALS = {"M1": "1min", "M5": "5min", "M15": "15min", "H1": "1h", "H4": "4h", "D": "1day"}
+
+
+class TwelveDataError(RuntimeError):
+    pass
+
+
+def parse_time_series(payload: dict[str, Any]) -> pd.DataFrame:
+    if payload.get("status") == "error":
+        raise TwelveDataError(f"Twelve Data {payload.get('code')}: {payload.get('message')}")
+    rows = [
+        {
+            "time": datetime.fromisoformat(v["datetime"]).replace(tzinfo=UTC),  # requête faite avec timezone=UTC
+            "open": float(v["open"]),
+            "high": float(v["high"]),
+            "low": float(v["low"]),
+            "close": float(v["close"]),
+            "tick_volume": float(v["volume"]) if v.get("volume") not in (None, "") else float("nan"),
+        }
+        for v in payload.get("values", [])
+    ]
+    df = pd.DataFrame(rows, columns=["time", "open", "high", "low", "close", "tick_volume"])
+    df["time"] = pd.to_datetime(df["time"], utc=True)
+    return df
+
+
+class TwelveDataPriceAdapter(DataAdapter):
+    name = "twelvedata"
+    proxy = True
+
+    def __init__(
+        self,
+        symbol: str = "XAU/USD",
+        granularity: str = "M5",
+        key_env: str = "TWELVEDATA_API_KEY",
+        default_lookback: timedelta = timedelta(days=5),
+        fetcher: Fetcher = http_get,
+    ) -> None:
+        if granularity not in INTERVALS:
+            raise ValueError(f"Twelve Data : granularité non prise en charge {granularity}")
+        super().__init__(source=f"twelvedata:{symbol}:{granularity}", provider="twelvedata")
+        self.symbol = symbol
+        self.granularity = granularity
+        self.key_env = key_env
+        self.default_lookback = default_lookback
+        self.fetcher = fetcher
+
+    def _request(self, start: datetime, end: datetime) -> dict[str, Any]:
+        fmt = "%Y-%m-%d %H:%M:%S"
+        params = {
+            "symbol": self.symbol,
+            "interval": INTERVALS[self.granularity],
+            "start_date": start.astimezone(UTC).strftime(fmt),
+            "end_date": end.astimezone(UTC).strftime(fmt),
+            "timezone": "UTC",
+            "order": "asc",
+            "outputsize": str(MAX_OUTPUT),
+        }
+        url = f"{BASE_URL}/time_series?{urllib.parse.urlencode(params)}"
+        key = os.environ.get(self.key_env) or PROXY_INJECTED
+        data: dict[str, Any] = json.loads(self.fetcher(url, {"Authorization": f"apikey {key}"}))
+        return data
+
+    def _fetch(self, as_of: datetime, start: datetime | None) -> FetchOutput:
+        start = start or as_of - self.default_lookback
+        chunk = granularity_delta(self.granularity) * (MAX_OUTPUT - 1)
+        frames: list[pd.DataFrame] = []
+        t = start
+        while t < as_of:
+            end = min(t + chunk, as_of)
+            frames.append(parse_time_series(self._request(t, end)))
+            t = end
+        raw = pd.concat(frames, ignore_index=True) if frames else parse_time_series({})
+        raw = raw.drop_duplicates(subset="time", keep="last")
+        notes = ("Twelve Data : pas de bid/ask ; volume absent ou proxy fournisseur",)
+        return FetchOutput(normalize_bars(raw, self.granularity), ts_column="time", notes=notes)
+
+
+@register("twelvedata")
+def _factory(entry: SourceEntry, feed: str) -> DataAdapter:
+    o = entry.options
+    return TwelveDataPriceAdapter(
+        symbol=str(o.get("symbol", "XAU/USD")),
+        granularity=str(o.get("granularity", "M5")),
+        key_env=entry.api_key_env or "TWELVEDATA_API_KEY",
+    )
