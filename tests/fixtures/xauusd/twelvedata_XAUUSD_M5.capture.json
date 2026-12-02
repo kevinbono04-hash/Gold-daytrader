@@ -1,0 +1,19 @@
+{
+  "source": "twelvedata:XAU/USD:M5",
+  "adapter": "twelvedata",
+  "provider": "twelvedata",
+  "as_of": "2026-12-02T06:00:00Z",
+  "retrieved_at": "2026-12-02T08:48:11.835240Z",
+  "timezone": "UTC",
+  "proxy": true,
+  "latency_ms": 262.52448299999287,
+  "status": "ok",
+  "rows": 2664,
+  "first_ts": "2026-11-23T00:00:00Z",
+  "last_ts": "2026-12-02T05:55:00Z",
+  "last_available_at": "2026-12-02T06:00:00Z",
+  "dropped_after_as_of": 1,
+  "notes": [
+    "Twelve Data : pas de bid/ask ; volume absent ou proxy fournisseur"
+  ]
+}

@@ -246,8 +246,8 @@ class FakeTwelveData:
 
         self.calls.append(url)
         assert url.startswith(f"{BASE_URL}/time_series?")
-        assert headers["Authorization"].startswith("apikey ")
         q = parse_qs(urlparse(url).query)
+        assert headers.get("Authorization", "").startswith("apikey ") or q.get("apikey") == ["k-test"]
         assert q["timezone"] == ["UTC"] and q["symbol"] == ["XAU/USD"]
         start = datetime.fromisoformat(q["start_date"][0]).replace(tzinfo=UTC)
         end = datetime.fromisoformat(q["end_date"][0]).replace(tzinfo=UTC)
@@ -294,3 +294,24 @@ def test_disabled_source_is_skipped() -> None:
     bars = cfg.sources.feeds["xauusd_bars"]
     assert bars[0].adapter == "twelvedata"
     assert next(e for e in bars if e.adapter == "api_price").enabled is False
+
+
+def test_twelvedata_key_from_env_goes_in_query(monkeypatch: pytest.MonkeyPatch) -> None:
+    from gold_daytrader.data.twelvedata_adapter import TwelveDataPriceAdapter
+
+    monkeypatch.setenv("TWELVEDATA_API_KEY", "k-test")
+    fake = FakeTwelveData()
+    TwelveDataPriceAdapter(fetcher=fake).get(AS_OF, start=AS_OF - timedelta(hours=2))
+    assert "apikey=k-test" in fake.calls[0]
+
+
+def test_twelvedata_http_error_hides_url(monkeypatch: pytest.MonkeyPatch) -> None:
+    from gold_daytrader.data.twelvedata_adapter import TwelveDataError, TwelveDataPriceAdapter
+
+    def boom(url: str, headers: Mapping[str, str]) -> bytes:
+        raise OSError(f"failed {url}")
+
+    monkeypatch.setenv("TWELVEDATA_API_KEY", "k-secret")
+    with pytest.raises(TwelveDataError) as ei:
+        TwelveDataPriceAdapter(fetcher=boom).get(AS_OF, start=AS_OF - timedelta(hours=2))
+    assert "k-secret" not in str(ei.value) and ei.value.__cause__ is None

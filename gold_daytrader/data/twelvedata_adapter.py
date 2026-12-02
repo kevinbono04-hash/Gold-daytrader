@@ -1,8 +1,10 @@
 """Barres XAU/USD via l'API Twelve Data (endpoint `time_series`) — LECTURE SEULE.
 
-Authentification : en-tête `Authorization: apikey <clé>`. Dans la session cloud, le proxy
-réseau injecte la vraie clé ; côté code une valeur factice suffit. Variable d'environnement
-facultative : TWELVEDATA_API_KEY (usage hors cloud).
+Authentification :
+- si la variable d'environnement TWELVEDATA_API_KEY existe, la clé est envoyée en paramètre
+  `apikey` (méthode documentée par Twelve Data). L'URL n'est jamais journalisée ni stockée ;
+- sinon, en-tête `Authorization: apikey <factice>` que le proxy réseau de la session cloud
+  remplace par la clé enregistrée dans l'environnement.
 
 Limites connues : pas de bid/ask (contrôle de spread = 'skipped'), volume souvent absent
 pour les métaux (et, s'il existe, c'est un proxy fournisseur). La barre en cours de formation
@@ -20,7 +22,7 @@ from typing import Any
 import pandas as pd
 
 from ..schemas.config import SourceEntry
-from .bars import granularity_delta, normalize_bars
+from .bars import drop_off_hours, granularity_delta, normalize_bars
 from .base import DataAdapter, FetchOutput, register
 from .http import Fetcher, http_get
 
@@ -64,6 +66,7 @@ class TwelveDataPriceAdapter(DataAdapter):
         key_env: str = "TWELVEDATA_API_KEY",
         default_lookback: timedelta = timedelta(days=5),
         fetcher: Fetcher = http_get,
+        keep_off_hours: bool = False,
     ) -> None:
         if granularity not in INTERVALS:
             raise ValueError(f"Twelve Data : granularité non prise en charge {granularity}")
@@ -73,6 +76,7 @@ class TwelveDataPriceAdapter(DataAdapter):
         self.key_env = key_env
         self.default_lookback = default_lookback
         self.fetcher = fetcher
+        self.keep_off_hours = keep_off_hours
 
     def _request(self, start: datetime, end: datetime) -> dict[str, Any]:
         fmt = "%Y-%m-%d %H:%M:%S"
@@ -85,9 +89,17 @@ class TwelveDataPriceAdapter(DataAdapter):
             "order": "asc",
             "outputsize": str(MAX_OUTPUT),
         }
+        key = os.environ.get(self.key_env)
+        headers = {"Authorization": f"apikey {PROXY_INJECTED}"}
+        if key:
+            params["apikey"] = key
+            headers = {}
         url = f"{BASE_URL}/time_series?{urllib.parse.urlencode(params)}"
-        key = os.environ.get(self.key_env) or PROXY_INJECTED
-        data: dict[str, Any] = json.loads(self.fetcher(url, {"Authorization": f"apikey {key}"}))
+        try:
+            body = self.fetcher(url, headers)
+        except Exception as e:  # ne jamais propager l'URL (elle peut contenir la clé)
+            raise TwelveDataError(f"Twelve Data : échec HTTP ({type(e).__name__})") from None
+        data: dict[str, Any] = json.loads(body)
         return data
 
     def _fetch(self, as_of: datetime, start: datetime | None) -> FetchOutput:
@@ -101,8 +113,12 @@ class TwelveDataPriceAdapter(DataAdapter):
             t = end
         raw = pd.concat(frames, ignore_index=True) if frames else parse_time_series({})
         raw = raw.drop_duplicates(subset="time", keep="last")
-        notes = ("Twelve Data : pas de bid/ask ; volume absent ou proxy fournisseur",)
-        return FetchOutput(normalize_bars(raw, self.granularity), ts_column="time", notes=notes)
+        notes = ["Twelve Data : pas de bid/ask ; volume absent ou proxy fournisseur"]
+        if not self.keep_off_hours:
+            raw, n = drop_off_hours(raw)
+            if n:
+                notes.append(f"{n} barre(s) hors séance (cotations indicatives) retirée(s)")
+        return FetchOutput(normalize_bars(raw, self.granularity), ts_column="time", notes=tuple(notes))
 
 
 @register("twelvedata")
@@ -112,4 +128,5 @@ def _factory(entry: SourceEntry, feed: str) -> DataAdapter:
         symbol=str(o.get("symbol", "XAU/USD")),
         granularity=str(o.get("granularity", "M5")),
         key_env=entry.api_key_env or "TWELVEDATA_API_KEY",
+        keep_off_hours=bool(o.get("keep_off_hours", False)),
     )

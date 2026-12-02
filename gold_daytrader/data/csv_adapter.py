@@ -14,7 +14,7 @@ from pathlib import Path
 import pandas as pd
 
 from ..schemas.config import SourceEntry
-from .bars import normalize_bars
+from .bars import drop_off_hours, normalize_bars
 from .base import DataAdapter, FetchOutput, register
 
 
@@ -41,6 +41,7 @@ class CsvBarsAdapter(DataAdapter):
         proxy_volume: bool = True,
         source: str | None = None,
         provider: str = "manual_export",
+        drop_off_hours: bool = False,
     ) -> None:
         super().__init__(source=source or f"csv:{Path(path).name}", provider=provider, proxy=proxy_volume)
         self.path = Path(path)
@@ -48,6 +49,7 @@ class CsvBarsAdapter(DataAdapter):
         self.timezone = timezone
         self.column_map = column_map or {}
         self.proxy_volume = proxy_volume
+        self.drop_off_hours = drop_off_hours
 
     def _fetch(self, as_of: datetime, start: datetime | None) -> FetchOutput:
         if not self.path.exists():
@@ -61,8 +63,12 @@ class CsvBarsAdapter(DataAdapter):
         if missing:
             raise ValueError(f"CSV {self.path.name} : colonnes manquantes {sorted(missing)}")
         df["time"] = _parse_time(df["time"], self.timezone)
-        notes = ("volume CSV = ticks broker (proxy)",) if self.proxy_volume else ()
-        return FetchOutput(normalize_bars(df, self.granularity), ts_column="time", notes=notes)
+        notes = ["volume CSV = ticks broker (proxy)"] if self.proxy_volume else []
+        if self.drop_off_hours:  # à n'activer que si le fuseau du fichier est sûr
+            df, n = drop_off_hours(df)
+            if n:
+                notes.append(f"{n} barre(s) hors séance retirée(s)")
+        return FetchOutput(normalize_bars(df, self.granularity), ts_column="time", notes=tuple(notes))
 
 
 @register("csv")
@@ -80,4 +86,5 @@ def _factory(entry: SourceEntry, feed: str) -> DataAdapter:
         proxy_volume=entry.proxy_volume,
         source=str(o.get("source", f"csv:{feed}")),
         provider=entry.provider,
+        drop_off_hours=bool(o.get("drop_off_hours", False)),
     )

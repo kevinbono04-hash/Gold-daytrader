@@ -118,6 +118,7 @@ def test_timezone_shift_detected(tmp_path: Path) -> None:
     df["time"] = df["time"] + pd.Timedelta(hours=1)  # export en UTC+1 lu comme UTC
     r = _run(tmp_path, df, as_of=AS_OF + timedelta(hours=1))
     assert _check(r, "tz_alignment") == "warn"
+    assert "décalage de fuseau probable de +1 h" in next(c.detail for c in r.checks if c.name == "tz_alignment")
 
 
 def test_stale_feed_fails(tmp_path: Path) -> None:
@@ -180,3 +181,34 @@ def test_cli(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.Cap
     code = steward_cli(["--as-of", AS_OF.isoformat(), "--sources", str(src), "--runs", str(tmp_path / "runs")])
     assert code == 0
     assert "statut : OK" in capsys.readouterr().out
+
+
+REAL = ROOT / "tests" / "fixtures" / "sources.fixtures.yaml"
+REAL_AS_OF = datetime.fromisoformat("2026-12-01T07:00:00+01:00")
+
+
+def test_real_fixture_day(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """Rejeu sur données RÉELLES figées (Twelve Data + FRED) au mardi 1er décembre 2026, 07:00 Paris."""
+    monkeypatch.chdir(ROOT)
+    cfg = load_config(ROOT / "config", sources_path=REAL)
+    feeds = collect_feeds(cfg, REAL_AS_OF)
+    bars = feeds["xauusd_bars"].result
+    assert bars is not None and any("hors séance" in n for n in bars.meta.notes)
+    r = run_steward(cfg, REAL_AS_OF, feeds)
+    assert _check(r, "tz_alignment") == "ok"
+    assert _check(r, "gaps") == "ok" and _check(r, "freshness") == "ok"
+    assert _check(r, "spread") == "skipped"  # Twelve Data ne fournit pas de bid/ask
+    assert _check(r, "freshness:DFII10", "us_rates") == "ok"
+    assert r.status in ("ok", "degraded") and r.report_allowed
+    # aucune donnée postérieure à as_of
+    assert bars.data["available_at"].max() <= pd.Timestamp(REAL_AS_OF)
+
+
+def test_twelvedata_drops_off_hours_quotes() -> None:
+    from gold_daytrader.data.bars import drop_off_hours
+
+    df = pd.read_csv(ROOT / "tests" / "fixtures" / "xauusd" / "twelvedata_XAUUSD_M5.csv")
+    df["time"] = pd.to_datetime(df["time"], utc=True)
+    kept, n = drop_off_hours(df)
+    sat = kept["time"].dt.tz_convert("America/New_York").dt.weekday == 5
+    assert n > 0 and not sat.any()

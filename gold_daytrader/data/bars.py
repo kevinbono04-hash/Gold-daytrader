@@ -30,6 +30,21 @@ def granularity_delta(g: str) -> timedelta:
         raise ValueError(f"granularité inconnue : {g} (connues : {list(GRANULARITIES)})") from e
 
 
+def drop_off_hours(df: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+    """Retire les barres qui débutent marché fermé (week-end, pause 17:00-18:00 NY).
+
+    Certains fournisseurs (ex. Twelve Data) publient des cotations indicatives hors séance :
+    elles fausseraient ATR, profils de volume et niveaux.
+    """
+    from ..market_hours import market_is_open
+
+    if df.empty:
+        return df, 0
+    keep = [market_is_open(t) for t in pd.to_datetime(df["time"], utc=True).dt.to_pydatetime()]
+    mask = pd.Series(keep, index=df.index)
+    return df.loc[mask].reset_index(drop=True), int((~mask).sum())
+
+
 def normalize_bars(df: pd.DataFrame, granularity: str) -> pd.DataFrame:
     """Ajoute available_at, complète les colonnes optionnelles, trie par time."""
     out = df.copy()

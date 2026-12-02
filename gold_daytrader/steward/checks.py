@@ -8,7 +8,7 @@ import pandas as pd
 
 from ..data.bars import granularity_delta
 from ..data.base import AdapterResult
-from ..market_hours import expected_bar_starts, in_daily_break, last_open_instant, market_is_open, us_eu_dst_mismatch
+from ..market_hours import expected_bar_starts, last_open_instant, market_is_open, us_eu_dst_mismatch
 from ..schemas.config import RiskConfig, StewardThresholds
 from ..schemas.data_quality import QualityCheck
 
@@ -108,18 +108,23 @@ def check_bars(
             detail += f" (à partir de {_longest_start(missing, step):%Y-%m-%d %H:%M} UTC)"
         out.append(_c("gaps", feed, status, detail + " — jours fériés non modélisés", pct, th.gap_warn_pct))
 
-    # Fuseau : des barres pendant la pause quotidienne ou le week-end trahissent un décalage
-    off_hours = int(sum(1 for x in t.dt.to_pydatetime() if in_daily_break(x) or not market_is_open(x)))
-    out.append(
-        _c(
-            "tz_alignment",
-            feed,
-            "warn" if off_hours > th.break_bars_warn else "ok",
-            f"{off_hours} barre(s) hors heures d'ouverture (pause 17:00-18:00 NY / week-end)",
-            off_hours,
-            th.break_bars_warn,
-        )
-    )
+    # Fuseau : des barres hors séance trahissent soit un décalage de fuseau, soit des
+    # cotations indicatives du fournisseur. On teste les décalages horaires plausibles.
+    times = list(t.dt.to_pydatetime())
+
+    def _off(shift_h: int) -> int:
+        return sum(1 for x in times if not market_is_open(x - timedelta(hours=shift_h)))
+
+    off_hours = _off(0)
+    if off_hours <= th.break_bars_warn:
+        out.append(_c("tz_alignment", feed, "ok", f"{off_hours} barre(s) hors séance", off_hours, th.break_bars_warn))
+    else:
+        best = min(range(-3, 4), key=_off)
+        if best != 0 and _off(best) <= th.break_bars_warn:
+            detail = f"{off_hours} barre(s) hors séance ; décalage de fuseau probable de {best:+d} h"
+        else:
+            detail = f"{off_hours} barre(s) hors séance (cotations indicatives du fournisseur ?) — à retirer"
+        out.append(_c("tz_alignment", feed, "warn", detail, off_hours, th.break_bars_warn))
 
     # Pics de prix
     diffs = c.diff().abs().dropna()
