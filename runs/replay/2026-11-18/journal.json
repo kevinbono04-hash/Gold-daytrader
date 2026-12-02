@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "as_of": "2026-11-18T07:00:00+01:00",
+  "evaluated_until": "2026-11-18T17:00:00-05:00",
+  "bias": "bearish",
+  "confidence_pct": 45,
+  "abstention": false,
+  "reference_price": 3789.43087,
+  "close_at_end": 3725.22858,
+  "move": -64.2,
+  "move_atr_1d": -0.749,
+  "range_after": 70.43,
+  "range_after_atr_1d": 0.822,
+  "bias_outcome": "juste",
+  "brier": 0.3025,
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "bearish",
+      "outcome": "non déclenché",
+      "touched_at": null,
+      "resolved_at": null,
+      "hypothetical_r": null,
+      "risk_verdict": "WARN"
+    }
+  ],
+  "notes": [
+    "Déclencheurs et confirmations non évalués : un scénario est compté dès que sa zone est touchée"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "as_of": "2026-12-01T07:00:00+01:00",
+  "evaluated_until": "2026-12-01T17:00:00-05:00",
+  "bias": "undecided",
+  "confidence_pct": 30,
+  "abstention": false,
+  "reference_price": 3630.74447,
+  "close_at_end": 3606.78348,
+  "move": -23.96,
+  "move_atr_1d": -0.228,
+  "range_after": 82.3,
+  "range_after_atr_1d": 0.783,
+  "bias_outcome": "non évalué",
+  "brier": null,
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "neutral",
+      "outcome": "invalidé",
+      "touched_at": "2026-12-01T15:15:00Z",
+      "resolved_at": "2026-12-01T15:20:00Z",
+      "hypothetical_r": -1.0,
+      "risk_verdict": "PASS"
+    },
+    {
+      "id": "S2",
+      "name": "bullish",
+      "outcome": "objectif atteint",
+      "touched_at": "2026-12-01T06:00:00Z",
+      "resolved_at": "2026-12-01T06:45:00Z",
+      "hypothetical_r": 0.76,
+      "risk_verdict": "WARN"
+    },
+    {
+      "id": "S3",
+      "name": "bearish",
+      "outcome": "invalidé",
+      "touched_at": "2026-12-01T06:30:00Z",
+      "resolved_at": "2026-12-01T09:05:00Z",
+      "hypothetical_r": -1.0,
+      "risk_verdict": "WARN"
+    }
+  ],
+  "notes": [
+    "Déclencheurs et confirmations non évalués : un scénario est compté dès que sa zone est touchée"
+  ]
+}

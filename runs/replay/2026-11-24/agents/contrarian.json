@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-11-24T07:00:00+01:00",
+  "as_of": "2026-11-24T07:00:00+01:00",
+  "status": "degraded",
+  "summary": "Le biais haussier à 40 % repose sur MS-02 seul, issu du groupe G5 (direction 'mixed') qui contient aussi le 1D baissier : evidence_matrix compte 0 groupe indépendant haussier, ce qui plaide pour 'undecided'. Le scénario opposé le plus sous-estimé est une purge de la liquidité acheteuse 3681.19669/3689.084 pendant Londres, puis réintégration dans le sens du 1D baissier, que S2 (zone 3643.40632) ne couvre pas. L'absence d'événement repose sur un calendrier manuel du 2026-11-01 non recoupé, alors que GVZ est en forte hausse.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé (baissier) : 1D baissier (CHoCH sous 3866.02108, dernier swing haut 1D 4149.00711) avec liquidité acheteuse intacte à 3681.19669 (plus haut Asie / equal highs 15m) et 3689.084 (PDH / swing haut 4H). Un dépassement de ces niveaux pendant Londres suivi d'une réintégration en clôture 15m dessous serait une purge alignée avec le 1D (lecture MS-06), avec pour cibles la liquidité vendeuse intacte 3624.61037 puis 3611.8084.",
+      "type": "hypothesis",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#last_break_1d", "timestamp": "2026-11-24T06:00:00Z", "value": 3866.02108, "proxy": true},
+        {"source": "computed/liquidity.json#eqh_15m_1", "timestamp": "2026-11-24T06:00:00Z", "value": 3681.19669, "proxy": true},
+        {"source": "computed/sessions.json#pdh", "timestamp": "2026-11-24T06:00:00Z", "value": 3689.084, "proxy": true},
+        {"source": "computed/liquidity.json#asia_low", "timestamp": "2026-11-24T06:00:00Z", "value": 3624.61037, "proxy": true},
+        {"source": "computed/liquidity.json#eql_15m_0", "timestamp": "2026-11-24T06:00:00Z", "value": 3611.8084, "proxy": true}
+      ],
+      "depends_on_data": ["twelvedata:XAU/USD", "computed/structure.json", "computed/liquidity.json", "computed/sessions.json"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Le prix de référence 3635.12212 est à l'intérieur de la zone de valeur de la veille et du jour en formation, et le POC de la veille 3620.5 est aussi le POC 5 jours : marché en équilibre, sans acceptation haussière hors valeur. Le rebond 4H/1H peut rester une correction dans le 1D baissier (MS-03) tant qu'aucune clôture 1H au-dessus de la VAH veille 3669.5 n'est observée.",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-11-24T06:00:00Z", "value": 3635.12212, "proxy": true},
+        {"source": "computed/volume_profile.json#poc_prev_day", "timestamp": "2026-11-23T22:00:00Z", "value": 3620.5, "proxy": true},
+        {"source": "computed/volume_profile.json#vah_prev_day", "timestamp": "2026-11-24T06:00:00Z", "value": 3669.5, "proxy": true}
+      ],
+      "depends_on_data": ["twelvedata:XAU/USD", "computed/volume_profile.json", "computed/sessions.json"]
+    }
+  ],
+  "levels": [
+    {"label": "Plus haut Asie / equal highs 15m : zone de purge du scénario opposé", "price": 3681.19669, "source_ref": "computed/liquidity.json#eqh_15m_1", "timeframe": "15m"},
+    {"label": "PDH / swing haut 4H : liquidité acheteuse externe", "price": 3689.084, "source_ref": "computed/sessions.json#pdh", "timeframe": "1D"},
+    {"label": "VAH veille (TPO) : acceptation au-dessus en clôture 1H = invalide le scénario opposé", "price": 3669.5, "source_ref": "computed/volume_profile.json#vah_prev_day", "timeframe": null},
+    {"label": "Equal lows 15m : cible du scénario opposé, sous l'invalidation de S1", "price": 3611.8084, "source_ref": "computed/liquidity.json#eql_15m_0", "timeframe": "15m"}
+  ],
+  "challenges": [
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-02",
+      "argument": "Confiance incohérente avec les groupes indépendants et double usage du même groupe : evidence_for (MS-02) et evidence_against (MS-01) appartiennent tous deux à G5 (xau_bars, direction 'mixed'), et independent_groups_by_direction donne 0 groupe haussier et 0 baissier. Un biais 'bullish' à 40 % n'est soutenu par aucun groupe indépendant directionnel ; 'undecided' est la conclusion cohérente avec la matrice.",
+      "evidence": [
+        {"source": "evidence_matrix.json#groups[G5]", "timestamp": "2026-11-24T07:00:00+01:00", "value": "findings MS-01..MS-08 ; direction mixed"},
+        {"source": "evidence_matrix.json#independent_groups_by_direction", "timestamp": "2026-11-24T07:00:00+01:00", "value": "bullish 0 ; bearish 0 ; neutral 2 ; unclear 2 ; mixed 1"}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-03",
+      "argument": "Biais de confirmation : l'agent structure conclut lui-même que 'la structure seule ne permet pas de trancher un biais de journée' et que le rebond intraday est correctif dans un 1D baissier ; le brouillon ignore cette lecture et ne la place ni dans evidence_against ni dans unresolved_conflicts (liste vide).",
+      "evidence": [
+        {"source": "computed/structure.json#trend_conflicts", "timestamp": "2026-11-24T06:00:00Z", "value": "1D bearish vs 4H/1H/15m/5m bullish", "proxy": true},
+        {"source": "plan_draft.json#unresolved_conflicts", "timestamp": "2026-11-24T07:00:00+01:00", "value": "[]"}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-06",
+      "argument": "Scénario opposé mal placé : S2 prend pour zone le CHoCH 15m 3643.40632, alors que MS-06 situe la configuration baissière la mieux étayée au-dessus de 3681.19669/3689.084 (purge puis réintégration). Par ailleurs MS-06 juge une purge de 3611.8084 réintégrée comme cohérente avec le haussier, mais l'invalidation de S1 (3620.5) est au-dessus de ce niveau : la purge que MS-06 décrit comme haussière invaliderait S1.",
+      "evidence": [
+        {"source": "computed/liquidity.json#eqh_15m_1", "timestamp": "2026-11-24T06:00:00Z", "value": 3681.19669, "proxy": true},
+        {"source": "computed/liquidity.json#eql_15m_0", "timestamp": "2026-11-24T06:00:00Z", "value": 3611.8084, "proxy": true},
+        {"source": "plan_draft.json#scenarios[S1].invalidation", "timestamp": "2026-11-24T07:00:00+01:00", "value": 3620.5}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-06",
+      "argument": "Fait périmé traité comme sûr : l'absence d'événement provient d'un calendrier manuel horodaté 2026-11-01, non recoupé ; la matrice le marque stale:false uniquement parce que newest_evidence = computed/calendar.json (as_of). Combiné à un GVZ en hausse (MAC-04), le brouillon ne prévoit aucune abstention liée au risque événementiel non vérifié.",
+      "evidence": [
+        {"source": "calendar:calendar_manual.yaml", "timestamp": "2026-11-01T00:00:00Z"},
+        {"source": "computed/calendar.json", "timestamp": "2026-11-24T07:00:00+01:00", "value": "events: [] ; horizon_hours 48"},
+        {"source": "computed/rates.json#GVZCLS", "timestamp": "2026-11-21T22:00:00Z", "value": "last_value 34.8 ; 1d +6.1 ; 5d +9.45"}
+      ]
+    }
+  ],
+  "invalidations": [
+    "Le scénario opposé (CTR-01) est réfuté par une clôture 1H au-dessus de 3689.084 maintenue (acceptation au-dessus du PDH) ou une clôture 1H au-dessus de la VAH veille 3669.5 sans réintégration.",
+    "Le biais haussier du brouillon est réfuté par une clôture 1H sous 3620.56481 (swing bas 1H) ; le biais 4H par une clôture 4H sous 3595.50819.",
+    "Tout événement de rang 1 ou 2 découvert dans les 48 h (calendrier du 2026-11-01 non recoupé) impose de réévaluer le plan et la fenêtre 09:00-12:00."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique)", "status": "ok", "proxy": true, "timestamp": "2026-11-24T06:00:00Z"},
+      {"name": "FRED:GVZCLS", "status": "ok", "proxy": false, "timestamp": "2026-11-21T22:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "ok", "proxy": false, "timestamp": "2026-11-01T00:00:00Z"}
+    ],
+    "missing": [
+      "risk_check.json référencé par S1/S2 (risk_check_ref) absent du run_dir ; reward_risk null : not_found"
+    ],
+    "warnings": [
+      "abstain_when 'Spread broker > 40 points' invérifiable : contrôle spread skipped (bid/ask non fournis) dans data_quality.json",
+      "2 sauts de clôture M5 (22/11 23:00 UTC, 23/11 13:55 UTC) : swings/sweeps de ces instants à prendre avec prudence",
+      "Toutes les preuves de structure (y compris CTR-01/CTR-02) proviennent des mêmes bougies twelvedata : groupe G5 unique"
+    ]
+  }
+}

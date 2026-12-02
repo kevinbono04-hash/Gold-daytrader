@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-11-26T07:00:00+01:00",
+  "as_of": "2026-11-26T07:00:00+01:00",
+  "bias": "undecided",
+  "confidence_pct": 30,
+  "confidence_rationale": "Règle (affinée par les contradicteurs des lots 1-2) : la structure XAU = un seul groupe ; macro sans poids tant que la corrélation or/taux est faible. 4H/1H/15m haussiers, 1D et 5m baissiers : 40 %. Thanksgiving : séance US fermée, liquidité réduite. Contrarian : objection acceptée — groupe structure 'mixed', aucune preuve directionnelle indépendante → undecided 30 %, S1 traité comme jambe de range.",
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "CTR : invalidation de S1 dans la zone de valeur du jour ; CHoCH baissier 5m ignoré"
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "neutral",
+      "zone_of_interest": [
+        3575.64561,
+        3576.5
+      ],
+      "trigger": "Repli sur le CHoCH 1H / POC du jour puis clôture 15m au-dessus du POC",
+      "confirmation": "Clôture 15m au-dessus du BOS 15m",
+      "invalidation": 3573.5,
+      "targets": [
+        3589.50429,
+        3606.46278
+      ],
+      "reward_risk": 5.87,
+      "risk_check_ref": "risk_check.json#S1"
+    },
+    {
+      "id": "S2",
+      "name": "bearish",
+      "zone_of_interest": [
+        3589.50429,
+        3590.14863
+      ],
+      "trigger": "Rejet sous le plus haut de la veille / CHoCH 5m (clôture 15m de retour en dessous)",
+      "confirmation": "Clôture 15m sous le POC du jour",
+      "invalidation": 3606.46278,
+      "targets": [
+        3576.5,
+        3548.5
+      ],
+      "reward_risk": 0.75,
+      "risk_check_ref": "risk_check.json#S2"
+    }
+  ],
+  "scalping_zones": [
+    {
+      "zone": [
+        3575.64561,
+        3576.5
+      ],
+      "required_confirmation": "Rejet + clôture 5m dans le sens du scénario S1",
+      "valid_window_paris": [
+        "09:00",
+        "12:00"
+      ]
+    }
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Thanksgiving : liquidité réduite toute la journée",
+    "Spread broker > 40 points"
+  ],
+  "plan_invalidated_if": [
+    "Invalidation de S1 touchée en clôture 1H après as_of"
+  ]
+}

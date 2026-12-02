@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-12-01T07:00:00+01:00",
+  "as_of": "2026-12-01T07:00:00+01:00",
+  "status": "ok",
+  "summary": "Le biais undecided à 30 % est cohérent avec la matrice (0 groupe indépendant haussier ou baissier, toute la structure dans le seul groupe G5) ; aucun double comptage. Le scénario sous-estimé est la continuation 4H baissière vers le pool externe intact 3588.6026, alors que S3 vise 3609.19623 (PDL déjà consommé) et que son déclencheur s'est déjà produit avant as_of. Le plan ignore aussi le calendrier périmé (726 h), propose une zone S1 qui contient le prix de référence, et une condition d'abstention sur le spread que les données ne permettent pas de vérifier.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé sous-estimé : continuation 4H baissière. CHoCH baissier 4H à 3617.15981 (02:00 UTC), sweep des equal highs 15m avec extrême 3642.72184 et clôture de retour à 04:15 UTC, prix de référence 3630.74447 sous le VAL TPO de la veille 3631.5. Le pool externe intact sous le prix est 3588.6026 (plus bas d'Asie), absent des cibles du brouillon. Tous ces éléments viennent des mêmes bougies XAU/USD (groupe G5) : une seule preuve, insuffisante pour un biais.",
+      "type": "hypothesis",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#last_break_4h", "timestamp": "2026-12-01T02:00:00Z", "value": 3617.15981, "proxy": true},
+        {"source": "computed/liquidity.json#sweeps[eqh_15m_0]", "timestamp": "2026-12-01T04:15:00Z", "value": 3642.72184, "proxy": true},
+        {"source": "computed/volume_profile.json#val_prev_day", "timestamp": "2026-11-30T22:00:00Z", "value": 3631.5, "proxy": true},
+        {"source": "computed/sessions.json#asia_low", "timestamp": "2026-12-01T06:00:00Z", "value": 3588.6026, "proxy": true}
+      ],
+      "depends_on_data": ["twelvedata:XAU/USD:M5", "computed/structure.json", "computed/liquidity.json", "computed/volume_profile.json", "computed/sessions.json"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Le brouillon est solide sur le biais : undecided et confiance 30 % cohérents avec independent_groups_by_direction (bullish 0, bearish 0, mixed 1) ; evidence_for et evidence_against vides, donc aucun double comptage.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {"source": "evidence_matrix.json#independent_groups_by_direction", "timestamp": "2026-12-01T06:00:00Z", "value": "bullish 0 ; bearish 0 ; neutral 2 ; unclear 2 ; mixed 1"}
+      ],
+      "depends_on_data": ["evidence_matrix.json"]
+    },
+    {
+      "id": "CTR-03",
+      "statement": "La seule condition d'abstention du brouillon (spread broker > 40 points) n'est pas vérifiable : le contrôle spread est 'skipped' (bid/ask non fournis) sur M5 et H1, et l'écart XAUUSD vs GC n'est pas vérifié (futures:GC not_found).",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {"source": "data_quality.json#spread (xauusd_bars)", "timestamp": "2026-12-01T06:00:00Z", "value": "skipped : bid/ask non fournis par la source"},
+        {"source": "data_quality.json#xau_vs_gc", "timestamp": "2026-12-01T06:00:00Z", "value": "skipped : GC/MGC non disponible"}
+      ],
+      "depends_on_data": ["data_quality.json"]
+    }
+  ],
+  "levels": [
+    {"label": "Plus bas d'Asie (liquidité externe intacte)", "price": 3588.6026, "source_ref": "computed/sessions.json#asia_low"},
+    {"label": "Plus bas de la veille (sweep non tenu)", "price": 3609.19623, "source_ref": "computed/sessions.json#pdl", "timeframe": "1D"},
+    {"label": "CHoCH baissier 4H", "price": 3617.15981, "source_ref": "computed/structure.json#last_break_4h", "timeframe": "4H"},
+    {"label": "Plus haut d'Asie (extrême du sweep)", "price": 3642.72184, "source_ref": "computed/sessions.json#asia_high"}
+  ],
+  "challenges": [
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-04",
+      "argument": "Le déclencheur de S3 (rejet entre 3636.23141 et 3642.72184 avec clôture de retour en dessous) s'est déjà produit avant as_of (clôture de retour à 04:15 UTC) : le brouillon le traite comme un événement futur. Symétriquement, le déclencheur de S2 (clôture 15m au-dessus du CHoCH 1H 3636.23141) a déjà eu lieu puis échoué ; il est plus faible que la condition de MS-08 (clôture 1H au-dessus de 3642.72184).",
+      "evidence": [
+        {"source": "computed/liquidity.json#sweeps[eqh_15m_0]", "timestamp": "2026-12-01T04:15:00Z", "value": 3642.72184, "proxy": true},
+        {"source": "computed/structure.json#last_break_1h", "timestamp": "2026-12-01T04:00:00Z", "value": 3636.23141, "proxy": true},
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-12-01T06:00:00Z", "value": 3630.74447, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-05",
+      "argument": "S3 vise 3609.19623 (PDL), une liquidité que MS-05 juge déjà consommée (extrême 3604.28972 puis plus bas d'Asie 3588.6026), tandis que le pool externe intact 3588.6026 (MS-06) n'est pas une cible : la cible baissière est mal choisie.",
+      "evidence": [
+        {"source": "computed/liquidity.json#sweeps[pdl]", "timestamp": "2026-12-01T00:15:00Z", "value": 3604.28972, "proxy": true},
+        {"source": "computed/sessions.json#asia_low", "timestamp": "2026-12-01T06:00:00Z", "value": 3588.6026, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-07",
+      "argument": "La zone S1 / scalping 3617.15981-3641.5 contient le prix de référence 3630.74447 et sa cible 3631.5 (POC en développement) est au niveau du prix : ce n'est pas une zone d'intérêt discriminante. S1 est nommé 'neutral' mais son déclencheur (mèche sous le CHoCH 4H puis clôture 15m au-dessus) est un setup acheteur.",
+      "evidence": [
+        {"source": "computed/volume_profile.json#poc_today_developing", "timestamp": "2026-12-01T06:00:00Z", "value": 3631.5, "proxy": true},
+        {"source": "computed/volume_profile.json#vah_today_developing", "timestamp": "2026-12-01T06:00:00Z", "value": 3641.5, "proxy": true},
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-12-01T06:00:00Z", "value": 3630.74447, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-01",
+      "argument": "Fait périmé traité comme sûr : le calendrier manuel date du 2026-11-01 (stale: true, 726 h) et son exhaustivité n'est pas vérifiée, mais le brouillon garde l'abstention inactive, ouvre une fenêtre de scalping 09:00-12:00 et ne mentionne aucun contrôle du calendrier dans abstain_when.",
+      "evidence": [
+        {"source": "data_quality.json#sources[calendar:calendar_manual.yaml]", "timestamp": "2026-11-01T00:00:00Z", "value": "status ok, timestamp 2026-11-01"},
+        {"source": "evidence_matrix.json#MAC-01", "timestamp": "2026-12-01T06:00:00Z", "value": "stale: true ; age_hours 726.0"}
+      ]
+    }
+  ],
+  "invalidations": [
+    "CTR-01 (continuation baissière) invalidé par des clôtures 1H au-dessus de 3642.72184 (acceptation au-dessus du plus haut d'Asie).",
+    "Lecture baissière 4H invalidée par une clôture 4H au-dessus de 3703.97807.",
+    "Structure haussière des petits timeframes (S1/S2) invalidée par une clôture 1H sous 3588.6026.",
+    "Plan à suspendre si un événement macro US absent du calendrier manuel (saisi le 2026-11-01) tombe dans la fenêtre 09:00-12:00 Paris."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique)", "status": "ok", "proxy": true, "timestamp": "2026-12-01T06:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "stale", "proxy": false, "timestamp": "2026-11-01T00:00:00Z"},
+      {"name": "futures:GC", "status": "not_found", "proxy": false}
+    ],
+    "missing": [
+      "Spread bid/ask : not_found (contrôle skipped)",
+      "Écart XAUUSD vs GC : not_found"
+    ],
+    "warnings": [
+      "Toute la structure (CTR-01 inclus) dérive des mêmes bougies XAU/USD (groupe G5, proxy) : une seule preuve.",
+      "data_quality : 2 sauts de clôture M5 (23/11 13:55 UTC, 25/11 15:15 UTC)."
+    ]
+  }
+}

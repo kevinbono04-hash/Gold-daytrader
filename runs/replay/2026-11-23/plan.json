@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-11-23T07:00:00+01:00",
+  "as_of": "2026-11-23T07:00:00+01:00",
+  "bias": "undecided",
+  "confidence_pct": 30,
+  "confidence_rationale": "Règle (affinée par les contradicteurs des lots 1-2) : la structure XAU = un seul groupe ; macro sans poids tant que la corrélation or/taux est faible. 4H/1H haussiers, 1D baissier : 40 %. Contrarian : objection acceptée — groupe structure 'mixed', aucune preuve directionnelle indépendante → undecided 30 %, S1 traité comme jambe de range.",
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "CTR : rejet possible entre la VAH du jour et le plus haut de la veille (non couvert)"
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "neutral",
+      "zone_of_interest": [
+        3595.50819,
+        3606.5
+      ],
+      "trigger": "Repli dans la zone CHoCH 4H / POC du jour puis clôture 15m au-dessus du POC",
+      "confirmation": "BOS 5m haussier",
+      "invalidation": 3590.5,
+      "targets": [
+        3631.34578,
+        3636.23141
+      ],
+      "reward_risk": 6.86,
+      "risk_check_ref": "risk_check.json#S1"
+    }
+  ],
+  "scalping_zones": [
+    {
+      "zone": [
+        3595.50819,
+        3606.5
+      ],
+      "required_confirmation": "Rejet + clôture 5m dans le sens du scénario S1",
+      "valid_window_paris": [
+        "09:00",
+        "12:00"
+      ]
+    }
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Spread broker > 40 points"
+  ],
+  "plan_invalidated_if": [
+    "Invalidation de S1 touchée en clôture 1H après as_of"
+  ]
+}

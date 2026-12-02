@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-11-25T07:00:00+01:00",
+  "as_of": "2026-11-25T07:00:00+01:00",
+  "status": "degraded",
+  "summary": "Le biais undecided à 30 % est cohérent avec un seul groupe directionnel (G5, baissier) et il n'y a pas de double comptage (evidence_for/against vides). Le scénario le plus sous-estimé est la continuation baissière directe sous le plus bas Asie 3522.11891, sans retour dans la zone de S2. Le plan a aussi des failles d'exécution : S1 est un achat contre 1H/15m/5m, sa zone n'a aucune largeur, son invalidation se trouve sur le pool de liquidité 3503.97701, sa confirmation est collée à sa cible, et la couverture du calendrier n'est pas vérifiée.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario sous-estimé, la continuation baissière sans pullback : le prix de référence 3525.20783 est juste au-dessus du plus bas Asie 3522.11891, qui est intact, et 1H/15m/5m sont baissiers. Une cassure à l'ouverture de Londres, avec acceptation sous 3522.11891, mènerait vers la VAL TPO 5 jours 3513.5 puis vers le plus bas de la semaine précédente 3503.97701. Le plan n'a aucun scénario pour ce cas : S2 exige un retour dans 3534.11231–3542.2432, et S1 achète précisément ce niveau.",
+      "type": "hypothesis",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-11-25T06:00:00Z", "value": 3525.20783, "proxy": true},
+        {"source": "computed/liquidity.json#asia_low", "timestamp": "2026-11-25T06:00:00Z", "value": 3522.11891, "proxy": true},
+        {"source": "computed/volume_profile.json#val_last_5_days", "timestamp": "2026-11-24T22:00:00Z", "value": 3513.5, "proxy": true},
+        {"source": "computed/liquidity.json#pwl", "timestamp": "2026-11-25T06:00:00Z", "value": 3503.97701, "proxy": true},
+        {"source": "computed/structure.json#last_break_1h", "timestamp": "2026-11-25T06:00:00Z", "value": 3534.11231, "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "computed/liquidity.json", "computed/volume_profile.json", "twelvedata:XAU/USD:M5"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Scénario opposé conditionnel : un balayage du plus bas de la semaine précédente 3503.97701 suivi d'une réintégration rapide défendrait la structure haussière 4H (CHOCH 3595.50819), comme MS-04 l'envisage lui-même. Le plan ne prévoit pas ce cas et place justement l'invalidation de S1 sur ce niveau. Ce n'est un signal qu'après balayage et réintégration constatés.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/liquidity.json#pwl", "timestamp": "2026-11-25T06:00:00Z", "value": 3503.97701, "proxy": true},
+        {"source": "computed/structure.json#last_break_4h", "timestamp": "2026-11-23T02:00:00Z", "value": 3595.50819, "proxy": true},
+        {"source": "computed/structure.json#swing_low_4h_1", "timestamp": "2026-11-23T06:00:00Z", "value": 3503.97701, "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "computed/liquidity.json", "twelvedata:XAU/USD:H1"]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-04",
+      "argument": "L'invalidation de S1 (3503.97701) est le pool de liquidité externe que MS-04 désigne comme la cible probable d'un balayage. Le stop se trouve donc sur la liquidité visée : un balayage puis une réintégration, c'est-à-dire le scénario de défense du 4H, toucherait l'invalidation de S1 avant tout rebond.",
+      "evidence": [
+        {"source": "computed/liquidity.json#pwl", "timestamp": "2026-11-25T06:00:00Z", "value": "3503.97701 sell_side external intact", "proxy": true},
+        {"source": "agents/market-structure.json#MS-04", "timestamp": "2026-11-25T06:00:00Z", "value": "sweep de 3503.97701 + réintégration = défense 4H", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-01",
+      "argument": "S1 est nommé 'neutral' mais c'est un achat contre 1H, 15m et 5m baissiers (biais de confirmation envers le 4H isolé). Sa confirmation (clôture 5m au-dessus de l'ouverture de la semaine 3533.04581) est collée à son unique cible 3534.11231, le niveau du BOS 1H : une fois confirmé, il ne reste presque plus de potentiel. reward_risk vaut null et risk_check.json est absent du run.",
+      "evidence": [
+        {"source": "computed/sessions.json#week_open", "timestamp": "2026-11-22T22:00:00Z", "value": 3533.04581, "proxy": true},
+        {"source": "computed/structure.json#last_break_1h", "timestamp": "2026-11-25T06:00:00Z", "value": 3534.11231, "proxy": true},
+        {"source": "computed/structure.json#trend_conflicts", "timestamp": "2026-11-25T06:00:00Z", "value": "4H bullish vs 1H/15m/5m bearish", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-07",
+      "argument": "La zone de S1 et la zone de scalping sont des points (3522.11891–3522.11891), sans aucune largeur. Pourtant MS-07 demande des marges larges : ATR 15m 9.51, ATR 5m 4.95, sessions Londres et New York de la veille au-dessus de leur moyenne 20 j. Un seul prix ne peut pas servir de zone d'intérêt.",
+      "evidence": [
+        {"source": "computed/volatility.json#atr", "timestamp": "2026-11-25T06:00:00Z", "value": "1H 19.56206398183649 ; 15m 9.51061560221939", "proxy": true},
+        {"source": "computed/volatility.json#session_ranges", "timestamp": "2026-11-25T06:00:00Z", "value": "london last 85.42882999999983 / mean 64.79227999999996 ; new_york last 96.03935999999976 / mean 64.80679999999991", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-06",
+      "argument": "Le plan considère comme acquise l'absence d'événement (abstention inactive, aucune condition liée au calendrier). Or cette absence repose sur une seule source manuelle, datée du 2026-11-01 et jamais vérifiée, alors que la volatilité implicite est élevée (GVZ 31.25, +7.7 points sur 20 j).",
+      "evidence": [
+        {"source": "calendar:calendar_manual.yaml", "timestamp": "2026-11-01T00:00:00Z", "value": "saisie manuelle, couverture non vérifiée"},
+        {"source": "computed/calendar.json", "timestamp": "2026-11-25T07:00:00+01:00", "value": "horizon_hours 48 ; events []"},
+        {"source": "computed/rates.json#GVZCLS", "timestamp": "2026-11-24T22:00:00Z", "value": "last 31.25 ; 20d +7.7"}
+      ]
+    }
+  ],
+  "levels": [
+    {"label": "Plus bas Asie : acceptation dessous = CTR-01 actif, S1 réfuté", "price": 3522.11891, "source_ref": "computed/sessions.json#asia_low", "timeframe": null},
+    {"label": "VAL TPO 5 jours : relais de CTR-01", "price": 3513.5, "source_ref": "computed/volume_profile.json#val_last_5_days", "timeframe": null},
+    {"label": "Plus bas semaine précédente : balayage + réintégration = CTR-02 ; clôture 4H dessous = 4H invalidé", "price": 3503.97701, "source_ref": "computed/sessions.json#pwl", "timeframe": "1D"},
+    {"label": "Ouverture de la semaine (confirmation S1, collée à la cible)", "price": 3533.04581, "source_ref": "computed/sessions.json#week_open", "timeframe": "1D"}
+  ],
+  "invalidations": [
+    "CTR-01 réfuté si le plus bas Asie 3522.11891 tient (rejet et réintégration) puis qu'une clôture 1H revient au-dessus de 3534.11231 (BOS 1H raté).",
+    "CTR-02 réfuté si une clôture 4H se fait sous 3503.97701 sans réintégration.",
+    "Les objections sur S1 tombent si la zone reçoit une largeur tirée de computed/volatility.json, si l'invalidation est placée hors du pool 3503.97701 et si risk_check.json fournit un reward_risk.",
+    "Plan entier caduc si un événement macro absent de calendar.json est publié pendant la fenêtre 09:00–12:00 Paris."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique)", "status": "ok", "proxy": true, "timestamp": "2026-11-25T06:00:00Z"},
+      {"name": "twelvedata:XAU/USD:H1 (historique)", "status": "ok", "proxy": true, "timestamp": "2026-11-25T06:00:00Z"},
+      {"name": "FRED:GVZCLS", "status": "ok", "timestamp": "2026-11-24T22:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "ok", "timestamp": "2026-11-01T00:00:00Z"}
+    ],
+    "missing": [
+      "risk_check.json (reward_risk de S1/S2 non calculé)",
+      "bid/ask : la condition d'abstention 'Spread broker > 40 points' n'est pas vérifiable (contrôle spread skipped)"
+    ],
+    "warnings": [
+      "Aucun double comptage : evidence_for/against vides ; confiance 30 % cohérente avec un seul groupe directionnel (G5).",
+      "Toutes les preuves de structure proviennent des mêmes bougies XAU/USD (proxy OTC) : un seul groupe indépendant."
+    ]
+  }
+}

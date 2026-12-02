@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-11-24T07:00:00+01:00",
+  "as_of": "2026-11-24T07:00:00+01:00",
+  "bias": "undecided",
+  "confidence_pct": 30,
+  "confidence_rationale": "Règle (affinée par les contradicteurs des lots 1-2) : la structure XAU = un seul groupe ; macro sans poids tant que la corrélation or/taux est faible. 4H/1H haussiers, 1D baissier : 40 %. Contrarian : objection acceptée — groupe structure 'mixed', aucune preuve directionnelle indépendante → undecided 30 %, S1 traité comme jambe de range.",
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "CTR : purge des plus hauts 3681/3689 pendant Londres non couverte par S2"
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "neutral",
+      "zone_of_interest": [
+        3624.61037,
+        3626.5
+      ],
+      "trigger": "Rejet du plus bas Asie / VAL du jour (mèche dessous puis clôture 15m au-dessus)",
+      "confirmation": "Clôture 15m au-dessus du BOS 1H",
+      "invalidation": 3620.5,
+      "targets": [
+        3643.40632,
+        3655.5
+      ],
+      "reward_risk": 4.34,
+      "risk_check_ref": "risk_check.json#S1"
+    },
+    {
+      "id": "S2",
+      "name": "bearish",
+      "zone_of_interest": [
+        3643.40632,
+        3643.40632
+      ],
+      "trigger": "Rejet sous le CHoCH 15m (clôture 15m de retour en dessous)",
+      "confirmation": "Clôture 15m sous la VAL du jour",
+      "invalidation": 3655.5,
+      "targets": [
+        3624.61037,
+        3620.5
+      ],
+      "reward_risk": 1.52,
+      "risk_check_ref": "risk_check.json#S2"
+    }
+  ],
+  "scalping_zones": [
+    {
+      "zone": [
+        3624.61037,
+        3626.5
+      ],
+      "required_confirmation": "Rejet + clôture 5m dans le sens du scénario S1",
+      "valid_window_paris": [
+        "09:00",
+        "12:00"
+      ]
+    }
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Spread broker > 40 points"
+  ],
+  "plan_invalidated_if": [
+    "Invalidation de S1 touchée en clôture 1H après as_of"
+  ]
+}

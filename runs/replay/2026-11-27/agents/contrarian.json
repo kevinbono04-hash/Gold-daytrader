@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-11-27T07:00:00+01:00",
+  "as_of": "2026-11-27T07:00:00+01:00",
+  "status": "ok",
+  "summary": "Le biais haussier du brouillon repose sur un seul groupe de preuves (G5, xau_bars) : MS-02 et MS-04 sont un double comptage, et les preuves contraires de ce même groupe (1D baissier, range Asie de l'ordre de l'ADR, POC du jour non déplacé) ne figurent pas dans evidence_against. Scénario opposé sous-estimé : consolidation ou retour vers la valeur en Londres plutôt qu'extension vers 3666.09231. La confiance de 40 % est compatible avec un seul groupe, mais le calendrier vide repose sur une saisie manuelle non vérifiée datée du 2026-11-01.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé : le range Asie (110.05159) égale déjà quasiment l'ADR20 (111.02393399999991) et dépasse nettement la moyenne Asie 20 j (62.31369) ; le 1D reste baissier (CHoCH baissier 1D 3866.02108) ; le prix de référence 3641.96854 est au-dessus des VAH sans acceptation en temps (POC du jour 3567.5). Hypothèse : retracement ou consolidation en Londres vers 3606.46278 (PDH = BOS 4H) / 3619.5 (VAH 5 j), voire 3585.51452 (CHoCH 1H), plutôt qu'une extension vers 3666.09231.",
+      "type": "hypothesis",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "depends_on_data": ["twelvedata:XAU/USD:M5", "computed/structure.json", "evidence_matrix.json#MS-01", "evidence_matrix.json#MS-05", "evidence_matrix.json#MS-06"],
+      "evidence": [
+        {"source": "evidence_matrix.json#MS-06", "timestamp": "2026-11-27T06:00:00Z", "value": "range Asie 110.05159 ; ADR20 111.02393399999991 ; moyenne Asie 20 j 62.31369", "proxy": true},
+        {"source": "evidence_matrix.json#MS-01", "timestamp": "2026-11-27T06:00:00Z", "value": "1D bearish ; 4 conflits 1D vs 4H/1H/15m/5m", "proxy": true},
+        {"source": "evidence_matrix.json#MS-05", "timestamp": "2026-11-27T06:00:00Z", "value": "POC du jour 3567.5 ; VAH du jour 3632.5 ; prix réf. 3641.96854", "proxy": true}
+      ]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Hypothèse de risque : la volatilité implicite (GVZCLS 35.84, +12.94 points sur 20 j) et la séance US écourtée rendent plus probable un sweep de 3666.09231 suivi d'une réintégration (signe d'essoufflement selon MS-07 c) qu'une tendance linéaire ; information de risque, pas de direction.",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "depends_on_data": ["FRED:GVZCLS", "twelvedata:XAU/USD:M5"],
+      "evidence": [
+        {"source": "evidence_matrix.json#MAC-04", "timestamp": "2026-11-26T22:00:00Z", "value": "GVZCLS 35.84 ; +12.94 points (20 j)", "proxy": false},
+        {"source": "evidence_matrix.json#MS-07", "timestamp": "2026-11-27T06:00:00Z", "value": "3666.09231 buy-side intacte ; dépassement puis réintégration = sweep", "proxy": true}
+      ]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-04",
+      "argument": "Double comptage : evidence_for cite MS-02 et MS-04, tous deux dans le groupe G5 (xau_bars) ; MS-04 est une hypothèse (force 1) dérivée des mêmes bougies que MS-02. Il n'y a qu'un seul groupe indépendant haussier (independent_groups_by_direction.bullish = 1) ; la liste evidence_for ne doit pas suggérer deux preuves.",
+      "evidence": [
+        {"source": "evidence_matrix.json#groups.G5", "timestamp": "2026-11-27T06:00:00Z", "value": "G5 data = xau_bars ; findings MS-01..MS-07", "proxy": true},
+        {"source": "evidence_matrix.json#independent_groups_by_direction", "timestamp": "2026-11-27T07:00:00+01:00", "value": "bullish 1, bearish 0, neutral 2, unclear 2"}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-01",
+      "argument": "Biais de confirmation : evidence_against est vide alors que MS-01 (1D bearish, 4 conflits signalés par le module) et MS-06 (range Asie déjà de l'ordre de l'ADR, risque de consolidation/retracement en Londres) vont contre une extension haussière. Ils doivent figurer dans evidence_against ou unresolved_conflicts.",
+      "evidence": [
+        {"source": "evidence_matrix.json#MS-01", "timestamp": "2026-11-27T06:00:00Z", "value": "1D bearish vs 4H/1H/15m/5m bullish", "proxy": true},
+        {"source": "evidence_matrix.json#MS-06", "timestamp": "2026-11-27T06:00:00Z", "value": "range Asie 110.05159 vs ADR20 111.02393399999991", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-05",
+      "argument": "La zone S1 3632.5-3638.74536 est au-dessus de la valeur sans acceptation (POC du jour 3567.5) : le prix y est 'hors valeur' non confirmé, donc un repli peut traverser la zone sans réaction ; la cible 3666.09231 est une poche buy-side que MS-07 décrit aussi comme lieu possible de sweep/essoufflement.",
+      "evidence": [
+        {"source": "evidence_matrix.json#MS-05", "timestamp": "2026-11-27T06:00:00Z", "value": "VAH du jour 3632.5 ; POC du jour 3567.5 ; acceptation non confirmée", "proxy": true},
+        {"source": "evidence_matrix.json#MS-07", "timestamp": "2026-11-27T06:00:00Z", "value": "(c) dépassement puis réintégration sous 3666.09231 = sweep d'essoufflement", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-06",
+      "argument": "Source unique non vérifiée : l'absence d'événement (donc l'absence de blackout) repose uniquement sur calendar_manual.yaml horodaté 2026-11-01, dont l'exhaustivité n'est pas vérifiée en rejeu ; le plan ne doit pas traiter 'aucun événement' comme sûr.",
+      "evidence": [
+        {"source": "data_quality.json#sources.calendar:calendar_manual.yaml", "timestamp": "2026-11-01T00:00:00Z", "value": "saisie manuelle, status ok, exhaustivité non vérifiée", "proxy": false}
+      ]
+    }
+  ],
+  "invalidations": [
+    "Clôture 15m revenant sous 3632.5 (VAH du jour) sans rejet : la zone S1 ne tient pas.",
+    "Dépassement de 3666.09231 suivi d'une réintégration en dessous (sweep buy-side, MS-07 c).",
+    "Clôture 1H sous 3606.46278 (invalidation S1, PDH = BOS 4H).",
+    "Clôture 1H sous 3585.51452 (CHoCH 1H), puis sous 3556.04072 (structure 1H haussière cassée).",
+    "Publication d'un événement de rang 1 absent de calendar_manual.yaml pendant la fenêtre 09:00-12:00 Paris."
+  ],
+  "data_quality": {
+    "missing": ["futures:GC (écart XAUUSD vs GC non vérifié)", "spread bid/ask"],
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique)", "proxy": true, "status": "ok", "timestamp": "2026-11-27T06:00:00Z"},
+      {"name": "FRED:GVZCLS", "proxy": false, "status": "ok", "timestamp": "2026-11-26T22:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "proxy": false, "status": "ok", "timestamp": "2026-11-01T00:00:00Z"}
+    ],
+    "warnings": [
+      "data_quality global degraded : 2 sauts de clôture M5 (22/11 23:00 UTC, 23/11 13:55 UTC).",
+      "Volume/delta et profils issus d'un flux OTC : proxy."
+    ]
+  }
+}

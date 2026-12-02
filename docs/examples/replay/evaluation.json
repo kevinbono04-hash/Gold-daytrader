@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "days": 21,
+  "period": [
+    "2026-11-03",
+    "2026-12-01"
+  ],
+  "bias_counts": {
+    "bearish": 8,
+    "bullish": 4,
+    "undecided": 9
+  },
+  "directional_days": 12,
+  "brier_mean": 0.3062,
+  "brier_reference_50": 0.25,
+  "calibration": [
+    {
+      "bucket": "0–40 %",
+      "n": 0,
+      "mean_confidence": null,
+      "hit_rate": null
+    },
+    {
+      "bucket": "40–55 %",
+      "n": 12,
+      "mean_confidence": 42.5,
+      "hit_rate": 0.75
+    },
+    {
+      "bucket": "55–70 %",
+      "n": 0,
+      "mean_confidence": null,
+      "hit_rate": null
+    },
+    {
+      "bucket": "70–100 %",
+      "n": 0,
+      "mean_confidence": null,
+      "hit_rate": null
+    }
+  ],
+  "scenario_outcomes": {
+    "objectif atteint": 13,
+    "non déclenché": 6,
+    "invalidé": 19,
+    "ouvert": 1
+  },
+  "invalidation_rate": 0.594,
+  "target_rate": 0.406,
+  "hypothetical_r_total": -8.78,
+  "hypothetical_r_mean": -0.274,
+  "abstention_days": 0,
+  "range_atr_abstention": null,
+  "range_atr_other": 0.876,
+  "risk_verdict_outcomes": {
+    "WARN": {
+      "objectif atteint": 12,
+      "invalidé": 12,
+      "non déclenché": 5,
+      "ouvert": 1
+    },
+    "PASS": {
+      "non déclenché": 1,
+      "invalidé": 7,
+      "objectif atteint": 1
+    }
+  },
+  "notes": [
+    "Brier : 0 = parfait, 0,25 = prévision à 50 % ; plus bas = mieux. Jours 'undecided' exclus du Brier.",
+    "Scénarios : zone touchée puis 1er atteint entre invalidation et objectif 1 (déclencheurs textuels non évalués).",
+    "Échantillon de 21 jours : indicatif, pas statistiquement concluant."
+  ]
+}

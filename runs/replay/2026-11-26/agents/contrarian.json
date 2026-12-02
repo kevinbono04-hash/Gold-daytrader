@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-11-26T07:00:00+01:00",
+  "as_of": "2026-11-26T07:00:00+01:00",
+  "status": "ok",
+  "summary": "Le biais haussier à 40 % repose sur un seul groupe de preuves (G5, xau_bars) dont la direction est « mixed » ; evidence_matrix compte 0 groupe haussier indépendant, ce qui plaide pour « undecided ». Le scénario opposé le plus sous-estimé est un rebond correctif qui s'essouffle dans une tendance 1D baissière (sweep marginal du plus haut de la veille, CHoCH baissier 5m à 05:50 UTC). Le calendrier vide un jour de Thanksgiving vient d'une source unique non recoupée datée du 2026-11-01.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé : le CHoCH haussier 4H/1H au-dessus de 3575.64561 serait un rebond correctif dans une tendance 1D baissière (CHoCH baissier 1D sous 3866.02108, BOS baissiers depuis septembre). Le plus haut de la veille 3589.50429 n'a été balayé que de justesse (extrême 3590.07493, retour 23:05 UTC), puis un CHoCH baissier 5m sous 3590.14863 (clôture 3580.92953 à 05:50 UTC) ; le prix de référence 3579.44194 (06:00 UTC) est déjà revenu au bord de la grappe 3570.5-3576.5. Une clôture 1H sous 3575.64561 ouvrirait le plus bas d'Asie 3546.21096 / POC veille 3548.5.",
+      "type": "hypothesis",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "depends_on_data": ["twelvedata:XAU/USD:M5", "computed/structure.json", "computed/liquidity.json", "computed/profile.json"],
+      "evidence": [
+        {"source": "evidence_matrix.json#MS-01", "timestamp": "2026-11-24T22:00:00Z", "value": "1D baissier, CHoCH sous 3866.02108"},
+        {"source": "evidence_matrix.json#MS-03", "timestamp": "2026-11-26T06:00:00Z", "value": "CHoCH baissier 5m sous 3590.14863, clôture 3580.92953 05:50 UTC"},
+        {"source": "evidence_matrix.json#MS-04", "timestamp": "2026-11-26T06:00:00Z", "value": "PDH 3589.50429 balayé de justesse, extrême 3590.07493"},
+        {"source": "evidence_matrix.json#MS-06", "timestamp": "2026-11-26T06:00:00Z", "value": "prix de référence 3579.44194, POC 5 j 3620.5"}
+      ]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Contexte défavorable à toute exécution directionnelle : volatilité implicite de l'or en hausse sur 1, 5 et 20 jours (GVZCLS 33.64), expansion de range la veille (Londres 113.12, New York 163.02 contre moyennes 69.28 et 70.34), ATR 15m 12.88, et séance US fermée (Thanksgiving) cités par le brouillon lui-même. Ce contexte soutient l'abstention ou « undecided » plus qu'un biais.",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "depends_on_data": ["FRED:GVZCLS", "twelvedata:XAU/USD:M5"],
+      "evidence": [
+        {"source": "evidence_matrix.json#MAC-05", "timestamp": "2026-11-25T22:00:00Z", "value": "GVZCLS 33.64, +7.18 sur 5 j"},
+        {"source": "evidence_matrix.json#MS-08", "timestamp": "2026-11-26T06:00:00Z", "value": "ATR14 15m 12.88 ; NY veille 163.02 vs moyenne 70.34"}
+      ]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-02",
+      "argument": "Confiance incohérente avec les groupes indépendants : le biais haussier s'appuie uniquement sur MS-02, du groupe G5 (xau_bars) dont la direction agrégée est « mixed » ; independent_groups_by_direction donne bullish = 0. Aucun groupe indépendant ne confirme ; la conclusion cohérente est « undecided ».",
+      "evidence": [
+        {"source": "evidence_matrix.json#independent_groups_by_direction", "timestamp": "2026-11-26T06:00:00Z", "value": "bullish 0, bearish 0, mixed 1 (G5)"},
+        {"source": "evidence_matrix.json#groups.G5", "timestamp": "2026-11-26T06:00:00Z", "value": "direction mixed, implications bearish/bullish/neutral/unclear"}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-03",
+      "argument": "Biais de confirmation : evidence_against ne retient que MS-01 alors que MS-03 (CHoCH baissier 5m à 05:50 UTC, structure 5m hachée, trend_conflicts aux deux extrémités) et MS-05 (lecture « rebond correctif plutôt que retournement confirmé ») sont les constats les plus récents et vont contre S1.",
+      "evidence": [
+        {"source": "evidence_matrix.json#MS-03", "timestamp": "2026-11-26T06:00:00Z", "value": "CHoCH baissier 5m sous 3590.14863"},
+        {"source": "evidence_matrix.json#MS-05", "timestamp": "2026-11-25T22:00:00Z", "value": "rebond correctif plutôt que retournement confirmé"}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-07",
+      "argument": "Zone traitée comme signal : MS-07 précise qu'aucune zone n'est un signal et que l'invalidation de la lecture haussière est une clôture 1H sous la grappe 3570.5-3576.5. Le brouillon place l'invalidation de S1 à 3573.5 (VAH veille), à l'intérieur de cette grappe, au-dessus de la VAL du jour 3570.5 et sous le swing bas 15m 3574.87577 : une simple mèche dans la grappe, compatible avec l'ATR 15m de 12.88, déclencherait l'invalidation sans réfuter la lecture de MS-07.",
+      "evidence": [
+        {"source": "evidence_matrix.json#MS-07", "timestamp": "2026-11-26T06:00:00Z", "value": "grappe 3570.5-3576.5, invalidation = clôture 1H en dessous"},
+        {"source": "evidence_matrix.json#MS-08", "timestamp": "2026-11-26T06:00:00Z", "value": "ATR14 15m 12.88"}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-01",
+      "argument": "Source unique non recoupée : l'absence d'événement (aucune fenêtre de blackout) vient d'un calendrier manuel daté du 2026-11-01, non vérifié en rejeu. Le brouillon liste Thanksgiving dans abstain_when mais laisse abstention.active = false ; l'absence de risque événementiel ne doit pas être traitée comme sûre.",
+      "evidence": [
+        {"source": "data_quality.json#sources.calendar:calendar_manual.yaml", "timestamp": "2026-11-01T00:00:00Z", "value": "calendrier manuel, seule source"},
+        {"source": "evidence_matrix.json#MAC-01", "timestamp": "2026-11-26T06:00:00Z", "value": "events vide, à vérifier manuellement"}
+      ]
+    }
+  ],
+  "invalidations": [
+    "Clôture 1H sous 3575.64561 (CHoCH 4H/1H) : la lecture haussière de S1 est réfutée (MS-05, MS-07).",
+    "Échec à reprendre 3589.50429 (plus haut de la veille) en clôture 15m pendant la fenêtre 09:00-12:00 Paris : le scénario correctif CTR-01 prévaut.",
+    "Mèche au-dessus de 3606.46278 suivie d'une clôture 15m de retour en dessous : sweep de liquidité acheteuse, contraire à S1 (MS-07).",
+    "À l'inverse, une clôture 15m au-dessus de 3606.46278 réfuterait le scénario opposé CTR-01."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique)", "status": "ok", "proxy": true, "timestamp": "2026-11-26T06:00:00Z"},
+      {"name": "FRED:GVZCLS", "status": "ok", "proxy": false, "timestamp": "2026-11-25T22:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "ok", "proxy": false, "timestamp": "2026-11-01T00:00:00Z"}
+    ],
+    "missing": ["futures:GC (écart XAUUSD vs GC non vérifié)", "spread bid/ask non fourni"],
+    "warnings": ["2 sauts de clôture M5 signalés (22/11 23:00 UTC, 23/11 13:55 UTC)", "Calendrier non recoupé en mode rejeu"]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-11-24T07:00:00+01:00",
+  "as_of": "2026-11-24T07:00:00+01:00",
+  "account_currency": "EUR",
+  "scenarios": [
+    {
+      "scenario_id": "S1",
+      "verdict": "WARN",
+      "rules": [
+        {
+          "rule": "min_reward_risk",
+          "verdict": "PASS",
+          "detail": "R:R 4.34 ≥ 1.5"
+        },
+        {
+          "rule": "stop_noise",
+          "verdict": "WARN",
+          "detail": "stop 4.31 $ < 0.5 × ATR 15m (9.61) : dans le bruit"
+        },
+        {
+          "rule": "price_position",
+          "verdict": "PASS",
+          "detail": "prix de référence 3635.12 entre invalidation et 1er objectif"
+        }
+      ],
+      "direction": "long",
+      "entry_reference": 3624.71,
+      "stop_distance_usd": 4.31,
+      "stop_distance_points": 431.0,
+      "stop_atr_15m": 0.45,
+      "reward_risk": 4.34,
+      "reward_risk_by_target": [
+        4.34,
+        7.14
+      ],
+      "risk_per_lot_usd": 431.04,
+      "position_size_lots": null,
+      "risk_amount": null
+    },
+    {
+      "scenario_id": "S2",
+      "verdict": "PASS",
+      "rules": [
+        {
+          "rule": "min_reward_risk",
+          "verdict": "PASS",
+          "detail": "R:R 1.52 ≥ 1.5"
+        },
+        {
+          "rule": "stop_size",
+          "verdict": "PASS",
+          "detail": "stop 12.29 $ = 1.28 × ATR 15m"
+        },
+        {
+          "rule": "price_position",
+          "verdict": "PASS",
+          "detail": "prix de référence 3635.12 entre invalidation et 1er objectif"
+        }
+      ],
+      "direction": "short",
+      "entry_reference": 3643.31,
+      "stop_distance_usd": 12.29,
+      "stop_distance_points": 1229.0,
+      "stop_atr_15m": 1.28,
+      "reward_risk": 1.52,
+      "reward_risk_by_target": [
+        1.52,
+        1.86
+      ],
+      "risk_per_lot_usd": 1229.37,
+      "position_size_lots": null,
+      "risk_amount": null
+    }
+  ],
+  "reference_price": 3635.12212,
+  "daily_rules": [
+    {
+      "rule": "risk_per_trade",
+      "verdict": "PASS",
+      "detail": "rappel : 2.0 % par trade configuré — élevé pour du scalping"
+    },
+    {
+      "rule": "max_trades_per_day",
+      "verdict": "PASS",
+      "detail": "rappel : 4 trades maximum par jour (suivi réel en phase 5)"
+    },
+    {
+      "rule": "max_daily_loss",
+      "verdict": "PASS",
+      "detail": "rappel : perte journalière maximale 4.0 %"
+    }
+  ],
+  "avoid_windows_paris": [],
+  "warnings": [
+    "spread non vérifiable (pas de bid/ask) : vérifier sur le broker qu'il est ≤ 40 points"
+  ]
+}

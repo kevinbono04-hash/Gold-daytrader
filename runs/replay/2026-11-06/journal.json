@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "as_of": "2026-11-06T07:00:00+01:00",
+  "evaluated_until": "2026-11-06T17:00:00-05:00",
+  "bias": "undecided",
+  "confidence_pct": 30,
+  "abstention": false,
+  "reference_price": 4039.15605,
+  "close_at_end": 4068.68621,
+  "move": 29.53,
+  "move_atr_1d": 0.349,
+  "range_after": 52.38,
+  "range_after_atr_1d": 0.619,
+  "bias_outcome": "non évalué",
+  "brier": null,
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "neutral",
+      "outcome": "invalidé",
+      "touched_at": "2026-11-06T13:30:00Z",
+      "resolved_at": "2026-11-06T13:30:00Z",
+      "hypothetical_r": -1.0,
+      "risk_verdict": "WARN"
+    },
+    {
+      "id": "S2",
+      "name": "bearish",
+      "outcome": "invalidé",
+      "touched_at": "2026-11-06T08:15:00Z",
+      "resolved_at": "2026-11-06T09:00:00Z",
+      "hypothetical_r": -1.0,
+      "risk_verdict": "WARN"
+    }
+  ],
+  "notes": [
+    "Déclencheurs et confirmations non évalués : un scénario est compté dès que sa zone est touchée"
+  ]
+}

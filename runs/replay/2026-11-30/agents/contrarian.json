@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-11-30T07:00:00+01:00",
+  "as_of": "2026-11-30T07:00:00+01:00",
+  "status": "ok",
+  "summary": "Le biais bullish du brouillon repose sur un seul finding (MS-02) d'un groupe G5 dont la direction est 'mixed', alors que la matrice compte 0 groupe indépendant haussier : 'undecided' est plus cohérent qu'un biais directionnel à 40 %. Le scénario opposé sous-pondéré est une continuation baissière intraday (15m/5m baissiers alignés sur le 1D, retour sous PDH/PWH/VAH veille sans continuation). L'absence de risque événementiel repose sur un calendrier manuel périmé (stale) et la condition d'abstention sur le spread est invérifiable (bid/ask non fournis).",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé : le BOS 1H haussier (clôture 3693.53065) n'a pas tenu au-dessus du PDH 3684.86992 / PWH 3689.084 ; le prix de référence 3660.46003 est revenu sous le VAH veille 3671.5, et les structures 15m (BOS baissier sous 3661.20297) et 5m (CHoCH baissier sous 3664.7588) sont baissières, dans le sens de la tendance 1D baissière (CHoCH 3866.02108). Une clôture 15m sous l'Asia low 3647.98135 alignerait 15m et 1D (MS-08) et invaliderait S1 (invalidation 3647.98135).",
+      "type": "hypothesis",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#last_break_15m", "timestamp": "2026-11-30T06:00:00Z", "value": 3661.20297, "proxy": true},
+        {"source": "computed/structure.json#last_break_5m", "timestamp": "2026-11-30T06:00:00Z", "value": 3664.7588, "proxy": true},
+        {"source": "computed/structure.json#last_break_1d", "timestamp": "2026-11-30T06:00:00Z", "value": 3866.02108, "proxy": true},
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-11-30T06:00:00Z", "value": 3660.46003, "proxy": true},
+        {"source": "computed/sessions.json#pwh", "timestamp": "2026-11-30T06:00:00Z", "value": 3689.084, "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "computed/sessions.json", "twelvedata:XAU/USD"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Ce scénario opposé appartient au même groupe G5 (xau_bars) que la thèse haussière : il ne constitue pas une preuve indépendante. Il montre seulement que le groupe G5 est 'mixed' et qu'aucune direction n'est soutenue par un groupe indépendant (bullish 0, bearish 0).",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 2,
+      "evidence": [
+        {"source": "evidence_matrix.json#groups.G5.direction", "timestamp": "2026-11-30T06:00:00Z", "value": "mixed"},
+        {"source": "evidence_matrix.json#independent_groups_by_direction", "timestamp": "2026-11-30T06:00:00Z", "value": "bullish 0 ; bearish 0 ; neutral 3 ; unclear 1 ; mixed 1"}
+      ],
+      "depends_on_data": ["evidence_matrix.json", "computed/structure.json"]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-02",
+      "argument": "Confiance incohérente : le brouillon fonde un biais 'bullish' à 40 % sur le seul MS-02, alors que son groupe G5 est 'mixed' et que la matrice ne compte aucun groupe indépendant haussier. La structure 4H/1H haussière est contredite dans le même groupe par MS-01 (1D) et MS-03 (15m/5m). Avec 0 groupe directionnel indépendant, 'undecided' est la conclusion cohérente avec la règle du projet.",
+      "evidence": [
+        {"source": "evidence_matrix.json#groups.G5", "timestamp": "2026-11-30T06:00:00Z", "value": "direction mixed ; implications bearish, bullish, neutral, unclear"},
+        {"source": "evidence_matrix.json#independent_groups_by_direction", "timestamp": "2026-11-30T06:00:00Z", "value": "bullish 0"},
+        {"source": "computed/structure.json#trend_conflicts", "timestamp": "2026-11-30T06:00:00Z", "value": "1D bearish vs 4H bullish ; 1D bearish vs 1H bullish ; 4H bullish vs 15m bearish ; 4H bullish vs 5m bearish ; 1H bullish vs 15m bearish ; 1H bullish vs 5m bearish", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-06",
+      "argument": "Biais de confirmation : le brouillon ne cite ni MS-06 (dépassement du PDH/PWH suivi d'un retour du prix sous ces niveaux et sous le VAH veille) ni MS-04 (aucun alignement multi-timeframe, pas de biais structurel exploitable sans confirmation) dans evidence_against, alors que ces findings vont contre une lecture haussière. MS-06 reste une hypothèse non confirmée (aucun sweep détecté), mais elle ne peut pas être ignorée.",
+      "evidence": [
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-11-30T06:00:00Z", "value": 3660.46003, "proxy": true},
+        {"source": "computed/sessions.json#pdh", "timestamp": "2026-11-30T06:00:00Z", "value": 3684.86992, "proxy": true},
+        {"source": "computed/liquidity.json#sweeps", "timestamp": "2026-11-30T06:00:00Z", "value": "[]", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-07",
+      "argument": "Fait périmé : l'absence d'événement dans les 48 h repose sur un calendrier manuel daté du 2026-11-01 (stale: true, age 702 h). Le brouillon n'active aucune abstention ni réserve événementielle et traite implicitement l'absence de risque comme acquise ; il faudrait vérifier le calendrier avant la séance ou l'ajouter dans abstain_when.",
+      "evidence": [
+        {"source": "evidence_matrix.json#rows.MAC-07", "timestamp": "2026-11-01T00:00:00Z", "value": "stale: true ; age_hours 702.0"},
+        {"source": "data_quality.json#sources.calendar:calendar_manual.yaml", "timestamp": "2026-11-01T00:00:00Z", "value": "timestamp 2026-11-01T00:00:00Z"}
+      ]
+    }
+  ],
+  "invalidations": [
+    "Clôture 15m sous l'Asia low 3647.98135 (= invalidation de S1) : alignement 15m/1D baissier, le biais bullish devient intenable.",
+    "Clôture 4H sous le swing bas 4H 3617.15981 : la structure 4H haussière (seul appui de MS-02) est cassée.",
+    "Nouveau rejet de la zone EQH 3677.39381 / PWH 3689.084 pendant Londres avec clôture 15m sous le VAH veille 3671.5 : confirmerait l'hypothèse MS-06 d'échec de continuation.",
+    "Publication d'un événement de rang 1 absent du calendrier manuel périmé (daté du 2026-11-01) dans la fenêtre 09:00-12:00 Paris.",
+    "Condition d'abstention 'Spread broker > 40 points' invérifiable : bid/ask non fournis par la source (check spread 'skipped')."
+  ],
+  "data_quality": {
+    "missing": [
+      "spread bid/ask (check 'skipped' dans data_quality.json)",
+      "futures:GC (écart XAUUSD vs GC non vérifié)"
+    ],
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique)", "proxy": true, "status": "ok", "timestamp": "2026-11-30T06:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "proxy": false, "status": "stale", "timestamp": "2026-11-01T00:00:00Z"},
+      {"name": "futures:GC", "proxy": false, "status": "not_found", "timestamp": null}
+    ],
+    "warnings": [
+      "Toutes les preuves de structure proviennent du même flux xau_bars (groupe G5, proxy OTC) : aucune preuve indépendante dans un sens ou dans l'autre."
+    ]
+  }
+}

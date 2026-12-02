@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-11-27T07:00:00+01:00",
+  "as_of": "2026-11-27T07:00:00+01:00",
+  "bias": "bullish",
+  "confidence_pct": 40,
+  "confidence_rationale": "Règle (affinée par les contradicteurs des lots 1-2) : la structure XAU = un seul groupe ; macro sans poids tant que la corrélation or/taux est faible. 4H/1H/15m/5m haussiers, 1D baissier : 40 %. Lendemain de Thanksgiving : séance US écourtée. Contrarian : biais conservé (seul jour à groupe structure clairement haussier), preuves contraires ajoutées, confiance maintenue à 40 %.",
+  "evidence_for": [
+    "MS-02",
+    "MS-04"
+  ],
+  "evidence_against": [
+    "MS-01"
+  ],
+  "unresolved_conflicts": [
+    "CTR : 1D baissier et range Asie ≈ ADR (preuves contraires) ; retracement en Londres possible"
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "bullish",
+      "zone_of_interest": [
+        3632.5,
+        3638.74536
+      ],
+      "trigger": "Repli sur la VAH du jour / BOS 15m puis clôture 15m au-dessus du BOS 15m",
+      "confirmation": "BOS 5m haussier",
+      "invalidation": 3606.46278,
+      "targets": [
+        3666.09231
+      ],
+      "reward_risk": 0.84,
+      "risk_check_ref": "risk_check.json#S1"
+    }
+  ],
+  "scalping_zones": [
+    {
+      "zone": [
+        3632.5,
+        3638.74536
+      ],
+      "required_confirmation": "Rejet + clôture 5m dans le sens du scénario S1",
+      "valid_window_paris": [
+        "09:00",
+        "12:00"
+      ]
+    }
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Séance US écourtée (lendemain de Thanksgiving)",
+    "Spread broker > 40 points"
+  ],
+  "plan_invalidated_if": [
+    "Invalidation de S1 touchée en clôture 1H après as_of"
+  ]
+}

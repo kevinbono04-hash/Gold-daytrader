@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-11-23T07:00:00+01:00",
+  "as_of": "2026-11-23T07:00:00+01:00",
+  "status": "degraded",
+  "summary": "Le biais bullish du brouillon repose sur un seul groupe de preuves (G4, direction mixed) et independent_groups_by_direction.bullish = 0 : la conclusion cohérente avec la matrice est undecided, pas bullish à 40 %. Le scénario opposé sous-estimé est un rejet baissier dans la zone 3625.5–3636.23141 (cibles de S1 confondues avec la zone de réaction haute, range du jour déjà supérieur à l'ADR20, 1D baissier) avec retour vers la valeur du jour puis 3503.97701. Les cassures intraday haussières de la nuit suivent un saut de clôture signalé (22/11 23:00 UTC) et le calendrier est périmé (534 h), ce que le brouillon ne pondère pas.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé : les cibles de S1 (3631.34578 asia_high, 3636.23141 PDH) sont exactement la zone de réaction haute 3625.5–3636.23141 où se superposent VAH du jour en formation 3625.5 et VAL 5 jours 3631.5 ; avec un range du jour 109.59553000000005 déjà au-dessus de l'ADR20 97.12300049999995 et un 1D baissier (CHoCH 3866.02108), un balayage de cette liquidité suivi d'un rejet (clôture 15m sous 3625.5) ramènerait le prix vers la valeur du jour, puis sous 3576.36103 vers le pool 3503.97701 (PDL = PWL = EQL 15m).",
+      "type": "hypothesis",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/volume_profile.json#vah_today_developing", "timestamp": "2026-11-23T06:00:00Z", "value": 3625.5, "proxy": true},
+        {"source": "computed/volume_profile.json#val_last_5_days", "timestamp": "2026-11-20T22:00:00Z", "value": 3631.5, "proxy": true},
+        {"source": "computed/sessions.json#pdh", "timestamp": "2026-11-20T22:00:00Z", "value": 3636.23141, "proxy": true},
+        {"source": "computed/volatility.json#today_range", "timestamp": "2026-11-23T06:00:00Z", "value": 109.59553000000005, "proxy": true},
+        {"source": "computed/volatility.json#adr_20", "timestamp": "2026-11-23T06:00:00Z", "value": 97.12300049999995, "proxy": true},
+        {"source": "computed/structure.json#last_break_1d", "timestamp": "2026-11-16T22:00:00Z", "value": 3866.02108, "proxy": true}
+      ],
+      "depends_on_data": ["twelvedata:XAU/USD", "computed/volume_profile.json", "computed/volatility.json", "computed/structure.json", "computed/sessions.json"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Fragilité de l'alignement intraday : le seul saut de clôture signalé (22/11 23:00 UTC, écart 42.84) précède immédiatement le BOS 15m (01:15 UTC) et les CHoCH 1H/4H (02:00 UTC) ; une partie de l'alignement haussier peut refléter la réouverture du week-end plutôt qu'une demande soutenue. Même groupe de données que MS-02 (G4) : ce n'est pas une preuve indépendante, seulement une réserve sur sa robustesse.",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "data_quality.json#spikes", "timestamp": "2026-11-23T06:00:00Z", "value": "1 saut 22/11 23:00 UTC (écart 42.84)", "proxy": true},
+        {"source": "computed/structure.json#last_break_15m", "timestamp": "2026-11-23T01:15:00Z", "value": 3586.28604, "proxy": true},
+        {"source": "computed/structure.json#last_break_4h", "timestamp": "2026-11-23T02:00:00Z", "value": 3595.50819, "proxy": true}
+      ],
+      "depends_on_data": ["twelvedata:XAU/USD", "data_quality.json", "computed/structure.json"]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-02",
+      "argument": "Confiance incohérente : MS-02 (seule evidence_for) et MS-01 (evidence_against) sont dans le même groupe G4, dont la direction est mixed ; independent_groups_by_direction.bullish = 0 et aucun groupe macro n'est directionnel (G2 unclear, G1/G3 neutral). Un biais bullish à 40 % n'a donc aucun groupe indépendant favorable ; undecided est la conclusion cohérente avec la règle du Director.",
+      "evidence": [
+        {"source": "evidence_matrix.json#groups.G4", "timestamp": "2026-11-23T06:00:00Z", "value": "direction mixed (MS-01 bearish, MS-02 bullish)", "proxy": true},
+        {"source": "evidence_matrix.json#independent_groups_by_direction", "timestamp": "2026-11-23T06:00:00Z", "value": "bullish 0, bearish 0, neutral 2, unclear 1, mixed 1"}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-08",
+      "argument": "Preuve contraire ignorée (confirmation) : MS-08 décrit 3625.5–3636.23141 comme zone de rejet possible, et MS-10 note que le range du jour dépasse l'ADR20 ; le brouillon place pourtant ses deux cibles dans cette zone sans scénario de rejet ni ratio reward/risk (reward_risk null).",
+      "evidence": [
+        {"source": "computed/volume_profile.json#vah_today_developing", "timestamp": "2026-11-23T06:00:00Z", "value": 3625.5, "proxy": true},
+        {"source": "computed/volatility.json#today_range", "timestamp": "2026-11-23T06:00:00Z", "value": 109.59553000000005, "proxy": true},
+        {"source": "computed/volatility.json#adr_20", "timestamp": "2026-11-23T06:00:00Z", "value": 97.12300049999995, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-11",
+      "argument": "Le saut de clôture du 22/11 23:00 UTC, que MS-11 dit peser sur les cassures 15m/5m de la nuit, n'est pas répercuté dans la confiance du brouillon alors que les cassures de MS-02 datent de 01:15–02:00 UTC.",
+      "evidence": [
+        {"source": "data_quality.json#spikes", "timestamp": "2026-11-23T06:00:00Z", "value": "1 saut 22/11 23:00 UTC (écart 42.84)", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-01",
+      "argument": "Fait périmé traité comme sûr : l'absence d'événement (pas de blackout, abstention inactive) vient d'un calendrier manuel saisi le 2026-11-01, stale = true (534 h), non vérifié ; l'absence de risque événementiel n'est pas établie.",
+      "evidence": [
+        {"source": "evidence_matrix.json#MAC-01", "timestamp": "2026-11-01T00:00:00Z", "value": "stale true, age_hours 534.0"},
+        {"source": "data_quality.json#sources.calendar:calendar_manual.yaml", "timestamp": "2026-11-01T00:00:00Z", "value": "calendar_manual.yaml"}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-05",
+      "argument": "GVZ 34.8 en hausse de 6.1 points sur 1 jour et 10.46 sur 20 jours : volatilité implicite accrue ignorée par le brouillon, qui ne l'intègre ni dans abstain_when ni dans la taille des zones.",
+      "evidence": [
+        {"source": "FRED:GVZCLS", "timestamp": "2026-11-21T22:00:00Z", "value": 34.8}
+      ]
+    }
+  ],
+  "invalidations": [
+    "Plan bullish réfuté par une mèche au-dessus de 3631.34578/3636.23141 suivie d'une clôture 15m de retour sous 3625.5 (computed/volume_profile.json#vah_today_developing).",
+    "Plan bullish réfuté par une clôture 15m sous 3576.36103 (computed/structure.json#swing_low_15m_0), qui rouvre le pool 3503.97701.",
+    "Plan à suspendre si un événement de rang 1 apparaît dans la journée (calendrier non vérifié depuis le 2026-11-01).",
+    "Le scénario opposé CTR-01 est réfuté par une clôture 15m maintenue au-dessus du PDH 3636.23141 (computed/sessions.json#pdh)."
+  ],
+  "data_quality": {
+    "missing": [
+      "computed/risk_check.json absent alors que S1 cite risk_check.json#S1 (reward_risk null)",
+      "futures:GC",
+      "bid/ask (spread non contrôlé : la condition d'abstention 'Spread broker > 40 points' est invérifiable)"
+    ],
+    "warnings": [
+      "Toutes les preuves directionnelles proviennent du même flux OTC twelvedata:XAU/USD (proxy).",
+      "Calendrier stale (2026-11-01)."
+    ],
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique)", "status": "ok", "proxy": true, "timestamp": "2026-11-23T06:00:00Z"},
+      {"name": "FRED:GVZCLS", "status": "ok", "proxy": false, "timestamp": "2026-11-21T22:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "stale", "proxy": false, "timestamp": "2026-11-01T00:00:00Z"}
+    ]
+  }
+}

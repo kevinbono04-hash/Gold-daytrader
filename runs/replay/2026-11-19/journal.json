@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "as_of": "2026-11-19T07:00:00+01:00",
+  "evaluated_until": "2026-11-19T17:00:00-05:00",
+  "bias": "bearish",
+  "confidence_pct": 40,
+  "abstention": false,
+  "reference_price": 3740.85023,
+  "close_at_end": 3624.99041,
+  "move": -115.86,
+  "move_atr_1d": -1.295,
+  "range_after": 121.89,
+  "range_after_atr_1d": 1.362,
+  "bias_outcome": "juste",
+  "brier": 0.36,
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "bearish",
+      "outcome": "objectif atteint",
+      "touched_at": "2026-11-19T06:00:00Z",
+      "resolved_at": "2026-11-19T09:30:00Z",
+      "hypothetical_r": 0.85,
+      "risk_verdict": "WARN"
+    },
+    {
+      "id": "S2",
+      "name": "bullish",
+      "outcome": "invalidé",
+      "touched_at": "2026-11-19T06:05:00Z",
+      "resolved_at": "2026-11-19T06:05:00Z",
+      "hypothetical_r": -1.0,
+      "risk_verdict": "WARN"
+    }
+  ],
+  "notes": [
+    "Déclencheurs et confirmations non évalués : un scénario est compté dès que sa zone est touchée"
+  ]
+}

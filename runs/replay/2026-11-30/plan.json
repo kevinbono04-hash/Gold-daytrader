@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-11-30T07:00:00+01:00",
+  "as_of": "2026-11-30T07:00:00+01:00",
+  "bias": "undecided",
+  "confidence_pct": 30,
+  "confidence_rationale": "Règle (affinée par les contradicteurs des lots 1-2) : la structure XAU = un seul groupe ; macro sans poids tant que la corrélation or/taux est faible. 4H/1H haussiers, 15m/5m et 1D baissiers : 40 %. Contrarian : objection acceptée — groupe structure 'mixed', aucune preuve directionnelle indépendante → undecided 30 %, S1 traité comme jambe de range.",
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "CTR : scénario baissier (15m/5m) jugé au moins aussi probable"
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "neutral",
+      "zone_of_interest": [
+        3654.5,
+        3657.12627
+      ],
+      "trigger": "Repli sur le POC de la veille / BOS 1H puis clôture 15m au-dessus du BOS 1H",
+      "confirmation": "Clôture 15m au-dessus du BOS baissier 15m",
+      "invalidation": 3647.98135,
+      "targets": [
+        3674.5,
+        3684.86992
+      ],
+      "reward_risk": 2.96,
+      "risk_check_ref": "risk_check.json#S1"
+    },
+    {
+      "id": "S2",
+      "name": "bearish",
+      "zone_of_interest": [
+        3661.20297,
+        3664.7588
+      ],
+      "trigger": "Rejet sous le BOS 15m / CHoCH 5m (clôture 15m de retour en dessous)",
+      "confirmation": "Clôture 15m sous le POC de la veille",
+      "invalidation": 3674.5,
+      "targets": [
+        3654.5,
+        3647.98135
+      ],
+      "reward_risk": 0.49,
+      "risk_check_ref": "risk_check.json#S2"
+    }
+  ],
+  "scalping_zones": [
+    {
+      "zone": [
+        3654.5,
+        3657.12627
+      ],
+      "required_confirmation": "Rejet + clôture 5m dans le sens du scénario S1",
+      "valid_window_paris": [
+        "09:00",
+        "12:00"
+      ]
+    }
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Spread broker > 40 points"
+  ],
+  "plan_invalidated_if": [
+    "Invalidation de S1 touchée en clôture 1H après as_of"
+  ]
+}

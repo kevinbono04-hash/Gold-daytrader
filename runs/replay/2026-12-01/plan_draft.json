@@ -1,0 +1,85 @@
+{
+  "run_id": "2026-12-01T07:00:00+01:00",
+  "as_of": "2026-12-01T07:00:00+01:00",
+  "bias": "undecided",
+  "confidence_pct": 30,
+  "confidence_rationale": "Règle (affinée par les contradicteurs des lots 1-2) : la structure XAU = un seul groupe ; macro sans poids tant que la corrélation or/taux est faible. 4H baissier contre 1H/15m/5m haussiers : pas de biais.",
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [],
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "neutral",
+      "zone_of_interest": [
+        3617.15981,
+        3641.5
+      ],
+      "trigger": "Rejet du CHoCH 4H (mèche dessous puis clôture 15m au-dessus)",
+      "confirmation": "Clôture 5m au-dessus du CHoCH 15m",
+      "invalidation": 3610.5,
+      "targets": [
+        3631.5
+      ],
+      "reward_risk": null,
+      "risk_check_ref": "risk_check.json#S1"
+    },
+    {
+      "id": "S2",
+      "name": "bullish",
+      "zone_of_interest": [
+        3626.07631,
+        3631.5
+      ],
+      "trigger": "Tenue au-dessus du CHoCH 15m puis clôture 15m au-dessus du CHoCH 1H",
+      "confirmation": "BOS 5m haussier",
+      "invalidation": 3617.15981,
+      "targets": [
+        3642.72184,
+        3655.5
+      ],
+      "reward_risk": null,
+      "risk_check_ref": "risk_check.json#S2"
+    },
+    {
+      "id": "S3",
+      "name": "bearish",
+      "zone_of_interest": [
+        3636.23141,
+        3642.72184
+      ],
+      "trigger": "Rejet entre le CHoCH 1H et le plus haut Asie (clôture 15m de retour en dessous)",
+      "confirmation": "Clôture 15m sous le CHoCH 15m",
+      "invalidation": 3655.5,
+      "targets": [
+        3617.15981,
+        3609.19623
+      ],
+      "reward_risk": null,
+      "risk_check_ref": "risk_check.json#S3"
+    }
+  ],
+  "scalping_zones": [
+    {
+      "zone": [
+        3617.15981,
+        3641.5
+      ],
+      "required_confirmation": "Rejet + clôture 5m dans le sens du scénario S1",
+      "valid_window_paris": [
+        "09:00",
+        "12:00"
+      ]
+    }
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Spread broker > 40 points"
+  ],
+  "plan_invalidated_if": [
+    "Invalidation de S1 touchée en clôture 1H après as_of"
+  ]
+}

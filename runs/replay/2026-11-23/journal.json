@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "as_of": "2026-11-23T07:00:00+01:00",
+  "evaluated_until": "2026-11-23T17:00:00-05:00",
+  "bias": "undecided",
+  "confidence_pct": 30,
+  "abstention": false,
+  "reference_price": 3616.30478,
+  "close_at_end": 3636.86705,
+  "move": 20.56,
+  "move_atr_1d": 0.215,
+  "range_after": 88.08,
+  "range_after_atr_1d": 0.92,
+  "bias_outcome": "non évalué",
+  "brier": null,
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "neutral",
+      "outcome": "non déclenché",
+      "touched_at": null,
+      "resolved_at": null,
+      "hypothetical_r": null,
+      "risk_verdict": "WARN"
+    }
+  ],
+  "notes": [
+    "Déclencheurs et confirmations non évalués : un scénario est compté dès que sa zone est touchée"
+  ]
+}

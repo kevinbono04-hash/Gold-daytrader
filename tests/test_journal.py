@@ -89,3 +89,19 @@ def test_evaluation_brier_and_calibration() -> None:
     b = {c.bucket: c for c in ev.calibration}
     assert b["55–70 %"].n == 2 and b["55–70 %"].hit_rate == 0.5
     assert b["0–40 %"].n == 1 and b["0–40 %"].hit_rate == 1.0
+
+
+def test_frozen_replay_evaluation_is_reproducible() -> None:
+    import json
+
+    from gold_daytrader.schemas.journal import Evaluation
+
+    root = ROOT / "runs" / "replay"
+    entries = [JournalEntry.model_validate_json(p.read_text()) for p in sorted(root.glob("*/journal.json"))]
+    assert len(entries) == 21
+    ev = evaluate(entries)
+    frozen = Evaluation.model_validate(
+        json.loads((ROOT / "docs" / "examples" / "replay" / "evaluation.json").read_text())
+    )
+    assert ev.brier_mean == frozen.brier_mean and ev.scenario_outcomes == frozen.scenario_outcomes
+    assert ev.directional_days == 12

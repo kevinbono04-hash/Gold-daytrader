@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-11-25T07:00:00+01:00",
+  "as_of": "2026-11-25T07:00:00+01:00",
+  "bias": "undecided",
+  "confidence_pct": 30,
+  "confidence_rationale": "Règle (affinée par les contradicteurs des lots 1-2) : la structure XAU = un seul groupe ; macro sans poids tant que la corrélation or/taux est faible. 4H haussier contre 1H/15m/5m baissiers : pas de biais. Contrarian : biais undecided confirmé ; défauts de construction notés.",
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "CTR : stop de S1 sur le pool de liquidité (PWL) ; continuation baissière sous le plus bas Asie non couverte"
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "neutral",
+      "zone_of_interest": [
+        3522.11891,
+        3522.11891
+      ],
+      "trigger": "Balayage du plus bas Asie puis clôture 15m de retour au-dessus",
+      "confirmation": "Clôture 5m au-dessus de l'ouverture de la semaine",
+      "invalidation": 3503.97701,
+      "targets": [
+        3534.11231
+      ],
+      "reward_risk": 0.65,
+      "risk_check_ref": "risk_check.json#S1"
+    },
+    {
+      "id": "S2",
+      "name": "bearish",
+      "zone_of_interest": [
+        3534.11231,
+        3542.2432
+      ],
+      "trigger": "Retour dans la zone BOS 1H / CHoCH 15m et rejet (clôture 15m sous)",
+      "confirmation": "BOS 5m baissier",
+      "invalidation": 3548.5,
+      "targets": [
+        3522.11891,
+        3503.97701
+      ],
+      "reward_risk": 0.82,
+      "risk_check_ref": "risk_check.json#S2"
+    }
+  ],
+  "scalping_zones": [
+    {
+      "zone": [
+        3522.11891,
+        3522.11891
+      ],
+      "required_confirmation": "Rejet + clôture 5m dans le sens du scénario S1",
+      "valid_window_paris": [
+        "09:00",
+        "12:00"
+      ]
+    }
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Spread broker > 40 points"
+  ],
+  "plan_invalidated_if": [
+    "Invalidation de S1 touchée en clôture 1H après as_of"
+  ]
+}
