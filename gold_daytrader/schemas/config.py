@@ -58,6 +58,25 @@ class AgentEntry(StrictModel):
     enabled: bool = True
 
 
+class StewardThresholds(StrictModel):
+    """Seuils du Data Steward (voir gold_daytrader/steward/)."""
+
+    bars_lookback_days: int = Field(ge=1)
+    freshness_max_minutes: int = Field(ge=1)
+    gap_warn_pct: float = Field(ge=0, le=100)
+    gap_fail_pct: float = Field(ge=0, le=100)
+    max_gap_warn_minutes: int = Field(ge=1)
+    break_bars_warn: int = Field(ge=0, description="Barres dans la pause quotidienne → fuseau suspect")
+    spike_factor: float = Field(gt=1)
+    daily_series_stale_days: int = Field(ge=1)
+
+    @model_validator(mode="after")
+    def _order(self) -> StewardThresholds:
+        if self.gap_fail_pct < self.gap_warn_pct:
+            raise ValueError("gap_fail_pct doit être >= gap_warn_pct")
+        return self
+
+
 class Settings(StrictModel):
     display_timezone: str
     storage_timezone: Literal["UTC"]
@@ -67,6 +86,7 @@ class Settings(StrictModel):
     lbma_fixings: dict[str, FixingDef]
     report: ReportConfig
     quant: QuantConfig
+    steward: StewardThresholds
     agents: list[AgentEntry]
 
     _check_tz = field_validator("display_timezone")(_tz)
@@ -120,6 +140,8 @@ class SourceEntry(StrictModel):
     api_key_env: str | None = Field(default=None, pattern=r"^[A-Z][A-Z0-9_]*$")
     proxy_volume: bool = False
     series: list[str] = Field(default_factory=list)
+    enabled: bool = True
+    options: dict[str, str | int | float | bool] = Field(default_factory=dict)
 
 
 class SourcesConfig(StrictModel):
@@ -147,10 +169,10 @@ def _read_yaml(path: Path) -> object:
         return yaml.safe_load(fh)
 
 
-def load_config(config_dir: Path | str = "config") -> ProjectConfig:
+def load_config(config_dir: Path | str = "config", sources_path: Path | str | None = None) -> ProjectConfig:
     d = Path(config_dir)
     return ProjectConfig(
         settings=Settings.model_validate(_read_yaml(d / "settings.yaml")),
         risk=RiskConfig.model_validate(_read_yaml(d / "risk.yaml")),
-        sources=SourcesConfig.model_validate(_read_yaml(d / "sources.yaml")),
+        sources=SourcesConfig.model_validate(_read_yaml(Path(sources_path) if sources_path else d / "sources.yaml")),
     )

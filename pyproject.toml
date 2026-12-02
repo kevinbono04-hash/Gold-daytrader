@@ -10,10 +10,11 @@ requires-python = ">=3.11"
 dependencies = [
     "pydantic>=2.6,<3",
     "PyYAML>=6.0",
+    "pandas>=2.2",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "mypy>=1.10", "ruff>=0.5", "types-PyYAML"]
+dev = ["pytest>=8", "mypy>=1.10", "ruff>=0.5", "types-PyYAML", "pandas-stubs"]
 
 [tool.setuptools.packages.find]
 include = ["gold_daytrader*"]

@@ -35,7 +35,8 @@
           "enum": [
             "ok",
             "warn",
-            "fail"
+            "fail",
+            "skipped"
           ],
           "title": "Status",
           "type": "string"

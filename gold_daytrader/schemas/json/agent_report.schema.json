@@ -216,6 +216,38 @@
       "additionalProperties": false,
       "description": "Valeur trouvée : valeur + source + horodatage obligatoires.",
       "properties": {
+        "corroborating_sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Corroborating Sources",
+          "type": "array"
+        },
+        "corroboration": {
+          "default": "single_source",
+          "description": "'corroborated' = 2 sources indépendantes concordantes ; 'divergent' = sources en désaccord",
+          "enum": [
+            "single_source",
+            "corroborated",
+            "divergent"
+          ],
+          "title": "Corroboration",
+          "type": "string"
+        },
+        "reference_period": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}(-(0[1-9]|1[0-2]|Q[1-4]))?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Période de référence du chiffre (ex. '2026-11') : vérifiée contre l'événement",
+          "title": "Reference Period"
+        },
         "source": {
           "minLength": 1,
           "title": "Source",

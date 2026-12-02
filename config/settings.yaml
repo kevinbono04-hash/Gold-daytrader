@@ -34,3 +34,14 @@ agents:
   - { name: market-structure, stage: analysis,   enabled: true }
   - { name: order-flow,       stage: analysis,   enabled: true }
   - { name: contrarian,       stage: contrarian, enabled: true }
+
+# Seuils du Data Steward
+steward:
+  bars_lookback_days: 5          # fenêtre contrôlée (barres 5m)
+  freshness_max_minutes: 15      # marché ouvert : dernière barre de moins de 15 min
+  gap_warn_pct: 2.0              # % de barres 5m manquantes pendant les heures d'ouverture
+  gap_fail_pct: 20.0
+  max_gap_warn_minutes: 30       # plus long trou toléré sans alerte
+  break_bars_warn: 2             # barres pendant la pause 17:00-18:00 New York → fuseau suspect
+  spike_factor: 15               # saut de clôture > 15 × médiane des variations → alerte
+  daily_series_stale_days: 5     # FRED : dernière valeur de plus de 5 jours → stale

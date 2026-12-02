@@ -1,18 +1,39 @@
 # Quelle source alimente quel flux, par ordre de priorité (1 = principale), avec repli.
-# Les clés d'API sont lues dans les variables d'environnement nommées dans api_key_env.
+# Les jetons sont lus dans les variables d'environnement nommées dans api_key_env
+# (dans la session cloud, le proxy réseau injecte le jeton OANDA : rien à configurer côté code).
 # Ajouter une source = un fichier adapter dans gold_daytrader/data/ + une entrée ici.
 feeds:
   xauusd_bars:
-    - { adapter: api_price, provider: TO_BE_CHOSEN, priority: 1, api_key_env: PRICE_API_KEY, proxy_volume: true }
-    - { adapter: csv,       provider: manual_export, priority: 2, proxy_volume: true }
+    - adapter: api_price
+      provider: oanda
+      priority: 1
+      api_key_env: OANDA_API_TOKEN
+      proxy_volume: true
+      options: { instrument: XAU_USD, granularity: M5, base_url: "https://api-fxpractice.oanda.com" }
+    - adapter: csv
+      provider: manual_export
+      priority: 2
+      proxy_volume: true
+      options: { path: data_inbox/xauusd_m5.csv, granularity: M5, timezone: UTC }
   us_rates:
-    - { adapter: fred, provider: FRED, priority: 1, api_key_env: FRED_API_KEY,
-        series: [DGS2, DGS10, DFII10, T10YIE] }
-  dxy:
-    - { adapter: csv, provider: manual_export, priority: 1 }
-  economic_calendar:
-    - { adapter: calendar, provider: manual_yaml, priority: 1 }
+    - adapter: fred
+      provider: FRED
+      priority: 1
+      series: [DGS2, DGS10, DFII10, T10YIE]
+      options: { availability_lag_hours: 46 }   # CSV public FRED, sans clé
   gold_drivers:
-    - { adapter: fred, provider: FRED, priority: 1, api_key_env: FRED_API_KEY, series: [GVZCLS] }
+    - adapter: fred
+      provider: FRED
+      priority: 1
+      series: [GVZCLS]
+      options: { availability_lag_hours: 46 }
+  economic_calendar:
+    - adapter: calendar
+      provider: manual_yaml
+      priority: 1
+      options: { path: config/calendar_manual.yaml }
   futures:
-    - { adapter: futures, provider: stub, priority: 1 }
+    - adapter: futures
+      provider: stub
+      priority: 1
+      options: { symbol: GC }

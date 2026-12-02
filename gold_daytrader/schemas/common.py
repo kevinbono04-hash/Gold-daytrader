@@ -13,6 +13,7 @@ RunStatus = Literal["ok", "degraded", "failed"]
 SourceStatus = Literal["ok", "stale", "not_found"]
 FindingType = Literal["fact", "expectation", "hypothesis"]
 XauImplication = Literal["bullish", "bearish", "neutral", "unclear"]
+Corroboration = Literal["single_source", "corroborated", "divergent"]
 
 AgentName = Annotated[str, Field(pattern=r"^[a-z][a-z0-9]*(-[a-z0-9]+)*$")]
 FindingId = Annotated[str, Field(pattern=r"^[A-Z]{2,4}-\d{2,}$")]
@@ -67,6 +68,22 @@ class Found(StrictModel):
     source: str = Field(min_length=1)
     timestamp: AwareDatetime
     url: str | None = None
+    reference_period: str | None = Field(
+        default=None,
+        pattern=r"^\d{4}(-(0[1-9]|1[0-2]|Q[1-4]))?$",
+        description="Période de référence du chiffre (ex. '2026-11') : vérifiée contre l'événement",
+    )
+    corroboration: Corroboration = Field(
+        default="single_source",
+        description="'corroborated' = 2 sources indépendantes concordantes ; 'divergent' = sources en désaccord",
+    )
+    corroborating_sources: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _corroboration_needs_second_source(self) -> Found:
+        if self.corroboration != "single_source" and not self.corroborating_sources:
+            raise ValueError("corroboration/divergence : citer la seconde source")
+        return self
 
 
 class NotFound(StrictModel):

@@ -8,7 +8,7 @@ from .conftest import ROOT
 
 FORBIDDEN = re.compile(
     r"place_order|order_send|submit_order|create_order|send_order|market_order|limit_order"
-    r"|mt5\.order|/v3/accounts/[^\"']*/orders",
+    r"|mt5\.order|/v3/accounts|/orders|/trades|/positions",
     re.IGNORECASE,
 )
 

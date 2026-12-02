@@ -8,7 +8,7 @@ from pydantic import AwareDatetime, Field, model_validator
 
 from .common import SCHEMA_VERSION, RunStatus, SourceRef, StrictModel
 
-CheckStatus = Literal["ok", "warn", "fail"]
+CheckStatus = Literal["ok", "warn", "fail", "skipped"]  # skipped = contrôle impossible (source absente)
 
 
 class QualityCheck(StrictModel):

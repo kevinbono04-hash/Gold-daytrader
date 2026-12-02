@@ -1,0 +1,14 @@
+# Calendrier économique — saisie manuelle (repli et surcharge de la recherche automatique).
+# Heures : avec fuseau (heure de New York pour les publications US). Jamais de chiffre publié ici.
+# consensus / previous : { status: found, value, unit, source, timestamp, url, reference_period }
+#                     ou { status: not_found }
+events:
+  - name: Employment Situation (NFP)
+    country: US
+    tier: 1
+    time: "2026-12-04T08:30:00-05:00"
+    reference_period: "2026-11"
+    official_source: "https://www.bls.gov/schedule/news_release/empsit.htm"
+    known_since: "2026-11-01T00:00:00Z"   # prudent : calendrier BLS consulté le 2026-12-02, date confirmée
+    consensus: { status: not_found }
+    previous: { status: not_found }

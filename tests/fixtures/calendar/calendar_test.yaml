@@ -1,0 +1,22 @@
+events:
+  - name: Employment Situation (NFP)
+    country: US
+    tier: 1
+    time: "2026-12-04T08:30:00-05:00"
+    reference_period: "2026-11"
+    official_source: "https://www.bls.gov/schedule/news_release/empsit.htm"
+    known_since: "2026-11-01T00:00:00Z"
+    consensus:
+      status: found
+      value: 50
+      unit: k
+      source: "test-source"
+      timestamp: "2026-12-03T12:00:00Z"
+      reference_period: "2026-11"
+    previous: { status: not_found }
+  - name: Événement futur annoncé tardivement
+    country: US
+    tier: 2
+    time: "2026-12-10T08:30:00-05:00"
+    official_source: "https://example.org"
+    known_since: "2026-12-05T00:00:00Z"
