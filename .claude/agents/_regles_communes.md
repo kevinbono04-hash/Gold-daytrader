@@ -10,7 +10,8 @@
 4. **Proxy.** Volume/delta issus d'une source OTC (broker, agrégateur) = `proxy: true`,
    jamais présenté comme le flux global.
 5. **Indépendance.** `depends_on_data` liste les données sous-jacentes exactes
-   (ex. `twelvedata:XAU/USD:M5`, `FRED:DFII10`, `computed/structure.json`). Deux constats
+   (ex. `twelvedata:XAU/USD:M5`, `FRED:DFII10`, `computed/structure.json`). **Le 1er élément
+   est la donnée principale** : c'est lui qui détermine le groupe d'indépendance. Deux constats
    tirés des mêmes bougies ne sont pas deux preuves.
 6. **Niveaux.** Un niveau cité dans `levels[]` doit reprendre exactement `price` et
    `source_ref` = `computed/<module>.json#<id>` (liste : `python -m gold_daytrader.director levels --run <dossier>`).

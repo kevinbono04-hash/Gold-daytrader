@@ -1,50 +1,50 @@
-"""Matrice des preuves : indépendance (union-find sur les données sous-jacentes) et fraîcheur.
+"""Matrice des preuves : indépendance et fraîcheur.
 
-Deux findings qui partagent une donnée (ex. 'twelvedata:XAU/USD:M5') sont dans le même groupe :
-plusieurs analyses tirées des mêmes bougies comptent comme UNE seule preuve.
+Chaque finding est rattaché à la FAMILLE de sa donnée principale (le 1er élément de
+`depends_on_data`) : bougies XAU (et tout ce que le compute engine en tire), taux FRED, GVZ,
+corrélations, calendrier, site web. Les findings d'une même famille forment UN groupe :
+plusieurs analyses tirées des mêmes bougies comptent comme une seule preuve. Les données citées
+en contexte (2e élément et suivants) ne créent pas de dépendance : la dépendance n'est pas
+transitive (un constat de corrélation or/taux ne fusionne pas les taux et la structure).
 """
 
 from __future__ import annotations
 
+from urllib.parse import urlparse
+
 from ..schemas.agent_report import AgentReport
 from ..schemas.evidence import EvidenceMatrix, EvidenceRow, IndependenceGroup
 
+XAU_MODULES = {"structure", "liquidity", "volume_profile", "sessions", "volatility", "orderflow"}
 
-def _normalize(source: str) -> str:
-    """Regroupe les variantes d'une même donnée (ex. 'computed/structure.json#x' → 'computed:bars')."""
+
+def family(source: str) -> str:
     s = source.strip()
-    if s.startswith("computed/") and not any(k in s for k in ("rates.json", "calendar.json", "correlations.json")):
-        return "computed:xau_bars"
-    if s.startswith("computed/rates.json"):
-        return "computed:fred"
+    low = s.lower()
+    if low.startswith("computed/"):
+        module = low.split("/", 1)[1].split(".json")[0]
+        if module in XAU_MODULES:
+            return "xau_bars"
+        return {"rates": "fred_rates", "correlations": "correlations", "calendar": "calendar"}.get(
+            module, f"computed:{module}"
+        )
+    if low.startswith(("twelvedata", "oanda", "csv:", "xau")):
+        return "xau_bars"
+    if low.startswith("fred:"):
+        return "fred_gvz" if "gvz" in low else "fred_rates"
+    if low.startswith(("http://", "https://")):
+        return urlparse(s).netloc.removeprefix("www.")
     return s.split("#")[0]
 
 
 def build_matrix(reports: dict[str, AgentReport], stale_after_hours: float = 168.0) -> EvidenceMatrix:
     findings = [(name, f) for name, rep in reports.items() for f in rep.findings]
     as_of = next(iter(reports.values())).as_of
-    parent: dict[str, str] = {}
-
-    def find(x: str) -> str:
-        while parent.setdefault(x, x) != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
-
-    def union(a: str, b: str) -> None:
-        parent[find(a)] = find(b)
-
-    for _, f in findings:
-        node = f"F:{f.id}"
-        find(node)
-        for d in f.depends_on_data:
-            union(node, f"D:{_normalize(d)}")
-
     roots: dict[str, str] = {}
     rows: list[EvidenceRow] = []
     for name, f in findings:
-        r = find(f"F:{f.id}")
-        gid = roots.setdefault(r, f"G{len(roots) + 1}")
+        fam = family(f.depends_on_data[0]) if f.depends_on_data else f"sans-donnée:{f.id}"
+        gid = roots.setdefault(fam, f"G{len(roots) + 1}")
         ts = [e.timestamp for e in f.evidence]
         newest = max(ts) if ts else None
         age = round((as_of - newest).total_seconds() / 3600, 1) if newest else None
@@ -56,7 +56,7 @@ def build_matrix(reports: dict[str, AgentReport], stale_after_hours: float = 168
                 type=f.type,
                 implication=f.xau_implication,
                 strength=f.strength,
-                sources=sorted({_normalize(d) for d in f.depends_on_data}),
+                sources=sorted({family(d) for d in f.depends_on_data}),
                 newest_evidence=newest,
                 age_hours=age,
                 stale=bool(age is not None and age > stale_after_hours and f.type == "fact"),

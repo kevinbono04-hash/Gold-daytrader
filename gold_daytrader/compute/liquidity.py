@@ -3,6 +3,7 @@
 Définitions (paramètres dans settings.compute) :
 - equal highs : ≥ 2 swing highs confirmés dans les N dernières barres dont l'écart max est
   ≤ tol = eq_tolerance_atr × ATR(TF). Niveau du pool = le plus haut des sommets. (symétrique)
+- 'pierced' : dépassé par la dernière barre ou presque, moins de K barres écoulées depuis.
 - sweep d'un pool côté achat (niveau L) : première barre postérieure à la formation dont le
   plus haut dépasse L + Y (Y = sweep_min_penetration_atr × ATR) ; si une clôture repasse
   sous L dans cette barre ou les K suivantes → 'swept', sinon → 'broken'. Rien → 'intact'.
@@ -96,7 +97,7 @@ def evaluate_pool(
                 )
         if j + k + 1 <= len(after):
             return "broken", None
-        return "intact", None  # dépassement trop récent : K barres pas encore écoulées
+        return "pierced", None  # dépassé, mais K barres pas encore écoulées : issue indécise
     return "intact", None
 
 

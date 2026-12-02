@@ -48,7 +48,9 @@ class ComputedLevel(StrictModel):
     timeframe: Timeframe | None = None
     time: AwareDatetime | None = Field(default=None, description="Instant de formation du niveau (UTC)")
     label: str = Field(min_length=1)
-    status: Literal["intact", "swept", "broken", "n/a"] = "n/a"
+    status: Literal["intact", "pierced", "swept", "broken", "n/a"] = Field(
+        default="n/a", description="pierced = dépassé, réintégration encore possible (moins de K barres écoulées)"
+    )
 
 
 class ComputedBase(StrictModel):
@@ -122,7 +124,7 @@ class LiquidityPool(StrictModel):
     source: str = Field(description="equal_highs, prev_day_high, asia_high…")
     touches: int = Field(ge=1)
     scope: Literal["internal", "external"]
-    status: Literal["intact", "swept", "broken"]
+    status: Literal["intact", "pierced", "swept", "broken"]
     formed_at: AwareDatetime | None = None
 
 

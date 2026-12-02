@@ -79,8 +79,10 @@
         },
         "status": {
           "default": "n/a",
+          "description": "pierced = dépassé, réintégration encore possible (moins de K barres écoulées)",
           "enum": [
             "intact",
+            "pierced",
             "swept",
             "broken",
             "n/a"

@@ -178,6 +178,8 @@ def test_pool_broken_when_no_reclaim() -> None:
     )
     assert liquidity.evaluate_pool(pool, df, pen=0.1, k=3, tf="15m")[0] == "broken"
     assert liquidity.evaluate_pool(pool, df, pen=5, k=3, tf="15m")[0] == "intact"
+    # dépassement sur l'avant-dernière barre : moins de K barres ensuite → issue indécise
+    assert liquidity.evaluate_pool(pool, df.tail(2).reset_index(drop=True), pen=0.1, k=3, tf="15m")[0] == "pierced"
 
 
 # --- profil TPO ------------------------------------------------------------------------------
