@@ -169,6 +169,18 @@ def test_equal_highs_and_sweep_hand_checked() -> None:
     assert ev.sweep_time == df["time"].iloc[7].to_pydatetime()
 
 
+def test_swept_then_accepted_becomes_broken() -> None:
+    pool = liquidity.PoolCandidate(
+        id="x", side="sell_side", price=10, timeframe="15m", source="prev_day_low", touches=1, formed_at=None
+    )
+    # sweep sous 10 puis réintégration (clôture 10,2), puis 3 clôtures sous 10 → niveau accepté par en dessous
+    df = bars([(10.5, 10.6, 9.7, 10.2), (10.2, 10.3, 9.9, 9.9), (9.9, 10, 9.6, 9.7), (9.7, 9.8, 9.4, 9.5)])
+    status, ev = liquidity.evaluate_pool(pool, df, pen=0.1, k=3, tf="15m")
+    assert status == "broken" and ev is not None  # le sweep reste documenté
+    status2, _ = liquidity.evaluate_pool(pool, df.head(3), pen=0.1, k=3, tf="15m")
+    assert status2 == "swept"  # seulement 2 clôtures sous le niveau ensuite
+
+
 def test_pool_broken_when_no_reclaim() -> None:
     pool = liquidity.PoolCandidate(
         id="x", side="buy_side", price=10, timeframe="15m", source="equal_highs", touches=2, formed_at=None

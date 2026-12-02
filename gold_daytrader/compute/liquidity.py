@@ -4,6 +4,8 @@ Définitions (paramètres dans settings.compute) :
 - equal highs : ≥ 2 swing highs confirmés dans les N dernières barres dont l'écart max est
   ≤ tol = eq_tolerance_atr × ATR(TF). Niveau du pool = le plus haut des sommets. (symétrique)
 - 'pierced' : dépassé par la dernière barre ou presque, moins de K barres écoulées depuis.
+- un pool balayé puis franchi par K clôtures consécutives au-delà du niveau devient 'broken'
+  (le sweep reste publié dans `sweeps`).
 - sweep d'un pool côté achat (niveau L) : première barre postérieure à la formation dont le
   plus haut dépasse L + Y (Y = sweep_min_penetration_atr × ATR) ; si une clôture repasse
   sous L dans cette barre ou les K suivantes → 'swept', sinon → 'broken'. Rien → 'intact'.
@@ -85,7 +87,7 @@ def evaluate_pool(
                     if pool.side == "buy_side"
                     else float(after["low"].iloc[j : m + 1].min())
                 )
-                return "swept", SweepEvent(
+                ev = SweepEvent(
                     pool_id=pool.id,
                     side=pool.side,  # type: ignore[arg-type]
                     level=L,
@@ -95,6 +97,15 @@ def evaluate_pool(
                     reclaim_time=pd.Timestamp(after["end"].iloc[m]).to_pydatetime(),
                     timeframe=tf,
                 )
+                # après le sweep : K clôtures consécutives au-delà du niveau = niveau accepté → cassé
+                closes = after["close"].to_numpy()[m + 1 :]
+                beyond = (closes > L) if pool.side == "buy_side" else (closes < L)
+                run = 0
+                for b in beyond:
+                    run = run + 1 if b else 0
+                    if run >= k:
+                        return "broken", ev
+                return "swept", ev
         if j + k + 1 <= len(after):
             return "broken", None
         return "pierced", None  # dépassé, mais K barres pas encore écoulées : issue indécise
