@@ -13,6 +13,8 @@ from ..schemas.common import SourceRef
 from ..schemas.computed import (
     COMPUTED_MODELS,
     AtrValue,
+    CalendarEventOut,
+    CalendarOutput,
     ComputedBase,
     ComputedLevel,
     CorrelationOutput,
@@ -20,6 +22,7 @@ from ..schemas.computed import (
     OrderflowOutput,
     Profile,
     ProfileOutput,
+    RatesOutput,
     SessionsOutput,
     StructureOutput,
     Timeframe,
@@ -27,7 +30,7 @@ from ..schemas.computed import (
 )
 from ..schemas.config import ProjectConfig
 from ..steward.run import FeedOutcome, _source_ref
-from . import correlations, liquidity, orderflow, sessions, structure, volatility
+from . import correlations, liquidity, orderflow, rates, sessions, structure, volatility
 from .bars import complete_only, resample
 from .volume_profile import build_profile
 
@@ -298,7 +301,60 @@ def run_compute(
             "Journées XAU 17:00 NY alignées sur la date FRED",
         ],
     )
-    return {m.module: m for m in (struct, liq, prof, of, vol, sess, corr)}
+    # --- séries journalières (taux, GVZ)
+    frames_fred = [f.result.data for k in ("us_rates", "gold_drivers") if (f := feeds.get(k)) and f.result is not None]
+    fred_all = pd.concat(frames_fred, ignore_index=True) if frames_fred else pd.DataFrame()
+    rt = RatesOutput(
+        run_id=run_id,
+        as_of=as_of,
+        status="ok" if not fred_all.empty else "not_available",
+        inputs=_inputs(feeds, ["us_rates", "gold_drivers"]),
+        series=rates.series_stats(fred_all) if not fred_all.empty else [],
+        method_notes=[
+            "Variations sur 1, 5 et 20 observations ; taux en points de base",
+            "Valeurs FRED disponibles à as_of uniquement",
+        ],
+    )
+
+    # --- calendrier (+ blackout depuis risk.yaml)
+    cal = feeds.get("economic_calendar")
+    events: list[CalendarEventOut] = []
+    horizon = pd.Timestamp(as_of) + pd.Timedelta(hours=48)
+    if cal and cal.result is not None and not cal.result.data.empty:
+        bo = cfg.risk.news_blackout
+        for _, e in cal.result.data.iterrows():
+            t = pd.Timestamp(e["time"])
+            if not (pd.Timestamp(as_of) - pd.Timedelta(hours=2) <= t <= horizon):
+                continue
+            win = {1: bo.tier1, 2: bo.tier2}.get(int(e["tier"]))
+            events.append(
+                CalendarEventOut(
+                    name=str(e["name"]),
+                    country=str(e["country"]),
+                    tier=int(e["tier"]),  # type: ignore[arg-type]
+                    time_utc=t.to_pydatetime(),
+                    time_paris=t.tz_convert(PARIS).strftime("%Y-%m-%d %H:%M"),
+                    reference_period=e["reference_period"] if isinstance(e["reference_period"], str) else None,
+                    official_source=str(e["official_source"]),
+                    blackout_start=(t - pd.Timedelta(minutes=win.before_min)).to_pydatetime() if win else None,
+                    blackout_end=(t + pd.Timedelta(minutes=win.after_min)).to_pydatetime() if win else None,
+                    consensus=dict(e["consensus"]),
+                    previous=dict(e["previous"]),
+                )
+            )
+    calo = CalendarOutput(
+        run_id=run_id,
+        as_of=as_of,
+        status="ok" if cal and cal.result is not None and cal.result.meta.status == "ok" else "not_available",
+        inputs=_inputs(feeds, ["economic_calendar"]),
+        horizon_hours=48,
+        events=events,
+        method_notes=[
+            "Heures : calendriers officiels saisis dans config/calendar_manual.yaml",
+            "Blackout = risk.yaml (rang 1 et 2)",
+        ],
+    )
+    return {m.module: m for m in (struct, liq, prof, of, vol, sess, corr, rt, calo)}
 
 
 def write_computed(outputs: dict[str, ComputedBase], as_of: datetime, runs_dir: Path | str = "runs") -> Path:

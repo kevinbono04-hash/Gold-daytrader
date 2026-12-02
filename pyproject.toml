@@ -42,4 +42,4 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
-ignore = ["RUF001", "RUF002", "RUF003"]  # accents et apostrophes françaises
+ignore = ["RUF001", "RUF002", "RUF003", "E501"]  # accents français ; longueur gérée par ruff format

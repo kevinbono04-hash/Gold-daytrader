@@ -256,6 +256,46 @@ class CorrelationOutput(ComputedBase):
     correlations: list[Correlation] = Field(default_factory=list)
 
 
+# --- séries journalières (taux, GVZ) -----------------------------------------------------
+
+
+class SeriesStat(StrictModel):
+    series: str
+    last_value: float
+    last_date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    unit: Literal["pb", "points"] = Field(description="Unité des variations (pb = points de base)")
+    change: dict[str, float | None] = Field(description="Variation sur 1, 5, 20 observations")
+    observations: int = Field(ge=1)
+
+
+class RatesOutput(ComputedBase):
+    module: Literal["rates"] = "rates"
+    series: list[SeriesStat] = Field(default_factory=list)
+
+
+# --- calendrier (heures officielles + blackout calculé depuis risk.yaml) ----------------------
+
+
+class CalendarEventOut(StrictModel):
+    name: str
+    country: str
+    tier: Literal[1, 2, 3]
+    time_utc: AwareDatetime
+    time_paris: str = Field(pattern=r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$")
+    reference_period: str | None = None
+    official_source: str
+    blackout_start: AwareDatetime | None = None
+    blackout_end: AwareDatetime | None = None
+    consensus: dict[str, object]
+    previous: dict[str, object]
+
+
+class CalendarOutput(ComputedBase):
+    module: Literal["calendar"] = "calendar"
+    horizon_hours: int = Field(ge=1)
+    events: list[CalendarEventOut] = Field(default_factory=list)
+
+
 COMPUTED_MODELS: dict[str, type[ComputedBase]] = {
     "structure": StructureOutput,
     "liquidity": LiquidityOutput,
@@ -264,4 +304,6 @@ COMPUTED_MODELS: dict[str, type[ComputedBase]] = {
     "volatility": VolatilityOutput,
     "sessions": SessionsOutput,
     "correlations": CorrelationOutput,
+    "rates": RatesOutput,
+    "calendar": CalendarOutput,
 }
