@@ -130,13 +130,18 @@ def check_bars(
     diffs = c.diff().abs().dropna()
     med = float(diffs.median()) if len(diffs) else 0.0
     if med > 0:
-        n_spikes = int((diffs > th.spike_factor * med).sum())
+        spike_mask = diffs > th.spike_factor * med
+        n_spikes = int(spike_mask.sum())
+        when = ", ".join(
+            f"{pd.Timestamp(t[i]):%d/%m %H:%M} UTC (écart {float(diffs[i]):.2f})" for i in diffs[spike_mask].index[-5:]
+        )
         out.append(
             _c(
                 "spikes",
                 feed,
                 "warn" if n_spikes else "ok",
-                f"{n_spikes} saut(s) de clôture > {th.spike_factor} × médiane ({med:.2f})",
+                f"{n_spikes} saut(s) de clôture > {th.spike_factor} × médiane ({med:.2f})"
+                + (f" : {when}" if when else ""),
                 n_spikes,
             )
         )

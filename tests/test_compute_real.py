@@ -127,3 +127,12 @@ def test_written_levels_feed_plan_verification(outputs: dict[str, ComputedBase],
     assert verify_prices_against_levels(p, prices, tolerance=0.5) == []
     plan["scenarios"][0]["targets"] = [asia_h, 9999.0]
     assert verify_prices_against_levels(Plan.model_validate(plan), prices, tolerance=0.5) != []
+
+
+def test_rates_have_full_history(outputs: dict[str, ComputedBase]) -> None:
+    rates = outputs["rates"]
+    stats = {s.series: s for s in rates.series}  # type: ignore[attr-defined]
+    assert set(stats) == {"DGS2", "DGS10", "DFII10", "T10YIE", "GVZCLS"}
+    for s in stats.values():
+        assert s.change["20d"] is not None, s.series  # régression : GVZ n'avait que 8 jours d'historique
+    assert stats["DFII10"].change_unit == "pb" and stats["GVZCLS"].change_unit == "points"

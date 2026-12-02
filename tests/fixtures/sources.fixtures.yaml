@@ -23,7 +23,7 @@ feeds:
       provider: FRED
       priority: 1
       series: [GVZCLS]
-      options: { fixture_dir: tests/fixtures/fred }
+      options: { fixture_dir: tests/fixtures/fred, lookback_days: 150 }
   economic_calendar:
     - adapter: calendar
       provider: manual_yaml

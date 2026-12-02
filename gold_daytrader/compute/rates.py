@@ -28,7 +28,7 @@ def series_stats(df: pd.DataFrame) -> list[SeriesStat]:
                 series=str(series),
                 last_value=float(vals[-1]),
                 last_date=pd.Timestamp(dates[-1]).date().isoformat(),
-                unit="pb" if bp else "points",
+                change_unit="pb" if bp else "points",
                 change=changes,
                 observations=len(vals),
             )

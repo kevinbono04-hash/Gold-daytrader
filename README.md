@@ -7,4 +7,4 @@ Aide à la décision pour le day trading / scalping de l'or (XAUUSD).
 - Règles du projet : [`CLAUDE.md`](CLAUDE.md)
 - Contrats JSON : [`gold_daytrader/schemas/json/`](gold_daytrader/schemas/json/)
 
-État : **Phase 2 — compute engine** (structure, liquidité, profil TPO, sessions, ATR, corrélations ; order flow en attente de volume).
+État : **Phase 3 — agents + Director** (première exécution complète : docs/examples/run_2026-12-02/).

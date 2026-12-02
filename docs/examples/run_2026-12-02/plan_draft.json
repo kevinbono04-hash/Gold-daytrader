@@ -1,0 +1,111 @@
+{
+  "run_id": "2026-12-02T09:36:00+00:00",
+  "as_of": "2026-12-02T09:36:00+00:00",
+  "bias": "undecided",
+  "confidence_pct": 30,
+  "confidence_rationale": "Une seule preuve fraîche et indépendante (groupe G7, structure XAU) et elle est contradictoire : 1D/4H baissiers contre 1H/15m/5m haussiers. Les deux groupes haussiers (G4 banques centrales, G5 ETF) sont périmés (> 1 mois), de force 1 et non vérifiés sur la page source. Les taux pèsent peu : corrélation or/taux 'weak' sur 20 et 60 jours (MAC-05). Pas de biais directionnel justifiable : range de la veille comme cadre neutre, scénarios directionnels seulement sur confirmation.",
+  "evidence_for": [
+    "MS-03",
+    "MAC-05"
+  ],
+  "evidence_against": [
+    "GD-02",
+    "GD-03",
+    "MS-01",
+    "MS-02"
+  ],
+  "unresolved_conflicts": [
+    "G7 : structure 1D/4H baissière vs 1H/15m/5m haussière (MS-01, MS-02, MS-03)",
+    "Chiffres gold-drivers (GD-02, GD-03) issus d'extraits de recherche : pages gold.org non accessibles depuis la session",
+    "Heures ADP (02/12) et inscriptions chômage (03/12) non confirmées par une source officielle (MAC-07)"
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "neutral",
+      "zone_of_interest": [
+        3595.5,
+        3642.5
+      ],
+      "trigger": "Prix aux bornes de la zone de valeur de la veille (VAL ou VAH) avec rejet : mèche au-delà de la borne puis clôture 15m de retour à l'intérieur",
+      "confirmation": "Clôture 5m suivante dans le sens du retour vers le POC de la veille, sans nouvel extrême",
+      "invalidation": 3588.6026,
+      "targets": [
+        3610.5
+      ],
+      "reward_risk": null,
+      "risk_check_ref": "risk_check.json#S1"
+    },
+    {
+      "id": "S2",
+      "name": "bullish",
+      "zone_of_interest": [
+        3620.05253,
+        3620.05253
+      ],
+      "trigger": "Retest du niveau du CHoCH haussier 1H tenu : clôture 15m au-dessus après le retest",
+      "confirmation": "BOS 5m au-dessus du plus haut Londres (clôture 5m au-dessus)",
+      "invalidation": 3611.322,
+      "targets": [
+        3642.5,
+        3677.28175
+      ],
+      "reward_risk": null,
+      "risk_check_ref": "risk_check.json#S2"
+    },
+    {
+      "id": "S3",
+      "name": "bearish",
+      "zone_of_interest": [
+        3642.5,
+        3642.5
+      ],
+      "trigger": "Rejet de la VAH de la veille : mèche au-dessus puis clôture 15m de retour en dessous",
+      "confirmation": "Clôture 15m sous le plus bas Londres (perte de la structure haussière intraday)",
+      "invalidation": 3657.12627,
+      "targets": [
+        3610.5,
+        3588.6026
+      ],
+      "reward_risk": null,
+      "risk_check_ref": "risk_check.json#S3"
+    }
+  ],
+  "scalping_zones": [
+    {
+      "zone": [
+        3595.5,
+        3595.5
+      ],
+      "required_confirmation": "Rejet + clôture 5m de retour au-dessus de la VAL de la veille",
+      "valid_window_paris": [
+        "10:45",
+        "13:45"
+      ]
+    },
+    {
+      "zone": [
+        3642.5,
+        3642.5
+      ],
+      "required_confirmation": "Rejet + clôture 5m de retour sous la VAH de la veille",
+      "valid_window_paris": [
+        "10:45",
+        "13:45"
+      ]
+    }
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Spread affiché par le broker > 40 points (non vérifiable automatiquement : pas de bid/ask)",
+    "Entre 14:00 et 14:30 Paris si l'ADP est confirmé à 14:15",
+    "Après 13:45 Paris : fin des fenêtres de scalping"
+  ],
+  "plan_invalidated_if": [
+    "Clôture 4H au-dessus du plus haut de la veille (remet en cause la structure baissière 4H)",
+    "Clôture 1H sous le plus bas de la veille (remet en cause la structure haussière intraday)"
+  ]
+}

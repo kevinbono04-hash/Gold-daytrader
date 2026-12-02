@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-12-02T09:36:00+00:00",
+  "as_of": "2026-12-02T09:36:00+00:00",
+  "status": "degraded",
+  "summary": "Le brouillon (undecided, 30 %) est globalement solide : faits périmés G4/G5 écartés, G7 traité comme une seule preuve, confiance cohérente avec un seul groupe frais et contradictoire. Scénario sous-estimé : la continuation baissière depuis la zone actuelle, sans repasser par la VAH (aucun scénario court n'existe avant 3642.5), alors que le 1H haussier vient d'un CHoCH qui a déjà basculé trois fois en ~30 h. Deux défauts du plan : l'invalidation S1 au PDL 3588.6026 est à l'intérieur de la valeur du jour, et la condition « clôture 1H sous le PDL » est déjà remplie avant as_of (clôture 4H 3583.22361).",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario le plus sous-estimé (baissier, depuis la zone actuelle) : la hausse intraday échoue sous la VAH de la veille 3642.5, sans nouvelle acceptation au-dessus du plus haut Londres 3628.18373, puis le prix reperd le plus bas Londres 3611.322 et le CHoCH 1H 3620.05253, et revient vers le POC du jour en développement 3601.5 puis le pool sell-side externe intact du plus bas asiatique 3571.30102. Appuis : 1D et 4H en tendance bearish (MS-01, strength 2, la plus forte de G7) ; dernier swing haut 4H 3677.28175 intact ; la valeur du jour en développement (VAH 3613.5, POC 3601.5, VAL 3580.5) est sous le prix actuel ; le 1H haussier repose sur un CHoCH dont l'historique récent montre trois bascules. Le brouillon ne contient aucun scénario court avant un retour à 3642.5 (S3) : ce chemin baissier n'est couvert que par l'invalidation du S2. Ce n'est pas un signal : il exige une clôture 15m sous 3611.322 puis l'échec d'un retest par en dessous.",
+      "type": "hypothesis",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#timeframes[1D].trend", "timestamp": "2026-11-16T22:00:00+00:00", "value": "bearish (CHoCH baissier 3866.02108)", "proxy": true},
+        {"source": "computed/structure.json#last_break_4h", "timestamp": "2026-12-02T02:00:00+00:00", "value": "BOS baissier 4H 3588.6026, close 3583.22361", "proxy": true},
+        {"source": "computed/structure.json#swing_high_4h_0", "timestamp": "2026-12-01T22:00:00+00:00", "value": 3677.28175, "proxy": true},
+        {"source": "computed/volume_profile.json#poc_today_developing", "timestamp": "2026-12-02T09:36:00+00:00", "value": 3601.5, "proxy": true},
+        {"source": "computed/volume_profile.json#vah_today_developing", "timestamp": "2026-12-02T09:36:00+00:00", "value": 3613.5, "proxy": true},
+        {"source": "computed/liquidity.json#asia_low", "timestamp": "2026-12-02T06:00:00+00:00", "value": "3571.30102 external intact", "proxy": true},
+        {"source": "computed/sessions.json#london_low", "timestamp": "2026-12-02T09:36:00+00:00", "value": 3611.322, "proxy": true},
+        {"source": "plan_draft.json#scenarios[S3].zone_of_interest", "timestamp": "2026-12-02T09:36:00+00:00", "value": 3642.5}
+      ],
+      "depends_on_data": ["computed/structure.json", "computed/volume_profile.json", "computed/liquidity.json", "computed/sessions.json", "twelvedata:XAU/USD"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Défaut d'invalidation du plan : (a) le S1 (achat sur rejet de la VAL veille 3595.5) est invalidé au PDL 3588.6026, niveau situé à l'intérieur de la zone de valeur du jour en développement (VAL 3580.5, POC 3601.5) et proche des HVN du jour 3586.5 et 3580.5, où le marché a déjà passé du temps aujourd'hui : un passage sous ce niveau n'y réfute pas la thèse de range, il risque d'être du bruit ; la structure 15m (swing bas 3593.99637, MS-08) est le seuil retenu par l'analyste. (b) La condition plan_invalidated_if « Clôture 1H sous le plus bas de la veille » est déjà remplie avant as_of : la bougie 4H du BOS baissier (break_time 02:00 UTC) a clôturé à 3583.22361, sous le PDL 3588.6026, et la clôture d'une bougie 4H est celle de sa dernière bougie 1H. Telle quelle, la condition invaliderait le plan dès sa publication ; elle doit être restreinte aux clôtures postérieures à as_of ou remplacée.",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 2,
+      "evidence": [
+        {"source": "plan_draft.json#scenarios[S1].invalidation", "timestamp": "2026-12-02T09:36:00+00:00", "value": 3588.6026},
+        {"source": "plan_draft.json#plan_invalidated_if[1]", "timestamp": "2026-12-02T09:36:00+00:00", "value": "Clôture 1H sous le plus bas de la veille"},
+        {"source": "computed/structure.json#timeframes[4H].recent_events (bos bearish)", "timestamp": "2026-12-02T02:00:00+00:00", "value": "level 3588.6026, close 3583.22361", "proxy": true},
+        {"source": "computed/sessions.json#pdl", "timestamp": "2026-12-01T22:00:00+00:00", "value": 3588.6026, "proxy": true},
+        {"source": "computed/volume_profile.json#val_today_developing", "timestamp": "2026-12-02T09:36:00+00:00", "value": 3580.5, "proxy": true},
+        {"source": "computed/volume_profile.json#hvn_today_developing_1", "timestamp": "2026-12-02T09:36:00+00:00", "value": 3586.5, "proxy": true},
+        {"source": "computed/structure.json#swing_low_15m_1", "timestamp": "2026-12-02T06:45:00+00:00", "value": 3593.99637, "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "computed/volume_profile.json", "computed/sessions.json", "twelvedata:XAU/USD"]
+    }
+  ],
+  "levels": [
+    {"label": "VAH veille (TPO)", "price": 3642.5, "source_ref": "computed/volume_profile.json#vah_prev_day"},
+    {"label": "Plus haut Londres (en cours)", "price": 3628.18373, "source_ref": "computed/sessions.json#london_high"},
+    {"label": "Dernier CHoCH haussier 1H", "price": 3620.05253, "timeframe": "1H", "source_ref": "computed/structure.json#last_break_1h"},
+    {"label": "Plus bas Londres (en cours)", "price": 3611.322, "source_ref": "computed/sessions.json#london_low"},
+    {"label": "POC du jour en développement (TPO)", "price": 3601.5, "source_ref": "computed/volume_profile.json#poc_today_developing"},
+    {"label": "Swing bas 15m", "price": 3593.99637, "timeframe": "15m", "source_ref": "computed/structure.json#swing_low_15m_1"},
+    {"label": "Plus bas de la veille (PDL)", "price": 3588.6026, "timeframe": "1D", "source_ref": "computed/sessions.json#pdl"},
+    {"label": "HVN du jour en développement", "price": 3586.5, "source_ref": "computed/volume_profile.json#hvn_today_developing_1"},
+    {"label": "VAL du jour en développement (TPO)", "price": 3580.5, "source_ref": "computed/volume_profile.json#val_today_developing"},
+    {"label": "Plus bas asiatique (intact)", "price": 3571.30102, "timeframe": "5m", "source_ref": "computed/sessions.json#asia_low"},
+    {"label": "Swing haut 4H / PDH (intact)", "price": 3677.28175, "timeframe": "4H", "source_ref": "computed/structure.json#swing_high_4h_0"}
+  ],
+  "challenges": [
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-02",
+      "argument": "MS-02 présente le 1H comme 'bullish' sans signaler que ce statut vient d'un CHoCH dans une séquence de bascules rapides : CHoCH haussier 1H le 2026-12-01 à 04:00 UTC, CHoCH baissier le 2026-12-02 à 01:00 UTC, CHoCH haussier le 2026-12-02 à 09:00 UTC (trois changements de tendance 1H en ~29 h). Même schéma en 4H depuis le 25/11 (CHoCH haussier, BOS haussier, CHoCH baissier, BOS baissier). Les cassures intermédiaires échouent vite : régime de range, pas de tendance 1H établie. Le S2 du brouillon (déclencheur = retest du CHoCH 1H) repose sur ce seul événement et mérite une confiance plus faible que ce que suggère le libellé 'trend 1H = bullish'.",
+      "evidence": [
+        {"source": "computed/structure.json#timeframes[1H].recent_events (choch bullish)", "timestamp": "2026-12-01T04:00:00+00:00", "value": "level 3636.23141, close 3639.37822", "proxy": true},
+        {"source": "computed/structure.json#timeframes[1H].recent_events (choch bearish)", "timestamp": "2026-12-02T01:00:00+00:00", "value": "level 3594.98471, close 3589.51357", "proxy": true},
+        {"source": "computed/structure.json#timeframes[1H].recent_events (choch bullish)", "timestamp": "2026-12-02T09:00:00+00:00", "value": "level 3620.05253, close 3624.43354", "proxy": true},
+        {"source": "computed/structure.json#timeframes[4H].recent_events (choch bearish)", "timestamp": "2026-12-01T02:00:00+00:00", "value": "level 3617.15981, close 3592.35726 (après CHoCH haussier 2026-11-25 et BOS haussier 2026-11-27)", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-04",
+      "argument": "MS-04 est classé 'neutral' et le plan s'appuie sur le PDL comme niveau d'invalidation (S1, cible S3, plan_invalidated_if). Or le 'sweep' du PDL (reprise à 00:40 UTC) a été suivi d'une clôture 4H sous le niveau à 3583.22361 et d'une construction de valeur sous lui (HVN du jour 3586.5 et 3580.5, VAL du jour 3580.5) : le PDL a été accepté par en dessous, pas seulement balayé. Le statut 'swept' de liquidity.json est dépassé par les événements suivants ; le PDL n'est plus un pool de liquidité propre ni une borne d'invalidation significative.",
+      "evidence": [
+        {"source": "computed/liquidity.json#sweeps[pdl]", "timestamp": "2026-12-02T00:40:00+00:00", "value": "extreme 3585.64309, reclaim 00:40 UTC", "proxy": true},
+        {"source": "computed/structure.json#last_break_4h", "timestamp": "2026-12-02T02:00:00+00:00", "value": "close 3583.22361 sous 3588.6026", "proxy": true},
+        {"source": "computed/volume_profile.json#hvn_today_developing_0", "timestamp": "2026-12-02T09:36:00+00:00", "value": 3580.5, "proxy": true},
+        {"source": "computed/volume_profile.json#hvn_today_developing_1", "timestamp": "2026-12-02T09:36:00+00:00", "value": 3586.5, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "gold-drivers",
+      "finding_id": "GD-03",
+      "argument": "GD-03 est étiqueté 'bullish' alors que ses propres sources décrivent un ralentissement (titre 'ETF gold flows slow in October but remain positive'), des sorties sur les fonds nord-américains, des flux de novembre not_found, et des chiffres lus dans des extraits de recherche non vérifiés sur la page d'origine. Avec stale: true (585.6 h), l'implication devrait être 'unclear' ; le brouillon l'écarte déjà, l'objection vise l'étiquette de l'analyste, pas le plan.",
+      "evidence": [
+        {"source": "Money Metals (WGC Gold ETF Flows: October 2026)", "timestamp": "2026-11-06T00:00:00+00:00", "url": "https://www.moneymetals.com/news/2026/11/06/etf-gold-flows-slow-in-october-but-remain-positive-005348", "value": "+2,7 Md$ US (octobre 2026), flux en ralentissement"},
+        {"source": "evidence_matrix.json#GD-03", "timestamp": "2026-11-08T00:00:00+00:00", "value": "stale: true, age_hours 585.6"}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-03",
+      "argument": "MAC-03 est typé 'fact' mais contient une interprétation ('remontée des anticipations de taux directeurs') sans donnée de pricing citée : FedWatch / probabilités FOMC sont not_found dans le rapport de l'agent, et les séries FRED s'arrêtent au 2026-11-30 (le mouvement du 01/12 n'est pas reflété). Cette partie relève de 'hypothesis' ; sans conséquence sur le plan puisque la corrélation or/taux est 'weak' (MAC-05).",
+      "evidence": [
+        {"source": "computed/rates.json#DGS2", "timestamp": "2026-12-01T22:00:00+00:00", "value": "last 4.74 (2026-11-30) ; 5d 11.0 ; 20d 13.0 pb"},
+        {"source": "agents/macro-event-risk.json#data_quality.missing", "timestamp": "2026-12-02T09:36:00+00:00", "value": "FedWatch / probabilités implicites FOMC (non consultables)"}
+      ]
+    }
+  ],
+  "invalidations": [
+    "CTR-01 (continuation baissière) réfuté si le prix accepte au-dessus du plus haut Londres 3628.18373 puis au-dessus de la VAH veille 3642.5 (clôtures 15m au-dessus) : le S2 haussier devient alors le chemin dominant.",
+    "Le cadre neutre du plan (S1, range de la veille) est réfuté par une clôture 15m sous le swing bas 15m 3593.99637 suivie d'une acceptation sous la VAL veille 3595.5 : la valeur migre vers celle du jour en développement (POC 3601.5, VAL 3580.5) et le pool externe 3571.30102 devient la référence, pas un achat sur la VAL.",
+    "La condition plan_invalidated_if « Clôture 1H sous le plus bas de la veille » est déjà remplie avant as_of (clôture 4H 3583.22361 à 02:00 UTC) : à réécrire pour ne viser que les clôtures postérieures à as_of, sinon le plan est invalide dès sa publication.",
+    "Si le saut de clôture M5 signalé par data_quality.json (check spikes = warn) coïncide avec la cassure du PDL ou le BOS baissier 4H, MS-01 et CTR-01 perdent leur principal appui : à vérifier manuellement sur le graphique du broker.",
+    "Si l'ADP est confirmé officiellement à 14:15 Paris, aucune nouvelle position après 13:45 Paris (déjà prévu) ; une publication hors de cette heure rendrait les fenêtres de scalping à revoir."
+  ],
+  "data_quality": {
+    "missing": [
+      "risk_check.json absent du dossier du run au moment de la revue : les risk_check_ref S1/S2/S3 pointent vers un fichier inexistant ; reward_risk = null pour les trois scénarios",
+      "Volume réel et delta (profil TPO uniquement, CVD not_available)",
+      "futures:GC (écart XAUUSD vs GC non vérifié)",
+      "Horodatage exact du saut de clôture M5 signalé par le contrôle spikes"
+    ],
+    "sources": [
+      {"name": "computed/structure.json", "status": "ok", "proxy": true, "timestamp": "2026-12-02T09:36:00+00:00"},
+      {"name": "computed/liquidity.json", "status": "ok", "proxy": true, "timestamp": "2026-12-02T09:36:00+00:00"},
+      {"name": "computed/volume_profile.json", "status": "ok", "proxy": true, "timestamp": "2026-12-02T09:36:00+00:00"},
+      {"name": "computed/sessions.json", "status": "ok", "proxy": true, "timestamp": "2026-12-02T09:36:00+00:00"},
+      {"name": "twelvedata:XAU/USD:M5", "status": "ok", "proxy": true, "timestamp": "2026-12-02T09:35:00+00:00"},
+      {"name": "futures:GC", "status": "not_found", "proxy": false, "timestamp": null}
+    ],
+    "warnings": [
+      "Tous les arguments structurels (CTR-01, CTR-02, objections MS-02 et MS-04) reposent sur les mêmes bougies Twelve Data (groupe G7) : ils ne constituent pas une preuve indépendante supplémentaire.",
+      "data_quality.json : status degraded ; 1 saut de clôture M5 > 15 × médiane (spikes = warn), bid/ask absents (spread skipped).",
+      "computed/volume_profile.json en statut degraded (TPO, pas de volume)."
+    ]
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "agent": "gold-drivers",
+  "run_id": "2026-12-02T09:36:00+00:00",
+  "as_of": "2026-12-02T09:36:00+00:00",
+  "status": "degraded",
+  "summary": "Les flux de fond disponibles restent porteurs mais datés : achats officiels Q3 2026 de 321 t (+42 % a/a, WGC) et entrées ETF mondiales de 2,7 Md$ en octobre 2026, données de plus d'un mois. La volatilité implicite (GVZCLS) est à 30,34 au 2026-11-30 (-1,44 sur 1 jour), sans historique suffisant pour les variations 5j/20j. COT, avoirs GLD/IAU, primes Asie récentes, géopolitique datée et fixings LBMA : not_found ; aucun constat ne justifie à lui seul un biais intraday.",
+  "findings": [
+    {
+      "id": "GD-01",
+      "statement": "Volatilité implicite de l'or (GVZCLS) à 30.34 points au 2026-11-30, variation 1 jour de -1.44 point ; variations 5j et 20j non disponibles (3 observations seulement dans computed/rates.json).",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/rates.json (FRED:GVZCLS, last_date 2026-11-30)",
+          "timestamp": "2026-12-01T22:00:00+00:00",
+          "url": null,
+          "value": 30.34,
+          "proxy": false
+        },
+        {
+          "source": "computed/rates.json (FRED:GVZCLS, change 1d)",
+          "timestamp": "2026-12-01T22:00:00+00:00",
+          "url": null,
+          "value": -1.44,
+          "proxy": false
+        }
+      ],
+      "depends_on_data": ["FRED:GVZCLS", "computed/rates.json"]
+    },
+    {
+      "id": "GD-02",
+      "statement": "Banques centrales : achats nets de 321 t au T3 2026 (+42 % sur un an), portant les achats 2026 à fin septembre à 675 t ; le WGC dit s'attendre à un total annuel au moins égal à celui de 2025. Septembre 2026 décrit comme le plus fort mois de l'année. Données arrêtées au 30/09/2026 (publication début novembre).",
+      "type": "fact",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "Kitco (rapport WGC Gold Demand Trends Q3 2026) — chiffre lu dans l'extrait de recherche, page non consultable ; consulté 2026-12-02",
+          "timestamp": "2026-11-03T00:00:00+00:00",
+          "url": "https://www.kitco.com/news/article/2026-11-03/gold-demand-remains-near-record-highs-central-bank-buying-surges-42-wgc",
+          "value": "321 t au T3 2026 ; +42 % a/a ; 675 t cumul 2026 à fin septembre"
+        },
+        {
+          "source": "Engineering News — Central bank buying, ETF inflows support third-quarter gold demand ; consulté 2026-12-02",
+          "timestamp": "2026-11-03T00:00:00+00:00",
+          "url": "https://www.engineeringnews.co.za/article/central-bank-buying-etf-inflows-support-third-quarter-gold-demand-2026-11-03",
+          "value": null
+        },
+        {
+          "source": "FXStreet (WGC) — September central bank gold buying hit highest monthly total of the year ; consulté 2026-12-02",
+          "timestamp": "2026-11-05T00:00:00+00:00",
+          "url": "https://www.fxstreet.com/analysis/september-central-bank-gold-buying-hit-highest-monthly-total-of-the-year-202611052103",
+          "value": null
+        }
+      ],
+      "depends_on_data": ["WGC:gold-demand-trends:2026-Q3", "WGC:central-bank-statistics:2026-09"]
+    },
+    {
+      "id": "GD-03",
+      "statement": "ETF or : entrées mondiales de 2,7 Md$ US en octobre 2026, menées par l'Europe, avec des sorties sur les fonds nord-américains ; T3 2026 record à 31 Md$ US d'entrées. Flux de novembre 2026 : not_found.",
+      "type": "fact",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "Money Metals (WGC Gold ETF Flows: October 2026) — chiffre lu dans l'extrait de recherche ; consulté 2026-12-02",
+          "timestamp": "2026-11-06T00:00:00+00:00",
+          "url": "https://www.moneymetals.com/news/2026/11/06/etf-gold-flows-slow-in-october-but-remain-positive-005348",
+          "value": "+2,7 Md$ US (octobre 2026)"
+        },
+        {
+          "source": "FXStreet (WGC) — ETF gold flows slow in October but remain positive ; consulté 2026-12-02",
+          "timestamp": "2026-11-08T00:00:00+00:00",
+          "url": "https://www.fxstreet.com/analysis/etf-gold-flows-slow-in-october-but-remain-positive-202611082140",
+          "value": null
+        },
+        {
+          "source": "Kitco (WGC) — record Q3 gold ETF inflows ; consulté 2026-12-02",
+          "timestamp": "2026-10-12T00:00:00+00:00",
+          "url": "https://www.kitco.com/news/article/2026-10-12/gold-etf-demand-defies-rising-bond-yields-investors-pour-31-billion-record",
+          "value": "31 Md$ US (T3 2026)"
+        }
+      ],
+      "depends_on_data": ["WGC:gold-etf-flows:2026-10", "WGC:gold-etf-flows:2026-Q3"]
+    },
+    {
+      "id": "GD-04",
+      "statement": "Demande physique Asie : à la mi-octobre 2026, l'Inde est repassée en prime (jusqu'à 7 $/oz contre une décote jusqu'à 6 $/oz la semaine précédente) ; début octobre, la Chine cotait une prime de 10 $/oz. Données de plus de 35 jours, aucune lecture de novembre 2026 trouvée.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 0,
+      "evidence": [
+        {
+          "source": "Kitco / Reuters — India gold swings to premium as lower prices lift jewellery demand ; consulté 2026-12-02",
+          "timestamp": "2026-10-16T00:00:00+00:00",
+          "url": "https://www.kitco.com/news/off-the-wire/2026-10-16/india-gold-swings-premium-lower-prices-lift-jewellery-demand",
+          "value": "Inde : prime jusqu'à 7 $/oz (semaine précédente : décote jusqu'à 6 $/oz)"
+        },
+        {
+          "source": "Engineering News / Reuters — India gold demand slows as prices rebound; China emerges from holiday lull ; consulté 2026-12-02",
+          "timestamp": "2026-10-09T00:00:00+00:00",
+          "url": "https://www.engineeringnews.co.za/article/india-gold-demand-slows-as-prices-rebound-china-emerges-from-holiday-lull-2026-10-09",
+          "value": "Chine : prime de 10 $/oz"
+        }
+      ],
+      "depends_on_data": ["Reuters:Asia-Gold:2026-10-16", "Reuters:Asia-Gold:2026-10-09"]
+    }
+  ],
+  "data_quality": {
+    "missing": [
+      "CFTC COT or (COMEX) récent : dernière lecture trouvée = rapport du 2026-07-07, trop ancienne → not_found",
+      "Flux ETF or novembre 2026 (WGC) : not_found",
+      "Avoirs GLD / IAU au 2026-12-01 (sites émetteurs) : not_found",
+      "Achats des banques centrales octobre 2026 (WGC) : not_found",
+      "Primes/décotes Inde et Chine de novembre 2026 : not_found",
+      "Fait géopolitique daté et sourcé proche de as_of : not_found",
+      "Fixings LBMA : donnée sous licence, aucune source publique citée → not_found",
+      "GVZCLS variations 5j et 20j : null dans computed/rates.json (3 observations)"
+    ],
+    "warnings": [
+      "Pages sources non consultables (www.gold.org et www.kitco.com hors réseau autorisé de la session) : les chiffres de GD-02, GD-03 et GD-04 sont recopiés des extraits du moteur de recherche, non vérifiés sur la page d'origine",
+      "Horodatages de publication = date figurant dans l'URL, heure exacte inconnue (fixée à 00:00 UTC)",
+      "GD-02 : données arrêtées au 30/09/2026, publication du 2026-11-03 (> 7 jours avant as_of)",
+      "GD-03 : flux ETF d'octobre 2026, publiés le 2026-11-06 (> 7 jours avant as_of)",
+      "GD-04 : données de plus de 35 jours (2026-10-09 et 2026-10-16) → strength 0",
+      "GVZCLS : seulement 3 observations, pas de contexte de régime de volatilité"
+    ],
+    "sources": [
+      {"name": "FRED:GVZCLS", "status": "ok", "timestamp": "2026-12-01T22:00:00+00:00", "proxy": false},
+      {"name": "WGC:gold-demand-trends:2026-Q3", "status": "stale", "timestamp": "2026-11-03T00:00:00+00:00", "proxy": false},
+      {"name": "WGC:gold-etf-flows:2026-10", "status": "stale", "timestamp": "2026-11-06T00:00:00+00:00", "proxy": false},
+      {"name": "Reuters:Asia-Gold (Inde/Chine)", "status": "stale", "timestamp": "2026-10-16T00:00:00+00:00", "proxy": false},
+      {"name": "CFTC:COT:gold-COMEX", "status": "not_found", "timestamp": null, "proxy": false},
+      {"name": "SPDR:GLD-holdings", "status": "not_found", "timestamp": null, "proxy": false},
+      {"name": "iShares:IAU-holdings", "status": "not_found", "timestamp": null, "proxy": false},
+      {"name": "LBMA:gold-fixing", "status": "not_found", "timestamp": null, "proxy": false},
+      {"name": "news:geopolitique", "status": "not_found", "timestamp": null, "proxy": false}
+    ]
+  },
+  "invalidations": [
+    "Publication de flux ETF de novembre 2026 en sorties nettes significatives (affaiblirait GD-03)",
+    "COT récent montrant une forte liquidation des positions longues managed money"
+  ]
+}

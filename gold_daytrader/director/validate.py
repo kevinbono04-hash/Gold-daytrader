@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 from dataclasses import dataclass, field
 
 from pydantic import ValidationError
@@ -97,8 +98,15 @@ def validate_agents(run: Run, settings: Settings, agents: list[str] | None = Non
             if f.id in seen:
                 res.err(name, f"finding {f.id} déjà utilisé par {seen[f.id]}")
             seen[f.id] = name
+    # les challenges peuvent viser des findings d'agents non revalidés ici : on charge tous les rapports lisibles
+    known = set(seen)
+    for p in (run.dir / "agents").glob("*.json"):
+        if p.stem in res.reports or p.name.startswith("_"):
+            continue
+        with contextlib.suppress(ValidationError):
+            known |= {f.id for f in AgentReport.model_validate_json(p.read_text(encoding="utf-8")).findings}
     for name, rep in res.reports.items():
         for ch in rep.challenges:
-            if ch.finding_id not in seen:
+            if ch.finding_id not in known:
                 res.warn(name, f"challenge vers {ch.finding_id} : finding inexistant")
     return res

@@ -116,12 +116,22 @@
           "title": "Change",
           "type": "object"
         },
+        "change_unit": {
+          "description": "Unité des VARIATIONS (pb = points de base)",
+          "enum": [
+            "pb",
+            "points"
+          ],
+          "title": "Change Unit",
+          "type": "string"
+        },
         "last_date": {
           "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
           "title": "Last Date",
           "type": "string"
         },
         "last_value": {
+          "description": "Dernière valeur dans l'unité de la série (taux en %, GVZ en points)",
           "title": "Last Value",
           "type": "number"
         },
@@ -133,22 +143,13 @@
         "series": {
           "title": "Series",
           "type": "string"
-        },
-        "unit": {
-          "description": "Unité des variations (pb = points de base)",
-          "enum": [
-            "pb",
-            "points"
-          ],
-          "title": "Unit",
-          "type": "string"
         }
       },
       "required": [
         "series",
         "last_value",
         "last_date",
-        "unit",
+        "change_unit",
         "change",
         "observations"
       ],

@@ -40,7 +40,7 @@ feeds:
       provider: FRED
       priority: 1
       series: [GVZCLS]
-      options: { availability_lag_hours: 46 }
+      options: { availability_lag_hours: 46, lookback_days: 150 }
   economic_calendar:
     - adapter: calendar
       provider: manual_yaml

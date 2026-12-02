@@ -261,9 +261,9 @@ class CorrelationOutput(ComputedBase):
 
 class SeriesStat(StrictModel):
     series: str
-    last_value: float
+    last_value: float = Field(description="Dernière valeur dans l'unité de la série (taux en %, GVZ en points)")
     last_date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
-    unit: Literal["pb", "points"] = Field(description="Unité des variations (pb = points de base)")
+    change_unit: Literal["pb", "points"] = Field(description="Unité des VARIATIONS (pb = points de base)")
     change: dict[str, float | None] = Field(description="Variation sur 1, 5, 20 observations")
     observations: int = Field(ge=1)
 

@@ -203,3 +203,16 @@ def test_report_written_and_mobile_friendly(run_dir: Path, cfg: ProjectConfig) -
     assert "aucun ordre" in text and "élevé pour du scalping" in text and "Limites des données" in text
     page = ht.read_text()
     assert 'name="viewport"' in page and "prefers-color-scheme:dark" in page and "<script" not in page
+
+
+def test_challenge_to_other_agent_found_when_validating_one_agent(run_dir: Path, cfg: ProjectConfig) -> None:
+    run = load_run(run_dir)
+    ch = {
+        "target_agent": "market-structure",
+        "finding_id": "MS-01",
+        "argument": "a",
+        "evidence": [{"source": "computed/structure.json", "timestamp": TS}],
+    }
+    _write_agents(run, {"contrarian": _agent("contrarian", "CTR", [], challenges=[ch])})
+    res = validate_agents(run, cfg.settings, ["contrarian"])
+    assert res.ok and not res.warnings.get("contrarian")

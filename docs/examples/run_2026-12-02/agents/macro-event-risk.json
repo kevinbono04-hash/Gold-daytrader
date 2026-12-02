@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0",
+  "agent": "macro-event-risk",
+  "run_id": "2026-12-02T09:36:00+00:00",
+  "as_of": "2026-12-02T09:36:00+00:00",
+  "status": "degraded",
+  "summary": "Aucun événement de rang 1 ou 2 dans le calendrier saisi sur 48 h ; le NFP (04/12, 14:30 Paris) est juste au-delà de l'horizon, et seul l'ISM Services de novembre (03/12, 16:00 Paris, à vérifier) a été ajouté. Taux réels 10 ans en hausse de 15 pb sur 20 séances et taux 2 ans en hausse de 13 pb, mais la corrélation or/taux est 'weak' sur toutes les paires (20 et 60 j) : les findings fondés sur les taux sont de force faible. Consensus introuvables (pages web non accessibles depuis la session) : aucune attente chiffrée n'est retenue.",
+  "findings": [
+    {
+      "id": "MAC-01",
+      "statement": "computed/calendar.json ne contient aucun événement dans l'horizon de 48 h (events vide). L'Employment Situation (NFP, novembre 2026) est saisi le 2026-12-04 à 08:30 heure de New York (14:30 Paris), juste au-delà de l'horizon : pas de fenêtre de blackout calculée aujourd'hui par le calendrier saisi.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/calendar.json (horizon_hours 48, events [])",
+          "timestamp": "2026-12-02T09:36:00+00:00",
+          "value": "0 événement"
+        },
+        {
+          "source": "config/calendar_manual.yaml : Employment Situation (NFP), tier 1, time 2026-12-04T08:30:00-05:00",
+          "timestamp": "2026-11-01T00:00:00+00:00",
+          "url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+          "value": "2026-12-04T08:30:00-05:00"
+        }
+      ],
+      "depends_on_data": ["computed/calendar.json", "calendar:calendar_manual.yaml"]
+    },
+    {
+      "id": "MAC-02",
+      "statement": "Taux réel 10 ans (DFII10) : dernière valeur 2.78 au 2026-11-30 ; variations 1 j -1.0 pb, 5 j +1.0 pb, 20 j +15.0 pb (recopiées de rates.json). La hausse sur 20 séances est classiquement défavorable à l'or, mais la corrélation XAU/DFII10 est 'weak' (20 j et 60 j) : ce lien n'est pas confirmé par les données récentes.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/rates.json#DFII10",
+          "timestamp": "2026-12-01T22:00:00+00:00",
+          "value": "last 2.78 (2026-11-30) ; 1d -1.0 ; 5d 1.0 ; 20d 15.0 pb"
+        }
+      ],
+      "depends_on_data": ["FRED:DFII10", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-03",
+      "statement": "Courbe nominale : DGS2 à 4.74 au 2026-11-30 (1 j +5.0 pb, 5 j +11.0 pb, 20 j +13.0 pb) ; DGS10 à 4.93 (1 j -1.0 pb, 5 j +1.0 pb, 20 j -5.0 pb). La partie courte monte nettement plus que la partie longue sur 5 et 20 séances, ce qui ressemble à une remontée des anticipations de taux directeurs ; corrélations XAU/DGS2 et XAU/DGS10 'weak'.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/rates.json#DGS2",
+          "timestamp": "2026-12-01T22:00:00+00:00",
+          "value": "last 4.74 (2026-11-30) ; 1d 5.0 ; 5d 11.0 ; 20d 13.0 pb"
+        },
+        {
+          "source": "computed/rates.json#DGS10",
+          "timestamp": "2026-12-01T22:00:00+00:00",
+          "value": "last 4.93 (2026-11-30) ; 1d -1.0 ; 5d 1.0 ; 20d -5.0 pb"
+        }
+      ],
+      "depends_on_data": ["FRED:DGS2", "FRED:DGS10", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-04",
+      "statement": "Point mort d'inflation 10 ans (T10YIE) : 2.15 au 2026-11-30 ; variations 1 j 0.0 pb, 5 j 0.0 pb, 20 j -20.0 pb. Le recul des anticipations d'inflation sur 20 séances retire un soutien de couverture inflation à l'or ; stable sur la semaine.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/rates.json#T10YIE",
+          "timestamp": "2026-12-01T22:00:00+00:00",
+          "value": "last 2.15 (2026-11-30) ; 1d 0.0 ; 5d 0.0 ; 20d -20.0 pb"
+        }
+      ],
+      "depends_on_data": ["FRED:T10YIE", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-05",
+      "statement": "Corrélation glissante or / taux : flag 'weak' sur toutes les paires — XAU/DFII10 20 j 0.0498 et 60 j -0.082 ; XAU/DGS10 20 j -0.0112 et 60 j -0.0964 ; XAU/DGS2 20 j -0.012 et 60 j -0.1412. On ne peut pas supposer que l'or réagit à l'inverse des taux réels en ce moment : les arguments « taux » doivent peser peu dans la matrice.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 2,
+      "evidence": [
+        {
+          "source": "computed/correlations.json (Pearson rendements journaliers XAU vs variations journalières des taux)",
+          "timestamp": "2026-12-02T09:36:00+00:00",
+          "value": "6/6 paires flag weak"
+        }
+      ],
+      "depends_on_data": ["computed/correlations.json", "twelvedata:XAU/USD:H1", "FRED:DFII10", "FRED:DGS10", "FRED:DGS2"]
+    },
+    {
+      "id": "MAC-06",
+      "statement": "Volatilité implicite de l'or (GVZCLS) : 30.34 au 2026-11-30, variation 1 j -1.44 point ; variations 5 j et 20 j non disponibles (3 observations seulement dans rates.json). Pas de référence historique fournie pour qualifier ce niveau.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/rates.json#GVZCLS",
+          "timestamp": "2026-12-01T22:00:00+00:00",
+          "value": "last 30.34 (2026-11-30) ; 1d -1.44 ; 5d null ; 20d null"
+        }
+      ],
+      "depends_on_data": ["FRED:GVZCLS", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-07",
+      "statement": "Événement ajouté hors calendrier saisi, à vérifier : ISM Services PMI (novembre 2026) le jeudi 2026-12-03 à 10:00 heure de New York (16:00 Paris), d'après le calendrier ISM tel que restitué par la recherche web (page officielle non récupérable depuis la session). ADP (02/12, 08:15 NY) et inscriptions hebdomadaires au chômage (03/12, 08:30 NY) ne sont citées que par un agrégateur non officiel : non ajoutées, à vérifier manuellement avant de trader.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "ISM — Release Dates for the ISM Manufacturing and Services PMI Reports (via résultat de recherche ; page non récupérée)",
+          "timestamp": "2026-12-02T09:36:00+00:00",
+          "url": "https://ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/",
+          "value": "Services PMI : décembre 2026 → jour 3, 10:00 ET"
+        },
+        {
+          "source": "financecalendar.com — US ADP Employment Report (non officiel, date non confirmée par ADP selon la page)",
+          "timestamp": "2026-12-02T09:36:00+00:00",
+          "url": "https://www.financecalendar.com/event/us-adp-employment-report-december-2026/",
+          "value": "2026-12-02 08:15 ET (non confirmé)"
+        },
+        {
+          "source": "financecalendar.com — US Initial Jobless Claims (non officiel)",
+          "timestamp": "2026-12-02T09:36:00+00:00",
+          "url": "https://www.financecalendar.com/event/us-initial-jobless-claims-december-3-2026/",
+          "value": "2026-12-03 08:30 ET (non officiel)"
+        }
+      ],
+      "depends_on_data": ["https://ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/", "https://www.financecalendar.com/"]
+    },
+    {
+      "id": "MAC-08",
+      "statement": "Hypothèse : le catalyseur macro dominant de la semaine (NFP du 04/12) tombe hors horizon ; aujourd'hui et demain, les publications de second rang (ADP, ISM Services, inscriptions au chômage, si confirmées) peuvent déplacer les anticipations sur l'emploi avant le NFP. Sans consensus sourcé, aucune direction n'est attendue.",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "config/calendar_manual.yaml (NFP 2026-12-04T08:30:00-05:00, tier 1)",
+          "timestamp": "2026-11-01T00:00:00+00:00"
+        }
+      ],
+      "depends_on_data": ["computed/calendar.json", "calendar:calendar_manual.yaml"]
+    }
+  ],
+  "events": [
+    {
+      "time_paris": "2026-12-03T16:00:00+01:00",
+      "name": "ISM Services PMI (novembre 2026) — ajouté hors calendrier saisi, à vérifier",
+      "tier": 2,
+      "consensus": {
+        "status": "not_found",
+        "note": "Aucune page citant un consensus pour l'ISM Services de novembre 2026, datée ≤ as_of, n'a pu être consultée (hôtes web bloqués dans la session)."
+      },
+      "previous": {
+        "status": "found",
+        "value": 54.5,
+        "unit": "indice (%)",
+        "reference_period": "2026-10",
+        "source": "ABA Banking Journal — ISM services sector grew in October (publication ISM du 2026-11-04 ; recoupé par investinglive 'October US ISM services 54.5 vs 54.8 expected')",
+        "timestamp": "2026-11-04T15:00:00+00:00",
+        "url": "https://bankingjournal.aba.com/2026/11/ism-services-sector-grew-in-october/",
+        "corroboration": "corroborated",
+        "corroborating_sources": [
+          "https://investinglive.com/news/october-us-ism-services-vs-54-8-expected/",
+          "https://www.ismworld.org/supply-management-news-and-reports/news-publications/inside-supply-management-magazine/blog/2026/2026-11/ism-pmi-reports-roundup-october-2026-services/"
+        ]
+      },
+      "revision": {
+        "status": "not_found"
+      },
+      "scenarios": {
+        "above": "Activité de services plus forte qu'attendu : soutien au dollar et aux taux courts, plutôt défavorable à l'or ; effet atténué par la corrélation or/taux faible.",
+        "inline": "Peu de réaction attendue ; l'attention reste sur le NFP du lendemain.",
+        "below": "Ralentissement des services : baisse possible des taux courts et du dollar, plutôt favorable à l'or ; à surveiller aussi la composante emploi en amont du NFP."
+      },
+      "xau_volatility_risk": "medium",
+      "blackout": {
+        "start": "2026-12-03T15:55:00+01:00",
+        "end": "2026-12-03T16:05:00+01:00"
+      }
+    }
+  ],
+  "levels": [],
+  "challenges": [],
+  "invalidations": [
+    "Si l'ISM ou un calendrier officiel confirme une autre date/heure pour l'ISM Services de novembre, l'événement ajouté et son blackout sont caducs.",
+    "Si ADP (02/12 08:15 NY = 14:15 Paris) ou les inscriptions au chômage (03/12 08:30 NY = 14:30 Paris) sont confirmés officiellement, les ajouter avec un blackout de rang 2 au minimum."
+  ],
+  "data_quality": {
+    "missing": [
+      "consensus ISM Services PMI 2026-11",
+      "révision ISM Services PMI 2026-10",
+      "heure officielle ADP National Employment Report (novembre 2026)",
+      "heure officielle DOL Initial Jobless Claims (semaine au 2026-11-28)",
+      "FedWatch / probabilités implicites FOMC (non consultables)",
+      "GVZCLS variations 5 j et 20 j (null dans rates.json)"
+    ],
+    "sources": [
+      { "name": "computed/calendar.json", "status": "ok", "timestamp": "2026-12-02T09:36:00+00:00" },
+      { "name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "timestamp": "2026-12-01T22:00:00+00:00" },
+      { "name": "FRED:GVZCLS", "status": "ok", "timestamp": "2026-12-01T22:00:00+00:00" },
+      { "name": "computed/correlations.json", "status": "ok", "timestamp": "2026-12-02T09:36:00+00:00" },
+      { "name": "web:ismworld.org (calendrier ISM)", "status": "not_found", "timestamp": null },
+      { "name": "web:bls.gov (calendrier BLS)", "status": "not_found", "timestamp": null },
+      { "name": "web:financecalendar.com", "status": "not_found", "timestamp": null }
+    ],
+    "warnings": [
+      "WebFetch impossible : hôtes www.ismworld.org, www.bls.gov et www.financecalendar.com non autorisés dans le réseau de la session ; les heures et la valeur précédente proviennent de résumés de recherche web, pas d'une lecture directe des pages.",
+      "Événement ISM Services ajouté hors calendrier saisi : à vérifier sur le calendrier officiel ISM avant usage.",
+      "rates.json indique unit 'pb' pour les séries de taux alors que last_value semble exprimé en pourcentage ; les variations sont lues en points de base comme indiqué par method_notes.",
+      "Dernières données FRED au 2026-11-30 : le mouvement des taux du 2026-12-01 n'est pas reflété.",
+      "Corrélations or/taux 'weak' sur 20 et 60 j : findings fondés sur les taux ramenés à strength 1."
+    ]
+  }
+}

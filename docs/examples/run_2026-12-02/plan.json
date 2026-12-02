@@ -1,0 +1,131 @@
+{
+  "run_id": "2026-12-02T09:36:00+00:00",
+  "as_of": "2026-12-02T09:36:00+00:00",
+  "bias": "undecided",
+  "confidence_pct": 30,
+  "confidence_rationale": "Une seule preuve fraîche et indépendante (groupe G7, structure XAU), contradictoire : 1D/4H baissiers contre 1H/15m/5m haussiers ; le 1H a basculé trois fois en ~29 h (objection CTR acceptée) : régime de range plutôt que tendance intraday. Groupes haussiers G4/G5 périmés, force 1, non vérifiés sur la page source ; GD-03 est de surcroît ambigu (sorties nord-américaines, objection acceptée). Taux : corrélation 'weak' (MAC-05), MAC-03 relève de l'interprétation et non du fait (objection acceptée, poids nul). Contrarian : scénario baissier depuis la zone actuelle ajouté (S4) ; invalidation de S1 déplacée hors de la valeur du jour ; condition d'invalidation déjà remplie avant as_of réécrite. Confiance maintenue à 30 % : les objections renforcent l'indécision, elles n'apportent pas de preuve indépendante.",
+  "evidence_for": [
+    "MS-03",
+    "MAC-05",
+    "CTR-01"
+  ],
+  "evidence_against": [
+    "GD-02",
+    "GD-03",
+    "MS-01",
+    "MS-02"
+  ],
+  "unresolved_conflicts": [
+    "G7 : structure 1D/4H baissière vs 1H/15m/5m haussière (MS-01, MS-02, MS-03)",
+    "Chiffres gold-drivers (GD-02, GD-03) issus d'extraits de recherche : pages gold.org non accessibles depuis la session",
+    "Heures ADP (02/12) et inscriptions chômage (03/12) non confirmées par une source officielle (MAC-07)",
+    "MS-04 (contrarian) : le PDL a-t-il été balayé ou accepté par en dessous ? Clôture 4H sous le niveau puis valeur construite dessous : lecture 'accepté' plus prudente",
+    "Saut de clôture M5 signalé par le Data Steward non daté : impossible de vérifier s'il coïncide avec la cassure du PDL (amélioration du Steward à faire)"
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "neutral",
+      "zone_of_interest": [
+        3595.5,
+        3642.5
+      ],
+      "trigger": "Prix aux bornes de la zone de valeur de la veille (VAL ou VAH) avec rejet : mèche au-delà de la borne puis clôture 15m de retour à l'intérieur",
+      "confirmation": "Clôture 5m suivante dans le sens du retour vers le POC de la veille, sans nouvel extrême",
+      "invalidation": 3571.30102,
+      "targets": [
+        3610.5
+      ],
+      "reward_risk": null,
+      "risk_check_ref": "risk_check.json#S1"
+    },
+    {
+      "id": "S2",
+      "name": "bullish",
+      "zone_of_interest": [
+        3620.05253,
+        3620.05253
+      ],
+      "trigger": "Retest du niveau du CHoCH haussier 1H tenu : clôture 15m au-dessus après le retest",
+      "confirmation": "BOS 5m au-dessus du plus haut Londres (clôture 5m au-dessus)",
+      "invalidation": 3611.322,
+      "targets": [
+        3642.5,
+        3677.28175
+      ],
+      "reward_risk": null,
+      "risk_check_ref": "risk_check.json#S2"
+    },
+    {
+      "id": "S3",
+      "name": "bearish",
+      "zone_of_interest": [
+        3642.5,
+        3642.5
+      ],
+      "trigger": "Rejet de la VAH de la veille : mèche au-dessus puis clôture 15m de retour en dessous",
+      "confirmation": "Clôture 15m sous le plus bas Londres (perte de la structure haussière intraday)",
+      "invalidation": 3657.12627,
+      "targets": [
+        3610.5,
+        3588.6026
+      ],
+      "reward_risk": null,
+      "risk_check_ref": "risk_check.json#S3"
+    },
+    {
+      "id": "S4",
+      "name": "bearish",
+      "zone_of_interest": [
+        3628.18373,
+        3628.18373
+      ],
+      "trigger": "Rejet sous le plus haut Londres : mèche au-dessus puis clôture 15m de retour en dessous",
+      "confirmation": "Clôture 15m sous le niveau du CHoCH haussier 1H (perte du support intraday)",
+      "invalidation": 3642.5,
+      "targets": [
+        3601.5,
+        3571.30102
+      ],
+      "reward_risk": null,
+      "risk_check_ref": "risk_check.json#S4"
+    }
+  ],
+  "scalping_zones": [
+    {
+      "zone": [
+        3595.5,
+        3595.5
+      ],
+      "required_confirmation": "Rejet + clôture 5m de retour au-dessus de la VAL de la veille",
+      "valid_window_paris": [
+        "10:45",
+        "13:45"
+      ]
+    },
+    {
+      "zone": [
+        3642.5,
+        3642.5
+      ],
+      "required_confirmation": "Rejet + clôture 5m de retour sous la VAH de la veille",
+      "valid_window_paris": [
+        "10:45",
+        "13:45"
+      ]
+    }
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Spread affiché par le broker > 40 points (non vérifiable automatiquement : pas de bid/ask)",
+    "Entre 14:00 et 14:30 Paris si l'ADP est confirmé à 14:15",
+    "Après 13:45 Paris : fin des fenêtres de scalping"
+  ],
+  "plan_invalidated_if": [
+    "Clôture 4H au-dessus du plus haut de la veille (remet en cause la structure baissière 4H)",
+    "Clôture 1H sous le plus bas asiatique APRÈS as_of (10:36 Paris) : sortie du range par le bas, S1 et S2 caducs"
+  ]
+}

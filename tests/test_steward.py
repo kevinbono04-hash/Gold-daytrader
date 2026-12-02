@@ -148,6 +148,7 @@ def test_spike_and_ohlc(tmp_path: Path) -> None:
     df.loc[df.index[200], "high"] = df.loc[df.index[200], "low"] - 1
     r = _run(tmp_path, df)
     assert _check(r, "spikes") == "warn"
+    assert "UTC" in next(c.detail for c in r.checks if c.name == "spikes")  # sauts datés
     assert _check(r, "ohlc_sanity") == "fail"
 
 
