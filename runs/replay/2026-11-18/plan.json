@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-11-18T07:00:00+01:00",
+  "as_of": "2026-11-18T07:00:00+01:00",
+  "bias": "bearish",
+  "confidence_pct": 45,
+  "confidence_rationale": "Règle : la structure XAU compte pour UN groupe de preuves (plusieurs unités de temps = mêmes bougies). 1D à 15m baissiers ET macro baissière indépendante : 55 %. Minutes du FOMC à 20:00 Paris. Contrarian : objections acceptées — la macro (taux) ne confirme rien tant que la corrélation or/taux est faible ; un seul groupe indépendant (structure) → plafond 45 %, 40 % si unités de temps en conflit ; preuves contraires ajoutées.",
+  "evidence_for": [
+    "MS-01"
+  ],
+  "evidence_against": [
+    "MS-02",
+    "MS-06"
+  ],
+  "unresolved_conflicts": [
+    "Contrarian : scénario opposé (rebond / piège baissier) documenté, non réfuté par une preuve indépendante"
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "bearish",
+      "zone_of_interest": [
+        3791.5,
+        3794.10389
+      ],
+      "trigger": "Retour dans la zone POC du jour / CHoCH 5m et rejet (clôture 15m sous)",
+      "confirmation": "Clôture 15m sous le BOS baissier 15m",
+      "invalidation": 3820.5,
+      "targets": [
+        3782.5,
+        3779.45889
+      ],
+      "reward_risk": 0.3,
+      "risk_check_ref": "risk_check.json#S1"
+    }
+  ],
+  "scalping_zones": [
+    {
+      "zone": [
+        3791.5,
+        3794.10389
+      ],
+      "required_confirmation": "Rejet + clôture 5m sous le POC du jour",
+      "valid_window_paris": [
+        "09:00",
+        "12:00"
+      ]
+    }
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "19:55–20:05 Paris : minutes du FOMC (rang 2)",
+    "Spread broker > 40 points"
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus de la VAH du jour après as_of"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-11-18T07:00:00+01:00",
+  "as_of": "2026-11-18T07:00:00+01:00",
+  "status": "ok",
+  "summary": "Le biais baissier repose en pratique sur un seul groupe fort (G5, bougies XAU) : la preuve macro MAC-01 est de force 1 et neutralisée par la corrélation or/taux faible (MAC-04), donc 55 % avec « macro indépendante » surestime la convergence. Le brouillon ignore les preuves contraires (CHoCH haussier 5m, range du jour déjà proche de l'ADR 20, pools acheteurs intacts) et laisse evidence_against vide. Scénario opposé sous-estimé : rebond d'épuisement depuis le plus bas d'Asie intact vers la VAH du jour puis le PDL cassé.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Hypothèse opposée (haussière, correction intraday) : après une nuit où le range Asie (72.97) dépasse sa moyenne 20 j (50.85) et où le range du jour (78.94) approche l'ADR 20 (87.51), le 5m a produit un CHoCH haussier au-dessus de 3794.10389 depuis un plus bas 5m 3779.45889 qui coïncide avec le plus bas d'Asie resté intact. Une correction vers la VAH du jour 3820.5 puis le PDL cassé 3837.08902 (retest par en dessous) est un scénario au moins aussi plausible qu'une extension sous 3779.45889 pendant Londres.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#last_break_5m", "timestamp": "2026-11-18T06:00:00Z", "value": 3794.10389, "proxy": true},
+        {"source": "computed/sessions.json#asia_low", "timestamp": "2026-11-18T06:00:00Z", "value": 3779.45889, "proxy": true},
+        {"source": "computed/volatility.json (today_range)", "timestamp": "2026-11-18T06:00:00Z", "value": 78.93897000000015, "proxy": true},
+        {"source": "computed/volatility.json (adr_20)", "timestamp": "2026-11-18T06:00:00Z", "value": 87.51130049999995, "proxy": true},
+        {"source": "computed/volume_profile.json#vah_today_developing", "timestamp": "2026-11-18T06:00:00Z", "value": 3820.5, "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "computed/volatility.json", "computed/sessions.json", "twelvedata:XAU/USD:M5"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Hypothèse : le seul signal macro de la dernière séance est une légère détente des taux nominaux (DGS2 1 j -5 pb, DGS10 1 j -3 pb) ; combiné à la corrélation or/taux faible sur 20 j, le contexte macro ne soutient pas activement la baisse aujourd'hui. Les minutes FOMC (20:00 Paris) sont un catalyseur à double sens sans consensus disponible.",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#DGS2", "timestamp": "2026-11-17T22:00:00Z", "value": "last 4.83 ; 1d -5.0 pb ; 5d +32.0 pb"},
+        {"source": "computed/rates.json#DGS10", "timestamp": "2026-11-17T22:00:00Z", "value": "last 5.12 ; 1d -3.0 pb ; 5d +26.0 pb"},
+        {"source": "computed/correlations.json", "timestamp": "2026-11-18T06:00:00Z", "value": "DFII10 20j -0.0297 weak ; DGS10 20j -0.0778 weak ; DGS2 20j -0.0646 weak"}
+      ],
+      "depends_on_data": ["computed/rates.json", "computed/correlations.json", "FRED:DGS2", "FRED:DGS10"]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-01",
+      "argument": "Le brouillon compte MAC-01 comme « macro baissière indépendante » pour justifier 55 %, alors que MAC-01 a une force 1 (groupe G1, max_strength 1) et que l'agent lui-même la déclasse à cause de MAC-04 : corrélation XAU/DFII10 faible sur 20 j et 60 j. La confiance est incohérente avec un seul groupe de preuves fort (G5) ; MAC-04 aurait dû figurer dans evidence_against ou dans unresolved_conflicts.",
+      "evidence": [
+        {"source": "evidence_matrix.json#G1", "timestamp": "2026-11-18T06:00:00Z", "value": "max_strength 1"},
+        {"source": "computed/correlations.json", "timestamp": "2026-11-18T06:00:00Z", "value": "XAU vs DFII10 20j -0.0297 weak ; 60j -0.2434 weak"}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-02",
+      "argument": "Biais de confirmation : evidence_against est vide alors que MS-02 documente un CHoCH haussier 5m (trend_conflicts) et que MS-06 indique un range du jour déjà proche de l'ADR 20. Ces faits, issus du même groupe G5 que MS-01, contredisent directement la continuation baissière et doivent être listés.",
+      "evidence": [
+        {"source": "computed/structure.json#last_break_5m", "timestamp": "2026-11-18T06:00:00Z", "value": 3794.10389, "proxy": true},
+        {"source": "computed/structure.json (trend_conflicts)", "timestamp": "2026-11-18T06:00:00Z", "value": "1D/4H/1H/15m bearish vs 5m bullish", "proxy": true},
+        {"source": "computed/volatility.json (today_range)", "timestamp": "2026-11-18T06:00:00Z", "value": 78.93897000000015, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-07",
+      "argument": "La zone S1 [3791.5 ; 3794.10389] a pour borne haute le niveau du CHoCH haussier 5m, c'est-à-dire une zone de réaction candidate (MS-07 : « aucune n'est un signal ») et non un niveau de vente : le prix de référence 3789.43087 est déjà sous la zone et sous le BOS 15m 3790.28371, donc la confirmation « clôture 15m sous le BOS 15m » est déjà réalisée et ne discrimine rien. De plus reward_risk est null et computed/risk_check.json est absent à as_of : le plan n'a pas de contrôle de risque calculé alors que l'invalidation (VAH 3820.5) est au-dessus de la zone et les cibles (3782.5, 3779.45889) juste sous le prix.",
+      "evidence": [
+        {"source": "computed/sessions.json (reference_price)", "timestamp": "2026-11-18T06:00:00Z", "value": 3789.43087, "proxy": true},
+        {"source": "computed/structure.json#last_break_15m", "timestamp": "2026-11-18T06:00:00Z", "value": 3790.28371, "proxy": true},
+        {"source": "computed/volume_profile.json#vah_today_developing", "timestamp": "2026-11-18T06:00:00Z", "value": 3820.5, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-06",
+      "argument": "Fait périmé utilisé comme sûr : la fenêtre d'abstention FOMC du brouillon provient d'un calendrier manuel saisi le 2026-11-01 (stale: true, age 414 h dans evidence_matrix) ; aucun événement non saisi ne peut être exclu et aucun consensus n'est disponible.",
+      "evidence": [
+        {"source": "computed/calendar.json", "timestamp": "2026-11-01T00:00:00Z", "value": "FOMC Minutes tier 2, 18:55Z-19:05Z ; stale true"},
+        {"source": "data_quality.json#upcoming_events", "timestamp": "2026-11-18T06:00:00Z", "value": "1 consensus not_found"}
+      ]
+    }
+  ],
+  "invalidations": [
+    "Clôture 15m au-dessus de la VAH du jour 3820.5 : le scénario de vente dans la zone POC/CHoCH 5m est réfuté (rebond accepté).",
+    "Clôture 1H au-dessus du PDL 3837.08902 : l'acceptation sous la valeur de la veille, pilier du biais baissier, est invalidée.",
+    "Balayage du plus bas d'Asie 3779.45889 suivi d'une clôture 15m de retour au-dessus : chasse de liquidité côté vendeur, scénario haussier CTR-01 renforcé.",
+    "Retour de la corrélation XAU/DFII10 au flag as_expected : seule condition qui rendrait MAC-01 utilisable comme preuve indépendante."
+  ],
+  "levels": [
+    {"label": "Plus bas Asie (pool vendeur intact)", "price": 3779.45889, "source_ref": "computed/sessions.json#asia_low"},
+    {"label": "CHoCH haussier 5m", "price": 3794.10389, "source_ref": "computed/structure.json#last_break_5m", "timeframe": "5m"},
+    {"label": "VAH du jour (TPO, en développement)", "price": 3820.5, "source_ref": "computed/volume_profile.json#vah_today_developing"},
+    {"label": "PDL (cassé)", "price": 3837.08902, "source_ref": "computed/sessions.json#pdl", "timeframe": "1D"}
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique)", "status": "ok", "proxy": true, "timestamp": "2026-11-18T06:00:00Z"},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "timestamp": "2026-11-17T22:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "stale", "timestamp": "2026-11-01T00:00:00Z"}
+    ],
+    "missing": [
+      "computed/risk_check.json absent à as_of (reward_risk de S1 non calculé)",
+      "Consensus FOMC Minutes not_found",
+      "Futures GC/MGC not_found"
+    ],
+    "warnings": [
+      "Prix XAU/USD issus d'un agrégateur OTC (proxy)",
+      "CTR-01 et MS-01 proviennent du même groupe G5 : le scénario opposé n'est pas une preuve indépendante"
+    ]
+  }
+}

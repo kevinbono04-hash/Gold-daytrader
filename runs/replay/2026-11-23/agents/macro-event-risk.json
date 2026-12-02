@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "agent": "macro-event-risk",
+  "run_id": "2026-11-23T07:00:00+01:00",
+  "as_of": "2026-11-23T07:00:00+01:00",
+  "status": "degraded",
+  "summary": "Le calendrier saisi (computed/calendar.json) ne contient aucun événement sur 48 h, donc aucun blackout calculé ; en mode rejeu sans web, l'exhaustivité de ce calendrier n'a pas pu être vérifiée. Au 2026-11-20 (FRED), les taux US ont nettement baissé (DFII10 -11 pb sur 1 jour, DGS10 -12 pb, DGS2 -13 pb) et le GVZ a bondi de 6.1 points à 34.8. La corrélation or/taux est faible (flag weak sur 20 et 60 jours pour DFII10, DGS10 et DGS2), donc la baisse des taux ne permet pas de conclure à un effet haussier sur l'or.",
+  "events": [],
+  "findings": [
+    {
+      "id": "MAC-01",
+      "statement": "Calendrier : computed/calendar.json ne liste aucun événement dans l'horizon de 48 h (events vide), donc aucune fenêtre de blackout calculée. Source : calendar_manual.yaml saisi le 2026-11-01 ; non vérifié par le web (rejeu).",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/calendar.json (calendar:calendar_manual.yaml)",
+          "timestamp": "2026-11-01T00:00:00Z",
+          "value": "0 événement sur 48 h"
+        }
+      ],
+      "depends_on_data": ["computed/calendar.json", "calendar:calendar_manual.yaml"]
+    },
+    {
+      "id": "MAC-02",
+      "statement": "Taux réel 10 ans DFII10 = 2.77 % au 2026-11-20 ; variations : -11 pb (1 j), -14 pb (5 j), +13 pb (20 j). Corrélation or/DFII10 faible (pearson -0.0145 sur 20 j, -0.1579 sur 60 j, flag weak) : la baisse du taux réel ne peut pas être lue comme un soutien fiable pour l'or.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/rates.json#DFII10 (FRED:DFII10)",
+          "timestamp": "2026-11-21T22:00:00Z",
+          "value": "2.77 ; 1d -11.0 pb ; 5d -14.0 pb ; 20d 13.0 pb"
+        },
+        {
+          "source": "computed/correlations.json (XAU vs DFII10)",
+          "timestamp": "2026-11-23T06:00:00Z",
+          "value": "20j -0.0145 weak ; 60j -0.1579 weak"
+        }
+      ],
+      "depends_on_data": ["FRED:DFII10", "computed/rates.json", "computed/correlations.json"]
+    },
+    {
+      "id": "MAC-03",
+      "statement": "Taux nominaux au 2026-11-20 : DGS10 = 4.92 % (-12 pb 1 j, -23 pb 5 j, -4 pb 20 j) ; DGS2 = 4.63 % (-13 pb 1 j, -25 pb 5 j, -2 pb 20 j). Corrélations or/DGS10 et or/DGS2 faibles (flag weak sur 20 et 60 j) : signal taux de faible poids pour l'or.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/rates.json#DGS10 (FRED:DGS10)",
+          "timestamp": "2026-11-21T22:00:00Z",
+          "value": "4.92 ; 1d -12.0 pb ; 5d -23.0 pb ; 20d -4.0 pb"
+        },
+        {
+          "source": "computed/rates.json#DGS2 (FRED:DGS2)",
+          "timestamp": "2026-11-21T22:00:00Z",
+          "value": "4.63 ; 1d -13.0 pb ; 5d -25.0 pb ; 20d -2.0 pb"
+        },
+        {
+          "source": "computed/correlations.json (XAU vs DGS10, XAU vs DGS2)",
+          "timestamp": "2026-11-23T06:00:00Z",
+          "value": "DGS10 20j -0.0826 / 60j -0.1856 weak ; DGS2 20j -0.0733 / 60j -0.2473 weak"
+        }
+      ],
+      "depends_on_data": ["FRED:DGS10", "FRED:DGS2", "computed/rates.json", "computed/correlations.json"]
+    },
+    {
+      "id": "MAC-04",
+      "statement": "Point mort d'inflation 10 ans T10YIE = 2.15 % au 2026-11-20 ; variations -1 pb (1 j), -9 pb (5 j), -17 pb (20 j).",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/rates.json#T10YIE (FRED:T10YIE)",
+          "timestamp": "2026-11-21T22:00:00Z",
+          "value": "2.15 ; 1d -1.0 pb ; 5d -9.0 pb ; 20d -17.0 pb"
+        }
+      ],
+      "depends_on_data": ["FRED:T10YIE", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-05",
+      "statement": "Volatilité implicite de l'or GVZ = 34.8 au 2026-11-20, en hausse de 6.1 points sur 1 jour, 9.45 sur 5 jours et 10.46 sur 20 jours : le marché des options price une volatilité de l'or accrue, sans direction.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 2,
+      "evidence": [
+        {
+          "source": "computed/rates.json#GVZCLS (FRED:GVZCLS)",
+          "timestamp": "2026-11-21T22:00:00Z",
+          "value": "34.8 ; 1d 6.1 ; 5d 9.45 ; 20d 10.46 (points)"
+        }
+      ],
+      "depends_on_data": ["FRED:GVZCLS", "computed/rates.json"]
+    }
+  ],
+  "levels": [],
+  "challenges": [],
+  "invalidations": [
+    "Publication d'un événement macro de rang 1 ou 2 non saisi dans calendar_manual.yaml : l'absence de blackout deviendrait caduque.",
+    "Retournement des corrélations or/taux vers un flag normal : les constats MAC-02 et MAC-03 devraient alors être relus avec une strength plus élevée."
+  ],
+  "data_quality": {
+    "missing": [
+      "Vérification web de l'exhaustivité du calendrier (interdite en mode rejeu)",
+      "Consensus / précédent / révision : sans objet (aucun événement listé), non recherchés"
+    ],
+    "warnings": [
+      "Calendrier manuel saisi le 2026-11-01 : absence d'événements non vérifiable en rejeu.",
+      "Dernières valeurs FRED datées du 2026-11-20 (vendredi) : pas de donnée de taux pour la séance en cours.",
+      "Corrélations or/taux toutes flag weak (20 et 60 j) : strength des constats taux abaissée à 1."
+    ],
+    "sources": [
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "timestamp": "2026-11-21T22:00:00Z", "proxy": false},
+      {"name": "FRED:GVZCLS", "status": "ok", "timestamp": "2026-11-21T22:00:00Z", "proxy": false},
+      {"name": "calendar:calendar_manual.yaml", "status": "ok", "timestamp": "2026-11-01T00:00:00Z", "proxy": false},
+      {"name": "twelvedata:XAU/USD:H1 (historique)", "status": "ok", "timestamp": "2026-11-23T06:00:00Z", "proxy": true}
+    ]
+  }
+}

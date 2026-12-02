@@ -1,0 +1,321 @@
+{
+  "schema_version": "1.0",
+  "as_of": "2026-11-20T07:00:00+01:00",
+  "rows": [
+    {
+      "finding_id": "MAC-01",
+      "agent": "macro-event-risk",
+      "statement": "Taux réel 10 ans US (DFII10) : 2.88 au 2026-11-18 ; variations -1.0 pb (1 j), +10.0 pb (5 j), +11.0 pb (20 j). Hausse des taux réels sur 5 et 20 jours, mais la corrélation or/DFII10 est faible (flag weak, pearson 0.0021 sur 20 j et -0.2473 sur 60 j) : on ne peut pas en déduire un effet baissier fiable sur l'or.",
+      "type": "fact",
+      "implication": "unclear",
+      "strength": 1,
+      "sources": [
+        "correlations",
+        "fred_rates"
+      ],
+      "newest_evidence": "2026-11-20T06:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G1"
+    },
+    {
+      "finding_id": "MAC-02",
+      "agent": "macro-event-risk",
+      "statement": "Taux nominal 10 ans US (DGS10) : 5.07 au 2026-11-18 ; variations -3.0 pb (1 j), +9.0 pb (5 j), -5.0 pb (20 j). Corrélation or/DGS10 faible (flag weak, pearson -0.0327 sur 20 j, -0.2885 sur 60 j).",
+      "type": "fact",
+      "implication": "unclear",
+      "strength": 1,
+      "sources": [
+        "correlations",
+        "fred_rates"
+      ],
+      "newest_evidence": "2026-11-20T06:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G1"
+    },
+    {
+      "finding_id": "MAC-03",
+      "agent": "macro-event-risk",
+      "statement": "Taux 2 ans US (DGS2) : 4.8 au 2026-11-18 ; variations 0.0 pb (1 j), +7.0 pb (5 j), +1.0 pb (20 j). Seule paire dont la corrélation est conforme au signe attendu, et uniquement sur 60 j (pearson -0.3446, flag as_expected) ; sur 20 j elle est faible (pearson -0.0578, flag weak). La hausse de 7 pb sur 5 j est un vent contraire possible pour l'or, de portée limitée.",
+      "type": "fact",
+      "implication": "bearish",
+      "strength": 1,
+      "sources": [
+        "correlations",
+        "fred_rates"
+      ],
+      "newest_evidence": "2026-11-20T06:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G1"
+    },
+    {
+      "finding_id": "MAC-04",
+      "agent": "macro-event-risk",
+      "statement": "Point mort d'inflation 10 ans (T10YIE) : 2.19 au 2026-11-18 ; variations -2.0 pb (1 j), -1.0 pb (5 j), -16.0 pb (20 j). Les anticipations d'inflation reculent sur 20 j, ce qui explique une partie de la hausse du taux réel.",
+      "type": "fact",
+      "implication": "unclear",
+      "strength": 1,
+      "sources": [
+        "fred_rates"
+      ],
+      "newest_evidence": "2026-11-19T22:00:00Z",
+      "age_hours": 8.0,
+      "stale": false,
+      "group": "G1"
+    },
+    {
+      "finding_id": "MAC-05",
+      "agent": "macro-event-risk",
+      "statement": "Volatilité implicite de l'or (GVZCLS) : 28.04 au 2026-11-18 ; variations +1.58 (1 j), +3.83 (5 j), +6.68 points (20 j). La volatilité implicite progresse sur toutes les fenêtres : amplitude de mouvement attendue plus forte, sans information sur la direction.",
+      "type": "fact",
+      "implication": "neutral",
+      "strength": 2,
+      "sources": [
+        "fred_gvz",
+        "fred_rates"
+      ],
+      "newest_evidence": "2026-11-19T22:00:00Z",
+      "age_hours": 8.0,
+      "stale": false,
+      "group": "G2"
+    },
+    {
+      "finding_id": "MAC-06",
+      "agent": "macro-event-risk",
+      "statement": "Corrélation glissante or/taux : flag weak pour DFII10 (20 j et 60 j), DGS10 (20 j et 60 j) et DGS2 (20 j) ; seule DGS2 sur 60 j est as_expected. La relation habituelle « taux réels en baisse = or en hausse » n'est pas vérifiée sur la période récente : ne pas la supposer, et pondérer faiblement tous les constats fondés sur les taux.",
+      "type": "fact",
+      "implication": "unclear",
+      "strength": 2,
+      "sources": [
+        "correlations",
+        "fred_rates",
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-11-20T06:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G3"
+    },
+    {
+      "finding_id": "MAC-07",
+      "agent": "macro-event-risk",
+      "statement": "Calendrier : calendar.json ne contient aucun événement sur l'horizon de 48 h (events vide, horizon_hours 48) ; aucune fenêtre de blackout n'est donc calculée. Le calendrier est une saisie manuelle datée du 2026-11-01, non recoupée en mode rejeu : l'absence d'événement est celle du fichier, pas une vérification indépendante.",
+      "type": "fact",
+      "implication": "neutral",
+      "strength": 1,
+      "sources": [
+        "calendar",
+        "calendar:calendar_manual.yaml"
+      ],
+      "newest_evidence": "2026-11-01T00:00:00Z",
+      "age_hours": 462.0,
+      "stale": true,
+      "group": "G4"
+    },
+    {
+      "finding_id": "MS-01",
+      "agent": "market-structure",
+      "statement": "Biais baissier aligné sur les timeframes supérieurs : 1D trend bearish avec dernier CHoCH baissier à 3866.02108 (clôture 16/11 22:00 UTC) ; 4H et 1H bearish avec dernier BOS baissier à 3695.08185 (4H 19/11 18:00 UTC, 1H 19/11 16:00 UTC) ; 15m bearish avec BOS baissier à 3591.40818 (20/11 01:30 UTC).",
+      "type": "fact",
+      "implication": "bearish",
+      "strength": 3,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-11-20T01:30:00Z",
+      "age_hours": 4.5,
+      "stale": false,
+      "group": "G5"
+    },
+    {
+      "finding_id": "MS-02",
+      "agent": "market-structure",
+      "statement": "Contradiction de timeframes : le 5m est bullish après un CHoCH haussier à 3529.45329 (cassure 20/11 05:50 UTC, clôture 3544.52678), contre 1D, 4H, 1H et 15m bearish (trend_conflicts). Le 15m garde un dernier swing haut à 3556.35508 non repris : le rebond 5m reste interne à une jambe baissière 15m.",
+      "type": "fact",
+      "implication": "unclear",
+      "strength": 1,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-11-20T06:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G5"
+    },
+    {
+      "finding_id": "MS-03",
+      "agent": "market-structure",
+      "statement": "Liquidité : au-dessus, pools acheteurs intacts au plus haut Asie 3625.61865 (interne), aux equal highs 15m 3741.53478 (interne), au PDH 3758.12695 et au PWH 4149.00711 (externes). Au-dessous, seul le plus bas Asie 3515.1856 reste intact ; le PDL 3620.95811 est cassé (broken, pas un sweep), le PWL 3853.26757 a été balayé le 16/11 et les equal highs/lows 1H (3887.60468 / 3841.13083) ont été balayés le 17/11 avant la cassure baissière.",
+      "type": "fact",
+      "implication": "neutral",
+      "strength": 2,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-11-20T06:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G5"
+    },
+    {
+      "finding_id": "MS-04",
+      "agent": "market-structure",
+      "statement": "Valeur TPO (temps passé par prix, pas de volume) : veille POC 3735.5 / VAH 3756.5 / VAL 3695.5 ; jour en cours (incomplet) POC 3534.5 / VAH 3590.5 / VAL 3515.5. Le prix de référence 3543.53155 (06:00 UTC) est dans la valeur du jour, au-dessus du POC du jour, et très en dessous de la valeur de la veille : migration de valeur nettement baissière, sans recouvrement entre les deux zones.",
+      "type": "fact",
+      "implication": "bearish",
+      "strength": 2,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-11-20T06:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G5"
+    },
+    {
+      "finding_id": "MS-05",
+      "agent": "market-structure",
+      "statement": "Zone de réaction haute candidate 3620.95811-3628.36952 (PDL cassé, plus haut Asie 3625.61865, ouverture du jour 3628.36952), puis 3590.5-3591.41 (VAH du jour et niveau du BOS 15m). Hypothèse : en tendance baissière, un retour vers ces niveaux suivi d'un rejet (mèche puis clôture 15m sous le niveau) confirmerait une résistance ; une clôture 1H au-dessus du plus haut Asie la neutraliserait.",
+      "type": "hypothesis",
+      "implication": "bearish",
+      "strength": 2,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-11-20T06:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G5"
+    },
+    {
+      "finding_id": "MS-06",
+      "agent": "market-structure",
+      "statement": "Zone de réaction basse candidate 3515.1856-3515.77701 (plus bas Asie / swing bas 5m, swing bas 15m) avec VAL du jour 3515.5 : liquidité vendeuse intacte. Hypothèse : un sweep sous ce plus bas suivi d'une clôture de retour au-dessus irait dans le sens du CHoCH haussier 5m (rebond technique) ; une clôture 15m franche en dessous prolongerait la jambe baissière.",
+      "type": "hypothesis",
+      "implication": "unclear",
+      "strength": 1,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-11-20T06:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G5"
+    },
+    {
+      "finding_id": "MS-07",
+      "agent": "market-structure",
+      "statement": "Volatilité élevée : range du jour 121.04581 déjà supérieur à l'ADR20 93.452763 et à l'ATR 1D 92.8967 ; dernier range Asie 110.43305 contre une moyenne 20 jours de 54.405185 ; ATR 15m 18.353844 et ATR 5m 10.774683. Les distances entre zones doivent être lues à cette échelle (stops larges) ; une extension journalière déjà consommée rend plausible une phase de range ou de retracement, sans en faire un signal.",
+      "type": "fact",
+      "implication": "neutral",
+      "strength": 2,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-11-20T06:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G5"
+    }
+  ],
+  "groups": [
+    {
+      "id": "G1",
+      "data": [
+        "correlations",
+        "fred_rates"
+      ],
+      "findings": [
+        "MAC-01",
+        "MAC-02",
+        "MAC-03",
+        "MAC-04"
+      ],
+      "implications": [
+        "bearish",
+        "unclear"
+      ],
+      "max_strength": 1,
+      "direction": "bearish"
+    },
+    {
+      "id": "G2",
+      "data": [
+        "fred_gvz",
+        "fred_rates"
+      ],
+      "findings": [
+        "MAC-05"
+      ],
+      "implications": [
+        "neutral"
+      ],
+      "max_strength": 2,
+      "direction": "neutral"
+    },
+    {
+      "id": "G3",
+      "data": [
+        "correlations",
+        "fred_rates",
+        "xau_bars"
+      ],
+      "findings": [
+        "MAC-06"
+      ],
+      "implications": [
+        "unclear"
+      ],
+      "max_strength": 2,
+      "direction": "unclear"
+    },
+    {
+      "id": "G4",
+      "data": [
+        "calendar",
+        "calendar:calendar_manual.yaml"
+      ],
+      "findings": [
+        "MAC-07"
+      ],
+      "implications": [
+        "neutral"
+      ],
+      "max_strength": 1,
+      "direction": "neutral"
+    },
+    {
+      "id": "G5",
+      "data": [
+        "xau_bars"
+      ],
+      "findings": [
+        "MS-01",
+        "MS-02",
+        "MS-03",
+        "MS-04",
+        "MS-05",
+        "MS-06",
+        "MS-07"
+      ],
+      "implications": [
+        "bearish",
+        "neutral",
+        "unclear"
+      ],
+      "max_strength": 3,
+      "direction": "bearish"
+    }
+  ],
+  "independent_groups_by_direction": {
+    "bullish": 0,
+    "bearish": 2,
+    "neutral": 2,
+    "unclear": 1,
+    "mixed": 0
+  },
+  "disagreements": [],
+  "stale_after_hours": 168.0
+}

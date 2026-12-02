@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-11-12T07:00:00+01:00",
+  "as_of": "2026-11-12T07:00:00+01:00",
+  "status": "ok",
+  "summary": "Le brouillon baissier repose sur un seul groupe de preuves (G5, bougies XAU proxy) et sa seule preuve citée, MS-01, est classée 'unclear' : 45 % de confiance n'est pas justifié, 'undecided' est défendable. Scénario opposé sous-estimé : le 1D reste haussier, et le prix de référence (3979.12407) est déjà au-dessus du niveau du CHoCH baissier 15m (3974.87877), à l'intérieur de la value area du jour, ce qui laisse ouvert un rebond ou un range dans la plage Asie. Le calendrier, vieux de 270 h et non corroboré (MAC-06, stale), ne permet pas d'exclure un événement : l'absence d'abstention n'est pas vérifiée.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé (haussier / range) : le 1D est haussier (CHoCH haussier 4081.96587 le 2026-11-05) et contredit les quatre unités de temps intraday. Le prix de référence 3979.12407 (06:00 UTC) est au-dessus du niveau du dernier CHoCH baissier 15m (3974.87877) et dans la value area du jour (VAL 3974.5 – VAH 3986.5). Le plus bas Asie 3969.04148 est classé comme pool externe intact juste en dessous. Un sweep de ce plus bas suivi d'une reprise de l'ouverture du jour 3987.66312 donnerait un scénario haussier vers le plus haut Asie 4000.93773, que le brouillon ne pondère pas.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#last_break_1d", "timestamp": "2026-11-05T22:00:00Z", "value": 4081.96587, "proxy": true},
+        {"source": "computed/structure.json#last_break_15m", "timestamp": "2026-11-12T05:15:00Z", "value": 3974.87877, "proxy": true},
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-11-12T06:00:00Z", "value": 3979.12407, "proxy": true},
+        {"source": "computed/volume_profile.json#val_today_developing", "timestamp": "2026-11-12T06:00:00Z", "value": 3974.5, "proxy": true},
+        {"source": "computed/sessions.json#asia_low", "timestamp": "2026-11-12T06:00:00Z", "value": 3969.04148, "proxy": true},
+        {"source": "computed/sessions.json#day_open", "timestamp": "2026-11-11T22:00:00Z", "value": 3987.66312, "proxy": true}
+      ],
+      "depends_on_data": ["twelvedata:XAU/USD", "computed/structure.json", "computed/sessions.json", "computed/volume_profile.json"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Le range du jour à 07:00 Paris (31.896250000000236) est inférieur à la moyenne Asie sur 20 jours (45.25945700000009). La plage Asie est donc comprimée : l'expansion de Londres peut partir dans les deux sens, et rien dans les données calculées ne privilégie la cassure par le bas.",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/volatility.json#today_range", "timestamp": "2026-11-12T06:00:00Z", "value": 31.896250000000236, "proxy": true}
+      ],
+      "depends_on_data": ["twelvedata:XAU/USD", "computed/volatility.json"]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-01",
+      "argument": "Confiance incohérente : le brouillon fonde un biais baissier à 45 % sur MS-01 seul, alors que MS-01 est classé 'unclear' (1D haussier contre intraday baissier). evidence_matrix ne compte qu'un seul groupe baissier indépendant (G5, mêmes bougies XAU proxy), et aucun groupe macro n'est directionnel (G1 'unclear', G2/G3/G4 'neutral'). Un seul groupe indépendant ne justifie pas une confiance proche de 50 % : 'undecided' ou une confiance nettement plus basse serait cohérent.",
+      "evidence": [
+        {"source": "evidence_matrix.json#independent_groups_by_direction", "timestamp": "2026-11-12T07:00:00+01:00", "value": "bullish 0, bearish 1, neutral 3, unclear 1"},
+        {"source": "computed/structure.json#trend_conflicts", "timestamp": "2026-11-12T06:00:00Z", "value": "1D bullish vs 4H/1H/15m/5m bearish", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-02",
+      "argument": "Biais de confirmation : evidence_against est vide alors que MS-02 signale explicitement le conflit avec le 1D haussier et indique que le 1D ne donne pas de direction exploitable. Le scénario haussier S2 a pour déclencheur une clôture 15m au-dessus de 3974.87877, mais le prix de référence 3979.12407 est déjà au-dessus de ce niveau à as_of. Ce déclencheur n'est donc pas un filtre discriminant, et le brouillon traite S2 comme secondaire sans le justifier.",
+      "evidence": [
+        {"source": "computed/structure.json#swing_high_4h_0", "timestamp": "2026-11-11T18:00:00Z", "value": 4066.5284, "proxy": true},
+        {"source": "computed/structure.json#last_break_15m", "timestamp": "2026-11-12T05:15:00Z", "value": 3974.87877, "proxy": true},
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-11-12T06:00:00Z", "value": 3979.12407, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-05",
+      "argument": "La zone S1 / scalping (3981.5 – 3982.16975) a pour confirmation une clôture 5m sous le POC du jour. Or ce POC est 'today_developing' : il bouge pendant la séance, et le profil est en TPO, sans volume (volume_profile en statut degraded). Le déclencheur repose donc sur une référence mouvante et dégradée, d'une seule source proxy.",
+      "evidence": [
+        {"source": "computed/volume_profile.json#poc_today_developing", "timestamp": "2026-11-12T06:00:00Z", "value": 3981.5, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-06",
+      "argument": "Fait périmé traité comme sûr : l'absence d'abstention et de blackout repose sur un calendrier manuel daté du 2026-11-01 (âge 270 h, stale: true) et non corroboré. Le brouillon n'en tient aucun compte (abstention inactive, aucune condition liée aux événements).",
+      "evidence": [
+        {"source": "data_quality.json#sources[calendar:calendar_manual.yaml]", "timestamp": "2026-11-01T00:00:00Z", "value": "calendrier manuel, seule source"},
+        {"source": "evidence_matrix.json#rows[MAC-06].stale", "timestamp": "2026-11-12T07:00:00+01:00", "value": "true (age_hours 270.0)"}
+      ]
+    }
+  ],
+  "invalidations": [
+    "Plan baissier réfuté par une clôture 1H au-dessus du plus haut Asie 4000.93773 avec maintien (computed/sessions.json#asia_high).",
+    "Plan baissier fragilisé par des clôtures 15m successives au-dessus de l'ouverture du jour 3987.66312 et de la VAH du jour 3986.5 (acceptation au-dessus de la zone basse).",
+    "Sweep du plus bas Asie 3969.04148 suivi d'une reprise rapide au-dessus (absorption) : contredit la poursuite baissière du scénario S1.",
+    "Découverte d'un événement macro de rang 1 dans la fenêtre 09:00-12:00 Paris absent du calendrier manuel (stale) : abstention requise.",
+    "Condition 'Spread broker > 40 points' invérifiable : bid/ask non fournis (data_quality spread skipped)."
+  ],
+  "levels": [
+    {"label": "Plus haut Asie", "price": 4000.93773, "source_ref": "computed/sessions.json#asia_high"},
+    {"label": "Plus bas Asie", "price": 3969.04148, "source_ref": "computed/sessions.json#asia_low"},
+    {"label": "Ouverture du jour (17:00 NY)", "price": 3987.66312, "source_ref": "computed/sessions.json#day_open", "timeframe": "1D"},
+    {"label": "Dernier CHoCH baissier 15m", "price": 3974.87877, "source_ref": "computed/structure.json#last_break_15m", "timeframe": "15m"},
+    {"label": "Dernier CHoCH haussier 1D", "price": 4081.96587, "source_ref": "computed/structure.json#last_break_1d", "timeframe": "1D"}
+  ],
+  "events": [],
+  "data_quality": {
+    "missing": [
+      "bid/ask non fournis : spread non contrôlé",
+      "futures:GC non disponible",
+      "Calendrier non corroboré (source manuelle unique, stale)"
+    ],
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique)", "status": "ok", "proxy": true, "timestamp": "2026-11-12T06:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "stale", "proxy": false, "timestamp": "2026-11-01T00:00:00Z"}
+    ],
+    "warnings": [
+      "Toutes les preuves structurelles (plan et contradiction) proviennent des mêmes bougies proxy (groupe G5)."
+    ]
+  }
+}

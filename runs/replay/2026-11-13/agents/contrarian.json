@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-11-13T07:00:00+01:00",
+  "as_of": "2026-11-13T07:00:00+01:00",
+  "status": "degraded",
+  "summary": "Le biais baissier du brouillon repose sur un seul groupe de preuves (G5, bougies XAU proxy) dont le constat principal MS-01 est lui-même 'unclear' (1D haussier vs intraday baissier), alors que evidence_against est vide. Le scénario opposé sous-estimé est une défense du 1D haussier : CHoCH haussier 1D intact, plus bas de la semaine précédente balayé puis réintégré, et aucun lien or/taux exploitable. Le calendrier 'sans événement' provient d'une saisie manuelle du 2026-11-01 non recoupée, plus ancienne que le seuil de péremption de 168 h.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé (hypothèse) : défense du 1D haussier. Le dernier événement 1D est un CHoCH haussier (4081.96587, 2026-11-05) et le swing bas 1D 3866.02108 n'a pas été cassé en clôture ; le plus bas de la semaine précédente a été balayé (extrême 3864.58494) puis réintégré dès 15:00 UTC le 2026-11-12. Le rebond asiatique a balayé les equal highs 15m 3887.66544 et poussé jusqu'au plus haut Asie 3923.92045 : la baisse intraday peut n'être qu'une correction dans un 1D haussier.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/structure.json#last_break_1d",
+          "timestamp": "2026-11-13T06:00:00Z",
+          "value": 4081.96587,
+          "proxy": true
+        },
+        {
+          "source": "computed/structure.json#swing_low_1d_1",
+          "timestamp": "2026-11-13T06:00:00Z",
+          "value": 3866.02108,
+          "proxy": true
+        },
+        {
+          "source": "computed/liquidity.json#sweeps.pwl",
+          "timestamp": "2026-11-12T15:00:00Z",
+          "value": 3864.58494,
+          "proxy": true
+        },
+        {
+          "source": "computed/sessions.json#asia_high",
+          "timestamp": "2026-11-13T06:00:00Z",
+          "value": 3923.92045,
+          "proxy": true
+        }
+      ],
+      "depends_on_data": [
+        "twelvedata:XAU/USD:M5",
+        "computed/structure.json",
+        "computed/liquidity.json",
+        "computed/sessions.json"
+      ]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "La hausse récente des taux (DFII10 +12 pb sur 1 jour, DGS2 +17 pb sur 1 jour) ne peut pas soutenir le biais baissier : toutes les corrélations or/taux sont flaguées 'weak' (XAU vs DFII10 0.0418 sur 20 j). Le contexte macro n'apporte aucune preuve directionnelle, ni pour ni contre.",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/correlations.json#xau_vs_DFII10_20d",
+          "timestamp": "2026-11-13T06:00:00Z",
+          "value": 0.0418
+        },
+        {
+          "source": "computed/rates.json#DFII10",
+          "timestamp": "2026-11-11T22:00:00Z",
+          "value": 2.78
+        }
+      ],
+      "depends_on_data": [
+        "computed/correlations.json",
+        "FRED:DFII10",
+        "twelvedata:XAU/USD:H1"
+      ]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-01",
+      "argument": "Biais de confirmation : le brouillon place MS-01 seul en evidence_for du biais baissier, alors que MS-01 est classé 'unclear' par son auteur et signale un trend_conflict 1D haussier vs 4H/1H/15m/5m baissiers. Le CHoCH haussier 1D aurait dû figurer en evidence_against (liste vide). Le résumé market-structure conclut lui-même que le biais structurel intraday reste indécis faute d'alignement 1D/intraday.",
+      "evidence": [
+        {
+          "source": "computed/structure.json#last_break_1d",
+          "timestamp": "2026-11-13T06:00:00Z",
+          "value": 4081.96587,
+          "proxy": true
+        },
+        {
+          "source": "agents/market-structure.json#MS-01 (xau_implication)",
+          "timestamp": "2026-11-13T06:00:00Z",
+          "value": "unclear",
+          "proxy": true
+        }
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-02",
+      "argument": "Confiance incohérente avec les preuves : la seule implication baissière du groupe G5 vient de MS-02, une hypothèse de force 1, et independent_groups_by_direction donne bullish 0 / bearish 1 / neutral 2 / unclear 2. Un seul groupe, tiré des mêmes bougies proxy, avec un constat factuel 'unclear', ne justifie pas un biais directionnel affirmé ; 'undecided' (ou une confiance nettement plus basse) est plus cohérent.",
+      "evidence": [
+        {
+          "source": "evidence_matrix.json#groups.G5",
+          "timestamp": "2026-11-13T06:00:00Z",
+          "value": "MS-02 hypothesis, bearish, strength 1 ; autres findings G5 neutral/unclear",
+          "proxy": true
+        },
+        {
+          "source": "evidence_matrix.json#independent_groups_by_direction",
+          "timestamp": "2026-11-13T06:00:00Z",
+          "value": "bullish 0, bearish 1, neutral 2, unclear 2"
+        }
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-06",
+      "argument": "Fait périmé et non recoupé traité comme sûr : la mention 'macro neutre' du brouillon et l'absence de blackout reposent sur un calendrier saisi manuellement, horodaté 2026-11-01T00:00:00Z, donc antérieur à as_of de plus que le seuil stale_after_hours de 168 h. Pourtant evidence_matrix indique age_hours 0 et stale false pour MAC-06 (newest_evidence pris égal à as_of). L'absence d'événement est une information à source unique non vérifiée, pas une preuve de séance calme.",
+      "evidence": [
+        {
+          "source": "data_quality.json#sources.calendar:calendar_manual.yaml",
+          "timestamp": "2026-11-01T00:00:00Z",
+          "value": "calendrier manuel, status ok, non recoupé"
+        },
+        {
+          "source": "evidence_matrix.json#stale_after_hours",
+          "timestamp": "2026-11-13T06:00:00Z",
+          "value": 168.0
+        }
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "label": "Dernier CHoCH haussier 1D",
+      "price": 4081.96587,
+      "source_ref": "computed/structure.json#last_break_1d",
+      "timeframe": "1D"
+    },
+    {
+      "label": "Swing bas 1D",
+      "price": 3866.02108,
+      "source_ref": "computed/structure.json#swing_low_1d_1",
+      "timeframe": "1D"
+    },
+    {
+      "label": "Plus haut Asie",
+      "price": 3923.92045,
+      "source_ref": "computed/sessions.json#asia_high",
+      "timeframe": null
+    },
+    {
+      "label": "Plus bas de la veille",
+      "price": 3853.26757,
+      "source_ref": "computed/sessions.json#pdl",
+      "timeframe": "1D"
+    }
+  ],
+  "invalidations": [
+    "Plan baissier réfuté par une clôture 1H au-dessus du plus haut Asie 3923.92045 et du BOS baissier 1H 3924.00668.",
+    "Plan baissier fragilisé par un rejet (mèche dessous puis clôture au-dessus) du plus bas de la veille 3853.26757 ou du swing bas 1D 3866.02108 : défense du 1D haussier.",
+    "Tout événement macro de rang 1 découvert dans la séance (calendrier manuel du 2026-11-01 non recoupé) invalide l'absence de blackout.",
+    "La condition d'abstention 'spread broker > 40 points' n'est pas vérifiable : le contrôle de spread est 'skipped' (bid/ask non fournis)."
+  ],
+  "data_quality": {
+    "sources": [
+      {
+        "name": "twelvedata:XAU/USD:M5 (historique)",
+        "status": "ok",
+        "proxy": true,
+        "timestamp": "2026-11-13T06:00:00Z"
+      },
+      {
+        "name": "FRED:DGS2+DGS10+DFII10+T10YIE",
+        "status": "ok",
+        "proxy": false,
+        "timestamp": "2026-11-11T22:00:00Z"
+      },
+      {
+        "name": "calendar:calendar_manual.yaml",
+        "status": "stale",
+        "proxy": false,
+        "timestamp": "2026-11-01T00:00:00Z"
+      }
+    ],
+    "missing": [
+      "bid/ask (spread non contrôlé)",
+      "futures:GC (écart XAUUSD vs GC non vérifié)",
+      "calendrier économique recoupé"
+    ],
+    "warnings": [
+      "Toutes les preuves de prix forment un seul groupe d'indépendance (G5, proxy OTC).",
+      "MAC-06 marqué stale=false/age 0 h dans evidence_matrix alors que sa source date du 2026-11-01."
+    ]
+  }
+}

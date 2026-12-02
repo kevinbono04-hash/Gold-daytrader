@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0",
+  "agent": "macro-event-risk",
+  "run_id": "2026-11-26T07:00:00+01:00",
+  "as_of": "2026-11-26T07:00:00+01:00",
+  "status": "degraded",
+  "summary": "Le calendrier saisi ne contient aucun événement dans l'horizon de 48 h, donc aucun blackout calculé ; cette absence n'a pas pu être vérifiée (mode rejeu sans web). Les taux nominaux US ont reculé sur 5 jours (DGS10 -19 pb, DGS2 -17 pb, DFII10 -10 pb) tandis que le GVZ progresse sur 1, 5 et 20 observations (33.64). Toutes les corrélations or/taux sont marquées « weak » sur 20 et 60 jours : le signal taux n'est pas exploitable pour orienter l'or aujourd'hui.",
+  "events": [],
+  "findings": [
+    {
+      "id": "MAC-01",
+      "statement": "Calendrier : computed/calendar.json ne liste aucun événement sur l'horizon de 48 h (events vide), donc aucune fenêtre de blackout calculée. Le calendrier saisi date du 2026-11-01 et n'a pas pu être recoupé (mode rejeu, web interdit) ; l'absence d'événement est à vérifier manuellement.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/calendar.json (calendar:calendar_manual.yaml)",
+          "timestamp": "2026-11-01T00:00:00Z",
+          "value": "0 événement sur 48 h"
+        },
+        {
+          "source": "data_quality.json#upcoming_events",
+          "timestamp": "2026-11-26T06:00:00Z",
+          "value": "0 événement(s) dans les 24 h dont 0 de rang 1"
+        }
+      ],
+      "depends_on_data": [
+        "computed/calendar.json",
+        "calendar:calendar_manual.yaml"
+      ]
+    },
+    {
+      "id": "MAC-02",
+      "statement": "Taux réel 10 ans (DFII10) : dernière valeur 2.79 % au 2026-11-24 ; variation 1 j 0.0 pb, 5 j -10.0 pb, 20 j +13.0 pb. Baisse récente sur 5 jours mais hausse sur 20 jours ; corrélation or/DFII10 « weak » (20 j : 0.0221, 60 j : -0.1362), donc aucune implication directionnelle retenue pour l'or.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/rates.json#DFII10",
+          "timestamp": "2026-11-25T22:00:00Z",
+          "value": "2.79 ; 1d 0.0 pb ; 5d -10.0 pb ; 20d 13.0 pb"
+        }
+      ],
+      "depends_on_data": [
+        "FRED:DFII10",
+        "computed/rates.json",
+        "computed/correlations.json"
+      ]
+    },
+    {
+      "id": "MAC-03",
+      "statement": "Taux nominaux : DGS10 à 4.91 % (1 j -1.0 pb, 5 j -19.0 pb, 20 j -9.0 pb) et DGS2 à 4.63 % (1 j 0.0 pb, 5 j -17.0 pb, 20 j -5.0 pb) au 2026-11-24. Détente marquée sur 5 jours, mais corrélations or/DGS10 et or/DGS2 « weak » sur 20 et 60 jours : pas de transmission fiable vers l'or.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/rates.json#DGS10",
+          "timestamp": "2026-11-25T22:00:00Z",
+          "value": "4.91 ; 1d -1.0 pb ; 5d -19.0 pb ; 20d -9.0 pb"
+        },
+        {
+          "source": "computed/rates.json#DGS2",
+          "timestamp": "2026-11-25T22:00:00Z",
+          "value": "4.63 ; 1d 0.0 pb ; 5d -17.0 pb ; 20d -5.0 pb"
+        }
+      ],
+      "depends_on_data": [
+        "FRED:DGS10",
+        "FRED:DGS2",
+        "computed/rates.json",
+        "computed/correlations.json"
+      ]
+    },
+    {
+      "id": "MAC-04",
+      "statement": "Point mort d'inflation 10 ans (T10YIE) : 2.12 % au 2026-11-24 ; variation 1 j -1.0 pb, 5 j -9.0 pb, 20 j -22.0 pb. Les anticipations d'inflation reculent sur toutes les fenêtres.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/rates.json#T10YIE",
+          "timestamp": "2026-11-25T22:00:00Z",
+          "value": "2.12 ; 1d -1.0 pb ; 5d -9.0 pb ; 20d -22.0 pb"
+        }
+      ],
+      "depends_on_data": [
+        "FRED:T10YIE",
+        "computed/rates.json"
+      ]
+    },
+    {
+      "id": "MAC-05",
+      "statement": "Volatilité implicite de l'or (GVZCLS) : 33.64 au 2026-11-24 ; variation 1 j +2.39, 5 j +7.18, 20 j +11.06 points. Hausse sur les trois fenêtres : le marché price une volatilité de l'or croissante, sans indication de direction.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 2,
+      "evidence": [
+        {
+          "source": "computed/rates.json#GVZCLS",
+          "timestamp": "2026-11-25T22:00:00Z",
+          "value": "33.64 ; 1d 2.39 ; 5d 7.18 ; 20d 11.06 (points)"
+        }
+      ],
+      "depends_on_data": [
+        "FRED:GVZCLS",
+        "computed/rates.json"
+      ]
+    },
+    {
+      "id": "MAC-06",
+      "statement": "Corrélations or/taux : toutes « weak » — XAU vs DFII10 0.0221 (20 j) et -0.1362 (60 j), XAU vs DGS10 -0.0649 (20 j) et -0.1732 (60 j), XAU vs DGS2 -0.0607 (20 j) et -0.2368 (60 j). On ne peut pas supposer que l'or monte quand les taux (réels ou nominaux) baissent ; les findings fondés sur les taux sont ramenés à une force faible.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 2,
+      "evidence": [
+        {
+          "source": "computed/correlations.json",
+          "timestamp": "2026-11-26T06:00:00Z",
+          "value": "flag weak sur les 6 paires/fenêtres"
+        }
+      ],
+      "depends_on_data": [
+        "computed/correlations.json",
+        "twelvedata:XAU/USD:H1",
+        "FRED:DFII10",
+        "FRED:DGS10",
+        "FRED:DGS2"
+      ]
+    }
+  ],
+  "levels": [],
+  "challenges": [],
+  "invalidations": [
+    "Publication d'un événement macro non présent dans le calendrier saisi (calendrier non recoupé en mode rejeu).",
+    "Passage d'une corrélation or/taux à un flag autre que « weak » lors d'un prochain calcul."
+  ],
+  "data_quality": {
+    "sources": [
+      {
+        "name": "FRED:DGS2+DGS10+DFII10+T10YIE",
+        "status": "ok",
+        "timestamp": "2026-11-25T22:00:00Z",
+        "proxy": false
+      },
+      {
+        "name": "FRED:GVZCLS",
+        "status": "ok",
+        "timestamp": "2026-11-25T22:00:00Z",
+        "proxy": false
+      },
+      {
+        "name": "calendar:calendar_manual.yaml",
+        "status": "ok",
+        "timestamp": "2026-11-01T00:00:00Z",
+        "proxy": false
+      },
+      {
+        "name": "twelvedata:XAU/USD:H1 (historique)",
+        "status": "ok",
+        "timestamp": "2026-11-26T06:00:00Z",
+        "proxy": true
+      }
+    ],
+    "missing": [
+      "consensus / previous / revision : not_found (mode rejeu, web interdit ; aucun événement listé)",
+      "FedWatch / probabilités de marché : not_found"
+    ],
+    "warnings": [
+      "Mode rejeu historique : aucun recoupement web du calendrier ; calendrier saisi daté du 2026-11-01, absence d'événement à vérifier manuellement.",
+      "Jours fériés non modélisés (data_quality.json, contrôle gaps) : vérifier manuellement l'impact éventuel sur la liquidité de la séance.",
+      "Dernières valeurs FRED au 2026-11-24 (fraîcheur ok selon data_quality.json).",
+      "Toutes les corrélations or/taux sont « weak » : findings taux en force 1."
+    ]
+  }
+}

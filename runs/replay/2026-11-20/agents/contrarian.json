@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-11-20T07:00:00+01:00",
+  "as_of": "2026-11-20T07:00:00+01:00",
+  "status": "ok",
+  "summary": "Le biais baissier repose en pratique sur un seul groupe de preuves solide (G5, bougies XAU) : MAC-01 est cité comme preuve baissière alors que son implication est unclear (corrélation or/DFII10 faible), donc la « macro baissière indépendante » qui justifie 55 % n'existe pas. Le brouillon ignore les preuves contraires (CHoCH haussier 5m, extension du jour au-delà de l'ADR20, liquidité vendeuse au plus bas Asie déjà proche) et place sa zone de vente sur un POC en formation, donc mobile. Scénario opposé sous-estimé : rebond technique vers 3556.36 puis 3590.5-3591.41 après une extension journalière déjà consommée.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé (hypothèse) : après un range du jour 121.04581 supérieur à l'ADR20 93.452763 et un range Asie 110.43305 contre une moyenne 20 j de 54.405185, le 5m a déjà basculé haussier (CHoCH à 3529.45329, 05:50 UTC) ; un retracement vers le swing haut 15m 3556.35508, puis vers la VAH du jour / BOS 15m 3590.5-3591.41, est plausible avant toute reprise baissière. Une clôture 15m au-dessus de 3556.35508 remettrait en cause la structure 15m baissière (invalidation de market-structure).",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#last_break_5m", "timestamp": "2026-11-20T05:50:00Z", "value": 3529.45329, "proxy": true},
+        {"source": "computed/structure.json#swing_high_15m_0", "timestamp": "2026-11-20T04:45:00Z", "value": 3556.35508, "proxy": true},
+        {"source": "computed/volatility.json today_range", "timestamp": "2026-11-20T06:00:00Z", "value": 121.04581000000007, "proxy": true},
+        {"source": "computed/volatility.json adr_20", "timestamp": "2026-11-20T06:00:00Z", "value": 93.45276299999996, "proxy": true}
+      ],
+      "depends_on_data": ["twelvedata:XAU/USD", "computed/structure.json", "computed/volatility.json"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Hypothèse : la cible S1 du brouillon (plus bas Asie 3515.1856) coïncide avec la VAL du jour 3515.5 et le swing bas 15m 3515.77701, seule liquidité vendeuse intacte ; c'est aussi la zone où market-structure envisage un sweep puis réintégration haussière. Vendre au POC 3534.5 vise donc un support immédiat avec une invalidation à 3590.5, et reward_risk est null dans le brouillon (aucun ratio calculé).",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/sessions.json#asia_low", "timestamp": "2026-11-20T06:00:00Z", "value": 3515.1856, "proxy": true},
+        {"source": "computed/volume_profile.json#val_today_developing", "timestamp": "2026-11-20T06:00:00Z", "value": 3515.5, "proxy": true},
+        {"source": "computed/volume_profile.json#poc_today_developing", "timestamp": "2026-11-20T06:00:00Z", "value": 3534.5, "proxy": true}
+      ],
+      "depends_on_data": ["twelvedata:XAU/USD", "computed/sessions.json", "computed/volume_profile.json"]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-01",
+      "argument": "Le brouillon range MAC-01 dans evidence_for comme « macro baissière indépendante », alors que MAC-01 a xau_implication unclear : la corrélation or/DFII10 est faible (pearson 0.0021 sur 20 j, -0.2473 sur 60 j) et MAC-06 demande de pondérer faiblement tous les constats fondés sur les taux. Erreur de lecture + confirmation.",
+      "evidence": [
+        {"source": "computed/correlations.json#XAU vs DFII10 (20 j, flag weak)", "timestamp": "2026-11-20T06:00:00Z", "value": 0.0021, "proxy": true},
+        {"source": "computed/correlations.json#XAU vs DFII10 (60 j, flag weak)", "timestamp": "2026-11-20T06:00:00Z", "value": -0.2473, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-03",
+      "argument": "Confiance incohérente avec les groupes indépendants : le seul constat macro baissier (MAC-03, groupe G1) a une force 1 et sa corrélation sur 20 j est faible (-0.0578) ; G1 a max_strength 1. Le second groupe « baissier » est donc marginal et ne justifie pas 55 % fondé sur deux preuves indépendantes.",
+      "evidence": [
+        {"source": "computed/correlations.json#XAU vs DGS2 (20 j, flag weak)", "timestamp": "2026-11-20T06:00:00Z", "value": -0.0578, "proxy": true},
+        {"source": "evidence_matrix.json#groups G1 max_strength", "timestamp": "2026-11-20T06:00:00Z", "value": 1}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-02",
+      "argument": "Biais de confirmation : evidence_against est vide alors que MS-02 (CHoCH haussier 5m, trend_conflicts), MS-06 (sweep possible du plus bas Asie puis rebond) et MS-07 (extension journalière consommée, range/retracement plausible) contredisent ou nuancent la vente au POC.",
+      "evidence": [
+        {"source": "computed/structure.json trend_conflicts", "timestamp": "2026-11-20T06:00:00Z", "value": "1D/4H/1H/15m bearish vs 5m bullish", "proxy": true},
+        {"source": "computed/structure.json#last_break_5m", "timestamp": "2026-11-20T05:50:00Z", "value": 3529.45329, "proxy": true},
+        {"source": "computed/volatility.json today_range", "timestamp": "2026-11-20T06:00:00Z", "value": 121.04581000000007, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-04",
+      "argument": "La zone S1 / scalping (3534.5) et l'invalidation (3590.5) reposent sur le POC et la VAH du jour en formation (profil incomplet, TPO sans volume, volume_profile degraded) : ces niveaux bougeront pendant Londres/New York, la zone et l'invalidation ne sont pas fixes.",
+      "evidence": [
+        {"source": "computed/volume_profile.json#poc_today_developing", "timestamp": "2026-11-20T06:00:00Z", "value": 3534.5, "proxy": true},
+        {"source": "computed/volume_profile.json#vah_today_developing", "timestamp": "2026-11-20T06:00:00Z", "value": 3590.5, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-07",
+      "argument": "Fait périmé (stale: true, 462 h) : l'absence d'événement provient d'un calendrier manuel du 2026-11-01 non recoupé ; le brouillon n'en tient compte ni dans abstain_when ni dans plan_invalidated_if alors que GVZ monte (28.04, +6.68 points sur 20 j).",
+      "evidence": [
+        {"source": "computed/calendar.json (calendar:calendar_manual.yaml)", "timestamp": "2026-11-01T00:00:00Z", "value": "0 événement sur 48 h"},
+        {"source": "computed/rates.json#GVZCLS", "timestamp": "2026-11-19T22:00:00Z", "value": 28.04}
+      ]
+    }
+  ],
+  "invalidations": [
+    "Clôture 15m au-dessus du swing haut 15m 3556.35508 : la structure 15m baissière qui fonde le déclencheur S1 est remise en cause.",
+    "Sweep sous le plus bas Asie 3515.1856 suivi d'une clôture 15m de retour au-dessus : la cible S1 devient un rebond haussier (MS-06).",
+    "Clôture 1H au-dessus du plus haut Asie 3625.61865 (réintégration du PDL 3620.95811) : lecture baissière intraday invalidée.",
+    "Événement macro de rang 1 ou 2 absent du calendrier manuel non recoupé : le plan doit être suspendu."
+  ],
+  "levels": [
+    {"label": "Swing haut 15m", "price": 3556.35508, "source_ref": "computed/structure.json#swing_high_15m_0", "timeframe": "15m"},
+    {"label": "Dernier CHoCH haussier 5m", "price": 3529.45329, "source_ref": "computed/structure.json#last_break_5m", "timeframe": "5m"},
+    {"label": "Plus bas Asie", "price": 3515.1856, "source_ref": "computed/sessions.json#asia_low"},
+    {"label": "Plus haut Asie", "price": 3625.61865, "source_ref": "computed/sessions.json#asia_high"},
+    {"label": "VAH TPO du jour (en formation)", "price": 3590.5, "source_ref": "computed/volume_profile.json#vah_today_developing"}
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique)", "status": "ok", "proxy": true, "timestamp": "2026-11-20T06:00:00Z"},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "proxy": false, "timestamp": "2026-11-19T22:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "stale", "proxy": false, "timestamp": "2026-11-01T00:00:00Z"},
+      {"name": "futures:GC", "status": "not_found", "proxy": false, "timestamp": null}
+    ],
+    "missing": ["Écart XAUUSD vs GC non vérifié", "Bid/ask non fournis : spread non contrôlé"],
+    "warnings": ["Toutes les lectures techniques proviennent des mêmes bougies Twelve Data (proxy, OTC)."]
+  }
+}

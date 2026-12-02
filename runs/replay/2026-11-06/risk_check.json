@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-11-06T07:00:00+01:00",
+  "as_of": "2026-11-06T07:00:00+01:00",
+  "account_currency": "EUR",
+  "scenarios": [
+    {
+      "scenario_id": "S1",
+      "verdict": "WARN",
+      "rules": [
+        {
+          "rule": "min_reward_risk",
+          "verdict": "PASS",
+          "detail": "R:R 21.50 ≥ 1.5"
+        },
+        {
+          "rule": "stop_noise",
+          "verdict": "WARN",
+          "detail": "stop 0.97 $ < 0.5 × ATR 15m (9.93) : dans le bruit"
+        },
+        {
+          "rule": "price_position",
+          "verdict": "PASS",
+          "detail": "prix de référence 4039.16 entre invalidation et 1er objectif"
+        },
+        {
+          "rule": "news_blackout",
+          "verdict": "WARN",
+          "detail": "ne pas entrer pendant : 14:15–14:45 Employment Situation (NFP) (rang 1)"
+        }
+      ],
+      "direction": "long",
+      "entry_reference": 4037.6,
+      "stop_distance_usd": 0.97,
+      "stop_distance_points": 97.0,
+      "stop_atr_15m": 0.1,
+      "reward_risk": 21.5,
+      "reward_risk_by_target": [
+        21.5
+      ],
+      "risk_per_lot_usd": 96.94,
+      "position_size_lots": null,
+      "risk_amount": null
+    },
+    {
+      "scenario_id": "S2",
+      "verdict": "WARN",
+      "rules": [
+        {
+          "rule": "min_reward_risk",
+          "verdict": "WARN",
+          "detail": "R:R 0.80 vers le 1er objectif < 1.5"
+        },
+        {
+          "rule": "stop_size",
+          "verdict": "PASS",
+          "detail": "stop 18.60 $ = 1.87 × ATR 15m"
+        },
+        {
+          "rule": "target_reached",
+          "verdict": "WARN",
+          "detail": "prix de référence 4039.16 déjà au-delà du 1er objectif 4043.50"
+        },
+        {
+          "rule": "news_blackout",
+          "verdict": "WARN",
+          "detail": "ne pas entrer pendant : 14:15–14:45 Employment Situation (NFP) (rang 1)"
+        }
+      ],
+      "direction": "short",
+      "entry_reference": 4058.34,
+      "stop_distance_usd": 18.6,
+      "stop_distance_points": 1860.0,
+      "stop_atr_15m": 1.87,
+      "reward_risk": 0.8,
+      "reward_risk_by_target": [
+        0.8,
+        1.16
+      ],
+      "risk_per_lot_usd": 1859.97,
+      "position_size_lots": null,
+      "risk_amount": null
+    }
+  ],
+  "reference_price": 4039.15605,
+  "daily_rules": [
+    {
+      "rule": "risk_per_trade",
+      "verdict": "PASS",
+      "detail": "rappel : 2.0 % par trade configuré — élevé pour du scalping"
+    },
+    {
+      "rule": "max_trades_per_day",
+      "verdict": "PASS",
+      "detail": "rappel : 4 trades maximum par jour (suivi réel en phase 5)"
+    },
+    {
+      "rule": "max_daily_loss",
+      "verdict": "PASS",
+      "detail": "rappel : perte journalière maximale 4.0 %"
+    }
+  ],
+  "avoid_windows_paris": [
+    "14:15–14:45 Employment Situation (NFP) (rang 1)"
+  ],
+  "warnings": [
+    "spread non vérifiable (pas de bid/ask) : vérifier sur le broker qu'il est ≤ 40 points"
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-11-16T07:00:00+01:00",
+  "as_of": "2026-11-16T07:00:00+01:00",
+  "status": "ok",
+  "summary": "Le biais baissier repose en pratique sur un seul groupe solide (bougies XAU, G5) : la preuve macro MAC-01 est auto-déclarée non confirmée (corrélation XAU/DFII10 weak sur 20 et 60 jours) et contredite par MAC-05, de même donnée, ignoré du brouillon, tout comme le 1D haussier (MS-02) et le range déjà consommé (MS-07) ; evidence_against est vide. Scénario opposé le plus crédible : piège baissier après balayage de toute la liquidité vendeuse interne, avec la liquidité acheteuse intacte au-dessus. Confiance 55 % jugée trop élevée ; la zone de scalping est un prix unique et le reward_risk n'est pas calculé.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé (piège baissier / rebond intraday) : PDL 3868.62161, equal lows 15m 3863.98764 et PWL 3853.26757 ont tous été balayés avant Londres, il ne reste qu'un pool vendeur interne-externe (plus bas d'Asie 3833.62085), alors que la liquidité acheteuse est intacte (plus haut d'Asie 3901.17794, equal highs 15m 3901.69687 et 3905.02968) et que la tendance 1D reste haussière (computed/structure.json). Déclencheur requis : clôture 1H de retour au-dessus de 3853.26757 puis retour dans la valeur du jour (au-dessus de 3866.5) ; confirmation : clôture 15m au-dessus du swing haut 15m 3877.0209. Sans ce déclencheur, ce scénario n'est qu'une hypothèse.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/liquidity.json#asia_low", "timestamp": "2026-11-16T06:00:00Z", "value": 3833.62085, "proxy": true},
+        {"source": "computed/liquidity.json#pwl", "timestamp": "2026-11-16T05:50:00Z", "value": 3853.26757, "proxy": true},
+        {"source": "computed/liquidity.json#eqh_15m_1", "timestamp": "2026-11-13T14:30:00Z", "value": 3905.02968, "proxy": true},
+        {"source": "computed/sessions.json#asia_high", "timestamp": "2026-11-16T06:00:00Z", "value": 3901.17794, "proxy": true},
+        {"source": "computed/structure.json#swing_high_15m_0", "timestamp": "2026-11-16T05:00:00Z", "value": 3877.0209, "proxy": true}
+      ],
+      "depends_on_data": ["computed/liquidity.json", "computed/structure.json", "computed/sessions.json", "twelvedata:XAU/USD:M5", "twelvedata:XAU/USD:H1"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Espace de continuation baissière réduit : le range du jour (67.55709) égale déjà le range asiatique, supérieur à sa moyenne 20 jours (47.772534), avec un ADR20 de 86.249053 ; la cible S1 (plus bas d'Asie 3833.62085) est le pool le plus proche sous le prix de référence 3836.3872, dans le bruit d'un ATR 15m (10.5575). Le mouvement baissier a peut-être déjà eu lieu en Asie.",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/volatility.json#today_range", "timestamp": "2026-11-16T06:00:00Z", "value": 67.55709000000024, "proxy": true},
+        {"source": "computed/volatility.json#session_ranges.asia.mean_range", "timestamp": "2026-11-16T06:00:00Z", "value": 47.77253400000011, "proxy": true},
+        {"source": "computed/volatility.json#adr_20", "timestamp": "2026-11-16T06:00:00Z", "value": 86.24905299999996, "proxy": true},
+        {"source": "computed/volatility.json#atr_15m", "timestamp": "2026-11-16T06:00:00Z", "value": 10.55750957801576, "proxy": true}
+      ],
+      "depends_on_data": ["computed/volatility.json", "twelvedata:XAU/USD:M5", "twelvedata:XAU/USD:H1"]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-01",
+      "argument": "Confirmation / confiance incohérente : MAC-01 est compté comme second groupe baissier indépendant alors que son propre énoncé dit l'implication 'non confirmée' (corrélation XAU vs DFII10 weak sur 20 et 60 jours) et que MAC-05 (G3, mêmes données correlations + fred_rates, strength 2, unclear) dit explicitement de ne pas supposer de réaction mécanique aux taux. G1 a max_strength 1. Le brouillon retient MAC-01 et omet MAC-05 : la confiance 55 % repose en réalité sur un seul groupe solide (G5).",
+      "evidence": [
+        {"source": "computed/correlations.json#XAU vs DFII10 20j", "timestamp": "2026-11-16T06:00:00Z", "value": -0.0337, "proxy": false},
+        {"source": "computed/correlations.json#XAU vs DFII10 60j", "timestamp": "2026-11-16T06:00:00Z", "value": -0.2893, "proxy": false},
+        {"source": "evidence_matrix.json#G1.max_strength", "timestamp": "2026-11-16T06:00:00Z", "value": 1},
+        {"source": "evidence_matrix.json#MAC-05 (G3, unclear, strength 2)", "timestamp": "2026-11-16T06:00:00Z", "value": "unclear"}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-02",
+      "argument": "Preuves contraires ignorées : evidence_against est vide alors que le 1D reste haussier (dernier événement CHoCH haussier 1D, cassure du swing bas 1D 3866.02108 non confirmée avant la clôture journalière) et que trend_conflicts est signalé dans MS-01. Le conflit de timeframes doit figurer dans evidence_against / unresolved_conflicts.",
+      "evidence": [
+        {"source": "computed/structure.json#last_break_1d", "timestamp": "2026-11-05T22:00:00Z", "value": 4081.96587, "proxy": true},
+        {"source": "computed/structure.json#swing_low_1d_1", "timestamp": "2026-11-04T22:00:00Z", "value": 3866.02108, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-07",
+      "argument": "Preuve contraire ignorée : MS-07 indique qu'une grande partie du range journalier moyen est déjà consommée avant Londres et que les niveaux proches (Asia low, PWL) sont dans le bruit d'un ATR 15m ; le brouillon vise pourtant le plus bas d'Asie comme unique cible sans en tenir compte, et reward_risk est null.",
+      "evidence": [
+        {"source": "computed/volatility.json#today_range", "timestamp": "2026-11-16T06:00:00Z", "value": 67.55709000000024, "proxy": true},
+        {"source": "computed/volatility.json#adr_20", "timestamp": "2026-11-16T06:00:00Z", "value": 86.24905299999996, "proxy": true},
+        {"source": "computed/liquidity.json#asia_low", "timestamp": "2026-11-16T06:00:00Z", "value": 3833.62085, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-08",
+      "argument": "Zone mal définie : la zone S1 et la zone de scalping sont un prix unique [3853.26757, 3853.26757] (largeur nulle) alors que MS-08 décrit une zone PWL 3853.26757 / LVN 3860.5 ; MS-08 précise qu'aucune zone n'est un signal et que le PWL ne devient résistance qu'avec mèche haute + clôture dessous. Le déclencheur S1 est cohérent, mais la zone doit reprendre les bornes calculées et le reward_risk doit venir de risk_check, pas rester null.",
+      "evidence": [
+        {"source": "computed/sessions.json#pwl", "timestamp": "2026-11-13T22:00:00Z", "value": 3853.26757, "proxy": true},
+        {"source": "computed/volume_profile.json#lvn_last_5_days_0", "timestamp": "2026-11-13T22:00:00Z", "value": 3860.5, "proxy": true}
+      ]
+    }
+  ],
+  "invalidations": [
+    "Clôture 1H de retour au-dessus de 3853.26757 (PWL / BOS 4H) puis retour dans la valeur du jour au-dessus de 3866.5 : piège baissier, S1 caduc.",
+    "Clôture 15m au-dessus de 3877.0209 (swing haut 15m) : structure baissière 15m cassée.",
+    "Sweep du plus bas d'Asie 3833.62085 suivi d'une clôture 15m de retour au-dessus : cible S1 consommée et rejetée.",
+    "Clôture 1H au-dessus de 3901.17794 (swing haut 1H) : structure baissière 1H invalidée."
+  ],
+  "levels": [
+    {"label": "Plus bas Asie (cible S1, pool vendeur restant)", "price": 3833.62085, "source_ref": "computed/sessions.json#asia_low"},
+    {"label": "PWL / BOS 4H", "price": 3853.26757, "source_ref": "computed/sessions.json#pwl", "timeframe": "1D"},
+    {"label": "VAL du jour (TPO, en développement)", "price": 3866.5, "source_ref": "computed/volume_profile.json#val_today_developing"},
+    {"label": "Swing haut 15m", "price": 3877.0209, "source_ref": "computed/structure.json#swing_high_15m_0", "timeframe": "15m"},
+    {"label": "Plus haut Asie / swing haut 1H", "price": 3901.17794, "source_ref": "computed/sessions.json#asia_high"}
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique)", "status": "ok", "proxy": true, "timestamp": "2026-11-16T06:00:00Z"},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "proxy": false, "timestamp": "2026-11-14T22:00:00Z"},
+      {"name": "futures:GC", "status": "not_found", "proxy": false}
+    ],
+    "missing": [
+      "Bid/ask non fournis : la condition d'abstention 'spread broker > 40 points' n'est pas vérifiable",
+      "futures:GC : écart XAUUSD vs GC non vérifié"
+    ],
+    "warnings": [
+      "Calendrier manuel daté du 2026-11-01, non vérifié en ligne : l'absence d'événement n'est pas confirmée",
+      "Aucun fait périmé (stale) dans evidence_matrix.json"
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-11-19T07:00:00+01:00",
+  "as_of": "2026-11-19T07:00:00+01:00",
+  "bias": "bearish",
+  "confidence_pct": 40,
+  "confidence_rationale": "Règle : la structure XAU compte pour UN groupe de preuves (plusieurs unités de temps = mêmes bougies). 4H et 1H baissiers ; macro sans direction : un seul groupe, 45 %. Contrarian : objections acceptées — la macro (taux) ne confirme rien tant que la corrélation or/taux est faible ; un seul groupe indépendant (structure) → plafond 45 %, 40 % si unités de temps en conflit ; preuves contraires ajoutées.",
+  "evidence_for": [
+    "MS-01"
+  ],
+  "evidence_against": [
+    "MS-03"
+  ],
+  "unresolved_conflicts": [
+    "Contrarian : scénario opposé (rebond / piège baissier) documenté, non réfuté par une preuve indépendante"
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "bearish",
+      "zone_of_interest": [
+        3741.5,
+        3753.5
+      ],
+      "trigger": "Rejet sous la VAH du jour (clôture 15m de retour en dessous)",
+      "confirmation": "Clôture 15m sous la VAL de la veille",
+      "invalidation": 3758.12695,
+      "targets": [
+        3727.06134,
+        3719.1912
+      ],
+      "reward_risk": 0.85,
+      "risk_check_ref": "risk_check.json#S1"
+    },
+    {
+      "id": "S2",
+      "name": "bullish",
+      "zone_of_interest": [
+        3738.5,
+        3738.5
+      ],
+      "trigger": "Rejet de la VAL de la veille (mèche dessous puis clôture 15m au-dessus)",
+      "confirmation": "Clôture 15m au-dessus du POC du jour",
+      "invalidation": 3735.24578,
+      "targets": [
+        3753.5,
+        3758.12695
+      ],
+      "reward_risk": 4.31,
+      "risk_check_ref": "risk_check.json#S2"
+    }
+  ],
+  "scalping_zones": [
+    {
+      "zone": [
+        3741.5,
+        3753.5
+      ],
+      "required_confirmation": "Rejet + clôture 5m sous la VAH du jour",
+      "valid_window_paris": [
+        "09:00",
+        "12:00"
+      ]
+    }
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Spread broker > 40 points"
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus du plus haut Asie après as_of"
+  ]
+}

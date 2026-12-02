@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-11-19T07:00:00+01:00",
+  "as_of": "2026-11-19T07:00:00+01:00",
+  "status": "ok",
+  "summary": "Le brouillon baissier est prudent sur la confiance (un seul groupe G5 assumé), mais il ignore les preuves contraires du même groupe : 5m haussier (MS-03) et cassure du PDL non suivie, avec le prix revenu au-dessus (MS-05). Le meilleur scénario opposé est une montée vers asia_high 3758.12695 pendant Londres, soit exactement l'invalidation de S1, qui est placée sur un pool de liquidité intact. Le calendrier vide est périmé (stale, saisi le 2026-11-01) et le brouillon ne le reprend ni en abstention ni en invalidation.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé (hypothèse) : la cassure 1H du PDL 3719.1912 en Asie n'a pas été suivie ; le prix de référence 3740.85023 est revenu au-dessus du PDL et au niveau du POC du jour 3741.5, et le 5m a fait un CHoCH haussier (3727.17108) puis un BOS haussier (3735.24578). Tant qu'asia_low 3695.08185 tient, une recherche de la liquidité acheteuse à asia_high 3758.12695 pendant Londres est plausible ; une clôture 1H au-dessus ouvrirait la VAH de la veille 3803.5.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/sessions.json (reference_price)", "timestamp": "2026-11-19T06:00:00Z", "value": 3740.85023, "proxy": true},
+        {"source": "computed/sessions.json#pdl", "timestamp": "2026-11-19T06:00:00Z", "value": 3719.1912, "proxy": true},
+        {"source": "computed/structure.json#last_break_5m", "timestamp": "2026-11-19T06:00:00Z", "value": 3735.24578, "proxy": true},
+        {"source": "computed/sessions.json#asia_high", "timestamp": "2026-11-19T06:00:00Z", "value": 3758.12695, "proxy": true},
+        {"source": "computed/volume_profile.json#vah_prev_day", "timestamp": "2026-11-19T06:00:00Z", "value": 3803.5, "proxy": true}
+      ],
+      "depends_on_data": ["twelvedata:XAU/USD", "computed/structure.json", "computed/sessions.json", "computed/volume_profile.json"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Hypothèse : aucun groupe macro ne soutient le biais baissier. La hausse des taux sur 5 jours (DFII10 +23.0 pb) ne se transmet pas à l'or (corrélation XAU/DFII10 20 j -0.0236, weak), et le GVZ en hausse (26.46, +4.63 points sur 20 j) ainsi que le range Asie (63.04509999999982) au-dessus de sa moyenne 20 j (51.110544000000075) annoncent de l'amplitude, sans direction. Le risque d'un aller-retour qui touche les deux bornes du range Asie est donc réel.",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/correlations.json", "timestamp": "2026-11-19T06:00:00Z", "value": "DFII10 20j -0.0236 weak"},
+        {"source": "computed/rates.json#GVZCLS", "timestamp": "2026-11-18T22:00:00Z", "value": "last_value 26.46 ; 20d 4.63"},
+        {"source": "computed/volatility.json (session_ranges asia)", "timestamp": "2026-11-19T06:00:00Z", "value": 63.04509999999982, "proxy": true}
+      ],
+      "depends_on_data": ["computed/correlations.json", "FRED:GVZCLS", "computed/volatility.json", "twelvedata:XAU/USD"]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-03",
+      "argument": "Biais de confirmation : evidence_against est vide alors que MS-03 (5m haussier, CHoCH puis BOS) et MS-05 (cassure du PDL non suivie) vont contre le scénario baissier immédiat. Même si ces findings appartiennent au groupe G5, comme MS-01, le brouillon doit les citer comme conflit non résolu au lieu de les omettre.",
+      "evidence": [
+        {"source": "computed/structure.json#last_break_5m", "timestamp": "2026-11-19T06:00:00Z", "value": 3735.24578, "proxy": true},
+        {"source": "computed/structure.json (trend_conflicts)", "timestamp": "2026-11-19T06:00:00Z", "value": "1D/4H/1H/15m bearish vs 5m bullish", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-05",
+      "argument": "L'invalidation de S1 (3758.12695) se trouve exactement sur asia_high : un pool de liquidité intact (MS-04) que MS-05 désigne comme cible plausible pour Londres. Un balayage par mèche de ce niveau déclencherait le stop avant la continuation baissière. De plus, la largeur du range Asie dépasse sa moyenne 20 j (MS-07). Il faut exiger une clôture plutôt qu'une simple touche, ou bien abaisser la taille.",
+      "evidence": [
+        {"source": "computed/sessions.json#asia_high", "timestamp": "2026-11-19T06:00:00Z", "value": 3758.12695, "proxy": true},
+        {"source": "computed/liquidity.json (pools)", "timestamp": "2026-11-19T06:00:00Z", "value": "asia_high intact", "proxy": true},
+        {"source": "computed/volatility.json (session_ranges asia)", "timestamp": "2026-11-19T06:00:00Z", "value": 63.04509999999982, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-06",
+      "argument": "Fait périmé : le calendrier vide est stale (age_hours 438, au-delà du seuil stale_after_hours 168) et n'a pas été recoupé. Pourtant, le brouillon ne contient ni condition d'abstention ni invalidation liée à un événement non saisi. Il faut ajouter « vérifier le calendrier du jour avant toute entrée » à abstain_when.",
+      "evidence": [
+        {"source": "computed/calendar.json", "timestamp": "2026-11-01T00:00:00Z", "value": "horizon_hours 48 ; events []"},
+        {"source": "evidence_matrix.json#MAC-06 (stale: true, age_hours 438.0)", "timestamp": "2026-11-19T06:00:00Z", "value": 438.0}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-01",
+      "argument": "L'unique groupe directionnel (G5) repose sur une seule source OTC proxy (Twelve Data), sans contrôle XAUUSD contre GC (check skipped, futures:GC not_found). Une confiance de 45 % avec 1 groupe baissier, 0 haussier et aucun recoupement reste défendable, mais elle constitue un plafond et ne doit pas être relevée.",
+      "evidence": [
+        {"source": "data_quality.json (xau_vs_gc)", "timestamp": "2026-11-19T06:00:00Z", "value": "skipped : GC/MGC non disponible"},
+        {"source": "evidence_matrix.json (independent_groups_by_direction)", "timestamp": "2026-11-19T06:00:00Z", "value": "bullish 0 ; bearish 1 ; neutral 2 ; unclear 2"}
+      ]
+    }
+  ],
+  "invalidations": [
+    "Clôture 1H au-dessus d'asia_high 3758.12695 : le scénario S1 et la lecture baissière intraday sont réfutés (CTR-01 confirmé).",
+    "Clôture 15m sous la VAL de la veille 3738.5 puis sous le swing bas 5m 3722.03819 : le scénario opposé CTR-01 est réfuté et le brouillon est renforcé.",
+    "Clôture 1H sous asia_low 3695.08185 : l'hypothèse de reprise après balayage du PDL est invalidée.",
+    "Événement macro de rang 1 non présent dans calendar_manual.yaml (calendrier stale) : le plan est suspendu jusqu'à vérification."
+  ],
+  "levels": [
+    {"label": "Plus haut Asie / invalidation S1", "price": 3758.12695, "source_ref": "computed/sessions.json#asia_high", "timeframe": null},
+    {"label": "Plus bas Asie", "price": 3695.08185, "source_ref": "computed/sessions.json#asia_low", "timeframe": null},
+    {"label": "VAL veille (TPO)", "price": 3738.5, "source_ref": "computed/volume_profile.json#val_prev_day", "timeframe": null},
+    {"label": "VAH veille (TPO)", "price": 3803.5, "source_ref": "computed/volume_profile.json#vah_prev_day", "timeframe": null},
+    {"label": "Swing bas 5m", "price": 3722.03819, "source_ref": "computed/structure.json#swing_low_5m_2", "timeframe": "5m"}
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique)", "status": "ok", "timestamp": "2026-11-19T06:00:00Z", "proxy": true},
+      {"name": "FRED:GVZCLS", "status": "ok", "timestamp": "2026-11-18T22:00:00Z", "proxy": false},
+      {"name": "calendar:calendar_manual.yaml", "status": "stale", "timestamp": "2026-11-01T00:00:00Z", "proxy": false},
+      {"name": "futures:GC", "status": "not_found", "timestamp": null, "proxy": false}
+    ],
+    "missing": [
+      "Écart XAUUSD vs GC non vérifié (futures GC not_found)",
+      "Reward/risk de S1 et S2 non fourni dans le brouillon (null), à lire dans risk_check.json"
+    ],
+    "warnings": [
+      "Objections tirées des computed déjà cités par les agents ; computed/*.json non relus individuellement"
+    ]
+  }
+}

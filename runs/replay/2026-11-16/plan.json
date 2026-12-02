@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-11-16T07:00:00+01:00",
+  "as_of": "2026-11-16T07:00:00+01:00",
+  "bias": "bearish",
+  "confidence_pct": 45,
+  "confidence_rationale": "Règle : la structure XAU compte pour UN groupe de preuves (plusieurs unités de temps = mêmes bougies). 4H et 1H baissiers ET macro baissière indépendante (taux en hausse) : deux groupes concordants, 55 %. Prix déjà étendu sous le plus bas de la semaine précédente. Contrarian : objections acceptées — la macro (taux) ne confirme rien tant que la corrélation or/taux est faible ; un seul groupe indépendant (structure) → plafond 45 %, 40 % si unités de temps en conflit ; preuves contraires ajoutées.",
+  "evidence_for": [
+    "MS-01"
+  ],
+  "evidence_against": [
+    "MS-02",
+    "MS-07"
+  ],
+  "unresolved_conflicts": [
+    "Contrarian : scénario opposé (rebond / piège baissier) documenté, non réfuté par une preuve indépendante"
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "bearish",
+      "zone_of_interest": [
+        3853.26757,
+        3853.26757
+      ],
+      "trigger": "Retour par en dessous sur l'ex-support (BOS 4H / plus bas semaine précédente) et rejet en clôture 15m",
+      "confirmation": "BOS 5m baissier",
+      "invalidation": 3868.62161,
+      "targets": [
+        3833.62085
+      ],
+      "reward_risk": 1.26,
+      "risk_check_ref": "risk_check.json#S1"
+    }
+  ],
+  "scalping_zones": [
+    {
+      "zone": [
+        3853.26757,
+        3853.26757
+      ],
+      "required_confirmation": "Rejet + clôture 5m sous 3853",
+      "valid_window_paris": [
+        "09:00",
+        "12:00"
+      ]
+    }
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Spread broker > 40 points"
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus du BOS baissier 1H après as_of"
+  ]
+}

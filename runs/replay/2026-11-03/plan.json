@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-11-03T07:00:00+01:00",
+  "as_of": "2026-11-03T07:00:00+01:00",
+  "bias": "bearish",
+  "confidence_pct": 45,
+  "confidence_rationale": "Une seule preuve fraîche et indépendante : la structure XAU (groupe market-structure). Macro : taux et corrélations or/taux faibles ou inversées, pas de poids directionnel ; consensus not_found en rejeu. Les 5 unités de temps sont baissières sans conflit : biais baissier, confiance limitée à 55 % (un seul groupe indépendant). Contrarian : objection acceptée sur le double comptage (plusieurs unités de temps = mêmes bougies, un seul groupe) → confiance réduite de 10 points ; preuves contraires du même agent ajoutées.",
+  "evidence_for": [
+    "MS-01"
+  ],
+  "evidence_against": [
+    "MS-02",
+    "MS-04"
+  ],
+  "unresolved_conflicts": [
+    "CTR-01 : scénario haussier (PWL balayé puis réintégré, prix dans la valeur de la veille) non réfuté"
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "bearish",
+      "zone_of_interest": [
+        3921.45571,
+        3938.24827
+      ],
+      "trigger": "Retour dans la zone des derniers BOS 15m / CHoCH 1H puis clôture 15m de retour sous le BOS 15m",
+      "confirmation": "BOS 5m baissier (clôture 5m sous le dernier creux 5m)",
+      "invalidation": 3944.5,
+      "targets": [
+        3900.5,
+        3887.5
+      ],
+      "reward_risk": 0.9,
+      "risk_check_ref": "risk_check.json#S1"
+    },
+    {
+      "id": "S2",
+      "name": "bullish",
+      "zone_of_interest": [
+        3938.24827,
+        3938.24827
+      ],
+      "trigger": "Acceptation au-dessus du CHoCH 1H : deux clôtures 15m au-dessus",
+      "confirmation": "Retest du niveau tenu en 5m (clôture 5m au-dessus après le retest)",
+      "invalidation": 3918.34176,
+      "targets": [
+        3944.5,
+        3946.87039
+      ],
+      "reward_risk": 0.31,
+      "risk_check_ref": "risk_check.json#S2"
+    }
+  ],
+  "scalping_zones": [
+    {
+      "zone": [
+        3921.45571,
+        3938.24827
+      ],
+      "required_confirmation": "Rejet + clôture 5m de retour sous 3921",
+      "valid_window_paris": [
+        "09:00",
+        "12:00"
+      ]
+    }
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Spread broker > 40 points"
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus de la VAH de la veille après as_of"
+  ]
+}

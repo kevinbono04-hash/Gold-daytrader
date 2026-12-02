@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-11-13T07:00:00+01:00",
+  "as_of": "2026-11-13T07:00:00+01:00",
+  "bias": "bearish",
+  "confidence_pct": 40,
+  "confidence_rationale": "Règle : la structure XAU compte pour UN groupe de preuves (plusieurs unités de temps = mêmes bougies). 4H et 1H baissiers ; macro neutre : biais baissier, un seul groupe, 45 %. Contrarian : objections acceptées — la macro (taux) ne confirme rien tant que la corrélation or/taux est faible ; un seul groupe indépendant (structure) → plafond 45 %, 40 % si unités de temps en conflit ; preuves contraires ajoutées.",
+  "evidence_for": [
+    "MS-01"
+  ],
+  "evidence_against": [
+    "MS-02"
+  ],
+  "unresolved_conflicts": [
+    "Contrarian : scénario opposé (rebond / piège baissier) documenté, non réfuté par une preuve indépendante"
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "bearish",
+      "zone_of_interest": [
+        3908.02439,
+        3909.5
+      ],
+      "trigger": "Retest du CHoCH 15m/5m et rejet (clôture 15m sous 3908)",
+      "confirmation": "BOS 5m baissier",
+      "invalidation": 3921.5,
+      "targets": [
+        3892.5,
+        3879.50618
+      ],
+      "reward_risk": 1.13,
+      "risk_check_ref": "risk_check.json#S1"
+    },
+    {
+      "id": "S2",
+      "name": "bullish",
+      "zone_of_interest": [
+        3888.5,
+        3888.5
+      ],
+      "trigger": "Rejet de la VAL de la veille (mèche dessous puis clôture 15m au-dessus)",
+      "confirmation": "Clôture 15m au-dessus du CHoCH 15m",
+      "invalidation": 3879.50618,
+      "targets": [
+        3908.02439,
+        3923.92045
+      ],
+      "reward_risk": 2.11,
+      "risk_check_ref": "risk_check.json#S2"
+    }
+  ],
+  "scalping_zones": [
+    {
+      "zone": [
+        3908.02439,
+        3909.5
+      ],
+      "required_confirmation": "Rejet + clôture 5m sous 3908",
+      "valid_window_paris": [
+        "09:00",
+        "12:00"
+      ]
+    }
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Spread broker > 40 points"
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus du BOS baissier 1H après as_of"
+  ]
+}

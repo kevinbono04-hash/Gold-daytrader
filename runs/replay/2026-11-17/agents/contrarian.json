@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-11-17T07:00:00+01:00",
+  "as_of": "2026-11-17T07:00:00+01:00",
+  "status": "ok",
+  "summary": "Le biais baissier à 50 % repose sur un seul groupe directionnel indépendant (G1 taux, force 1, corrélation or/DFII10 20 j quasi nulle), le groupe structure G4 étant mixte, alors que evidence_against est vide malgré MS-02 et MS-06. Le scénario opposé sous-estimé est un rebond haussier intraday : sweep sell-side puis CHoCH/BOS 15m, prix de référence au-dessus de la VAH de la veille et plus bas 1H plus haut naissant. Un biais undecided ou une confiance plus basse serait plus cohérent avec la matrice.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé (rebond haussier intraday) : sweep des equal lows 15m 3851.5334 (extrême 3845.85801, réintégré 01:15Z) suivi d'un CHoCH haussier 15m puis d'un BOS haussier au-dessus de 3879.87895 ; prix de référence 3880.99609 au-dessus de la VAH TPO de la veille 3876.5 ; swing bas 1H 3843.63931 au-dessus du précédent 3841.13083. Tant que 3876.5-3879.87895 tient en clôture 15m, la liquidité buy-side intacte (plus haut Asie 3886.42189, PDH 3901.17794) reste la cible naturelle.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/liquidity.json#eql_15m_0", "timestamp": "2026-11-17T01:15:00Z", "value": 3845.85801, "proxy": true},
+        {"source": "computed/structure.json#last_break_15m", "timestamp": "2026-11-17T06:00:00Z", "value": 3879.87895, "proxy": true},
+        {"source": "computed/volume_profile.json#vah_prev_day", "timestamp": "2026-11-17T06:00:00Z", "value": 3876.5, "proxy": true},
+        {"source": "computed/sessions.json (reference_price)", "timestamp": "2026-11-17T06:00:00Z", "value": 3880.99609, "proxy": true},
+        {"source": "computed/structure.json#swing_low_1h_0", "timestamp": "2026-11-17T06:00:00Z", "value": 3843.63931, "proxy": true}
+      ],
+      "depends_on_data": ["twelvedata:XAU/USD", "computed/structure.json", "computed/liquidity.json", "computed/volume_profile.json"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Le frein macro au rebond est faible : la corrélation or / DFII10 sur 20 j est quasi nulle (flag weak) et celle or / DGS2 et DGS10 sur 20 j aussi ; les dernières valeurs FRED datent du 2026-11-13 et ne reflètent pas la séance du 16/11. La hausse des taux ne peut donc pas, à elle seule, invalider un rebond intraday.",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/correlations.json#XAU vs DFII10 20j (weak)", "timestamp": "2026-11-17T07:00:00+01:00", "value": -0.0337},
+        {"source": "computed/correlations.json#XAU vs DGS2 20j (weak)", "timestamp": "2026-11-17T07:00:00+01:00", "value": -0.0738},
+        {"source": "computed/correlations.json#XAU vs DGS10 20j (weak)", "timestamp": "2026-11-17T07:00:00+01:00", "value": -0.0832},
+        {"source": "data_quality.json#freshness:DFII10", "timestamp": "2026-11-14T22:00:00Z", "value": "dernière valeur 2026-11-13 = 2.91"}
+      ],
+      "depends_on_data": ["computed/correlations.json", "FRED:DFII10", "FRED:DGS2", "FRED:DGS10"]
+    }
+  ],
+  "events": [],
+  "levels": [
+    {"label": "VAH TPO veille (pivot du scénario opposé)", "price": 3876.5, "source_ref": "computed/volume_profile.json#vah_prev_day"},
+    {"label": "Niveau du BOS haussier 15m", "price": 3879.87895, "source_ref": "computed/structure.json#last_break_15m", "timeframe": "15m"},
+    {"label": "Swing haut 4H (seuil de remise en cause de la structure baissière)", "price": 3887.60468, "source_ref": "computed/structure.json#swing_high_4h_1", "timeframe": "4H"},
+    {"label": "Equal lows 15m (échec du rebond si clôture 15m dessous)", "price": 3861.89851, "source_ref": "computed/liquidity.json#eql_15m_1", "timeframe": "15m"}
+  ],
+  "challenges": [
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-01",
+      "argument": "Confiance incohérente : le brouillon fonde le biais baissier sur MAC-01 (groupe G1, seul groupe directionnel bearish, force 1) alors que la corrélation or / DFII10 est weak sur 20 j et 60 j et que l'agent macro lui-même demande de ne pas surpondérer ce signal. Avec 1 groupe bearish, 0 bullish, 2 neutres et 1 mixte (independent_groups_by_direction), 50 % sur un biais directionnel est surévalué ; undecided serait défendable.",
+      "evidence": [
+        {"source": "computed/correlations.json#XAU vs DFII10 20j (weak)", "timestamp": "2026-11-17T07:00:00+01:00", "value": -0.0337},
+        {"source": "computed/correlations.json#XAU vs DFII10 60j (weak)", "timestamp": "2026-11-17T07:00:00+01:00", "value": -0.2893},
+        {"source": "evidence_matrix.json#independent_groups_by_direction", "timestamp": "2026-11-17T07:00:00+01:00", "value": "bullish 0, bearish 1, neutral 2, mixed 1"}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-01",
+      "argument": "Biais de confirmation : MS-01 est retenu en evidence_for, mais MS-02 (15m/5m haussiers, trend_conflicts) et MS-06 (hypothèse bullish) du même groupe G4 sont absents de evidence_against, qui est vide. Le groupe G4 est classé mixed dans la matrice : il ne peut pas compter comme preuve baissière.",
+      "evidence": [
+        {"source": "computed/structure.json (trend_conflicts)", "timestamp": "2026-11-17T06:00:00Z", "value": "1D/4H/1H bearish vs 15m/5m bullish", "proxy": true},
+        {"source": "evidence_matrix.json#groups.G4.direction", "timestamp": "2026-11-17T07:00:00+01:00", "value": "mixed"}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-03",
+      "argument": "Invalidation du plan trop lointaine : plan_invalidated_if retient une clôture 1H au-dessus du PDH 3901.17794, alors que MS-03 place la remise en cause de la structure baissière dès une clôture 1H puis 4H au-dessus du swing haut 4H 3887.60468. Le scénario S1 (zone ponctuelle 3886.42189) peut ainsi rester actif après un signal structurel contraire.",
+      "evidence": [
+        {"source": "computed/structure.json#swing_high_4h_1", "timestamp": "2026-11-17T06:00:00Z", "value": 3887.60468, "proxy": true},
+        {"source": "computed/sessions.json#pdh", "timestamp": "2026-11-17T06:00:00Z", "value": 3901.17794, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-05",
+      "argument": "Fait périmé : l'absence d'événement macro le 17/11 repose sur un calendrier manuel daté du 2026-11-01 (stale: true, 390 h), non vérifié. Le brouillon ne mentionne pas cette incertitude dans abstain_when ni dans les risques ; un événement non saisi pendant la fenêtre 09:00-12:00 Paris n'est pas exclu.",
+      "evidence": [
+        {"source": "computed/calendar.json#FOMC Minutes", "timestamp": "2026-11-01T00:00:00Z", "value": "calendrier manuel du 2026-11-01"},
+        {"source": "evidence_matrix.json#MAC-05.stale", "timestamp": "2026-11-17T07:00:00+01:00", "value": "stale true, age 390 h"}
+      ]
+    }
+  ],
+  "invalidations": [
+    "Le scénario opposé (CTR-01) est réfuté par une clôture 15m sous la VAH de la veille 3876.5 puis sous les equal lows 15m 3861.89851.",
+    "Le plan baissier est réfuté par une clôture 1H puis 4H au-dessus du swing haut 4H 3887.60468 (avant même le PDH 3901.17794).",
+    "Le biais baissier gagnerait en solidité si la corrélation or / DFII10 sur 20 j redevenait as_expected ou si un nouveau rejet se produisait à 3887.60468."
+  ],
+  "data_quality": {
+    "missing": [
+      "futures:GC (écart XAUUSD vs GC non vérifié)",
+      "Spread bid/ask non fourni par la source",
+      "Volume réel (profil TPO uniquement)"
+    ],
+    "warnings": [
+      "Toutes les preuves structurelles proviennent des mêmes bougies Twelve Data (OTC, proxy) : groupe G4 unique.",
+      "Valeurs FRED au 2026-11-13 ; calendrier manuel du 2026-11-01 (stale)."
+    ],
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique)", "timestamp": "2026-11-17T06:00:00Z", "proxy": true, "status": "ok"},
+      {"name": "twelvedata:XAU/USD:H1 (historique)", "timestamp": "2026-11-17T06:00:00Z", "proxy": true, "status": "ok"},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "timestamp": "2026-11-14T22:00:00Z", "proxy": false, "status": "ok"},
+      {"name": "calendar:calendar_manual.yaml", "timestamp": "2026-11-01T00:00:00Z", "proxy": false, "status": "stale"}
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "run_id": "2026-11-17T07:00:00+01:00",
+  "as_of": "2026-11-17T07:00:00+01:00",
+  "bias": "bearish",
+  "confidence_pct": 50,
+  "confidence_rationale": "Règle : la structure XAU compte pour UN groupe de preuves (plusieurs unités de temps = mêmes bougies). 4H et 1H baissiers, 15m/5m haussiers (groupe structure mixte) ; macro baissière : 50 %.",
+  "evidence_for": [
+    "MAC-01",
+    "MS-01"
+  ],
+  "evidence_against": [],
+  "unresolved_conflicts": [],
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "bearish",
+      "zone_of_interest": [
+        3886.42189,
+        3886.42189
+      ],
+      "trigger": "Dépassement du plus haut Asie puis clôture 15m de retour en dessous",
+      "confirmation": "Clôture 15m sous le BOS haussier 15m",
+      "invalidation": 3901.17794,
+      "targets": [
+        3872.5,
+        3868.62161
+      ],
+      "reward_risk": null,
+      "risk_check_ref": "risk_check.json#S1"
+    },
+    {
+      "id": "S2",
+      "name": "bullish",
+      "zone_of_interest": [
+        3876.5,
+        3879.87895
+      ],
+      "trigger": "Retest de la VAH de la veille / BOS 15m tenu (clôture 15m au-dessus)",
+      "confirmation": "Clôture 15m au-dessus du plus haut Asie",
+      "invalidation": 3872.5,
+      "targets": [
+        3886.42189,
+        3901.17794
+      ],
+      "reward_risk": null,
+      "risk_check_ref": "risk_check.json#S2"
+    }
+  ],
+  "scalping_zones": [
+    {
+      "zone": [
+        3886.42189,
+        3886.42189
+      ],
+      "required_confirmation": "Rejet + clôture 5m sous le plus haut Asie",
+      "valid_window_paris": [
+        "09:00",
+        "12:00"
+      ]
+    }
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Minutes du FOMC demain 20:00 Paris",
+    "Spread broker > 40 points"
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus du plus haut de la veille après as_of"
+  ]
+}
