@@ -17,6 +17,7 @@ from ..schemas.agent_report import AgentReport
 from ..schemas.config import load_config
 from ..schemas.evidence import EvidenceMatrix
 from ..schemas.plan import Plan
+from ..schemas.risk_check import RiskCheckReport
 from .io import load_run
 from .matrix import build_matrix
 from .plan_check import automatic_abstention_reasons, check_plan
@@ -78,7 +79,9 @@ def main(argv: list[str] | None = None) -> int:
         plan = Plan.model_validate_json((run.dir / "plan.json").read_text())
         mp = run.dir / "evidence_matrix.json"
         matrix = EvidenceMatrix.model_validate_json(mp.read_text()) if mp.exists() else None
-        md, ht = write_report(run, plan, matrix, _reports(a.run, [*analysis, "contrarian"]), cfg)
+        rc = run.dir / "risk_check.json"
+        risk = RiskCheckReport.model_validate_json(rc.read_text()) if rc.exists() else None
+        md, ht = write_report(run, plan, matrix, _reports(a.run, [*analysis, "contrarian"]), cfg, risk)
         print(md, ht)
         return 0
     return 2

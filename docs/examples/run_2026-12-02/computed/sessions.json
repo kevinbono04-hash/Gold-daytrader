@@ -160,5 +160,7 @@
     "am": "11:30",
     "pm": "16:00"
   },
-  "dst_mismatch_us_eu": false
+  "dst_mismatch_us_eu": false,
+  "reference_price": 3624.75714,
+  "reference_time": "2026-12-02T09:35:00Z"
 }

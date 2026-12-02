@@ -35,6 +35,35 @@
     "ScenarioRiskCheck": {
       "additionalProperties": false,
       "properties": {
+        "direction": {
+          "anyOf": [
+            {
+              "enum": [
+                "long",
+                "short"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Direction"
+        },
+        "entry_reference": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Bord de zone le moins favorable, glissement inclus",
+          "title": "Entry Reference"
+        },
         "position_size_lots": {
           "anyOf": [
             {
@@ -51,7 +80,6 @@
         "reward_risk": {
           "anyOf": [
             {
-              "minimum": 0,
               "type": "number"
             },
             {
@@ -59,7 +87,15 @@
             }
           ],
           "default": null,
+          "description": "R:R vers le 1er objectif",
           "title": "Reward Risk"
+        },
+        "reward_risk_by_target": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Reward Risk By Target",
+          "type": "array"
         },
         "risk_amount": {
           "anyOf": [
@@ -74,6 +110,20 @@
           "default": null,
           "title": "Risk Amount"
         },
+        "risk_per_lot_usd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Information : la taille reste la décision de l'utilisateur",
+          "title": "Risk Per Lot Usd"
+        },
         "rules": {
           "items": {
             "$ref": "#/$defs/RuleResult"
@@ -87,6 +137,19 @@
           "title": "Scenario Id",
           "type": "string"
         },
+        "stop_atr_15m": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stop Atr 15M"
+        },
         "stop_distance_points": {
           "anyOf": [
             {
@@ -99,6 +162,19 @@
           ],
           "default": null,
           "title": "Stop Distance Points"
+        },
+        "stop_distance_usd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stop Distance Usd"
         },
         "verdict": {
           "enum": [
@@ -130,12 +206,31 @@
       "title": "As Of",
       "type": "string"
     },
+    "avoid_windows_paris": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Avoid Windows Paris",
+      "type": "array"
+    },
     "daily_rules": {
       "items": {
         "$ref": "#/$defs/RuleResult"
       },
       "title": "Daily Rules",
       "type": "array"
+    },
+    "reference_price": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reference Price"
     },
     "run_id": {
       "format": "date-time",

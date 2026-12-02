@@ -38,7 +38,7 @@ Liste-les. Si un point décisif est ambigu, pose **une** question ciblée à **u
    - `bias: "undecided"` si les preuves ne suffisent pas ; abstention si pas de scénario neutre ;
    - tous les prix recopiés de `python -m gold_daytrader.director levels --run RUN` ;
    - chaque scénario : `trigger` ET `confirmation` explicites (un niveau n'est jamais un signal) ;
-   - `reward_risk: null` (calculé par le Risk Manager) ; fenêtres de scalping hors blackout ;
+   - `reward_risk: null` (rempli par le Risk Manager à l'étape 7) ; fenêtres de scalping hors blackout ;
    - `confidence_pct` cohérent avec le nombre de groupes indépendants.
 2. `python -m gold_daytrader.director check-plan --run RUN --file plan_draft.json` → corrige.
 3. Lance `contrarian` (`run_dir`, `as_of`), puis `validate --run RUN --agents contrarian`.
@@ -46,11 +46,14 @@ Liste-les. Si un point décisif est ambigu, pose **une** question ciblée à **u
    ou `unresolved_conflicts`). Écris `RUN/plan.json`.
 5. `python -m gold_daytrader.director check-plan --run RUN` doit être vert.
 
-## 7. Risk Manager
-(Phase 4) `risk_check.json` — tant qu'il n'existe pas, le rapport l'indique.
+## 7. Risk Manager (consultatif)
+`python -m gold_daytrader.risk --run RUN` → `risk_check.json` ; les R:R sont recopiés par le
+code dans `plan.json` (ne les saisis jamais). Puis `check-plan --run RUN` doit rester vert.
+Un scénario BLOCK (déjà invalidé ou impossible) : retire-le ou explique-le dans le plan.
+Les WARN sont des informations pour l'utilisateur : ne les transforme pas en interdictions.
 
 ## 8. Rapport
 `python -m gold_daytrader.director matrix --run RUN` (avec contrarian), puis
 `python -m gold_daytrader.director report --run RUN` → `report.md` + `report.html`.
-Termine par un résumé de 5 lignes maximum : biais, confiance, scénarios, fenêtres interdites,
-limites des données.
+Termine par un résumé de 5 lignes maximum : biais, confiance, scénarios (verdicts du Risk
+Manager), fenêtres à éviter, limites des données. Ce sont des directions, pas des consignes.

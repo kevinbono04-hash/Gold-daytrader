@@ -8,6 +8,10 @@ news_blackout:
   tier2: { before_min: 5,  after_min: 5 }
 max_spread_points: 40          # à calibrer sur ton broker
 slippage_assumption_points: 10
+stop_noise_atr_15m: 0.5        # stop plus court → signalé « dans le bruit »
+stop_wide_atr_1h: 3.0          # stop plus long → signalé « large »
+# Le Risk Manager est CONSULTATIF : il signale (WARN) et ne bloque (BLOCK) que les scénarios
+# déjà invalidés par le prix ou géométriquement impossibles. Il ne gère pas le capital.
 contract:                      # à remplir avec les specs de ton broker
   symbol: XAUUSD
   contract_size: 100

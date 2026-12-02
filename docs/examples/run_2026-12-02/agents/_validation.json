@@ -1,5 +1,9 @@
 {
   "ok": true,
   "errors": {},
-  "warnings": {}
+  "warnings": {
+    "macro-event-risk": [
+      "événement 'ISM Services PMI (novembre 2026) — ajouté hors calendrier saisi, à vérifier' absent du calendrier officiel saisi : heure à vérifier"
+    ]
+  }
 }

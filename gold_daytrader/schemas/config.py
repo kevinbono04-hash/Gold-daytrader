@@ -149,6 +149,8 @@ class RiskConfig(StrictModel):
     max_spread_points: float = Field(gt=0)
     slippage_assumption_points: float = Field(ge=0)
     contract: ContractSpec
+    stop_noise_atr_15m: float = Field(default=0.5, ge=0, description="Stop < x × ATR 15m → WARN (dans le bruit)")
+    stop_wide_atr_1h: float = Field(default=3.0, gt=0, description="Stop > x × ATR 1H → WARN (large)")
 
     @model_validator(mode="after")
     def _daily_vs_trade(self) -> RiskConfig:

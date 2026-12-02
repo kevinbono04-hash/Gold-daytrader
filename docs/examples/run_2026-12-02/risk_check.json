@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-12-02T09:36:00Z",
+  "as_of": "2026-12-02T09:36:00Z",
+  "account_currency": "EUR",
+  "scenarios": [
+    {
+      "scenario_id": "S1",
+      "verdict": "WARN",
+      "rules": [
+        {
+          "rule": "min_reward_risk",
+          "verdict": "WARN",
+          "detail": "R:R 0.61 vers le 1er objectif < 1.5"
+        },
+        {
+          "rule": "stop_size",
+          "verdict": "PASS",
+          "detail": "stop 24.40 $ = 3.35 × ATR 15m"
+        },
+        {
+          "rule": "target_reached",
+          "verdict": "WARN",
+          "detail": "prix de référence 3624.76 déjà au-delà du 1er objectif 3610.50"
+        }
+      ],
+      "direction": "long",
+      "entry_reference": 3595.6,
+      "stop_distance_usd": 24.4,
+      "stop_distance_points": 2440.0,
+      "stop_atr_15m": 3.35,
+      "reward_risk": 0.61,
+      "reward_risk_by_target": [
+        0.61
+      ],
+      "risk_per_lot_usd": 2439.9,
+      "position_size_lots": null,
+      "risk_amount": null
+    },
+    {
+      "scenario_id": "S2",
+      "verdict": "PASS",
+      "rules": [
+        {
+          "rule": "min_reward_risk",
+          "verdict": "PASS",
+          "detail": "R:R 2.50 ≥ 1.5"
+        },
+        {
+          "rule": "stop_size",
+          "verdict": "PASS",
+          "detail": "stop 8.93 $ = 1.23 × ATR 15m"
+        },
+        {
+          "rule": "price_position",
+          "verdict": "PASS",
+          "detail": "prix de référence 3624.76 entre invalidation et 1er objectif"
+        }
+      ],
+      "direction": "long",
+      "entry_reference": 3620.15,
+      "stop_distance_usd": 8.93,
+      "stop_distance_points": 893.0,
+      "stop_atr_15m": 1.23,
+      "reward_risk": 2.5,
+      "reward_risk_by_target": [
+        2.5,
+        6.4
+      ],
+      "risk_per_lot_usd": 893.05,
+      "position_size_lots": null,
+      "risk_amount": null
+    },
+    {
+      "scenario_id": "S3",
+      "verdict": "PASS",
+      "rules": [
+        {
+          "rule": "min_reward_risk",
+          "verdict": "PASS",
+          "detail": "R:R 2.15 ≥ 1.5"
+        },
+        {
+          "rule": "stop_size",
+          "verdict": "PASS",
+          "detail": "stop 14.83 $ = 2.04 × ATR 15m"
+        },
+        {
+          "rule": "price_position",
+          "verdict": "PASS",
+          "detail": "prix de référence 3624.76 entre invalidation et 1er objectif"
+        }
+      ],
+      "direction": "short",
+      "entry_reference": 3642.4,
+      "stop_distance_usd": 14.83,
+      "stop_distance_points": 1483.0,
+      "stop_atr_15m": 2.04,
+      "reward_risk": 2.15,
+      "reward_risk_by_target": [
+        2.15,
+        3.63
+      ],
+      "risk_per_lot_usd": 1482.63,
+      "position_size_lots": null,
+      "risk_amount": null
+    },
+    {
+      "scenario_id": "S4",
+      "verdict": "PASS",
+      "rules": [
+        {
+          "rule": "min_reward_risk",
+          "verdict": "PASS",
+          "detail": "R:R 1.83 ≥ 1.5"
+        },
+        {
+          "rule": "stop_size",
+          "verdict": "PASS",
+          "detail": "stop 14.52 $ = 1.99 × ATR 15m"
+        },
+        {
+          "rule": "price_position",
+          "verdict": "PASS",
+          "detail": "prix de référence 3624.76 entre invalidation et 1er objectif"
+        }
+      ],
+      "direction": "short",
+      "entry_reference": 3628.08,
+      "stop_distance_usd": 14.52,
+      "stop_distance_points": 1452.0,
+      "stop_atr_15m": 1.99,
+      "reward_risk": 1.83,
+      "reward_risk_by_target": [
+        1.83,
+        3.91
+      ],
+      "risk_per_lot_usd": 1451.63,
+      "position_size_lots": null,
+      "risk_amount": null
+    }
+  ],
+  "reference_price": 3624.75714,
+  "daily_rules": [
+    {
+      "rule": "risk_per_trade",
+      "verdict": "PASS",
+      "detail": "rappel : 2.0 % par trade configuré — élevé pour du scalping"
+    },
+    {
+      "rule": "max_trades_per_day",
+      "verdict": "PASS",
+      "detail": "rappel : 4 trades maximum par jour (suivi réel en phase 5)"
+    },
+    {
+      "rule": "max_daily_loss",
+      "verdict": "PASS",
+      "detail": "rappel : perte journalière maximale 4.0 %"
+    }
+  ],
+  "avoid_windows_paris": [],
+  "warnings": [
+    "spread non vérifiable (pas de bid/ask) : vérifier sur le broker qu'il est ≤ 40 points"
+  ]
+}

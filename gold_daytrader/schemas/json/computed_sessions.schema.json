@@ -264,6 +264,33 @@
       "title": "Module",
       "type": "string"
     },
+    "reference_price": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Dernière clôture 5m complète à as_of",
+      "title": "Reference Price"
+    },
+    "reference_time": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reference Time"
+    },
     "run_id": {
       "format": "date-time",
       "title": "Run Id",

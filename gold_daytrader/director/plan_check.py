@@ -10,6 +10,7 @@ from pydantic import ValidationError
 from ..schemas.agent_report import AgentReport
 from ..schemas.config import Settings
 from ..schemas.plan import Plan, verify_prices_against_levels
+from ..schemas.risk_check import RiskCheckReport
 from .io import Run
 
 PARIS = ZoneInfo("Europe/Paris")
@@ -70,6 +71,13 @@ def check_plan(
                     )
     if plan.bias != "undecided" and not plan.evidence_for:
         warnings.append("biais directionnel sans preuve 'pour'")
-    if any(s.reward_risk is not None for s in plan.scenarios):
-        errors.append("reward_risk doit rester vide : il est calculé par le Risk Manager")
+    rc_path = run.dir / "risk_check.json"
+    rc = RiskCheckReport.model_validate_json(rc_path.read_text(encoding="utf-8")) if rc_path.exists() else None
+    rr_by_id = {c.scenario_id: c.reward_risk for c in rc.scenarios} if rc else {}
+    for s in plan.scenarios:
+        if s.reward_risk is None:
+            continue
+        expected = rr_by_id.get(s.id)
+        if expected is None or abs(max(0.0, expected) - s.reward_risk) > 1e-6:
+            errors.append(f"{s.id} : reward_risk {s.reward_risk} ne vient pas du Risk Manager (risk_check.json)")
     return plan, errors, warnings

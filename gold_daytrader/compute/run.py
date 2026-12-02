@@ -81,6 +81,8 @@ def run_compute(
         windows=windows,
         lbma_fixings_paris=sessions.lbma_fixings_paris(as_of.astimezone(PARIS).date(), cfg.settings),
         dst_mismatch_us_eu=sessions.dst_mismatch(as_of),
+        reference_price=float(done["5m"]["close"].iloc[-1]) if not done["5m"].empty else None,
+        reference_time=done["5m"]["end"].iloc[-1].to_pydatetime() if not done["5m"].empty else None,
         levels=sessions.session_levels(windows) + ref_levels,
         method_notes=[
             "Journée de trading 17:00→17:00 New York ; sessions définies dans leur fuseau local",

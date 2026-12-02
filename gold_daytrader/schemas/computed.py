@@ -237,6 +237,8 @@ class SessionsOutput(ComputedBase):
     windows: list[SessionWindow] = Field(default_factory=list)
     lbma_fixings_paris: dict[str, str] = Field(default_factory=dict)
     dst_mismatch_us_eu: bool
+    reference_price: Price | None = Field(default=None, description="Dernière clôture 5m complète à as_of")
+    reference_time: AwareDatetime | None = None
 
 
 # --- corrélations ---------------------------------------------------------------------------

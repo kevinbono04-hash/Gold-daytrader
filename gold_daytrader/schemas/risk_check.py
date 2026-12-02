@@ -26,8 +26,18 @@ class ScenarioRiskCheck(StrictModel):
     scenario_id: Annotated[str, Field(pattern=r"^S\d+$")]
     verdict: Verdict
     rules: list[RuleResult] = Field(min_length=1)
+    direction: Literal["long", "short"] | None = None
+    entry_reference: float | None = Field(
+        default=None, description="Bord de zone le moins favorable, glissement inclus"
+    )
+    stop_distance_usd: float | None = Field(default=None, ge=0)
     stop_distance_points: float | None = Field(default=None, ge=0)
-    reward_risk: float | None = Field(default=None, ge=0)
+    stop_atr_15m: float | None = Field(default=None, ge=0)
+    reward_risk: float | None = Field(default=None, description="R:R vers le 1er objectif")
+    reward_risk_by_target: list[float] = Field(default_factory=list)
+    risk_per_lot_usd: float | None = Field(
+        default=None, ge=0, description="Information : la taille reste la décision de l'utilisateur"
+    )
     position_size_lots: float | None = Field(default=None, ge=0)
     risk_amount: float | None = Field(default=None, ge=0)
 
@@ -45,5 +55,7 @@ class RiskCheckReport(StrictModel):
     as_of: AwareDatetime
     account_currency: str
     scenarios: list[ScenarioRiskCheck] = Field(default_factory=list)
+    reference_price: float | None = None
     daily_rules: list[RuleResult] = Field(default_factory=list)
+    avoid_windows_paris: list[str] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)

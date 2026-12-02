@@ -13,10 +13,20 @@ from zoneinfo import ZoneInfo
 
 from ..director.io import Run
 from ..schemas.agent_report import AgentReport
-from ..schemas.computed import CalendarOutput, ProfileOutput, SessionsOutput, StructureOutput, VolatilityOutput
+from ..schemas.common import Found
+from ..schemas.computed import (
+    CalendarOutput,
+    LiquidityOutput,
+    ProfileOutput,
+    SessionsOutput,
+    StructureOutput,
+    VolatilityOutput,
+)
 from ..schemas.config import ProjectConfig
 from ..schemas.evidence import EvidenceMatrix
 from ..schemas.plan import Plan
+from ..schemas.risk_check import RiskCheckReport
+from .levels import level_map, value_area_position
 
 PARIS = "Europe/Paris"
 
@@ -33,139 +43,201 @@ def _p(x: float | None) -> str:
     return "—" if x is None else f"{x:,.2f}".replace(",", " ")
 
 
-def build_sections(
-    run: Run, plan: Plan, matrix: EvidenceMatrix | None, reports: dict[str, AgentReport], cfg: ProjectConfig
-) -> list[Section]:
-    as_paris = run.as_of.astimezone(ZoneInfo(PARIS))
-    secs: list[Section] = []
-    head = Section(
-        "Avertissement",
-        paragraphs=[
-            f"Plan généré le {as_paris:%d/%m/%Y à %H:%M} (Paris). Aide à la décision uniquement : aucun ordre n'est passé, l'exécution est 100 % manuelle.",
-            f"Qualité des données : **{run.dq.status.upper()}**.",
-        ],
-    )
-    if cfg.risk.risk_per_trade_pct > 1:
-        head.paragraphs.append(
-            f"Risque configuré : {cfg.risk.risk_per_trade_pct} % par trade — élevé pour du scalping."
-        )
-    secs.append(head)
+VERDICT_ICON = {"PASS": "✅ PASS", "WARN": "⚠️ WARN", "BLOCK": "⛔ BLOCK"}
 
-    syn = Section("Synthèse")
-    if plan.abstention.active:
-        syn.paragraphs.append("**ABSTENTION** : " + " ; ".join(plan.abstention.reasons))
-    syn.paragraphs.append(f"Biais : **{plan.bias}** — confiance {plan.confidence_pct} %.")
-    syn.paragraphs.append(plan.confidence_rationale)
-    secs.append(syn)
 
-    if plan.scenarios:
-        t = [["Scénario", "Zone", "Déclenchement", "Confirmation", "Invalidation", "Objectifs", "R:R"]]
-        for s in plan.scenarios:
-            t.append(
-                [
-                    f"{s.id} {s.name}",
-                    f"{_p(s.zone_of_interest[0])} – {_p(s.zone_of_interest[1])}",
-                    s.trigger,
-                    s.confirmation,
-                    _p(s.invalidation),
-                    " / ".join(_p(x) for x in s.targets),
-                    "Risk Manager (phase 4)" if s.reward_risk is None else f"{s.reward_risk:.2f}",
-                ]
-            )
-        secs.append(Section("Scénarios", table=t))
-    if plan.scalping_zones:
-        secs.append(
-            Section(
-                "Zones de scalping",
-                bullets=[
-                    f"{_p(z.zone[0])} – {_p(z.zone[1])} ({z.valid_window_paris[0]}–{z.valid_window_paris[1]} Paris) : {z.required_confirmation}"
-                    for z in plan.scalping_zones
-                ],
-            )
-        )
-
-    cal = run.computed.get("calendar")
-    ev = Section("Événements et fenêtres interdites")
-    if isinstance(cal, CalendarOutput) and cal.events:
-        for e in cal.events:
-            bo = (
-                f" — blackout {e.blackout_start.astimezone(as_paris.tzinfo):%H:%M}–{e.blackout_end.astimezone(as_paris.tzinfo):%H:%M}"
-                if e.blackout_start and e.blackout_end
-                else ""
-            )
-            cons = e.consensus.get("value", "not_found") if e.consensus.get("status") == "found" else "not_found"
-            ev.bullets.append(f"{e.time_paris} — {e.name} (rang {e.tier}) — consensus : {cons}{bo}")
-    macro = reports.get("macro-event-risk")
-    if macro:
-        for me in macro.events:
-            cons = (
-                f"{me.consensus.value} ({me.consensus.source}, {me.consensus.corroboration})"
-                if me.consensus.status == "found"
-                else "not_found"
-            )
-            ev.bullets.append(
-                f"[macro] {me.time_paris.astimezone(as_paris.tzinfo):%d/%m %H:%M} {me.name} — consensus : {cons} — volatilité {me.xau_volatility_risk}"
-            )
-    if not ev.bullets:
-        ev.paragraphs.append("Aucun événement saisi dans les 48 h.")
-    secs.append(ev)
-
-    lv = Section("Niveaux clés (calculés)")
-    sess = run.computed.get("sessions")
-    if isinstance(sess, SessionsOutput):
-        lv.table = [["Niveau", "Prix"]] + [[x.label, _p(x.price)] for x in sess.levels]
+def _profile(run: Run, name: str) -> tuple[float | None, float | None, float | None]:
     prof = run.computed.get("volume_profile")
     if isinstance(prof, ProfileOutput):
         for pr in prof.profiles:
-            lv.bullets.append(
-                f"Profil {pr.name} ({pr.method}) : VAL {_p(pr.val)} · POC {_p(pr.poc)} · VAH {_p(pr.vah)}"
+            if pr.name == name:
+                return pr.val, pr.poc, pr.vah
+    return None, None, None
+
+
+def build_sections(
+    run: Run,
+    plan: Plan,
+    matrix: EvidenceMatrix | None,
+    reports: dict[str, AgentReport],
+    cfg: ProjectConfig,
+    risk: RiskCheckReport | None = None,
+) -> list[Section]:
+    tz = ZoneInfo(PARIS)
+    as_paris = run.as_of.astimezone(tz)
+    sess = run.computed.get("sessions")
+    ref = sess.reference_price if isinstance(sess, SessionsOutput) else None
+    vol = run.computed.get("volatility")
+    atr15 = (
+        next((a.value for a in vol.atr if a.timeframe == "15m"), None) if isinstance(vol, VolatilityOutput) else None
+    )
+    val, _poc, vah = _profile(run, "prev_day")
+    secs: list[Section] = []
+
+    # --- A. Direction du jour
+    a = Section("A. Direction du jour")
+    if plan.abstention.active:
+        a.paragraphs.append("**⛔ ABSTENTION** : " + " ; ".join(plan.abstention.reasons))
+    a.paragraphs.append(f"Biais **{plan.bias}** — confiance **{plan.confidence_pct} %**.")
+    if ref is not None:
+        a.paragraphs.append(f"Prix de référence **{_p(ref)}** ({value_area_position(ref, val, vah)}).")
+    a.paragraphs.append(plan.confidence_rationale)
+    a.bullets = [f"Lecture invalidée si : {x}" for x in plan.plan_invalidated_if]
+    a.paragraphs.append(
+        f"_{as_paris:%d/%m/%Y %H:%M} Paris — données {run.dq.status.upper()} — directions uniquement : aucun ordre, la taille et l'exécution restent ta décision._"
+    )
+    secs.append(a)
+
+    # --- B. Agenda et fenêtres
+    b = Section("B. Agenda et fenêtres à éviter")
+    cal = run.computed.get("calendar")
+    if isinstance(cal, CalendarOutput):
+        for e in cal.events:
+            cons = e.consensus.get("value", "not_found") if e.consensus.get("status") == "found" else "not_found"
+            bo = (
+                f" — éviter {e.blackout_start.astimezone(tz):%H:%M}–{e.blackout_end.astimezone(tz):%H:%M}"
+                if e.blackout_start and e.blackout_end
+                else ""
             )
+            b.bullets.append(f"{e.time_paris} — **{e.name}** (rang {e.tier}) — consensus : {cons}{bo}")
+    macro = reports.get("macro-event-risk")
+    if macro:
+        for me in macro.events:
+            cons = f"{me.consensus.value} ({me.consensus.source})" if isinstance(me.consensus, Found) else "not_found"
+            b.bullets.append(
+                f"{me.time_paris.astimezone(tz):%d/%m %H:%M} — **{me.name}** (rang {me.tier}, ajouté par l'agent macro) — consensus : {cons} — "
+                f"éviter {me.blackout.start.astimezone(tz):%H:%M}–{me.blackout.end.astimezone(tz):%H:%M}"
+            )
+    if risk and risk.avoid_windows_paris:
+        b.bullets.append("Fenêtres du jour : " + " ; ".join(risk.avoid_windows_paris))
+    if not b.bullets:
+        b.paragraphs.append("Aucun événement saisi dans les 48 h.")
+    if isinstance(sess, SessionsOutput):
+        b.table = [["Session", "Paris", "État", "Haut", "Bas"]] + [
+            [w.name, f"{w.start_paris}–{w.end_paris}", w.state, _p(w.high), _p(w.low)] for w in sess.windows
+        ]
+        b.paragraphs.append(
+            "Fixings LBMA (Paris) : " + ", ".join(f"{k.upper()} {v}" for k, v in sess.lbma_fixings_paris.items())
+        )
+        if sess.dst_mismatch_us_eu:
+            b.paragraphs.append(
+                "⚠️ Changement d'heure US/UE décalé : New York ouvre une heure plus tôt que d'habitude (heure de Paris)."
+            )
+    secs.append(b)
+
+    # --- C. Carte des niveaux
+    c = Section("C. Carte des niveaux")
+    rows = level_map([lv for _, lv in run.levels().values()], ref, atr15)
+    c.table = [["Niveau", "Prix", "Écart $", "Écart ATR15m"]] + [
+        [
+            "**" + r.label + "**" if r.is_reference else r.label,
+            _p(r.price),
+            "" if r.is_reference or r.distance is None else f"{r.distance:+,.2f}".replace(",", " "),
+            "" if r.is_reference or r.distance_atr is None else f"{r.distance_atr:+.1f}",
+        ]
+        for r in rows
+    ]
     st = run.computed.get("structure")
     if isinstance(st, StructureOutput):
-        lv.bullets.append("Tendances : " + " · ".join(f"{t.timeframe} {t.trend}" for t in st.timeframes))
+        c.bullets.append("Tendances : " + " · ".join(f"{t.timeframe} {t.trend}" for t in st.timeframes))
         if st.trend_conflicts:
-            lv.bullets.append("Conflits : " + " ; ".join(st.trend_conflicts))
-    vol = run.computed.get("volatility")
+            c.bullets.append("Conflits : " + " ; ".join(st.trend_conflicts))
+    prof = run.computed.get("volume_profile")
+    if isinstance(prof, ProfileOutput):
+        c.bullets += [
+            f"Profil {pr.name} ({pr.method.upper()}) : VAL {_p(pr.val)} · POC {_p(pr.poc)} · VAH {_p(pr.vah)}"
+            for pr in prof.profiles
+        ]
+    liq = run.computed.get("liquidity")
+    if isinstance(liq, LiquidityOutput):
+        c.bullets += [f"Liquidité {pl.source} {_p(pl.price)} : {pl.status} ({pl.scope})" for pl in liq.pools]
     if isinstance(vol, VolatilityOutput):
-        lv.bullets.append(
+        c.bullets.append(
             "ATR : "
-            + " · ".join(f"{a.timeframe} {_p(a.value)}" for a in vol.atr)
+            + " · ".join(f"{x.timeframe} {_p(x.value)}" for x in vol.atr)
             + f" · range moyen 20 j {_p(vol.adr_20)}"
         )
-    secs.append(lv)
+    secs.append(c)
 
-    pr_sec = Section("Preuves")
+    # --- D. Scénarios
+    d = Section("D. Scénarios")
+    by_id = {x.scenario_id: x for x in risk.scenarios} if risk else {}
+    d.table = [
+        [
+            "Scénario",
+            "Zone",
+            "Déclencheur",
+            "Confirmation",
+            "Invalidation",
+            "Objectifs",
+            "R:R",
+            "Stop",
+            "Risque / lot",
+            "Risk Manager",
+        ]
+    ]
+    for s in plan.scenarios:
+        rc = by_id.get(s.id)
+        d.table.append(
+            [
+                f"{s.id} {s.name}",
+                f"{_p(s.zone_of_interest[0])} – {_p(s.zone_of_interest[1])}",
+                s.trigger,
+                s.confirmation,
+                _p(s.invalidation),
+                " / ".join(_p(t) for t in s.targets),
+                " / ".join(f"{x:.2f}" for x in rc.reward_risk_by_target) if rc else "—",
+                f"{_p(rc.stop_distance_usd)} $ ({rc.stop_atr_15m} ATR15m)"
+                if rc and rc.stop_distance_usd is not None
+                else "—",
+                f"{_p(rc.risk_per_lot_usd)} $" if rc and rc.risk_per_lot_usd is not None else "—",
+                VERDICT_ICON[rc.verdict] if rc else "non évalué",
+            ]
+        )
+        if rc:
+            d.bullets += [f"{s.id} — {VERDICT_ICON[r.verdict]} {r.detail}" for r in rc.rules if r.verdict != "PASS"]
+    if plan.scalping_zones:
+        d.bullets += [
+            f"Scalping {_p(z.zone[0])} – {_p(z.zone[1])} ({z.valid_window_paris[0]}–{z.valid_window_paris[1]} Paris) : {z.required_confirmation}"
+            for z in plan.scalping_zones
+        ]
+    d.bullets += [f"S'abstenir si : {x}" for x in plan.abstain_when]
+    d.paragraphs.append(
+        "Entrée de référence = bord de zone le moins favorable, glissement inclus. Le risque par lot est une information : la taille reste ta décision."
+    )
+    secs.append(d)
+
+    # --- E. Vigilance et limites
+    sec_e = Section("E. Vigilance et limites")
     if plan.evidence_for:
-        pr_sec.bullets.append("Pour : " + ", ".join(plan.evidence_for))
+        sec_e.bullets.append("Preuves pour : " + ", ".join(plan.evidence_for))
     if plan.evidence_against:
-        pr_sec.bullets.append("Contre : " + ", ".join(plan.evidence_against))
+        sec_e.bullets.append("Preuves contre : " + ", ".join(plan.evidence_against))
     if matrix:
-        pr_sec.bullets.append(
+        sec_e.bullets.append(
             "Groupes de preuves indépendants : "
             + ", ".join(f"{k} {v}" for k, v in matrix.independent_groups_by_direction.items() if v)
         )
-    pr_sec.bullets += [f"Conflit non résolu : {c}" for c in plan.unresolved_conflicts]
-    secs.append(pr_sec)
-
-    ag = Section("Analyses des agents")
+    sec_e.bullets += [f"Conflit non résolu : {x}" for x in plan.unresolved_conflicts]
+    ctr = reports.get("contrarian")
+    if ctr:
+        sec_e.bullets.append(f"Contradicteur : {ctr.summary}")
     for name, rep in reports.items():
-        ag.bullets.append(f"**{name}** ({rep.status}) : {rep.summary}")
-    secs.append(ag)
-
-    inv = Section("Invalidation et abstention")
-    inv.bullets = [f"Plan invalidé si : {x}" for x in plan.plan_invalidated_if] + [
-        f"S'abstenir si : {x}" for x in plan.abstain_when
+        if name != "contrarian":
+            sec_e.bullets.append(f"**{name}** ({rep.status}) : {rep.summary}")
+    sec_e.bullets += [
+        f"Données — {x.feed} / {x.name} : {x.detail}" for x in run.dq.checks if x.status in ("warn", "fail", "skipped")
     ]
-    secs.append(inv)
-
-    lim = Section("Limites des données")
-    lim.bullets = [
-        f"{c.feed} / {c.name} : {c.detail}" for c in run.dq.checks if c.status in ("warn", "fail", "skipped")
+    sec_e.bullets += [
+        f"computed/{m} : {o.status} — {o.method_notes[0] if o.method_notes else ''}"
+        for m, o in run.computed.items()
+        if o.status != "ok"
     ]
-    for m, out in run.computed.items():
-        if out.status != "ok":
-            lim.bullets.append(f"computed/{m} : {out.status} — {' ; '.join(out.method_notes[:1])}")
-    secs.append(lim)
+    if risk:
+        sec_e.bullets += [f"Rappel : {r.detail}" for r in risk.daily_rules] + risk.warnings
+    else:
+        sec_e.bullets.append("Risk Manager non exécuté : R:R et verdicts absents")
+    secs.append(sec_e)
     return secs
 
 
@@ -188,8 +260,12 @@ def to_markdown(title: str, secs: list[Section]) -> str:
     return "\n".join(out).rstrip() + "\n"
 
 
+_MD_ITAL = re.compile(r"(?<![\w*])_(.+?)_(?![\w*])")
+
+
 def _inline(text: str) -> str:
-    return _MD_BOLD.sub(r"<strong>\1</strong>", html.escape(text))
+    out = _MD_BOLD.sub(r"<strong>\1</strong>", html.escape(text))
+    return _MD_ITAL.sub(r"<em>\1</em>", out)
 
 
 CSS = """
@@ -223,10 +299,15 @@ def to_html(title: str, secs: list[Section]) -> str:
 
 
 def write_report(
-    run: Run, plan: Plan, matrix: EvidenceMatrix | None, reports: dict[str, AgentReport], cfg: ProjectConfig
+    run: Run,
+    plan: Plan,
+    matrix: EvidenceMatrix | None,
+    reports: dict[str, AgentReport],
+    cfg: ProjectConfig,
+    risk: RiskCheckReport | None = None,
 ) -> tuple[Path, Path]:
     title = f"Plan XAUUSD — {run.as_of.astimezone(ZoneInfo(PARIS)):%d/%m/%Y}"
-    secs = build_sections(run, plan, matrix, reports, cfg)
+    secs = build_sections(run, plan, matrix, reports, cfg, risk)
     md, ht = run.dir / "report.md", run.dir / "report.html"
     md.write_text(to_markdown(title, secs), encoding="utf-8")
     ht.write_text(to_html(title, secs), encoding="utf-8")

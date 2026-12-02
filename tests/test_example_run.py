@@ -27,3 +27,16 @@ def test_frozen_run_is_consistent() -> None:
     gvz = {r.finding_id: r.group for r in m.rows}
     assert gvz["GD-01"] == gvz["MAC-06"]  # même donnée GVZ chez deux agents → une seule preuve
     assert all(r.group == gvz["MS-01"] for r in m.rows if r.agent == "market-structure")
+
+
+def test_frozen_run_risk_check() -> None:
+    from gold_daytrader.schemas.plan import Plan
+    from gold_daytrader.schemas.risk_check import RiskCheckReport
+
+    rc = RiskCheckReport.model_validate_json((RUN / "risk_check.json").read_text())
+    plan = Plan.model_validate_json((RUN / "plan.json").read_text())
+    by_id = {c.scenario_id: c for c in rc.scenarios}
+    s2 = by_id["S2"]  # vérifié à la main : entrée 3620,15 ; stop 8,93 $ ; R:R 2,50
+    assert (s2.entry_reference, s2.stop_distance_usd, s2.reward_risk) == (3620.15, 8.93, 2.5)
+    assert all(s.reward_risk == max(0.0, by_id[s.id].reward_risk or 0) for s in plan.scenarios)
+    assert not any(c.verdict == "BLOCK" for c in rc.scenarios)

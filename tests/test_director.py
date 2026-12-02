@@ -198,9 +198,20 @@ def test_report_written_and_mobile_friendly(run_dir: Path, cfg: ProjectConfig) -
     _write_agents(run)
     reports = validate_agents(run, cfg.settings).reports
     plan = Plan.model_validate(_plan(run))
-    md, ht = write_report(run, plan, build_matrix(reports), reports, cfg)
+    from gold_daytrader.risk import apply_to_plan, evaluate
+
+    risk = evaluate(plan, run, cfg.risk)
+    (run.dir / "risk_check.json").write_text(risk.model_dump_json())
+    plan = apply_to_plan(plan, risk)
+    _, errors, _ = check_plan(plan.model_dump_json(), run, cfg.settings, reports)
+    assert errors == []  # R:R recopié par le code : accepté
+    md, ht = write_report(run, plan, build_matrix(reports), reports, cfg, risk)
     text = md.read_text()
-    assert "aucun ordre" in text and "élevé pour du scalping" in text and "Limites des données" in text
+    for section in ("A. Direction du jour", "B. Agenda", "C. Carte des niveaux", "D. Scénarios", "E. Vigilance"):
+        assert f"## {section}" in text
+    assert "aucun ordre" in text and "élevé pour du scalping" in text and "PRIX DE RÉFÉRENCE" in text
+    assert "Risque / lot" in text and "spread non vérifiable" in text
+    (run.dir / "risk_check.json").unlink()
     page = ht.read_text()
     assert 'name="viewport"' in page and "prefers-color-scheme:dark" in page and "<script" not in page
 
