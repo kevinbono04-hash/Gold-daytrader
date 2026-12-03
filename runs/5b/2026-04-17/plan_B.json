@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-04-17T07:00:00+02:00",
+  "as_of": "2026-04-17T07:00:00+02:00",
+  "bias": "bullish",
+  "confidence_pct": 52,
+  "confidence_rationale": "Une seule famille de preuves (bougies XAU/USD proxy) : tendance haussière alignée 1D/4H/1H/15m/5m, sans conflit, dernier CHOCH 1H haussier. C'est le cas de la règle A (4H=1H), juste 52,5 % des jours à l'entraînement (n=305) : avantage quasi nul. Macro non retenue : corrélations or/taux 'weak' sur 60 jours (seule la fenêtre 20 jours est 'as_expected') et variations de taux récentes mitigées. Orderflow indisponible, profil TPO dégradé (sans volume).",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "decision": "no_trade",
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": [],
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Corrélation or/taux : 'as_expected' sur 20 jours mais 'weak' sur 60 jours ; la macro n'est pas utilisée.",
+    "Prix de référence au-dessus de la VAL de la veille mais sous le POC de la veille, après une séance asiatique qui a balayé puis repris le PDL : lecture intraday ambiguë."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Biais à 52 % : quasi pile ou face, ne justifie pas un scénario directionnel.",
+      "asia_break (R moyen -0.1956, n=270) et va_rejection (R moyen -0.0305, n=389) ont un R moyen négatif sur l'entraînement ; aucune raison écrite de les retenir aujourd'hui.",
+      "eq_sweep a un R moyen de +0.0198 (n=77) : avantage non distinguable de zéro ; le seul pool intact proche (eqh_1h_0 / pdh) n'offrirait qu'un sweep vendeur, contraire au biais haussier.",
+      "Orderflow non disponible et profil de volume dégradé (TPO) : aucune confirmation indépendante."
+    ]
+  },
+  "abstain_when": [
+    "Toute fenêtre de blackout rang 1 ou 2 (aucun événement au calendrier sur 48 h à as_of).",
+    "Biais directionnel sous 55 % sans preuve d'une seconde famille de données indépendante."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H sous le plus bas asiatique (asia_low, computed/sessions.json) : la structure 1H haussière serait remise en cause.",
+    "Publication d'un événement macro de rang 1 non présent dans computed/calendar.json."
+  ]
+}

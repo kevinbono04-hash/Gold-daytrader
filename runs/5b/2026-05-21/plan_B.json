@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-05-21T07:00:00+02:00",
+  "as_of": "2026-05-21T07:00:00+02:00",
+  "bias": "bearish",
+  "confidence_pct": 54,
+  "decision": "no_trade",
+  "statistical_probability": null,
+  "confidence_rationale": "Deux familles indépendantes penchent à la baisse : structure prix (1D CHOCH baissier, 4H BOS baissier) et taux (DFII10/DGS10/DGS2 en hausse sur 5 et 20 jours, corrélation or/taux négative et non faible, flag as_expected). Mais le 1H est haussier (BOS haussier 1H), le 15m/5m baissiers, conflit de tendances non résolu ; règle A non applicable (4H ≠ 1H) ; orderflow indisponible. Lecture à peine au-dessus du hasard.",
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Structure : 1D et 4H baissiers contre 1H haussier (rebond depuis le plus bas de la veille) ; 15m et 5m baissiers (mêmes bougies, une seule famille).",
+    "Prix au-dessus de la zone de valeur de la veille (VAH prev_day) mais proche du POC 5 jours : contexte d'acceptation ambigu.",
+    "Données de taux FRED datées du 2026-05-19 (décalage d'une séance)."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Aucun setup du catalogue avec un avantage démontré : asia_break R moyen -0,1956 (n=270), va_rejection R moyen -0,0305 (n=389), eq_sweep R moyen +0,0198 (n=77, taux de gain 50,6 %, indiscernable de zéro) ; bos_retest en quarantaine.",
+      "Le seul pool intact proche pour eq_sweep est côté vendeur (equal lows 1H, plus bas de la veille), ce qui donnerait un long contre le biais baissier.",
+      "Conflit de tendances multi-unités et biais à peine supérieur à 50 % : pas de raison écrite suffisante pour prendre un setup à espérance nulle ou négative.",
+      "Orderflow non disponible (aucun volume), pas de confirmation de flux."
+    ]
+  },
+  "catalog_scenarios": [],
+  "abstain_when": [
+    "Entrée dans une fenêtre de blackout rang 1 ou 2.",
+    "Setup du catalogue à R moyen d'entraînement négatif ou nul sans contexte justificatif écrit.",
+    "Conflit de tendance 4H/1H non résolu."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 4H au-dessus du dernier swing haut 4H (BOS haussier 4H), qui annule la lecture baissière.",
+    "Corrélation or/taux qui devient faible ou de signe inattendu.",
+    "Publication d'un événement macro de rang 1 non présent dans le calendrier."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-04-30T07:00:00+02:00",
+  "as_of": "2026-04-30T07:00:00+02:00",
+  "bias": "bearish",
+  "confidence_pct": 55,
+  "confidence_rationale": "Une seule famille de prix (XAU/USD proxy) : 1D (CHOCH baissier) et 4H (BOS baissier sous 4555.69938) baissiers, 15m/5m baissiers, seul le 1H est haussier (CHOCH 4567.50481). Taux : DGS2/DGS10 sur 20 j 'as_expected' (corrélation négative) avec hausse récente des rendements nominaux (DGS2 +6 pb 1d/5d), léger appui baissier ; DFII10 et fenêtres 60 j 'weak'. Pas de flux (orderflow not_available), profil TPO dégradé. Avantage faible : confiance à peine au-dessus de 50.",
+  "decision": "bearish",
+  "statistical_probability": {
+    "value_pct": 50.6,
+    "source": "backtest_entrainement:eq_sweep:2023-11-01..2025-06-30",
+    "sample_n": 77
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Pool buy-side intact eqh_15m_0 (computed/liquidity.json) dans le sens du biais 1D/4H. Seul setup non quarantined à R moyen positif sur l'entraînement (r_moyen 0.0198, n=77) ; va_rejection (-0.0305) et asia_break (-0.1956) écartés car R moyen négatif."
+    }
+  ],
+  "scenarios": [],
+  "scalping_zones": [],
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Structure 1H haussière (CHOCH haussier) contre 1D/4H/15m/5m baissiers (computed/structure.json trend_conflicts).",
+    "Corrélation or/taux 'as_expected' sur 20 j (DGS2, DGS10) mais 'weak' sur 60 j et pour DFII10 : poids macro limité.",
+    "R moyen d'eq_sweep à l'entraînement proche de zéro : avantage statistique non démontré."
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Entrée dans une fenêtre de blackout (calendrier vide à as_of, à revérifier).",
+    "Aucun sweep du pool eqh_15m_0 avec reclaim et clôture 5m de déclenchement selon les règles du catalogue."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 4H au-dessus du dernier swing haut 4H (swing_high_4h_1, computed/structure.json) : le BOS baissier 4H est annulé.",
+    "Le pool eqh_15m_0 est cassé par acceptation (clôtures au-dessus sans reclaim) : la lecture de sweep baissier ne tient plus."
+  ]
+}

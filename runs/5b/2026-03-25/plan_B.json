@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-03-25T07:00:00+01:00",
+  "as_of": "2026-03-25T07:00:00+01:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "confidence_rationale": "Famille prix (une seule preuve) contradictoire : 1D baissier (CHOCH baissier), 4H et 1H haussiers (CHOCH haussiers), 15m et 5m baissiers (CHOCH 15m baissier à l'ouverture). Taux : DFII10 corrélation 20j as_expected mais 60j weak, réels en hausse sur 5j/20j (défavorable à l'or) contre un rebond prix ; signal macro non concordant et fragile. Volatilité extrême (GVZCLS 43.36, today_range 145.6 vs ADR20 169.6). Aucune estimation au-dessus de 50 % pour une direction.",
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Structure : 1D bearish vs 4H/1H bullish vs 15m/5m bearish (même famille de bougies)",
+    "Macro : rendements réels DFII10 +14 pb sur 5j (baissier or) vs CHOCH haussier 4H ; corrélation 60j weak",
+    "Prix de référence 4557.60212 très au-dessus de la VAH de la veille 4430.5 : profil de la veille peu pertinent pour va_rejection"
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Aucun biais directionnel ≥ 50 % : conflit d'unités de temps sur la seule famille prix, macro non concordante",
+      "asia_break : R moyen entraînement -0.1956 (taux de gain 35.6 %, n=270), non proposé",
+      "va_rejection : R moyen entraînement -0.0305 (taux de gain 38.3 %, n=389), non proposé ; prix loin de la zone de valeur de la veille",
+      "eq_sweep : R moyen +0.0198 (n=77) quasi nul ; pools intacts éloignés du prix (eql_1h_0 4355.22999, eqh_1h_0 4736.02113)",
+      "Régime de volatilité extrême (GVZCLS 43.36, +8.11 sur 1j) ; orderflow non disponible"
+    ]
+  },
+  "abstain_when": [
+    "Conflit de tendance entre 4H/1H et 15m/5m non résolu",
+    "Volatilité implicite or (GVZCLS) en forte hausse",
+    "Aucun setup du catalogue à R moyen positif significatif près du prix"
+  ],
+  "plan_invalidated_if": [
+    "Clôture 15m au-dessus du plus haut asiatique 4602.63009 confirmant la reprise haussière 4H/1H (réévaluation requise, sans trade asia_break vu son R négatif)",
+    "Clôture 15m sous le plus bas asiatique 4534.67652 réalignant 15m/5m et 1D baissiers",
+    "Publication d'un événement macro non présent dans calendar.json"
+  ],
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": []
+}

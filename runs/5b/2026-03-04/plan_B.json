@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-03-04T07:00:00+01:00",
+  "as_of": "2026-03-04T07:00:00+01:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "decision": "no_trade",
+  "statistical_probability": null,
+  "confidence_rationale": "Une seule famille de preuves (bougies XAU/USD twelvedata, proxy) et elle se contredit : 1D haussier, 4H baissier (CHoCH 5267.50196), 1H/15m haussiers, 5m baissier. Corrélations or/taux toutes 'weak' : la macro ne compte pas. Orderflow non disponible, profil TPO dégradé (sans volume). Régime de volatilité extrême la veille (range Londres 349.64 vs médiane 92.85 ; NY 236.63 vs 83.33). Règle A non applicable (4H ≠ 1H). Aucune lecture directionnelle supérieure au hasard.",
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "1D bullish vs 4H bearish (computed/structure.json trend_conflicts)",
+    "4H bearish vs 1H bullish et 15m bullish",
+    "1H/15m bullish vs 5m bearish",
+    "Prix de référence 5160.98542 à l'intérieur de la zone de valeur de la veille (VAL 5001.5 / VAH 5289.5) et du range Asie (5105.47997 / 5189.02609) : aucune position de bord exploitable à as_of"
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Structure multi-unités de temps contradictoire, issue d'une seule famille de données (mêmes bougies) : pas de biais défendable.",
+      "Macro inexploitable : toutes les corrélations XAU/taux sont flaggées 'weak' (computed/correlations.json).",
+      "asia_break : R moyen d'entraînement -0.1956 (n=270) ; va_rejection : R moyen -0.0305 (n=389) ; aucune raison écrite de les proposer malgré une espérance négative.",
+      "eq_sweep : R moyen +0.0198 (n=77), avantage marginal ; le seul pool d'equal highs/lows intact (eqh_1h_1, 5417.76449) est très éloigné du prix de référence, déclenchement improbable dans la journée.",
+      "bos_retest en quarantaine.",
+      "Volatilité extrême la veille (ranges Londres/NY bien au-dessus des médianes 20 jours) : risque de stop élargi et de whipsaw.",
+      "Orderflow non disponible et profil TPO dégradé : aucune confirmation indépendante possible."
+    ]
+  },
+  "abstain_when": [
+    "Les unités de temps 4H et 1H restent en conflit de tendance",
+    "Toutes les corrélations or/taux restent 'weak'",
+    "Aucun setup du catalogue non quarantined n'a un R moyen d'entraînement nettement positif"
+  ],
+  "plan_invalidated_if": [
+    "Nouvelle donnée computed (structure 4H et 1H réalignées) publiée avant l'ouverture de Londres",
+    "Annonce macro non prévue au calendrier (calendrier vide à as_of)"
+  ],
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": []
+}

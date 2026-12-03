@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-04-27T07:00:00+02:00",
+  "as_of": "2026-04-27T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Structure prix contradictoire (1D haussier, 4H baissier, 1H/15m haussiers, 5m baissier : une seule famille de données, sans direction nette). Taux : corrélation or/DGS10 et DGS2 'as_expected' sur 20 j mais 'weak' sur 60 j et pour DFII10, variations mixtes (1d -3/-5 pb, 5d +5/+7 pb) : pas de signal macro exploitable. Orderflow non disponible, profil TPO dégradé (sans volume), aucun événement au calendrier. Aucune lecture directionnelle au-dessus de 50 %.",
+  "decision": "neutral",
+  "statistical_probability": {
+    "value_pct": 50.6,
+    "source": "backtest_entrainement:eq_sweep:2023-11-01..2025-06-30",
+    "sample_n": 77
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Seul setup non quarantined à R moyen positif sur l'entraînement (+0.0198, n=77). Pool buy-side eqh_1h_0 intact au-dessus du prix de référence ; déclencheur, stop et objectif appliqués par le code."
+    },
+    {
+      "id": "S2",
+      "setup_id": "eq_sweep",
+      "direction": "long",
+      "note": "Symétrique de S1, uniquement si un pool d'equal lows confirmé est formé puis balayé ; appliqué par le code."
+    }
+  ],
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Tendance 1D haussière vs 4H baissière (computed/structure.json trend_conflicts)",
+    "1H et 15m haussiers vs 5m baissier (dernier CHOCH baissier 5m)",
+    "Corrélation or/taux nominaux 'as_expected' sur 20 j mais 'weak' sur 60 j ; DFII10 'weak' sur les deux fenêtres"
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Entrée dans une fenêtre de blackout (règle du catalogue)",
+    "va_rejection et asia_break non proposés : R moyen négatif sur l'entraînement (-0.0305 et -0.1956)",
+    "bos_retest exclu : quarantined"
+  ],
+  "plan_invalidated_if": [
+    "Publication d'un événement macro non prévu au calendrier (calendrier vide à as_of)",
+    "Données de prix 5m/15m interrompues ou dégradées pendant la session"
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-03-13T07:00:00+01:00",
+  "as_of": "2026-03-13T07:00:00+01:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": [],
+  "confidence_rationale": "Une seule famille de données (bougies XAU) en conflit : 1D haussier contre 4H/1H/15m/5m baissiers (CHOCH baissier 4H et 1H le 12/03). Macro exclue (toutes corrélations or/taux 'weak'), calendrier vide. La règle A ne vaut que 52,5 % sur l'entraînement : pas d'avantage directionnel exploitable.",
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Tendance 1D haussière (dernier BOS haussier 1D) contre tendance baissière 4H, 1H, 15m et 5m (mêmes bougies, une seule preuve)."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Biais undecided : conflit 1D haussier / intraday baissier, macro non exploitable (corrélations 'weak').",
+      "va_rejection (R moyen -0,0305) et asia_break (R moyen -0,1956) ont un R moyen négatif sur l'entraînement.",
+      "eq_sweep : R moyen quasi nul (0,0198, n=77) et aucun pool d'equal highs/lows intact dans computed/liquidity.json (seul eql_1h_0 est 'broken')."
+    ]
+  },
+  "abstain_when": [
+    "Aucun pool d'equal highs/lows confirmé et intact.",
+    "Entrée dans une fenêtre de blackout rang 1 ou 2.",
+    "Conflit de tendance 1D vs intraday non résolu."
+  ],
+  "plan_invalidated_if": [
+    "Formation d'un nouveau pool d'equal highs/lows 15m confirmé par le code (réévaluation possible d'eq_sweep).",
+    "Publication d'un événement de calendrier rang 1/2 non présent dans computed/calendar.json."
+  ]
+}

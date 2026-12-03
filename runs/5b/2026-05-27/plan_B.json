@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-05-27T07:00:00+02:00",
+  "as_of": "2026-05-27T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "confidence_rationale": "Structure de prix (une seule famille de données) contradictoire : 1D et 1H baissiers, 4H, 15m et 5m haussiers (6 conflits de tendance listés). La macro compte (corrélations or/taux 'as_expected', non faibles) mais les variations de taux sont mixtes (20j en hausse, 5j mitigées) et datent du 22/05. Prix de référence au milieu du range asiatique et sous la zone de valeur de la veille. La règle A naïve n'atteint que 52,5 % sur l'entraînement : aucun avantage directionnel identifiable.",
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": [],
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Tendance 1D baissière (dernier CHOCH baissier 1D) contre CHOCH haussier 4H du 25/05",
+    "BOS baissier 1H du 26/05 contre CHOCH haussier 15m et BOS haussier 5m de la nuit",
+    "Taux : DFII10/DGS10/DGS2 en hausse sur 20 observations (pression baissière sur l'or) mais DGS10 en baisse sur 5 observations ; données FRED arrêtées au 22/05",
+    "Profil TPO dégradé (temps passé par prix, sans volume) et orderflow non disponible"
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Aucun biais directionnel exploitable : conflits multi-unités de temps sur la même famille de bougies, macro mixte et non à jour",
+      "va_rejection (R moyen -0,0305, n=389) et asia_break (R moyen -0,1956, n=270) ont un R moyen négatif sur l'entraînement : non proposés",
+      "eq_sweep : R moyen 0,0198 (n=77), proche de zéro après coûts sur un petit échantillon ; pas d'avantage suffisant pour justifier une exposition sans biais",
+      "bos_retest en quarantaine",
+      "Orderflow non disponible et profil de volume dégradé : aucune confirmation indépendante possible"
+    ]
+  },
+  "abstain_when": [
+    "Structure 1D/4H/1H non alignée",
+    "Seuls des setups à R moyen négatif ou quasi nul sont disponibles",
+    "Entrée dans une fenêtre de blackout rang 1 ou 2"
+  ],
+  "plan_invalidated_if": [
+    "Nouvelles données de taux ou événement macro publié avant l'ouverture de Londres modifiant la lecture",
+    "Données de prix as_of incomplètes ou incohérentes au moment de l'exécution"
+  ]
+}

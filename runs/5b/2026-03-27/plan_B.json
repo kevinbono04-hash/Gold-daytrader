@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-03-27T07:00:00+01:00",
+  "as_of": "2026-03-27T07:00:00+01:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "confidence_rationale": "Une seule famille de données de prix (bougies XAU/USD) avec conflit 1D baissier (CHOCH baissier) vs 4H/1H/15m/5m haussiers ; la règle A (4H=1H, ici haussier) n'a été juste que 52,5 % du temps à l'entraînement, ce qui n'établit pas d'avantage. Macro ambiguë : corrélation XAU/DFII10 20 j as_expected mais 60 j weak, et DFII10 -4 pb sur 1 j contre +16 pb sur 5 j. Profil TPO dégradé (pas de volume), orderflow non disponible, aucun événement calendrier. Aucun setup du catalogue n'a d'avantage démontré : eq_sweep R moyen +0,0198 (n=77, taux de gain 50,6 %) indistinguable de zéro, va_rejection et asia_break à R moyen négatif.",
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Tendance 1D baissière (dernier CHOCH baissier 1D) contre tendances 4H, 1H, 15m et 5m haussières (structure.json trend_conflicts)",
+    "Taux réels : DFII10 en baisse sur 1 jour mais en hausse sur 5 et 20 jours ; corrélation or/DFII10 as_expected sur 20 jours mais weak sur 60 jours"
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Biais indécis : conflit de structure 1D vs intraday sur une seule famille de données de prix",
+      "Aucun setup du catalogue non quarantined avec R moyen d'entraînement significativement positif (eq_sweep +0,0198 sur n=77 ; va_rejection -0,0305 ; asia_break -0,1956)",
+      "Profil de volume dégradé (TPO sans volume) et orderflow non disponible : aucune confirmation indépendante"
+    ]
+  },
+  "abstain_when": [
+    "Biais undecided et aucune famille de données indépendante ne départage la structure",
+    "Setup proposé à R moyen d'entraînement négatif ou non distinguable de zéro",
+    "Entrée dans une fenêtre de blackout rang 1 ou 2"
+  ],
+  "plan_invalidated_if": [
+    "Publication d'un événement macro non présent dans calendar.json avant ou pendant Londres",
+    "Nouvelle donnée de structure (cassure 1D ou 4H) levant le conflit de tendance avant l'ouverture de Londres"
+  ],
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": []
+}

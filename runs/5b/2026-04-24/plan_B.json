@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-04-24T07:00:00+02:00",
+  "as_of": "2026-04-24T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Une seule famille de données de prix (XAU/USD twelvedata, proxy), contradictoire selon l'unité de temps : 1D et 1H haussiers, 4H, 15m et 5m baissiers (6 conflits de tendance). Le sweep des equal lows 15m/1H reclaimé à 05:00 UTC s'oppose au BOS baissier 15m de 04:30 UTC. Macro : DFII10 'weak' sur 20 et 60 j ; DGS2/DGS10 'as_expected' seulement sur 20 j et variations sur 5 j quasi nulles (+1 à +3 pb), donc aucun signal macro exploitable. Pas de CVD (orderflow not_available), profil TPO dégradé. Le seul setup à R moyen positif (eq_sweep, r_moyen 0.0198, n=77, taux de gain 50.6 %) n'a pas d'avantage distinguable de zéro ; va_rejection et asia_break ont un R moyen négatif sur l'entraînement.",
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 50.6,
+    "source": "backtest_entrainement:eq_sweep:2023-11-01..2025-06-30",
+    "sample_n": 77
+  },
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": [],
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Structure 1D/1H haussière contre 4H/15m/5m baissière (mêmes bougies, une seule preuve, sans direction nette)",
+    "Sweep des equal lows (eql_15m_0, eql_1h_0) reclaimé contre BOS baissier 15m et 5m au même niveau",
+    "Corrélation or/taux : DGS2 et DGS10 'as_expected' sur 20 j mais 'weak' sur 60 j ; DFII10 'weak' sur les deux fenêtres"
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Aucun biais directionnel estimé au-dessus de 50 % : structure multi-unités contradictoire sur une seule famille de données",
+      "Macro non exploitable (DFII10 weak ; variations de taux sur 5 j négligeables)",
+      "va_rejection (r_moyen -0.0305) et asia_break (r_moyen -0.1956) ont un R moyen négatif sur l'entraînement ; eq_sweep (r_moyen 0.0198) sans avantage distinguable de zéro",
+      "Orderflow indisponible, aucune confirmation par le flux"
+    ]
+  },
+  "abstain_when": [
+    "Structure 1D/4H/1H en conflit sans donnée indépendante (macro non weak, flux) pour trancher",
+    "Setup disponible uniquement avec un R moyen d'entraînement négatif ou proche de zéro"
+  ],
+  "plan_invalidated_if": [
+    "Nouvelle donnée indépendante disponible (calendrier rang 1/2, flux réel) modifiant la lecture",
+    "Alignement des tendances 4H et 1H dans la même direction sur barres complètes"
+  ]
+}
