@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "agent": "market-structure",
+  "run_id": "2026-09-03T07:00:00+02:00",
+  "as_of": "2026-09-03T07:00:00+02:00",
+  "status": "degraded",
+  "summary": "Les cinq timeframes (1D à 5m) sont classés haussiers par le compute engine, sans trend_conflicts, mais la reprise 4H/1H n'est qu'un CHoCH récent au-dessus de 4396.18411 (PDH, cassé) après une série de BOS baissiers. Le prix de référence 4436.89545 est sous le plus bas de la semaine précédente 4444.64198 (statut broken) et proche du plus haut Asie 4438.63463, ce qui en fait la zone de réaction clé. Liquidité intacte au-dessous : equal lows 15m 4364.10227 et PDL 4283.20555 ; au-dessus, PWH 4695.93801 reste lointain.",
+  "findings": [
+    {
+      "id": "MS-01",
+      "statement": "Biais par timeframe (structure.json) : 1D bullish (dernier BOS haussier 4449.78419 le 19/08), 4H bullish (CHoCH haussier 4396.18411, cassé à 05:00 UTC), 1H bullish (CHoCH haussier 4396.18411, 02:00 UTC), 15m bullish (BOS 4411.87477), 5m bullish (BOS 4432.40554). trend_conflicts est vide.",
+      "type": "fact",
+      "xau_implication": "bullish",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/structure.json#last_break_4h", "timestamp": "2026-09-03T05:00:00Z", "value": 4396.18411, "proxy": true},
+        {"source": "computed/structure.json#last_break_1d", "timestamp": "2026-09-03T05:00:00Z", "value": 4449.78419, "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "twelvedata:XAU/USD"]
+    },
+    {
+      "id": "MS-02",
+      "statement": "Contradiction latente non signalée par trend_conflicts : en 4H et 1H, le CHoCH haussier fait suite à des BOS baissiers (4H : 4567.49602 le 28/08, 4416.75722 le 01/09) ; le dernier swing haut 1D 4695.93801 n'est pas repris. La reprise intraday reste un retournement court terme dans une correction 4H, pas une continuation confirmée.",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#swing_high_4h_2", "timestamp": "2026-09-03T05:00:00Z", "value": 4462.05653, "proxy": true},
+        {"source": "computed/structure.json#swing_high_1d_0", "timestamp": "2026-09-03T05:00:00Z", "value": 4695.93801, "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "twelvedata:XAU/USD"]
+    },
+    {
+      "id": "MS-03",
+      "statement": "Liquidité : PDH 4396.18411 et PWL 4444.64198 sont marqués broken ; intacts au-dessous : equal lows 15m 4364.10227 (interne, 2 touches) et PDL 4283.20555 (externe) ; intact au-dessus : PWH 4695.93801 (externe). Seul sweep récent : PWL balayé le 30/08 (extrême 4436.55723) puis réintégré.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/liquidity.json#eql_15m_0", "timestamp": "2026-09-03T05:00:00Z", "value": 4364.10227, "proxy": true},
+        {"source": "computed/sessions.json#pwl", "timestamp": "2026-09-03T05:00:00Z", "value": 4444.64198, "proxy": true}
+      ],
+      "depends_on_data": ["computed/liquidity.json", "twelvedata:XAU/USD"]
+    },
+    {
+      "id": "MS-04",
+      "statement": "Le prix de référence 4436.89545 bute sous l'ancien support PWL 4444.64198 et près du plus haut Asie 4438.63463 : zone de rejet possible (retest par en dessous d'un support cassé). Pour qu'elle compte : rejet avec clôture 15m/1H sous 4438.63463 ; à l'inverse, une clôture 1H au-dessus de 4444.64198 invaliderait le rejet et ouvrirait le swing haut 4H 4462.05653.",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/sessions.json#asia_high", "timestamp": "2026-09-03T05:00:00Z", "value": 4438.63463, "proxy": true},
+        {"source": "computed/sessions.json (reference_price)", "timestamp": "2026-09-03T05:00:00Z", "value": 4436.89545, "proxy": true}
+      ],
+      "depends_on_data": ["computed/sessions.json", "twelvedata:XAU/USD"]
+    },
+    {
+      "id": "MS-05",
+      "statement": "Profils TPO (temps passé par prix, pas de volume) : veille VAL 4287.5 / POC 4323.5 / VAH 4343.5 ; jour en cours (incomplet) VAL 4382.5 / POC 4388.5 / VAH 4415.5. Le prix accepté au-dessus de la valeur de la veille et du VAH du jour suggère une acceptation haussière ; un retour sous 4415.5 puis 4396.18411 (PDH/CHoCH) remettrait la reprise en question.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/volume_profile.json#vah_today_developing", "timestamp": "2026-09-03T05:00:00Z", "value": 4415.5, "proxy": true},
+        {"source": "computed/volume_profile.json#vah_prev_day", "timestamp": "2026-09-03T05:00:00Z", "value": 4343.5, "proxy": true}
+      ],
+      "depends_on_data": ["computed/volume_profile.json", "twelvedata:XAU/USD"]
+    },
+    {
+      "id": "MS-06",
+      "statement": "Volatilité : ATR14 1D 105.24, 1H 15.84, 15m 6.98, 5m 3.42 ; ADR20 104.23 ; range du jour 56.71 ; range moyen Londres 68.57 et New York 70.79. Les zones citées doivent être lues à l'aune de ces amplitudes.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/volatility.json", "timestamp": "2026-09-03T05:00:00Z", "value": "adr_20=104.23230750000002", "proxy": true}
+      ],
+      "depends_on_data": ["computed/volatility.json", "twelvedata:XAU/USD"]
+    }
+  ],
+  "levels": [
+    {"label": "PWL (cassé, retest par en dessous)", "price": 4444.64198, "source_ref": "computed/sessions.json#pwl", "timeframe": "1D"},
+    {"label": "Plus haut Asie (en cours)", "price": 4438.63463, "source_ref": "computed/sessions.json#asia_high"},
+    {"label": "Swing bas 5m", "price": 4424.67897, "source_ref": "computed/structure.json#swing_low_5m_0", "timeframe": "5m"},
+    {"label": "VAH TPO du jour (en cours)", "price": 4415.5, "source_ref": "computed/volume_profile.json#vah_today_developing"},
+    {"label": "CHoCH haussier 4H / PDH", "price": 4396.18411, "source_ref": "computed/structure.json#last_break_4h", "timeframe": "4H"},
+    {"label": "PDH", "price": 4396.18411, "source_ref": "computed/sessions.json#pdh", "timeframe": "1D"},
+    {"label": "POC TPO du jour (en cours)", "price": 4388.5, "source_ref": "computed/volume_profile.json#poc_today_developing"},
+    {"label": "Plus bas Asie (en cours)", "price": 4383.08131, "source_ref": "computed/sessions.json#asia_low"},
+    {"label": "Equal lows 15m (intact)", "price": 4364.10227, "source_ref": "computed/liquidity.json#eql_15m_0", "timeframe": "15m"},
+    {"label": "VAH TPO veille", "price": 4343.5, "source_ref": "computed/volume_profile.json#vah_prev_day"},
+    {"label": "POC TPO veille", "price": 4323.5, "source_ref": "computed/volume_profile.json#poc_prev_day"},
+    {"label": "PDL (intact)", "price": 4283.20555, "source_ref": "computed/sessions.json#pdl", "timeframe": "1D"},
+    {"label": "Swing haut 4H", "price": 4462.05653, "source_ref": "computed/structure.json#swing_high_4h_2", "timeframe": "4H"},
+    {"label": "PWH (intact)", "price": 4695.93801, "source_ref": "computed/sessions.json#pwh", "timeframe": "1D"}
+  ],
+  "invalidations": [
+    "Clôture 1H sous 4396.18411 (PDH / CHoCH 4H) : la reprise haussière intraday est invalidée.",
+    "Clôture 1H au-dessus de 4444.64198 (PWL) : le scénario de rejet sous l'ancien support est invalidé."
+  ],
+  "data_quality": {
+    "missing": [],
+    "warnings": [
+      "Profil TPO (pas de volume) ; volume_profile.json en statut degraded, profil du jour incomplet.",
+      "Spikes signalés par data_quality.json (28/08 14:00 et 14:30 UTC en M5, 07/04 en H1).",
+      "Bougies twelvedata XAU/USD = proxy OTC ; écart XAUUSD vs GC non vérifié (futures:GC not_found).",
+      "Sessions Asie en cours : asia_high/asia_low provisoires."
+    ],
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-09-03T05:00:00Z"},
+      {"name": "twelvedata:XAU/USD:H1 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-09-03T05:00:00Z"}
+    ]
+  }
+}

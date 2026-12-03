@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import bisect
 import itertools
 from collections.abc import Mapping
 from datetime import datetime
@@ -31,7 +32,8 @@ def eq_sweep(mk: Market, p: P, swing_n: int) -> list[Signal]:
     m15, m5 = mk.m15, mk.m5
     H, L, C = (m15[c].to_numpy() for c in ("high", "low", "close"))
     c5 = m5["close"].to_numpy()
-    piv = find_swings(m15, swing_n)
+    piv = sorted(find_swings(m15, swing_n), key=lambda q: q.idx)
+    piv_idx = [q.idx for q in piv]  # fenêtre glissante : [k − lb, k − swing_n) — identique au filtre précédent
     out: list[Signal] = []
     used: set[tuple[int, float]] = set()
     lb, recl, win = int(p["eq_lookback_bars"]), int(p["reclaim_bars"]), int(p["trigger_window_bars"])
@@ -40,7 +42,7 @@ def eq_sweep(mk: Market, p: P, swing_n: int) -> list[Signal]:
         if np.isnan(atr):
             continue
         tol, pen, buf = p["eq_tolerance_atr"] * atr, p["sweep_pen_atr"] * atr, p["stop_buffer_atr"] * atr
-        recent = [q for q in piv if k - lb <= q.idx and q.idx + swing_n < k]
+        recent = [q for q in piv[bisect.bisect_left(piv_idx, k - lb) : bisect.bisect_left(piv_idx, k - swing_n)]]
         for kind, d in (("high", -1), ("low", 1)):
             pts = sorted(q.price for q in recent if q.kind == kind)
             groups: list[list[float]] = []
