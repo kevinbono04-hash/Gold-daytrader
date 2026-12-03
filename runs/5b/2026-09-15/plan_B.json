@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-09-15T07:00:00+02:00",
+  "as_of": "2026-09-15T07:00:00+02:00",
+  "bias": "bearish",
+  "confidence_pct": 54,
+  "confidence_rationale": "Famille prix : 4H et 1H baissiers (BOS baissier 4H sous le plus bas de la semaine précédente, CHOCH baissier 1H), prix sous le POC de la veille ; règle A (4H=1H) juste 52,5 % des jours sur l'entraînement. Famille taux : corrélation or/taux non faible sur 20 j (DFII10, DGS10, DGS2 as_expected) avec taux réels et nominaux en hausse sur 5 et 20 j, ce qui pèse contre l'or. Contre : tendance 1D haussière, 15m haussier, prix à l'intérieur de la zone de valeur de la veille. Avantage faible, confiance à peine au-dessus de 50.",
+  "decision": "bearish",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Seul setup à R moyen non négatif sur l'entraînement (+0,0198, n=77, avantage quasi nul). Pool buy-side intact juste au-dessus du prix (eqh_15m_0, puis eqh_1h_0) : sweep puis reclaim dans le sens du biais. va_rejection (R moyen -0,0305) et asia_break (R moyen -0,1956) écartés ; bos_retest en quarantaine."
+    }
+  ],
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Tendance 1D haussière (dernier BOS haussier 1D) contre 4H et 1H baissiers.",
+    "15m haussier (BOS haussier 02:15 UTC) contre 5m baissier (CHOCH baissier 03:40 UTC).",
+    "Corrélation or/taux as_expected sur 20 j mais weak sur 60 j pour DFII10 et DGS10.",
+    "Orderflow non disponible (pas de volume dans la source) ; profil TPO en statut degraded (temps passé, pas volume)."
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Entrée dans une fenêtre de blackout calendrier (aucun événement listé sur 48 h à as_of, à revérifier).",
+    "Le déclencheur eq_sweep n'apparaît pas avec reclaim et clôture 5m de confirmation dans les fenêtres du catalogue.",
+    "Publication macro imprévue ou choc de volatilité non présent dans le calendrier."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 4H au-dessus du dernier swing haut 4H (structure 4H redevenue haussière).",
+    "Clôture 1H au-dessus du swing haut 1H (computed/structure.json#swing_high_1h_1) suivie d'un BOS haussier 1H.",
+    "Nouvelles données de taux montrant un net reflux des taux réels avant l'ouverture de Londres."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

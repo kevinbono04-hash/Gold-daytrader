@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-10-29T07:00:00+01:00",
+  "as_of": "2026-10-29T07:00:00+01:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Structure contradictoire sur une seule famille de données (bougies XAU) : 1D baissier, 4H haussier (CHOCH), 1H/15m/5m baissiers ; prix de référence sous la VAL et le PDL de la veille juste après un sweep du PDL, donc ni continuation ni rejet n'est établi. Macro non utilisable (corrélations or/taux majoritairement 'weak'), orderflow non disponible, aucun événement calendrier. Seul eq_sweep a un R moyen d'entraînement positif (+0,0198, n=77), marge très mince : scénarios dans les deux sens, exécutés uniquement si le code valide sweep + reclaim + clôture de déclenchement.",
+  "decision": "neutral",
+  "statistical_probability": {
+    "value_pct": 50.6,
+    "source": "backtest_entrainement:eq_sweep:2023-11-01..2025-06-30",
+    "sample_n": 77
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "long",
+      "note": "Sweep d'un pool sell-side (equal lows) puis reclaim, conditions vérifiées par le code."
+    },
+    {
+      "id": "S2",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Sweep d'un pool buy-side (equal highs) puis reclaim, conditions vérifiées par le code."
+    }
+  ],
+  "scenarios": [],
+  "scalping_zones": [],
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Tendance 1D bearish vs 4H bullish vs 1H/15m/5m bearish (computed/structure.json trend_conflicts) : mêmes bougies, une seule preuve, non tranchée.",
+    "Prix de référence sous la VAL de la veille et sous le PDL alors que le PDL vient d'être balayé (sweep 5m) : rejet haussier possible ou continuation baissière.",
+    "va_rejection (R moyen -0,0305) et asia_break (R moyen -0,1956) écartés car R moyen négatif sur l'entraînement ; bos_retest en quarantaine."
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Entrée dans une fenêtre de blackout (règle du catalogue).",
+    "Conditions du setup eq_sweep non toutes validées par le code (pool, sweep, reclaim, trigger_close)."
+  ],
+  "plan_invalidated_if": [
+    "Publication d'un événement macro de rang 1 ou 2 non présent dans computed/calendar.json.",
+    "Données de prix dégradées ou manquantes pour la session de Londres."
+  ]
+}

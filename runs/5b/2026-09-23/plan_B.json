@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-09-23T07:00:00+02:00",
+  "as_of": "2026-09-23T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Structure contradictoire (1D bearish après CHOCH baissier, 4H/1H bullish, 15m bearish) : une seule famille de données (bougies XAU) qui ne tranche pas. Taux (corrélation or/taux 'as_expected', non weak) eux aussi partagés : baisse sur 1 jour (DFII10 -6 pb, DGS10 -5 pb) mais forte hausse sur 20 jours (DGS2 +52 pb). Prix de référence 4344.98323 dans la zone de valeur de la veille, près du POC 4337.5. Aucune lecture directionnelle au-dessus de 50 %.",
+  "decision": "neutral",
+  "statistical_probability": {
+    "value_pct": 50.6,
+    "source": "backtest_entrainement:eq_sweep:2023-11-01..2025-06-30",
+    "sample_n": 77
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Sweep du pool buy-side intact eqh_15m_0 (equal highs 15m) puis reclaim ; seul setup du catalogue à R moyen positif sur l'entraînement (0.0198)."
+    },
+    {
+      "id": "S2",
+      "setup_id": "eq_sweep",
+      "direction": "long",
+      "note": "Sweep du pool sell-side intact eql_15m_0 (equal lows 15m) puis reclaim ; direction symétrique faute de biais."
+    }
+  ],
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Tendance 1D bearish vs 4H et 1H bullish vs 15m bearish (mêmes bougies, ne s'additionnent pas).",
+    "Taux : détente sur 1 jour vs hausse marquée sur 20 jours.",
+    "Edge d'eq_sweep quasi nul (R moyen 0.0198, n=77) : la proposition est exploratoire."
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Entrée dans une fenêtre de blackout (le calendrier ne liste aucun événement à 48 h, mais toute annonce imprévue majeure suspend le plan).",
+    "va_rejection (R moyen -0.0305) et asia_break (R moyen -0.1956) non proposés : R moyen négatif sur l'entraînement.",
+    "bos_retest non proposé : quarantined."
+  ],
+  "plan_invalidated_if": [
+    "Les pools eqh_15m_0 et eql_15m_0 sont cassés sans reclaim (déplacement directionnel net), ce qui supprime les conditions du setup.",
+    "Annonce macro imprévue de rang 1 ou 2 pendant la séance."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

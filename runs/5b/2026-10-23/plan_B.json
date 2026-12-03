@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-10-23T07:00:00+02:00",
+  "as_of": "2026-10-23T07:00:00+02:00",
+  "bias": "bearish",
+  "confidence_pct": 52,
+  "confidence_rationale": "Structure baissière alignée 1D/4H/1H/15m/5m (une seule famille de preuves : mêmes bougies XAU) ; la règle naïve 4H=1H n'a été juste que 52,5 % des jours d'entraînement (n=305), donc avantage directionnel minime. Prix de référence sous la VAL de la veille, PDL et PWL cassés. Macro : corrélation or/taux non faible (as_expected) mais signaux mixtes (DFII10 -8 pb sur 5 j, +13 pb sur 20 j) : pas de preuve nette. Mouvement déjà étendu (range du jour 44,5 vs ADR20 73,9), risque de rebond technique.",
+  "decision": "bearish",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Seul setup non quarantined à R moyen positif sur l'entraînement (+0,0198, taux de gain 50,6 %, n=77). Sens short cohérent avec la structure baissière (pool buy_side eqh_15m_0 intact = plus haut asiatique). Paramètres appliqués par le code."
+    }
+  ],
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Taux réels en baisse sur 5 jours (DFII10 -8 pb) favorables à l'or, contre une structure de prix baissière.",
+    "Extension baissière avancée (range du jour déjà large rapporté à l'ADR20) : risque de retour vers la valeur de la veille."
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Entrée dans une fenêtre de blackout calendrier (aucun événement listé à as_of, à revérifier).",
+    "Aucune condition du setup eq_sweep (sweep + reclaim + clôture de déclenchement) observée par le code.",
+    "va_rejection et asia_break non proposés : R moyen négatif sur l'entraînement (-0,0305 et -0,1956)."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus du dernier swing haut 1H (computed/structure.json#swing_high_1h_1), qui annulerait la structure baissière intrajournalière.",
+    "Réintégration et acceptation dans la zone de valeur de la veille (au-dessus de computed/volume_profile.json#val_prev_day).",
+    "Publication d'un événement macro de rang 1 non présent dans le calendrier à as_of."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

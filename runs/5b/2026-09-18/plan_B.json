@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-09-18T07:00:00+02:00",
+  "as_of": "2026-09-18T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 45,
+  "decision": "neutral",
+  "statistical_probability": {
+    "value_pct": 50.6,
+    "source": "backtest_entrainement:eq_sweep:2023-11-01..2025-06-30",
+    "sample_n": 77
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Pool buy-side eqh_15m_1 / pdh intact au-dessus du prix ; sens cohérent avec la tendance 1D baissière et la hausse des taux (corrélation 20 j as_expected)."
+    },
+    {
+      "id": "S2",
+      "setup_id": "eq_sweep",
+      "direction": "long",
+      "note": "Uniquement si un nouveau pool sell-side confirmé est balayé puis repris ; tendance 4H/1H haussière."
+    }
+  ],
+  "confidence_rationale": "Prix (une seule famille) contradictoire : 1D baissier (CHoCH baissier 16/09) contre 4H/1H/15m/5m haussiers. Macro : taux réels et nominaux en forte hausse sur 5 et 20 jours avec corrélation 20 j as_expected (négative pour l'or), mais 60 j weak pour DFII10/DGS10. Pas de CVD exploitable, profil TPO dégradé. Aucune lecture directionnelle ne dépasse 50 % ; seul eq_sweep a un R moyen d'entraînement positif (marginal), proposé dans les deux sens.",
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Structure 1D baissière vs 4H/1H/15m/5m haussières (mêmes bougies XAU : une seule famille de preuve)",
+    "Hausse des taux (pression baissière, corrélation 20 j as_expected) vs rebond intraday haussier ; corrélation 60 j weak pour DFII10 et DGS10"
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Entrée dans une fenêtre de blackout (le code l'applique)",
+    "Aucun pool d'equal highs/lows confirmé selon les règles du catalogue",
+    "Publication imprévue à fort impact non présente dans computed/calendar.json"
+  ],
+  "plan_invalidated_if": [
+    "computed/* mis à jour avec un statut failed ou des données périmées",
+    "Événement macro à fort impact non prévu au calendrier",
+    "Le setup eq_sweep passe au statut quarantined"
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

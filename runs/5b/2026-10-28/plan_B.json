@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-10-28T07:00:00+01:00",
+  "as_of": "2026-10-28T07:00:00+01:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Une seule famille de preuves (bougies XAU/USD) et elle se contredit : 1D baissier (dernier BOS baissier 1D), 4H et 1H haussiers (CHoCH haussiers du 27/10), 15m et 5m baissiers (BOS baissiers de la nuit). Macro non retenue : corrélations or/taux 'weak' sauf DGS2 60 j. Orderflow non disponible, profil TPO dégradé. Aucune raison de s'écarter de 50 %. va_rejection (R moyen -0,0305) et asia_break (R moyen -0,1956) exclus car R moyen d'entraînement négatif ; seul eq_sweep est non négatif (0,0198, n = 77), avance quasi nulle : scénarios des deux côtés, sans biais.",
+  "decision": "neutral",
+  "statistical_probability": {
+    "value_pct": 50.6,
+    "source": "backtest_entrainement:eq_sweep:2023-11-01..2025-06-30",
+    "sample_n": 77
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "long",
+      "note": "Sweep d'un pool sell_side puis reprise ; conditions appliquées par le code."
+    },
+    {
+      "id": "S2",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Sweep d'un pool buy_side puis reprise ; conditions appliquées par le code."
+    }
+  ],
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Structure : 1D baissier contre 4H/1H haussiers contre 15m/5m baissiers (même famille de données, pas de résolution par vote).",
+    "Taux en baisse sur 5 et 20 jours mais corrélation or/taux 'weak' sur la plupart des fenêtres : non retenu comme preuve.",
+    "Orderflow non disponible (pas de volume) ; profil TPO en statut dégradé."
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Entrée dans une fenêtre de blackout (calendrier vide sur 48 h à as_of, à revérifier).",
+    "Aucun pool d'equal highs/lows confirmé par le code au moment du déclenchement.",
+    "Données de prix en retard ou incomplètes au moment du déclenchement."
+  ],
+  "plan_invalidated_if": [
+    "Publication d'un événement macro rang 1 ou 2 absent du calendrier.",
+    "Flux de prix interrompu ou modules computed dégradés au-delà du profil TPO."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

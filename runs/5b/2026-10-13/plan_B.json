@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-10-13T07:00:00+02:00",
+  "as_of": "2026-10-13T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 45,
+  "confidence_rationale": "Structure contradictoire (1D et 4H baissiers, CHoCH baissier 4H cette nuit, contre 1H/15m/5m haussiers après sweep du PDL et reprise) : une seule famille de données (bougies XAU) qui se contredit. Macro non faible (corrélations or/taux négatives comme attendu) mais ambiguë : taux réels en hausse sur 20 j (défavorable à l'or) et en légère baisse sur 5 j. Prix de référence collé au VAH de la veille et au plus haut asiatique, sans flux d'ordres (orderflow non disponible). Aucune direction n'atteint 50 %.",
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": [],
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Tendance 1D/4H baissière (BOS baissier 1D, CHoCH baissier 4H à 01:00 UTC) vs 1H/15m/5m haussiers (CHoCH haussier 1H et 15m à 03:00 UTC, BOS haussier 5m) : mêmes bougies, pas de tranchage possible.",
+    "Taux : DFII10 +31 pb sur 20 j (baissier or) vs -1 pb sur 5 j (neutre) ; corrélation or/taux non faible mais signal directionnel incohérent selon l'horizon.",
+    "Prix au contact du VAH de la veille (4196.5) et du plus haut asiatique (4196.3911) : rejet (va_rejection short) ou cassure (asia_break long) possibles, mais ces deux setups ont un R moyen négatif sur l'entraînement."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Conflit de tendance non résolu entre unités de temps hautes et basses.",
+      "va_rejection (R moyen -0.0305, n=389) et asia_break (R moyen -0.1956, n=270) ont un R moyen négatif sur l'entraînement : pas de raison écrite suffisante pour les proposer.",
+      "eq_sweep (R moyen 0.0198, n=77) a un avantage quasi nul et le seul pool d'equal highs 15m (eqh_15m_0) est déjà cassé.",
+      "Orderflow non disponible : aucune confirmation de flux possible."
+    ]
+  },
+  "abstain_when": [
+    "Structure multi-unités de temps contradictoire sans confirmation indépendante (flux, macro cohérente).",
+    "Seuls des setups à R moyen négatif ou quasi nul sont applicables au contexte."
+  ],
+  "plan_invalidated_if": [
+    "Un nouveau pool d'equal highs/lows 15m confirmé se forme et l'alignement 4H/1H se rétablit dans un sens (réévaluation possible d'eq_sweep).",
+    "Publication d'un événement macro de rang 1 ou 2 non présent dans le calendrier (calendar.json vide sur 48 h)."
+  ]
+}

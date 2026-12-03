@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-09-03T07:00:00+02:00",
+  "as_of": "2026-09-03T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Une seule famille de prix (bougies XAU, toutes UT haussières après CHoCH 4H/1H et prix au-dessus du PDH) contre une macro défavorable (DGS2 +22 pb sur 5 j, corrélation or/DGS2 'as_expected' sur 20 et 60 j). Règle A d'entraînement à 52.5 % : avantage directionnel non distinguable du hasard. Pas de biais.",
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [],
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Structure prix haussière sur toutes les unités de temps (une seule preuve : mêmes bougies) vs hausse des taux nominaux 2 ans/10 ans avec corrélation or/taux 'as_expected' (DGS2) ; DFII10 'weak', donc non retenu.",
+    "Tendance 1D haussière mais séquence 4H de BOS baissiers du 28/08 au 01/09 avant le CHoCH haussier de 05:00 UTC : rebond ou reprise de tendance non tranché."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Biais indécis : structure prix et macro taux en conflit.",
+      "va_rejection : prix d'ouverture très au-dessus de la zone de valeur de la veille, setup hors contexte ; R moyen d'entraînement négatif (-0.0305).",
+      "asia_break : R moyen d'entraînement nettement négatif (-0.1956), aucune raison écrite de le proposer.",
+      "eq_sweep : seul setup à R moyen positif (0.0198, n=77, taux de gain 50.6 %), avantage non significatif ; seul pool interne (equal lows 15m) loin sous le prix de référence.",
+      "Profil volume dégradé (TPO sans volume) et orderflow non disponible : aucune confirmation de flux."
+    ]
+  },
+  "abstain_when": [
+    "Entrée dans une fenêtre de blackout rang 1 ou 2 (aucun événement au calendrier sur 48 h à as_of).",
+    "Conflit structure prix / taux non résolu."
+  ],
+  "plan_invalidated_if": [
+    "Retour du prix sous le CHoCH 4H/1H (last_break_4h) qui annulerait la structure haussière intraday.",
+    "Publication d'un événement macro rang 1 ou 2 non présent au calendrier à as_of."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

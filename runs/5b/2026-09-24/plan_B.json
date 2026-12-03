@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-09-24T07:00:00+02:00",
+  "as_of": "2026-09-24T07:00:00+02:00",
+  "bias": "bearish",
+  "confidence_pct": 54,
+  "confidence_rationale": "Structure baissière sur toutes les unités de temps (1D CHOCH baissier, 4H/1H CHOCH baissier sous 4290.38, 15m/5m baissiers) = une seule famille de preuves (mêmes bougies XAU) ; taux en hausse sur 20 j (DFII10 +25 pb, DGS2 +47 pb) avec corrélation or/taux négative conforme (non weak) = seconde famille, plutôt baissière mais neutre sur 1-5 j. Règle A (4H=1H) n'a raison que 52.5 % du temps à l'entraînement : avantage faible, confiance à peine au-dessus de 50.",
+  "decision": "bearish",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Seul setup non quarantined à R moyen positif à l'entraînement (+0.0198, n=77, avantage quasi nul). Short uniquement, dans le sens du biais, si un pool d'equal highs est balayé puis repris selon le catalogue. va_rejection (R -0.0305) et asia_break (R -0.1956) écartés car R moyen négatif."
+    }
+  ],
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Prix de référence (4290.16) au contact du POC de la veille (4285.5) et dans la zone de valeur de la veille (4277.5-4331.5) : contexte d'équilibre/rotation plutôt que de tendance.",
+    "Pool sell-side 15m intact (eql_15m_0, 4281.37) et plus bas de la veille (4270.73) juste sous le prix : un balayage suivi d'un rebond haussier est plausible.",
+    "Taux : variations 1 j / 5 j faibles et de signe mixte (DGS2 -5 pb sur 1 j, DGS10 -4 pb sur 5 j) ; la pression baissière macro est surtout sur 20 j.",
+    "Orderflow non disponible (pas de volume) ; profil TPO en statut degraded."
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Aucun pool d'equal highs intact proche n'est balayé puis repris selon les règles du catalogue.",
+    "Entrée tombant dans une fenêtre de blackout (aucun événement au calendrier sur 48 h à as_of, à revérifier).",
+    "Clôture 1H au-dessus du dernier swing haut 1H (4304.10576) avant tout déclenchement."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 4H au-dessus du swing haut 4H 4370.43835 (fin de la structure baissière 4H).",
+    "Clôture 1H au-dessus du swing haut 1H 4304.10576 suivie d'un CHOCH haussier 1H.",
+    "Publication d'une annonce macro non calendée de rang 1."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}
