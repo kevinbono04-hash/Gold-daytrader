@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-04-30T07:00:00+02:00",
+  "as_of": "2026-04-30T07:00:00+02:00",
+  "bias": "bearish",
+  "confidence_pct": 55,
+  "decision": "bearish",
+  "statistical_probability": {
+    "value_pct": 50.6,
+    "source": "backtest_entrainement:eq_sweep:2023-11-01..2025-06-30",
+    "sample_n": 77
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Sweep du pool d'equal highs 15m (= plus haut asiatique, intact, MS-03) puis reclaim et clôture 5m de déclenchement, tels que définis par le catalogue ; cohérent avec l'hypothèse MS-04. Seul setup non quarantined à R moyen d'entraînement positif (0.0198, n=77) : avantage statistique quasi nul."
+    }
+  ],
+  "confidence_rationale": "Une seule preuve directionnelle indépendante : le groupe G4 (bougies XAU/USD), baissier en 1D/4H (MS-01) mais contredit par le CHoCH haussier 1H (MS-02) ; la règle A ne s'applique pas (4H bearish ≠ 1H bullish). Le groupe taux G2 (MAC-03) n'est pas compté : corrélation or/DFII10 weak sur 20 j et 60 j, or/DGS2-DGS10 weak sur 60 j. Probabilité à peine au-dessus de 50 %.",
+  "evidence_for": ["MS-01", "MS-04"],
+  "evidence_against": ["MS-02"],
+  "unresolved_conflicts": [
+    "G4 : 1D/4H baissiers contre CHoCH haussier 1H (lui-même contesté par 15m/5m baissiers) — même famille de bougies, conflit non tranché.",
+    "G2 : taux nominaux en hausse (MAC-03, baissier pour l'or) mais relation or/taux weak sur 60 j — non compté.",
+    "G1 : calendrier manuel vide et daté du 2026-01-01 (MAC-01, stale) — absence de blackout non vérifiable en rejeu."
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Le scénario S1 ne se déclenche que si les conditions du catalogue eq_sweep sont toutes observées par le code (sweep, reclaim, trigger_close) ; sinon aucun trade.",
+    "Entrée tombant dans une fenêtre de blackout (règle du catalogue) ; un événement macro de rang 1 connu mais absent du calendrier manuel doit être traité comme blackout.",
+    "Clôture 1H au-dessus du pdh (computed/sessions.json#pdh) avant le déclenchement."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus du pdh 4609.97231 (computed/sessions.json#pdh) : biais baissier invalidé (MS-04).",
+    "Sweep du pdl 4511.1187 (computed/sessions.json#pdl) suivi d'une clôture 15m de retour au-dessus : cible baissière consommée.",
+    "Publication d'un événement macro de rang 1 non saisi dans le calendrier manuel (MAC-01)."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-05-21T07:00:00+02:00",
+  "as_of": "2026-05-21T07:00:00+02:00",
+  "bias": "bearish",
+  "confidence_pct": 55,
+  "confidence_rationale": "Deux groupes indépendants baissiers seulement (G1 taux : DFII10/DGS2 en hausse avec corrélation or/taux as_expected, donc la macro compte ; G4 bougies XAU : 1D/4H bearish, sweep des equal highs 1H réintégré puis CHoCH 15m). G2/G3 neutres, aucun groupe haussier. Mais G4 est interne-conflictuel (1H bullish, prix au-dessus de la VA de la veille) et la règle naïve 4H=1H ne s'applique pas (4H et 1H divergent) ; base de référence règle A à 52.5 % seulement : confiance modeste.",
+  "decision": "bearish",
+  "statistical_probability": {
+    "value_pct": 50.6,
+    "source": "backtest_entrainement:eq_sweep:2023-11-01..2025-06-30",
+    "sample_n": 77
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Seul setup non quarantined à R moyen d'entraînement non négatif (+0.0198, n=77, avantage quasi nul). Short uniquement, aligné sur G1+G4. Aucun pool d'equal highs intact à as_of (eqh 1H swept, eqh 15m broken) : ne se déclenche que si un nouveau pool se forme puis est balayé et réintégré. va_rejection (R -0.0305) et asia_break (R -0.1956) écartés pour R moyen négatif ; eq_sweep long sur eql_1h_0 écarté car contraire au biais."
+    }
+  ],
+  "evidence_for": ["MAC-01", "MAC-02", "MAC-05", "MS-01", "MS-03"],
+  "evidence_against": ["MS-02", "MS-05"],
+  "unresolved_conflicts": [
+    "G4 (mêmes bougies XAU) : 1H bullish (BOS haussier) contre 1D/4H/15m/5m bearish ; compté comme une seule preuve baissière affaiblie.",
+    "Prix au-dessus de la VAH de la veille et dans la valeur du jour en formation (acceptation plus haut possible, non confirmée).",
+    "Calendrier manuel vide sur 48 h (fichier daté du 2026-01-01) : l'absence d'événements n'est pas garantie, aucun blackout calculé.",
+    "Dernières valeurs FRED du 2026-05-19 : la séance du 2026-05-20 n'est pas intégrée dans G1."
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Publication macro US de rang 1 ou 2 découverte dans la journée (calendrier manuel non fiable) : pas d'entrée dans sa fenêtre.",
+    "Clôture 1H au-dessus de 4571.01065 (asia_high / swing_high_1h_0) avant tout déclenchement.",
+    "Aucun pool d'equal highs 15m confirmé par le code : pas de scénario actif."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus de 4571.01065 (sweep devenu cassure acceptée, MS-03 invalidé).",
+    "Clôture 15m au-dessus de 4534.60488 avec rejet haussier neutralisant le CHoCH baissier 15m.",
+    "Flag de corrélation or/taux passant à weak ou inverted, ou repli marqué de DFII10/DGS2 (G1 n'est plus une preuve)."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

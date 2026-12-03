@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-03-13T07:00:00+01:00",
+  "as_of": "2026-03-13T07:00:00+01:00",
+  "status": "degraded",
+  "summary": "Le brouillon est globalement solide (no_trade, une seule famille G4 reconnue, macro G2 écartée, setups à R négatif non proposés) et je ne conteste pas la décision. En revanche l'étiquette 'bearish' omet des faits contraires de la même famille : prix de référence au-dessus de l'ouverture du jour et de la clôture de la veille après un rebond d'Asie depuis le PDL, 1D haussier, et une structure 4H qui alterne CHoCH haussiers/baissiers depuis le 03/03. Avec une base statistique à 52.5 % et un seul groupe de preuves, 'undecided' serait plus cohérent que 'bearish'.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé sous-estimé : le prix de référence 5104.01603 (06:00 UTC) est au-dessus de l'ouverture du jour 5079.80126 et de la clôture de la veille 5079.16964 ; le plus bas 4H/1H 5058.12993 (= PDL) a servi de point de départ au rebond asiatique jusqu'à 5127.98504. La séance en cours est donc haussière depuis l'ouverture malgré les BOS 15m/5m baissiers de 05:45 UTC, et le 1D reste haussier (dernier BOS 5250.6274, swing bas 1D 5014.43471 intact).",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/sessions.json (reference_price)", "timestamp": "2026-03-13T06:00:00Z", "value": 5104.01603, "proxy": true},
+        {"source": "computed/sessions.json#day_open", "timestamp": "2026-03-12T21:00:00Z", "value": 5079.80126, "proxy": true},
+        {"source": "computed/sessions.json#pdc", "timestamp": "2026-03-12T21:00:00Z", "value": 5079.16964, "proxy": true},
+        {"source": "computed/structure.json#swing_low_4h_0", "timestamp": "2026-03-13T05:00:00Z", "value": 5058.12993, "proxy": true},
+        {"source": "computed/structure.json#swing_low_1d_1", "timestamp": "2026-03-11T21:00:00Z", "value": 5014.43471, "proxy": true}
+      ],
+      "depends_on_data": ["computed/sessions.json", "computed/structure.json", "twelvedata:XAU/USD"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "La structure 4H n'a pas de persistance récente : 5 CHoCH alternés depuis le 03/03 (baissier 03/03, haussier 06/03, baissier 09/03, haussier 10/03, baissier 12/03). Le dernier CHoCH baissier 4H (5125.12604) n'est donc pas, à lui seul, un signal directionnel fiable sur ce régime de range large (GVZ 30.68).",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json (timeframes 4H recent_events)", "timestamp": "2026-03-12T17:00:00Z", "value": "choch bearish 2026-03-03, choch bullish 2026-03-06, choch bearish 2026-03-09, choch bullish 2026-03-10, choch bearish 2026-03-12", "proxy": true},
+        {"source": "data_quality.json (freshness:GVZCLS)", "timestamp": "2026-03-12T22:00:00Z", "value": 30.68, "proxy": false}
+      ],
+      "depends_on_data": ["computed/structure.json", "twelvedata:XAU/USD"]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MS-02",
+      "argument": "Biais de confirmation : evidence_against ne retient que MS-01, alors que des faits G4 contraires existent (prix au-dessus de day_open/pdc, rebond depuis le PDL, alternance de CHoCH 4H). Ils ne changent pas la décision no_trade mais affaiblissent l'étiquette 'bearish'.",
+      "evidence": [
+        {"source": "computed/sessions.json#day_open", "timestamp": "2026-03-12T21:00:00Z", "value": 5079.80126, "proxy": true},
+        {"source": "computed/sessions.json (reference_price)", "timestamp": "2026-03-13T06:00:00Z", "value": 5104.01603, "proxy": true},
+        {"source": "computed/structure.json (timeframes 4H recent_events)", "timestamp": "2026-03-12T17:00:00Z", "value": "5 CHoCH alternés depuis 2026-03-03", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MS-04",
+      "argument": "evidence_for liste MS-02, MS-04 et MS-05, tous du groupe G4 (mêmes bougies xau_bars) ; MS-04 est de plus une hypothèse, pas un fait. Le rationale le reconnaît (une seule preuve indépendante), mais la liste peut être lue comme trois preuves : à présenter comme un seul groupe.",
+      "evidence": [
+        {"source": "evidence_matrix.json (groups G4)", "timestamp": "2026-03-13T07:00:00+01:00", "value": "G4 = MS-01..MS-07, data xau_bars ; independent_groups_by_direction.bearish = 1", "proxy": false}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MS-01",
+      "argument": "Confiance incohérente avec l'étiquette : un seul groupe directionnel (G4), lui-même en conflit interne 1D vs 4H/1H/15m/5m, et une base statistique de 52.5 % (règle A, n=305) que le brouillon qualifie lui-même de pile ou face. Les règles projet autorisent 'undecided' ; c'est l'étiquette la plus cohérente avec ces preuves.",
+      "evidence": [
+        {"source": "evidence_matrix.json (independent_groups_by_direction)", "timestamp": "2026-03-13T07:00:00+01:00", "value": "bullish 0, bearish 1, neutral 2, unclear 1", "proxy": false},
+        {"source": "computed/structure.json (trend_conflicts)", "timestamp": "2026-03-13T06:00:00Z", "value": "1D bullish vs 4H/1H/15m/5m bearish", "proxy": true}
+      ]
+    }
+  ],
+  "levels": [
+    {"label": "Ouverture du jour (17:00 NY)", "price": 5079.80126, "source_ref": "computed/sessions.json#day_open", "timeframe": "1D"},
+    {"label": "Clôture de la veille", "price": 5079.16964, "source_ref": "computed/sessions.json#pdc", "timeframe": "1D"},
+    {"label": "Plus haut Asie", "price": 5127.98504, "source_ref": "computed/sessions.json#asia_high"},
+    {"label": "Swing haut 15m", "price": 5117.31723, "source_ref": "computed/structure.json#swing_high_15m_1", "timeframe": "15m"},
+    {"label": "Swing bas 1D", "price": 5014.43471, "source_ref": "computed/structure.json#swing_low_1d_1", "timeframe": "1D"}
+  ],
+  "invalidations": [
+    "Lecture baissière réfutée si clôture 15m au-dessus du swing haut 15m 5117.31723 (computed/structure.json#swing_high_15m_1) puis reprise du plus haut Asie 5127.98504 (computed/sessions.json#asia_high).",
+    "Lecture baissière affaiblie si le prix tient au-dessus de l'ouverture du jour 5079.80126 (computed/sessions.json#day_open) pendant Londres.",
+    "Scénario haussier opposé (CTR-01) réfuté si clôture 15m sous asia_low 5098.0565 avec acceptation, puis cassure du PDL 5058.12993."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5", "status": "ok", "proxy": true, "timestamp": "2026-03-13T06:00:00Z"},
+      {"name": "twelvedata:XAU/USD:H1", "status": "ok", "proxy": true, "timestamp": "2026-03-13T06:00:00Z"},
+      {"name": "FRED:GVZCLS", "status": "ok", "proxy": false, "timestamp": "2026-03-12T22:00:00Z"},
+      {"name": "futures:GC", "status": "not_found", "proxy": false}
+    ],
+    "missing": ["futures:GC", "volume réel (profil TPO uniquement)", "fichier source de la règle A (52.5 %, n=305) non vérifié dans le périmètre lu"],
+    "warnings": ["Données OTC agrégées (proxy)", "Sauts de clôture M5/H1 signalés par data_quality.json", "Calendrier manuel horodaté 2026-01-01, exhaustivité non vérifiée"]
+  }
+}

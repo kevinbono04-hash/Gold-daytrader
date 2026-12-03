@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-05-27T07:00:00+02:00",
+  "as_of": "2026-05-27T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Seule preuve directionnelle hors bougies : G1 (taux FRED, baissier). G5 (bougies XAU) est mixte, pas haussier : ses faits de force 2 (MS-01) donnent 1D/1H baissiers contre 4H/15m/5m haussiers, et le côté haussier ne repose que sur l'hypothèse MS-04 (force 1). Ce penchant baissier ne suffit pas pour un biais au-dessus de 50 %, car G1 est marginalement stale et G5 reste en conflit. Le no_trade ne dépend pas du biais : eq_sweep a un R moyen d'entraînement quasi nul (+0.0198, n=77), va_rejection (-0.0305) et asia_break (-0.1956) sont négatifs, et bos_retest est quarantined. Réponses au contradicteur : challenge MS-04 accepté, le rationale ne présente plus un équilibre 1 contre 1 mais un camp haussier sans preuve factuelle ; challenge MAC-05 accepté, G3 réutilise les séries FRED de G1 et ne sert plus que de condition d'admissibilité de la macro (corrélation non weak), pas de confirmation ; challenge MAC-01 accepté sur la forme, avec le seuil retenu de data_quality.json (5 j, dépassé à 5.21 j) qui dégrade légèrement G1 sans changer la décision ; CTR-01 accepté comme scénario sous-estimé, mais réfuté comme base d'un biais baissier, car c'est une hypothèse de force 1 qui recombine G5 et G1 sans ajouter de donnée indépendante, et aucun setup du catalogue n'offre d'avantage démontré pour la jouer.",
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 50.6,
+    "source": "backtest_entrainement:eq_sweep:2023-11-01..2025-06-30",
+    "sample_n": 77
+  },
+  "catalog_scenarios": [],
+  "evidence_for": ["MAC-01"],
+  "evidence_against": ["MS-04"],
+  "unresolved_conflicts": [
+    "G1 (taux, baissier : DFII10 +27 pb et DGS2 +35 pb sur 20 j, séries au 2026-05-22) vs G5 (bougies XAU, mixte) : le penchant baissier (CTR-01) n'est pas confirmé par une donnée indépendante fraîche.",
+    "Intra-G5 (mêmes bougies, une seule preuve) : 1D/1H baissiers vs 4H/15m/5m haussiers (MS-01). MS-02 tient la reprise 15m/5m pour interne tant que 4527.95 n'est pas cassé en clôture 1H.",
+    "Fraîcheur FRED : stale=false dans la matrice (79 h < 168 h) mais warn dans data_quality (5.21 j > 5 j). Le seuil de data_quality est retenu (choix prudent), ce qui ne change pas la décision.",
+    "statistical_probability 50.6 (eq_sweep) recopiée de computed/setup_stats.json, que le Director avait le droit de lire : la réserve du contradicteur sur ce chiffre vient de son propre périmètre de lecture, pas d'une incohérence."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Aucun biais au-dessus de 50 % : un seul groupe directionnel indépendant (G1, baissier, marginalement stale) face à une structure XAU en conflit (G5 mixte).",
+      "Aucun setup non quarantined n'a d'avantage démontré : eq_sweep a un R moyen de +0.0198 (n=77), indiscernable de zéro ; va_rejection et asia_break ont un R moyen négatif à l'entraînement, et aucune raison écrite ne justifie de les proposer.",
+      "Le calendrier manuel est vide sur 48 h et n'a pas été recoupé (MAC-06) ; les séries de taux sont en warn de fraîcheur."
+    ]
+  },
+  "abstain_when": [
+    "Un événement macro US de rang 1 apparaît hors du calendrier saisi.",
+    "Les données FRED restent stale et la structure multi-timeframe reste en conflit."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus de 4527.95 (swing haut 1H, MS-02/MS-07) : la lecture baissière 1H tombe et CTR-01 est invalidé.",
+    "Clôture 15m sous 4497.21 (bas Asie, MS-07), puis clôture 1H sous 4482.70 (PDL) : 1D, 1H et 4H seraient alignés à la baisse avec G1 (CTR-01), et l'undecided serait à réévaluer.",
+    "De nouvelles données FRED montrent une baisse marquée des taux réels (DFII10) : G1 cesse d'être baissier."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

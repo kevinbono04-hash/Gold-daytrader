@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-04-27T07:00:00+02:00",
+  "as_of": "2026-04-27T07:00:00+02:00",
+  "status": "ok",
+  "summary": "Le brouillon C est globalement solide : undecided à 50 % est cohérent avec 0 groupe indépendant directionnel, sans double comptage. Deux faiblesses : S1/S2 s'adossent à des pools 1H/1D alors que eq_sweep (et sa statistique n=77) exige un pool d'equal highs/lows 15m, et le seul pool 15m calculé est cassé ; le blackout du catalogue repose sur un calendrier périmé (stale). Le scénario le plus sous-estimé est l'acceptation haussière au-dessus de la valeur (1D/1H/15m haussiers, prix au-dessus des deux VAH), qui reste une hypothèse faible.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario sous-estimé (hypothèse) : continuation haussière par acceptation au-dessus de la valeur. Le prix de référence 4725.3642 est au-dessus de la VAH veille 4710.5 ; 1D (CHoCH haussier 4602.63009), 1H (BOS haussier 4711.17216) et 15m (CHoCH haussier 4710.05128) sont haussiers ; la séquence 5m du jour compte trois BOS haussiers (4709.38315, 4722.72553, 4728.28958) avant un unique CHoCH baissier 5m à 4725.21572 (clôture 4725.11253). Le brouillon place S1 (short) en premier et ne propose aucun chemin pour une acceptation au-dessus de la VAH hors sweep, alors que MS-05 la présente comme l'un des deux scénarios à départager.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-04-27T05:00:00Z", "value": 4725.3642, "proxy": true},
+        {"source": "computed/volume_profile.json#vah_prev_day", "timestamp": "2026-04-24T21:00:00Z", "value": 4710.5, "proxy": true},
+        {"source": "computed/structure.json#last_break_15m", "timestamp": "2026-04-27T02:45:00Z", "value": 4710.05128, "proxy": true},
+        {"source": "computed/structure.json#timeframes[5m].recent_events", "timestamp": "2026-04-27T04:50:00Z", "value": "3 BOS haussiers 02:40-04:35 UTC puis CHoCH baissier 4725.21572", "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "computed/sessions.json", "computed/volume_profile.json", "twelvedata:XAU/USD:M5", "twelvedata:XAU/USD:H1"]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MS-03",
+      "argument": "Hors catalogue : eq_sweep exige un pool d'equal highs/lows 15m (market_conditions 'pool', trigger 'barre 15m qui dépasse le pool'). Or S1 est adossé à eqh_1h_0 (1H) et au PDH (pool 1D, 1 touche), et S2 ne dispose d'aucun pool sell-side 15m. Dans liquidity.json, le seul pool 15m (eqh_15m_0, 4696.60888) est 'broken'. La statistique eq_sweep (n=77, r_moyen 0.0198, 50.6 %) ne s'applique donc pas au cluster PDH/eqh 1H tel que décrit dans S1 ; la note de S1 devrait être retirée ou conditionnée explicitement à l'apparition d'un nouveau pool 15m détecté par le code (la condition d'abstention 3 le couvre partiellement).",
+      "evidence": [
+        {"source": "computed/liquidity.json#pools[eqh_15m_0]", "timestamp": "2026-04-24T10:15:00Z", "value": "15m, status broken, 4696.60888", "proxy": true},
+        {"source": "computed/liquidity.json#eqh_1h_0", "timestamp": "2026-04-24T19:00:00Z", "value": "1H, status intact, 4744.30754", "proxy": true},
+        {"source": "computed/liquidity.json#pools[pdh]", "timestamp": "2026-04-24T21:00:00Z", "value": "1D prev_day_high, touches 1, 4742.65975", "proxy": true},
+        {"source": "config/setups_catalog.yaml#eq_sweep", "timestamp": "2026-04-27T05:00:00Z", "value": "pool d'equal highs/lows confirmé (15m)"}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MAC-05",
+      "argument": "Fait périmé : l'abstention du catalogue eq_sweep (blackout) n'est pas vérifiable, car le calendrier date du 2026-01-01 (stale: true, 2789 h). Le brouillon met abstention.active=false et ne prévoit qu'une abstention réactive ('si un événement est identifié pendant la séance'). La condition du catalogue n'est donc pas démontrée satisfaite avant l'entrée : vérification préalable du calendrier requise avant d'activer S1/S2.",
+      "evidence": [
+        {"source": "evidence_matrix.json#MAC-05", "timestamp": "2026-01-01T00:00:00Z", "value": "stale: true, age_hours 2789.0"},
+        {"source": "data_quality.json#sources[calendar:calendar_manual.yaml]", "timestamp": "2026-01-01T00:00:00Z", "value": "0 événement / 24 h sur calendrier manuel non mis à jour"}
+      ]
+    }
+  ],
+  "levels": [
+    {"label": "VAH veille (TPO) : maintien au-dessus = acceptation (scénario CTR-01)", "price": 4710.5, "source_ref": "computed/volume_profile.json#vah_prev_day"},
+    {"label": "CHoCH haussier 15m : clôture 15m dessous = réfute CTR-01", "price": 4710.05128, "source_ref": "computed/structure.json#last_break_15m", "timeframe": "15m"},
+    {"label": "CHoCH baissier 5m : reprise par clôture 5m au-dessus = 5m réaligné sur 1H/15m", "price": 4725.21572, "source_ref": "computed/structure.json#last_break_5m", "timeframe": "5m"},
+    {"label": "Dernier CHoCH baissier 4H", "price": 4740.74681, "source_ref": "computed/structure.json#last_break_4h", "timeframe": "4H"},
+    {"label": "Equal highs 1H (pas un pool 15m)", "price": 4744.30754, "source_ref": "computed/liquidity.json#eqh_1h_0", "timeframe": "1H"}
+  ],
+  "invalidations": [
+    "Si le code ne détecte aucun nouveau pool d'equal highs/lows 15m pendant la séance, S1 et S2 restent inactifs : tout trade sur le PDH ou les equal highs 1H serait hors catalogue.",
+    "Clôture 15m sous 4710.05128 puis retour sous la VAH veille 4710.5 : le scénario haussier CTR-01 est réfuté et la lecture 'retour en valeur' du brouillon est renforcée.",
+    "Clôture 5m au-dessus de 4725.21572 puis clôtures 1H/4H au-dessus de 4740.74681 et du PDH 4742.65975 : S1 est invalidé (déjà prévu par le brouillon) et CTR-01 gagne du poids.",
+    "Un événement de rang 1/2 identifié dans un calendrier vérifié pour la séance : abstention du catalogue (blackout) à appliquer avant toute entrée."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5", "status": "ok", "proxy": true, "timestamp": "2026-04-27T05:00:00Z"},
+      {"name": "twelvedata:XAU/USD:H1", "status": "ok", "proxy": true, "timestamp": "2026-04-27T05:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "stale", "timestamp": "2026-01-01T00:00:00Z"}
+    ],
+    "missing": [
+      "Fichier de backtest eq_sweep (n=77, r_moyen 0.0198, 50.6 %) non retrouvé parmi les computed/*.json lus : statistique non vérifiée par le contradicteur",
+      "futures:GC (écart XAUUSD vs GC non vérifié)"
+    ],
+    "warnings": [
+      "Prix agrégateur OTC (proxy), pas le flux global du marché.",
+      "Spikes signalés par data_quality.json (M5 21/04 19:40 UTC ; H1 6 sauts janvier-février)."
+    ]
+  }
+}

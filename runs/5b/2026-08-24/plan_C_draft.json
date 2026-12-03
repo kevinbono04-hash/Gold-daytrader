@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-08-24T07:00:00+02:00",
+  "as_of": "2026-08-24T07:00:00+02:00",
+  "bias": "bullish",
+  "confidence_pct": 53,
+  "confidence_rationale": "Une seule preuve directionnelle indépendante (G4, bougies XAU/USD) : structure haussière alignée 1D à 5m, acceptation au-dessus du PDH/PWH et valeur TPO qui monte. La macro (G2) ne compte pas (corrélations or/taux weak) ; G1 et G3 sont neutres. Le biais naïf 4H=1H (règle A) n'a été juste que 52,5 % des jours d'entraînement, et l'essoufflement court terme (MS-02) plus l'amplitude déjà consommée (MS-06) empêchent de monter au-dessus.",
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [],
+  "evidence_for": ["MS-01", "MS-03", "MS-05"],
+  "evidence_against": ["MS-02", "MS-06"],
+  "unresolved_conflicts": [
+    "MS-02 vs MS-01 (même groupe G4) : structure haussière alignée mais sommets 15m décroissants depuis 02:15 UTC ; la poussée courte s'essouffle sous le plus haut asiatique.",
+    "MS-03 : le sweep du PDH/PWH reste ambigu (acceptation au-dessus ou rejet) tant qu'aucune clôture ne le confirme."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Aucun setup du catalogue n'est à la fois applicable et à espérance positive aujourd'hui.",
+      "eq_sweep (seul R moyen positif à l'entraînement, +0,0198, n=77, quasi nul) : MS-04 ne recense aucun pool d'equal highs/lows intact, la condition de marché n'est pas remplie.",
+      "asia_break : R moyen −0,1956 à l'entraînement (n=270) ; aucune raison écrite ne justifie de le proposer, et une partie du range quotidien est déjà consommée (MS-06).",
+      "va_rejection : R moyen −0,0305 (n=389) ; un short sur la VAH de la veille irait contre la seule preuve directionnelle (G4 haussier), un long exigerait un retour jusqu'à la VAL de la veille, loin du prix.",
+      "bos_retest : quarantined, non proposable.",
+      "Biais directionnel à peine au-dessus du hasard (une seule famille de données, taux de réussite historique de la règle A 52,5 %)."
+    ]
+  },
+  "abstain_when": [
+    "Toute publication ou intervention macro non présente dans calendar_manual.yaml (calendrier non revérifié en mode rejeu, MAC-01).",
+    "Données XAU/USD dégradées ou retardées (source proxy OTC, écart vs GC non vérifié)."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H sous le PDH/PWH 4631.91226 (computed/sessions.json#pdh) : l'acceptation au-dessus échoue, le biais haussier tombe.",
+    "Clôture 1H sous le plus bas asiatique 4596.85575 (computed/sessions.json#asia_low) : CHoCH baissier 1H, lecture haussière intraday invalidée.",
+    "Apparition d'un événement macro de rang 1 non prévu par le calendrier."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

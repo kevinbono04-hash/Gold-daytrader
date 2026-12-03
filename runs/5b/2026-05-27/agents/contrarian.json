@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-05-27T07:00:00+02:00",
+  "as_of": "2026-05-27T07:00:00+02:00",
+  "status": "degraded",
+  "summary": "Le brouillon (undecided, no_trade) est globalement solide : le no_trade repose sur l'absence de setup à avantage démontré, indépendamment du biais. Le scénario sous-estimé est la continuation baissière : le côté haussier de G5 ne tient qu'à une hypothèse de force 1 (MS-04), alors que les faits G5 de force 2 montrent 1D et 1H baissiers ; la symétrie « 1 groupe contre 1 » surestime donc légèrement le camp haussier. Cela ne suffit pas à justifier un biais : la seule preuve baissière hors bougies (G1) repose sur des taux FRED arrêtés au 2026-05-22, et G3 réutilise ces mêmes données.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario sous-estimé : continuation baissière. 1D baissier (CHoCH sous 4641.66) et 1H baissier (BOS sous 4501.05) sont des faits de force 2 (MS-01), dans le même sens que G1 (DFII10 +27 pb et DGS2 +35 pb sur 20 j). La corrélation or/taux est as_expected sur 20 j (XAU vs DGS2 -0.827). Le rebond 15m/5m reste interne tant que 4527.95 n'est pas cassé en clôture 1H (MS-02). Une clôture 15m sous le bas Asie 4497.21 rouvrirait PDL 4482.70, puis PWL 4454.14.",
+      "type": "hypothesis",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#last_break_1d", "timestamp": "2026-05-15T21:00:00Z", "value": 4641.66357, "proxy": true},
+        {"source": "computed/structure.json#last_break_1h", "timestamp": "2026-05-27T05:00:00Z", "value": 4501.04553, "proxy": true},
+        {"source": "computed/rates.json#DFII10", "timestamp": "2026-05-23T22:00:00Z", "value": "20d +27 pb"},
+        {"source": "computed/correlations.json", "timestamp": "2026-05-27T07:00:00+02:00", "value": -0.827}
+      ],
+      "depends_on_data": ["computed/structure.json", "twelvedata:XAU/USD", "computed/rates.json", "FRED:DFII10", "FRED:DGS2"]
+    }
+  ],
+  "levels": [
+    {"label": "Swing haut 1H", "price": 4527.94941, "source_ref": "computed/structure.json#swing_high_1h_0", "timeframe": "1H"},
+    {"label": "Plus bas Asie (en cours)", "price": 4497.21173, "source_ref": "computed/sessions.json#asia_low"},
+    {"label": "Plus bas de la veille (PDL)", "price": 4482.69679, "source_ref": "computed/sessions.json#pdl", "timeframe": "1D"},
+    {"label": "Plus bas semaine précédente (PWL)", "price": 4454.14458, "source_ref": "computed/sessions.json#pwl", "timeframe": "1D"}
+  ],
+  "challenges": [
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MS-04",
+      "argument": "Asymétrie de force masquée : le brouillon oppose « G1 baissier » à « G5 haussier ». Or la direction haussière de G5 vient uniquement de MS-04 (hypothèse, force 1). Les faits de G5 (MS-01, force 2) contiennent 1D et 1H baissiers. G5 est donc au mieux mixte, pas haussier. La conclusion undecided reste juste, mais le rationale devrait dire que le camp haussier n'a aucune preuve factuelle, plutôt que de présenter un équilibre 1 contre 1.",
+      "evidence": [
+        {"source": "evidence_matrix.json#groups.G5", "timestamp": "2026-05-27T07:00:00+02:00", "value": "direction bullish ; findings MS-01..MS-07 ; seul MS-04 bullish (hypothesis, strength 1)"},
+        {"source": "computed/structure.json#timeframes", "timestamp": "2026-05-27T05:00:00Z", "value": "1D bearish / 4H bullish / 1H bearish / 15m bullish / 5m bullish", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MAC-05",
+      "argument": "Il ne faut pas compter MAC-05 (G3) comme une confirmation de G1 : il réutilise les mêmes séries FRED (DFII10, DGS10, DGS2). Le brouillon ne le compte pas comme un groupe directionnel séparé, ce qui est correct. Mais le rationale écrit « corrélation non weak selon MAC-05 » pour soutenir G1 : c'est le même groupe de données, cité deux fois.",
+      "evidence": [
+        {"source": "evidence_matrix.json#groups.G3", "timestamp": "2026-05-27T07:00:00+02:00", "value": "data: correlations, fred_rates"},
+        {"source": "evidence_matrix.json#groups.G1", "timestamp": "2026-05-27T07:00:00+02:00", "value": "data: fred_rates"}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MAC-01",
+      "argument": "Qualification « stale » incohérente : la matrice de preuves marque MAC-01/02 stale=false (âge 79 h < seuil 168 h), alors que data_quality les signale en warn (5.21 j > seuil 5 j). Le dépassement est marginal. Le brouillon dégrade G1 sur ce motif, ce qui reste prudent et ne change pas la décision. Il faut toutefois choisir un seul seuil de fraîcheur pour pondérer G1.",
+      "evidence": [
+        {"source": "evidence_matrix.json#rows.MAC-01", "timestamp": "2026-05-27T07:00:00+02:00", "value": "age_hours 79.0 ; stale false ; stale_after_hours 168"},
+        {"source": "data_quality.json#freshness:DFII10", "timestamp": "2026-05-27T07:00:00+02:00", "value": "warn, metric 5.21, threshold 5.0"}
+      ]
+    }
+  ],
+  "invalidations": [
+    "Clôture 15m sous 4497.21 (bas Asie), puis clôture 1H sous 4482.70 (PDL, swing bas 4H) : 1D, 1H et 4H seraient alors alignés à la baisse avec G1, et l'undecided ne tiendrait plus.",
+    "Clôture 1H au-dessus de 4527.95 (swing haut 1H) : le scénario baissier CTR-01 est invalidé.",
+    "Données FRED postérieures au 2026-05-22 montrant une baisse des taux réels : G1 cesse d'être baissier.",
+    "Événement macro US de rang 1 découvert hors du calendrier manuel (horodaté 2026-01-01, non recoupé) : abstention obligatoire."
+  ],
+  "events": [],
+  "data_quality": {
+    "missing": ["FRED après 2026-05-22", "futures:GC", "volume réel (profil TPO)", "backtest eq_sweep (statistical_probability 50.6 non vérifiée : fichier hors périmètre de lecture)"],
+    "warnings": [
+      "Bougies Twelve Data proxy (OTC), une seule source de prix",
+      "Séries FRED en warn de fraîcheur (5.21 j > 5 j)",
+      "Mode rejeu : aucune recherche web"
+    ],
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-05-27T05:00:00Z"},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "stale", "timestamp": "2026-05-23T22:00:00Z"}
+    ]
+  }
+}

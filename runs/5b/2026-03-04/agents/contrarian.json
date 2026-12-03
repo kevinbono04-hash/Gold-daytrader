@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-03-04T07:00:00+01:00",
+  "as_of": "2026-03-04T07:00:00+01:00",
+  "status": "degraded",
+  "summary": "Le brouillon (undecided, no_trade, 50 %) est solide : il nomme lui-même le conflit G5, le calendrier périmé (MAC-06), la corrélation taux faible et les spikes, et je ne fabrique pas d'objection de fond. Le scénario le plus sous-estimé est haussier : aucune lecture haussière n'est écrite (0 groupe bullish dans la matrice) alors que le CHoCH 1H haussier a clôturé à 5173.52464, le CHoCH 15m est haussier et le prix de référence 5160.98542 est au-dessus de l'ouverture du jour 5086.09019 et de la clôture de la veille 5088.51267. Seule réserve de forme : evidence_for contient MS-01, MS-04 et MAC-05, qui sont neutres ou non tranchés, alors que la seule lecture directionnelle du dossier (MS-03) est baissière.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario sous-estimé (haussier) : le CHoCH haussier 1H (niveau 5146.21165, clôture de cassure 5173.52464 le 04/03 02:00 UTC) et le CHoCH haussier 15m (5129.74524, clôture 5133.71747) sont des cassures clôturées, alors que la seule lecture baissière (MS-03) est une hypothèse de force 1. Le prix de référence 5160.98542 est au-dessus de l'ouverture du jour 5086.09019 et de la clôture de la veille 5088.51267, et il est revenu au niveau de la clôture de cassure du CHoCH baissier 4H (5156.44383). On peut donc lire la cassure 4H du 03/03 comme un mouvement en échec jusqu'au PDL 4986.15049, avec un 1D toujours haussier (BOS 5250.6274). Cette lecture n'a ni déclencheur ni confirmation tant que l'asia_high 5189.02609 n'est pas franchi en clôture 1H.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#last_break_1h", "timestamp": "2026-03-04T02:00:00Z", "value": 5146.21165, "proxy": true},
+        {"source": "computed/structure.json timeframes[1H].recent_events[-1].close", "timestamp": "2026-03-04T02:00:00Z", "value": 5173.52464, "proxy": true},
+        {"source": "computed/structure.json#last_break_15m", "timestamp": "2026-03-04T00:45:00Z", "value": 5129.74524, "proxy": true},
+        {"source": "computed/structure.json timeframes[4H].recent_events[-1].close", "timestamp": "2026-03-03T14:00:00Z", "value": 5156.44383, "proxy": true},
+        {"source": "computed/sessions.json#day_open", "timestamp": "2026-03-03T22:00:00Z", "value": 5086.09019, "proxy": true},
+        {"source": "computed/sessions.json#pdc", "timestamp": "2026-03-03T22:00:00Z", "value": 5088.51267, "proxy": true},
+        {"source": "computed/sessions.json reference_price", "timestamp": "2026-03-04T06:00:00Z", "value": 5160.98542, "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "computed/sessions.json", "twelvedata:XAU/USD"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Contrepoids à CTR-01, qui reste du même groupe G5 (mêmes bougies) : le 5m a déjà fait un CHoCH baissier (5156.5171 le 04/03 05:05 UTC) et le prix est sous le BOS 1D 5250.6274 et sous le CHoCH 4H 5267.50196. CTR-01 n'ajoute donc aucune preuve indépendante et ne justifie pas de sortir de l'abstention.",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#last_break_5m", "timestamp": "2026-03-04T05:05:00Z", "value": 5156.5171, "proxy": true},
+        {"source": "computed/structure.json#last_break_4h", "timestamp": "2026-03-03T14:00:00Z", "value": 5267.50196, "proxy": true},
+        {"source": "evidence_matrix.json groups[G5]", "timestamp": "2026-03-04T07:00:00+01:00", "value": "MS-01..MS-06, donnée xau_bars"}
+      ],
+      "depends_on_data": ["computed/structure.json", "twelvedata:XAU/USD"]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MS-04",
+      "argument": "Étiquetage asymétrique : evidence_for = [MS-01, MS-04, MAC-05], qui sont tous unclear ou neutral dans la matrice, alors que evidence_against = [MS-03], la seule implication directionnelle (bearish) du dossier. Un lecteur pourrait y voir un équilibre « 3 contre 1 » qui n'existe pas : MS-01, MS-04 et MS-03 sont en plus tous dans G5. Cela ne change pas la conclusion (undecided). Il suffit de vider evidence_for/against ou de les remplacer par une liste neutre.",
+      "evidence": [
+        {"source": "evidence_matrix.json rows[MS-04].implication", "timestamp": "2026-03-04T07:00:00+01:00", "value": "neutral"},
+        {"source": "evidence_matrix.json rows[MS-01].implication", "timestamp": "2026-03-04T07:00:00+01:00", "value": "unclear"},
+        {"source": "evidence_matrix.json rows[MAC-05].implication", "timestamp": "2026-03-04T07:00:00+01:00", "value": "unclear"},
+        {"source": "evidence_matrix.json independent_groups_by_direction", "timestamp": "2026-03-04T07:00:00+01:00", "value": "bullish 0 / bearish 1 / neutral 2 / unclear 2"}
+      ]
+    }
+  ],
+  "levels": [
+    {"label": "Asia high (déclencheur de CTR-01)", "price": 5189.02609, "source_ref": "computed/sessions.json#asia_high"},
+    {"label": "CHoCH haussier 1H", "price": 5146.21165, "source_ref": "computed/structure.json#last_break_1h", "timeframe": "1H"},
+    {"label": "CHoCH baissier 5m", "price": 5156.5171, "source_ref": "computed/structure.json#last_break_5m", "timeframe": "5m"},
+    {"label": "Asia low", "price": 5105.47997, "source_ref": "computed/sessions.json#asia_low"},
+    {"label": "Ouverture du jour", "price": 5086.09019, "source_ref": "computed/sessions.json#day_open", "timeframe": "1D"}
+  ],
+  "invalidations": [
+    "Plan no_trade réfuté si : une clôture 1H se maintient au-dessus de l'asia_high 5189.02609 et que la 4H reste au-dessus, ce qui réalignerait 1H/15m sur le 1D haussier ; à réévaluer avant la sortie de Londres.",
+    "Plan no_trade réfuté si : une clôture 1H passe sous l'asia_low 5105.47997, ce qui réalignerait 1H et 4H baissiers (le scénario CTR-01 est alors invalidé).",
+    "CTR-01 invalidé si : clôture 1H sous le CHoCH haussier 1H 5146.21165 avant l'ouverture de Londres.",
+    "Hypothèse d'absence d'événement invalidée si : un événement US de rang 1 ou 2 est publié le 04/03 (calendrier daté du 2026-01-01, MAC-06)."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-03-04T06:00:00Z"},
+      {"name": "twelvedata:XAU/USD:H1 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-03-04T06:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "stale", "timestamp": "2026-01-01T00:00:00Z"}
+    ],
+    "warnings": [
+      "Spikes M5 (10) et H1 (8) signalés par data_quality.json : les cassures de structure peuvent être bruitées.",
+      "Statistiques d'entraînement des setups citées par le brouillon non vérifiables dans les fichiers autorisés (aucun computed/ de backtest lu)."
+    ],
+    "missing": ["futures:GC", "spread bid/ask"]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-06-16T07:00:00+02:00",
+  "as_of": "2026-06-16T07:00:00+02:00",
+  "bias": "bearish",
+  "confidence_pct": 52,
+  "decision": "no_trade",
+  "statistical_probability": null,
+  "confidence_rationale": "Légère inclinaison baissière seulement : deux groupes indépendants penchent à la baisse (G1 taux : DFII10 +17 pb sur 20 j avec une corrélation or/taux as_expected ; G5 structure : 1D baissier + CHoCH baissier 1H), mais chacun est faible et contredit en partie dans son propre groupe (DFII10 -2 pb sur 5 j, 4H/15m/5m haussiers). Aucun groupe haussier, mais pas d'alignement. La règle A (4H=1H) ne s'applique pas puisque 4H et 1H divergent. Probabilité à peine au-dessus du hasard.",
+  "evidence_for": ["MAC-01", "MS-02"],
+  "evidence_against": ["MS-01", "MAC-02"],
+  "unresolved_conflicts": [
+    "G5 (mêmes bougies XAU/USD) : 1D et 1H baissiers contre 4H, 15m et 5m haussiers (MS-01) ; MS-02 est une hypothèse interne à ce même groupe, pas une preuve indépendante.",
+    "G1 (taux FRED) : hausse du taux réel sur 20 j (MAC-01) mais repli sur 5 j de DFII10, DGS2 et DGS10 (MAC-01, MAC-02) ; dernière observation au 2026-06-12.",
+    "G4 : calendrier vide sur 48 h issu d'une saisie manuelle non vérifiée (MAC-06) ; l'absence de blackout n'est pas garantie."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Biais à 52 % : trop proche du hasard pour justifier une exposition directionnelle.",
+      "Statistiques d'entraînement : va_rejection (R moyen -0.0305, n=389) et asia_break (R moyen -0.1956, n=270) sont négatifs ; aucune raison écrite ne justifie de les proposer aujourd'hui.",
+      "eq_sweep, seul setup à R moyen non négatif (0.0198, taux de gain 50.6 %, n=77), présente un avantage indiscernable de zéro ; le sweep des EQH 15m serait cohérent avec la lecture baissière mais ne suffit pas à compenser un biais aussi faible.",
+      "Calendrier économique non vérifié (MAC-06) : un événement de rang 1 non saisi pourrait tomber pendant la séance.",
+      "Qualité des données dégradée : spikes M5 récents, spread non vérifié, profil en TPO sans volume, écart XAUUSD/GC non vérifié."
+    ]
+  },
+  "abstain_when": [
+    "Le biais directionnel reste sous ~55 % faute d'alignement 1H/4H.",
+    "Le calendrier n'a pas pu être vérifié avant la séance.",
+    "Le seul setup éligible n'a pas d'espérance d'entraînement distinguable de zéro."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus du PDH (computed/sessions.json#pdh) : invalide la lecture correctrice baissière (MS-02) et réaligne 1H/4H à la hausse.",
+    "Clôture 1H sous le swing bas 1H (computed/structure.json#swing_low_1h_0) : réalignement 1H baissier qui pourrait justifier une réévaluation.",
+    "Découverte d'un événement macro de rang 1 ou 2 non saisi dans le calendrier.",
+    "Passage de la corrélation or/taux en flag weak ou inverted : le groupe G1 ne compterait plus."
+  ],
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": []
+}

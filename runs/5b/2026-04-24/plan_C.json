@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-04-24T07:00:00+02:00",
+  "as_of": "2026-04-24T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Aucun groupe directionnel indépendant : G4 (bougies XAU) est mixte et G1/G2/G3 sont neutres, la corrélation or/DFII10 étant weak (MAC-02), donc 50 %. CTR-01 est acceptée comme hypothèse : deux réintégrations d'equal lows cette semaine ont échoué, ce qui affaiblit le rejet haussier MS-03, mais elle reste dans G4 et ne crée pas de biais baissier. CTR-02 est acceptée : le contexte valeur/semaine interdit de pencher haussier, mais il s'agit d'une seule famille de données, déjà mixte, ce qui ne justifie pas de biais baissier. CTR-03 est acceptée : liquidity.json ne contient aucun pool d'equal highs, donc S2 (eq_sweep short) n'était pas armable et je le retire. CTR-04 est acceptée : aucun pool d'equal lows n'est intact, et S1 ne dépendrait que du sweep déjà en cours, dont le type de réintégration a échoué deux fois cette semaine. CTR-05 est acceptée : les listes de preuves sont ramenées à un finding par sens pour le seul groupe G4 mixte. CTR-06 est acceptée : eq_sweep est 'exploratory', R moyen +0.0198 sur n=77 sans intervalle de confiance, donc aucun avantage démontré. Sans S2, le seul scénario restant serait un long unique, contraire à un biais undecided et sans avantage démontré : no_trade.",
+  "decision": "no_trade",
+  "statistical_probability": null,
+  "catalog_scenarios": [],
+  "evidence_for": ["MS-03"],
+  "evidence_against": ["MS-04"],
+  "unresolved_conflicts": [
+    "G4 (un seul groupe, mixte) : rejet haussier possible après le sweep des equal lows (MS-02/MS-03) contre acceptation sous les trois VAL, 4H/15m/5m baissiers et réintégrations récentes ratées (MS-01, MS-04, CTR-01, CTR-02).",
+    "G1 : calendrier manuel daté 2026-01-01, absence d'événement non vérifiable en rejeu (MAC-01, stale).",
+    "Pool PDL marqué 'broken' alors que les equal lows au même prix sont 'swept' (incohérence de statut du moteur, MS-02)."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Biais undecided : aucun groupe de preuves directionnel indépendant (evidence_matrix : bullish 0, bearish 0).",
+      "Aucun setup du catalogue avec un avantage démontré : asia_break (R moyen -0.1956) et va_rejection (R moyen -0.0305) sont négatifs, et eq_sweep (+0.0198, n=77, exploratory) n'est pas démontré (CTR-06) ; bos_retest est quarantined.",
+      "eq_sweep short n'est pas armable faute de pool d'equal highs (CTR-03) ; un eq_sweep long seul ne s'appuierait que sur un sweep dont les deux précédents équivalents de la semaine ont échoué (CTR-01, CTR-04)."
+    ]
+  },
+  "abstain_when": [
+    "Biais undecided sans groupe de preuves directionnel indépendant.",
+    "Setup disponible sans R moyen d'entraînement positif et démontré.",
+    "Entrée dans une fenêtre de blackout, ou publication macro de rang 1 ou 2 absente de calendar.json."
+  ],
+  "plan_invalidated_if": [
+    "Les données XAU deviennent indisponibles ou data_quality passe en échec.",
+    "Un événement macro de rang 1 non recensé est publié pendant la séance."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-05-21T07:00:00+02:00",
+  "as_of": "2026-05-21T07:00:00+02:00",
+  "status": "degraded",
+  "summary": "Le brouillon baissier compte honnêtement deux groupes indépendants, mais sa preuve intraday la plus récente (CHoCH 15m 4534.60488, BOS 5m 4531.85897) est déjà repassée par le prix de référence 4538.54662, et la seule statistique de catalogue (50.6 %, R +0.0198) ne distingue pas la direction : une confiance de 55 sur un biais non déclenché ressemble plus à undecided. Le scénario opposé sous-estimé est l'acceptation haussière : 1H bullish, prix au-dessus de la VA de la veille et au niveau de l'ouverture de semaine malgré la hausse des taux. G1 (FRED au 2026-05-19) ne voit pas la séance du 20/05, celle du rebond de 4454.14458 à 4544.05897.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé (hypothèse) : le rejet baissier 15m/5m ne tient pas. Le prix de référence 4538.54662 (05:00 UTC) est au-dessus du niveau du CHoCH baissier 15m 4534.60488 (clôture de cassure 4529.33521) et du BOS baissier 5m 4531.85897 ; le 5m a imprimé un creux 4534.11925 après le creux 4527.55014. Avec un 1H bullish (BOS 4550.48645) et un BOS baissier 4H à 4466.8781 (clôture 4461.64976) aussitôt suivi d'un CHoCH haussier 1H 4507.34698, la lecture « sweep puis retour vers la liquidité vendeuse » n'a pas encore de suite.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-05-21T05:00:00Z", "value": 4538.54662, "proxy": true},
+        {"source": "computed/structure.json#last_break_15m", "timestamp": "2026-05-21T04:00:00Z", "value": 4534.60488, "proxy": true},
+        {"source": "computed/structure.json#last_break_5m", "timestamp": "2026-05-21T03:55:00Z", "value": 4531.85897, "proxy": true},
+        {"source": "computed/structure.json#swing_low_5m_0", "timestamp": "2026-05-21T04:55:00Z", "value": 4534.11925, "proxy": true},
+        {"source": "computed/structure.json#last_break_1h", "timestamp": "2026-05-21T02:00:00Z", "value": 4550.48645, "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "computed/sessions.json", "twelvedata:XAU/USD:M5", "twelvedata:XAU/USD:H1"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Hypothèse : la séance du 20/05 manque à G1, et c'est celle du rebond. Les dernières valeurs FRED datent du 2026-05-19, alors que le 20/05 l'or est passé du PDL 4454.14458 à une clôture PDC 4544.05897. Le prix est aussi revenu à l'ouverture de la semaine (4540.07868) alors que DFII10 a pris +19 pb sur 5 jours. Malgré la corrélation négative, l'or encaisse donc la hausse des taux, ou bien les taux ont reculé le 20/05 (non observable à as_of).",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#DFII10", "timestamp": "2026-05-20T22:00:00Z", "value": "2.18 au 2026-05-19, +19 pb sur 5 j"},
+        {"source": "computed/sessions.json#pdl", "timestamp": "2026-05-20T21:00:00Z", "value": 4454.14458, "proxy": true},
+        {"source": "computed/sessions.json#pdc", "timestamp": "2026-05-20T21:00:00Z", "value": 4544.05897, "proxy": true},
+        {"source": "computed/sessions.json#week_open", "timestamp": "2026-05-21T05:00:00Z", "value": 4540.07868, "proxy": true}
+      ],
+      "depends_on_data": ["computed/rates.json", "FRED:DFII10", "computed/sessions.json", "twelvedata:XAU/USD:M5"]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-02",
+      "argument": "« Le rebond 1H est déjà invalidé sur les petites unités » est exagéré : à 05:00 UTC, le prix de référence est repassé au-dessus des deux niveaux de cassure baissière 15m et 5m. Le plan (MS-03 + CHoCH 15m) s'appuie sur un déclencheur déjà en partie repris, et sa condition d'invalidation 15m (clôture au-dessus de 4534.60488) est quasiment déjà remplie.",
+      "evidence": [
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-05-21T05:00:00Z", "value": 4538.54662, "proxy": true},
+        {"source": "computed/structure.json#last_break_15m", "timestamp": "2026-05-21T04:00:00Z", "value": 4534.60488, "proxy": true},
+        {"source": "computed/structure.json#last_break_5m", "timestamp": "2026-05-21T03:55:00Z", "value": 4531.85897, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MAC-05",
+      "argument": "Double comptage dans la présentation : evidence_for contient cinq identifiants pour deux groupes seulement. MAC-01, MAC-02 et MAC-05 viennent tous du groupe G1, et MAC-05 n'est qu'une hypothèse qui reformule MAC-01 et la corrélation. MS-01 et MS-03 viennent tous deux de G4. La justification compte bien deux groupes, mais la liste donne une impression de convergence plus large que la réalité.",
+      "evidence": [
+        {"source": "evidence_matrix.json#groups.G1", "timestamp": "2026-05-21T05:00:00Z", "value": "MAC-01, MAC-02, MAC-05"},
+        {"source": "evidence_matrix.json#groups.G4", "timestamp": "2026-05-21T05:00:00Z", "value": "MS-01..MS-06"}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MS-03",
+      "argument": "La confiance ne colle pas avec l'avantage mesuré. Le seul setup retenu a une probabilité de 50.6 % et un R moyen de +0.0198 (n=77). Aucun pool d'equal highs n'est intact (eqh_15m_0 est broken, eqh_1h_0 et eqh_1h_1 sont swept), donc aucun déclencheur n'est possible à as_of. G4 est en conflit interne (trend_conflicts) et la clé baissière 15m est déjà reprise. Un biais baissier à 55 % sans scénario déclenchable doit être justifié face à « undecided ».",
+      "evidence": [
+        {"source": "plan_C_draft.json#statistical_probability", "timestamp": "2026-05-21T05:00:00Z", "value": "50.6 % (backtest_entrainement:eq_sweep, n=77)"},
+        {"source": "computed/liquidity.json#eqh_15m_0", "timestamp": "2026-05-21T05:00:00Z", "value": "broken", "proxy": true},
+        {"source": "computed/structure.json#trend_conflicts", "timestamp": "2026-05-21T05:00:00Z", "value": "1D bearish vs 1H bullish ; 4H bearish vs 1H bullish ; 1H bullish vs 15m bearish ; 1H bullish vs 5m bearish", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-01",
+      "argument": "Les données de G1 ne sont pas périmées au sens du seuil (stale: false), mais elles s'arrêtent au 2026-05-19, avant la séance du 20/05 où l'or a rebondi du PDL au PDC. La force 2 attribuée au vent contraire des taux suppose que la tendance s'est poursuivie le 20/05, ce qui n'est pas observable à as_of.",
+      "evidence": [
+        {"source": "data_quality.json#freshness:DFII10", "timestamp": "2026-05-20T22:00:00Z", "value": "DFII10 : dernière valeur 2026-05-19 = 2.18"},
+        {"source": "computed/sessions.json#pdc", "timestamp": "2026-05-20T21:00:00Z", "value": 4544.05897, "proxy": true}
+      ]
+    }
+  ],
+  "levels": [
+    {"label": "Prix au-dessus de ce CHoCH baissier 15m (clé du plan)", "price": 4534.60488, "source_ref": "computed/structure.json#last_break_15m", "timeframe": "15m"},
+    {"label": "BOS baissier 5m (repassé)", "price": 4531.85897, "source_ref": "computed/structure.json#last_break_5m", "timeframe": "5m"},
+    {"label": "Plus bas Asie (support du scénario opposé)", "price": 4527.55014, "source_ref": "computed/sessions.json#asia_low"},
+    {"label": "Ouverture de la semaine", "price": 4540.07868, "source_ref": "computed/sessions.json#week_open", "timeframe": "1D"},
+    {"label": "Plus haut Asie / sommet du sweep", "price": 4571.01065, "source_ref": "computed/sessions.json#asia_high"},
+    {"label": "VAH veille (TPO)", "price": 4502.5, "source_ref": "computed/volume_profile.json#vah_prev_day"}
+  ],
+  "invalidations": [
+    "Le scénario opposé (CTR-01) est réfuté par une clôture 15m sous 4527.55014 (asia_low / swing bas 15m) : le CHoCH 15m serait alors confirmé par un plus bas plus bas.",
+    "Le plan baissier est réfuté par des clôtures 15m qui se maintiennent au-dessus de 4534.60488 avec acceptation dans la valeur du jour, puis par une clôture 1H au-dessus de 4571.01065.",
+    "Le plan est réfuté si la valeur FRED du 2026-05-20, une fois publiée, montre un repli de DFII10/DGS2 : G1 ne serait plus baissier.",
+    "CTR-02 est réfuté si DFII10 du 2026-05-20 confirme la hausse et que l'or casse sous la VAH de la veille (4502.5) : la résilience face aux taux serait démentie."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-05-21T05:00:00Z"},
+      {"name": "twelvedata:XAU/USD:H1 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-05-21T05:00:00Z"},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "proxy": false, "timestamp": "2026-05-20T22:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "ok", "proxy": false, "timestamp": "2026-01-01T00:00:00Z"}
+    ],
+    "missing": ["Valeurs FRED du 2026-05-20", "GC/MGC (écart XAUUSD vs GC non vérifié)", "Calendrier macro fiable du 2026-05-21"],
+    "warnings": ["Session Asie en cours à as_of : asia_high/asia_low provisoires", "Profil de valeur en TPO, pas de volume réel"]
+  }
+}

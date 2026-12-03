@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-04-30T07:00:00+02:00",
+  "as_of": "2026-04-30T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "decision": "no_trade",
+  "statistical_probability": null,
+  "catalog_scenarios": [],
+  "confidence_rationale": "Une seule famille de données directionnelle (G4, bougies XAU/USD), en conflit interne : 1D/4H baissiers (MS-01) contre CHoCH haussier 1H (MS-02) ; la règle A ne s'applique pas (4H ≠ 1H) et G2 (taux) n'est pas compté car la corrélation or/taux est weak. CTR-01 accepté : le pdl / swing bas 4H a tenu avec un plus bas plus haut 1H, scénario haussier intraday crédible et sous-pondéré dans le brouillon. CTR-02 accepté : prix au POC de la veille et dans sa zone de valeur, rien n'indique encore une sortie baissière. Objection double comptage MS-04 acceptée : MS-04 est retiré d'evidence_for (même groupe G4 que MS-01). Objection confiance acceptée sur le fond mais pas sur l'argument : le taux de gain d'eq_sweep (50.6 %) n'est pas la probabilité du biais, c'est le conflit G4 + l'équilibre qui ramènent mon estimation à ~50 %, d'où undecided. Objection biais de confirmation (MS-05) acceptée : MS-05 ajouté en evidence_against. Sans biais et avec un setup à avantage quasi nul (R moyen d'entraînement 0.0198) et un calendrier non vérifiable, no_trade.",
+  "evidence_for": ["MS-01"],
+  "evidence_against": ["MS-02", "MS-05"],
+  "unresolved_conflicts": [
+    "G4 : 1D/4H baissiers contre CHoCH haussier 1H (lui-même contesté par 15m/5m baissiers) — même famille de bougies, conflit non tranché.",
+    "G2 : taux nominaux en hausse (MAC-03, baissier pour l'or) mais relation or/taux weak sur 60 j — non compté.",
+    "G1 : calendrier manuel vide et daté du 2026-01-01 (MAC-01, stale) — absence de blackout non vérifiable en rejeu.",
+    "CTR-01 (hypothèse haussière intraday) et MS-04 (hypothèse baissière vers le pdl) reposent sur les mêmes bougies : aucune preuve indépendante ne permet de les départager."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Biais undecided : seule preuve directionnelle (G4) en conflit interne et prix en équilibre au POC de la veille (CTR-02).",
+      "Seul setup à R moyen d'entraînement positif (eq_sweep, 0.0198, n=77) : avantage statistique quasi nul ; va_rejection et asia_break à R moyen négatif.",
+      "Calendrier macro périmé (MAC-01) : fenêtres de blackout non vérifiables."
+    ]
+  },
+  "abstain_when": [
+    "Tant que le prix reste dans la zone de valeur de la veille (computed/volume_profile.json#val_prev_day / #vah_prev_day) : journée d'équilibre.",
+    "Événement macro de rang 1 non saisi dans le calendrier manuel."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus du swing haut 1H 4582.44801 (computed/structure.json#swing_high_1h_0) : plus haut plus haut 1H, le conflit G4 se résout à la hausse en intraday (CTR-01).",
+    "Clôture 1H au-dessus du pdh 4609.97231 (computed/sessions.json#pdh) : biais baissier HTF remis en cause.",
+    "Cassure en clôture du pdl 4511.1187 (computed/sessions.json#pdl) sans retour au-dessus : alignement baissier des unités de temps.",
+    "Publication d'un événement macro de rang 1 non saisi dans le calendrier manuel (MAC-01)."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

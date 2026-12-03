@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-05-27T07:00:00+02:00",
+  "as_of": "2026-05-27T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Deux groupes indépendants s'opposent : G1 (taux FRED, baissier, corrélation or/taux non weak selon MAC-05 mais données stale du 2026-05-22) contre G5 (bougies XAU, haussier seulement via l'hypothèse MS-04, alors que MS-01 montre 1D/1H baissiers contre 4H/15m/5m haussiers). Pas d'alignement, aucune probabilité directionnelle au-dessus de 50 % défendable. Côté setups : eq_sweep a un R moyen d'entraînement quasi nul (+0.0198, n=77), va_rejection (-0.0305) et asia_break (-0.1956) sont négatifs, bos_retest est quarantined : aucun avantage statistique démontré pour ce contexte.",
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 50.6,
+    "source": "backtest_entrainement:eq_sweep:2023-11-01..2025-06-30",
+    "sample_n": 77
+  },
+  "catalog_scenarios": [],
+  "evidence_for": ["MAC-01"],
+  "evidence_against": ["MS-04"],
+  "unresolved_conflicts": [
+    "G1 (taux, baissier : DFII10 +27 pb et DGS2 +35 pb sur 20 j) vs G5 (structure XAU, lecture haussière interne MS-04 après sweeps des equal lows 4490.75 et 4498.21).",
+    "Intra-G5 (mêmes bougies, une seule preuve) : 1D/1H baissiers vs 4H/15m/5m haussiers (MS-01) ; MS-02 considère la reprise 15m/5m comme interne tant que 4527.95 n'est pas cassé en clôture 1H.",
+    "Macro : corrélation or/taux forte sur 20 j (MAC-05) mais séries FRED stale (dernière valeur 2026-05-22), force réduite."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Aucun biais directionnel au-dessus de 50 % : un groupe baissier (G1, stale) contre un groupe haussier faible (G5, hypothèse de force 1).",
+      "Aucun setup non quarantined avec avantage démontré : eq_sweep R moyen +0.0198 (n=77) indiscernable de zéro ; va_rejection et asia_break à R moyen négatif sur l'entraînement, sans raison écrite de les proposer.",
+      "Calendrier manuel vide sur 48 h non recoupé (MAC-06) et données taux stale : qualité des entrées dégradée."
+    ]
+  },
+  "abstain_when": [
+    "Événement macro US de rang 1 découvert hors calendrier saisi.",
+    "Données FRED toujours stale et structure multi-timeframe toujours en conflit."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus de 4527.95 (swing haut 1H, MS-02/MS-07) : la lecture baissière 1H tombe, le contexte devient à réévaluer côté haussier.",
+    "Clôture 15m sous 4497.21 (bas Asie, MS-07) : la reprise 15m/5m est invalidée, alignement baissier 1H/1D + taux à réévaluer.",
+    "Nouvelles données FRED montrant une baisse marquée des taux réels (DFII10)."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

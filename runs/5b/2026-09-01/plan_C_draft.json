@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-09-01T07:00:00+02:00",
+  "as_of": "2026-09-01T07:00:00+02:00",
+  "bias": "bearish",
+  "confidence_pct": 53,
+  "confidence_rationale": "Deux groupes indépendants penchent baissier : G4 (bougies XAU : 4H et 1H baissiers, sweep des equal highs 15m puis BOS baissiers 15m/5m, PDL intact sous le prix) et G1 (DGS2 +14 pb sur 1 jour avec corrélation or/DGS2 as_expected sur 20 et 60 jours ; DFII10 et DGS10 weak, donc non comptés). La base statistique de la règle A (4H = 1H, ici baissiers) n'est que de 52.5 % (n=305) sur l'entraînement, le 1D reste haussier (swing bas 1D non cassé) et une partie de la baisse est déjà faite (prix de référence sous la VAL du jour en formation) : avantage directionnel à peine au-dessus du hasard.",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "decision": "no_trade",
+  "catalog_scenarios": [],
+  "evidence_for": ["MS-03", "MS-04", "MS-01", "MAC-01"],
+  "evidence_against": ["MS-02"],
+  "unresolved_conflicts": [
+    "MS-01 : 1D haussier (BOS haussier 1D, swing bas 1D non cassé) contre 4H/1H/15m/5m baissiers ; MS-01 et MS-02 proviennent des mêmes bougies que MS-03/MS-04 (groupe G4) et ne constituent pas une preuve séparée.",
+    "MAC-01 (DGS2, bearish) contre MAC-02/MAC-03 (DFII10 et DGS10, corrélations weak, implication unclear) : seul le 2 ans est retenu ; données FRED datées du 2026-08-28.",
+    "MAC-05 : calendrier manuel non vérifié en rejeu, l'absence d'événement à 48 h n'est pas confirmée."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Aucun setup du catalogue n'a d'avantage démontré dans ce contexte : asia_break a un R moyen de -0.1956 (n=270) et va_rejection de -0.0305 (n=389) sur l'entraînement ; aucune raison écrite ne justifie de les proposer.",
+      "eq_sweep (seul R moyen positif, +0.0198, taux 50.6 %, n=77) n'a pas de pool exploitable : le seul pool 15m (eqh_15m_0) est déjà balayé et aucun pool d'equal lows 15m intact n'est listé dans computed/liquidity.json.",
+      "Biais directionnel faible (53 %) avec conflit de timeframes 1D contre intraday.",
+      "Qualité de données degraded : sauts de clôture le 28/08, GC non disponible, profil TPO sans volume, calendrier non vérifié."
+    ]
+  },
+  "abstain_when": [
+    "Événement de rang 1 ou 2 découvert dans les 48 h (calendrier manuel non vérifié).",
+    "Aucun pool d'equal highs/lows 15m intact formé avant l'ouverture de Londres.",
+    "Données XAU en retard ou nouveaux sauts de clôture signalés par data_quality."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 15m au-dessus du plus haut Asie (computed/sessions.json#asia_high) : la lecture baissière intraday est invalidée (MS-04).",
+    "Clôture 4H sous le PDL (computed/sessions.json#pdl) : la structure 1D haussière est fragilisée, le conflit de timeframes change de nature (MS-02).",
+    "Nouvelle publication FRED (séance du 2026-08-31) modifiant la variation du DGS2 (MAC-01)."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

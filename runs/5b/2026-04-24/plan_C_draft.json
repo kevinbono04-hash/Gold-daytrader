@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-04-24T07:00:00+02:00",
+  "as_of": "2026-04-24T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Une seule famille de preuves directionnelles (G4, bougies XAU) et elle est mixte : 1D/1H haussiers contre 4H/15m/5m baissiers, sweep sell-side réintégré (MS-02/MS-03) contre prix sous les trois VAL (MS-04). Macro neutre (G1, G3) et canal taux réels non exploitable (corrélation DFII10 weak, MAC-02). Aucune base pour s'écarter de 50 %.",
+  "decision": "neutral",
+  "statistical_probability": {
+    "value_pct": 50.6,
+    "source": "backtest_entrainement:eq_sweep:2023-11-01..2025-06-30",
+    "sample_n": 77
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "long",
+      "note": "Seul setup non quarantined à R moyen positif sur l'entraînement (+0.0198, n=77). Côté sell-side : pools d'equal lows / PWL intact sous le prix (MS-02, MS-05). Conditions, stop et objectif appliqués par le code."
+    },
+    {
+      "id": "S2",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Même setup côté buy-side (liquidité externe intacte au-dessus, MS-05), pour rester symétrique en l'absence de biais. Conditions appliquées par le code."
+    }
+  ],
+  "evidence_for": ["MS-02", "MS-05", "MS-06", "MAC-05"],
+  "evidence_against": ["MS-01", "MAC-01"],
+  "unresolved_conflicts": [
+    "G4 : structure 1D/1H haussière contre 4H/15m/5m baissière (MS-01).",
+    "G4 : sweep des equal lows réintégré (MS-02, hypothèse haussière MS-03) contre acceptation sous les VAL veille/jour/5 jours (MS-04) ; pool PDL marqué 'broken' et non 'swept' par le moteur.",
+    "G1 : calendrier manuel daté 2026-01-01, absence d'événement non vérifiable en rejeu (MAC-01, stale)."
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Entrée dans une fenêtre de blackout calculée par le code (règle du catalogue eq_sweep).",
+    "Publication macro de rang 1 ou 2 découverte en séance alors qu'absente de calendar.json (MAC-01).",
+    "asia_break (R moyen -0.1956) et va_rejection (R moyen -0.0305) non proposés : R moyen négatif sur l'entraînement ; bos_retest quarantined."
+  ],
+  "plan_invalidated_if": [
+    "Les données XAU deviennent indisponibles ou data_quality passe en échec.",
+    "Un événement macro de rang 1 non recensé est publié pendant la séance.",
+    "Le code ne détecte aucun pool d'equal highs/lows confirmé : aucun scénario ne peut se déclencher."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

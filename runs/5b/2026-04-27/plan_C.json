@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-04-27T07:00:00+02:00",
+  "as_of": "2026-04-27T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Aucun groupe indépendant directionnel (evidence_matrix : 0 bullish, 0 bearish, 4 neutral, 1 unclear) ; la structure (G5, une seule preuve : bougies XAU) est contradictoire et la macro taux ne compte pas (corrélation or/DFII10 weak). CTR-01 réfuté comme preuve directionnelle : il repose sur les mêmes bougies XAU (groupe G5, déjà compté, conflits 1D/1H/15m contre 4H/5m) et reste une hypothèse de force 1, donc il ne fait pas passer le biais au-dessus de 50 % ; aucun setup du catalogue à R positif ne capture une acceptation au-dessus de la VAH (asia_break r_moyen -0.1956, va_rejection r_moyen -0.0305). Objection MS-03/pool 15m acceptée : eq_sweep exige un pool 15m, le seul pool 15m calculé (eqh_15m_0) est cassé, et le brouillon adossait à tort S1 aux pools 1H/1D, si bien que S1/S2 n'avaient pas de support actuel. Objection MAC-05/calendrier acceptée : la condition blackout du catalogue n'est pas vérifiable sur un calendrier stale (2789 h). Avec un avantage d'entraînement quasi nul pour eq_sweep (r_moyen 0.0198, n=77), aucune condition de setup présente et un filtre d'abstention invérifiable, la décision passe de neutral à no_trade.",
+  "decision": "no_trade",
+  "statistical_probability": null,
+  "catalog_scenarios": [],
+  "evidence_for": [],
+  "evidence_against": ["MS-01", "MAC-05"],
+  "unresolved_conflicts": [
+    "Structure : 1D/1H/15m haussiers contre 4H/5m baissiers (MS-01) ; lecture 'correction sous le CHoCH 4H' (MS-02) contre acceptation haussière au-dessus de la valeur (CTR-01), toutes deux des hypothèses tirées des mêmes bougies (G5).",
+    "Prix au-dessus de la zone de valeur de la veille : acceptation au-dessus de la VAH ou retour vers le POC, non départagés (MS-05, CTR-01).",
+    "Taux : baisse du taux réel sur 20 j mais corrélation or/DFII10 weak : non utilisable (MAC-01, MAC-03).",
+    "Calendrier manuel stale (MAC-05) : absence d'événement macro non vérifiée, blackout du catalogue non démontrable."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Aucune preuve indépendante directionnelle ; biais undecided.",
+      "eq_sweep : aucun pool d'equal highs/lows 15m intact (eqh_15m_0 cassé) ; les pools 1H/1D ne relèvent pas du setup (objection du contradicteur acceptée).",
+      "Avantage d'entraînement d'eq_sweep quasi nul (r_moyen 0.0198, n=77) ; va_rejection et asia_break à R moyen négatif ; bos_retest quarantined.",
+      "Condition blackout du catalogue invérifiable : calendrier stale (MAC-05)."
+    ]
+  },
+  "abstain_when": [
+    "Calendrier non vérifié contre une source officielle pour la séance.",
+    "Aucun pool 15m confirmé par le code pour eq_sweep.",
+    "Données XAU dégradées (fraîcheur, trous, spikes) ou écart XAUUSD vs GC non vérifié."
+  ],
+  "plan_invalidated_if": [
+    "Calendrier vérifié sans événement de rang 1/2 ET nouveau pool d'equal highs/lows 15m détecté par le code : réévaluer un plan neutral avec eq_sweep.",
+    "Clôtures 1H/4H au-dessus du CHoCH 4H et du PDH (acceptation, MS-04/CTR-01) : réévaluer le biais structurel.",
+    "Clôture 15m sous le CHoCH haussier 15m puis retour sous la VAH veille : réévaluer le biais structurel (retour en valeur)."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

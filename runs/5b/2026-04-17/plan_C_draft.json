@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-04-17T07:00:00+02:00",
+  "as_of": "2026-04-17T07:00:00+02:00",
+  "bias": "bullish",
+  "confidence_pct": 53,
+  "confidence_rationale": "Une seule famille de preuves directionnelles (G5, bougies XAU/USD proxy) : tendance haussière 1D à 5m sans conflit, sweep nocturne du PDL puis CHoCH haussier 1H, liquidité intacte au-dessus (PDH / EQH 1H). Les taux (G2, G4) ne comptent pas : corrélation or/taux 'weak' sur 60 jours. Seule base chiffrée : règle A (4H = 1H, ici tous deux haussiers) juste 52,5 % des jours à l'entraînement (n = 305) ; le CHoCH 1H est récent et non testé. Confiance donc à peine au-dessus de 50.",
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [],
+  "evidence_for": ["MS-01", "MS-04"],
+  "evidence_against": ["MS-02"],
+  "unresolved_conflicts": [
+    "MS-02 : CHoCH baissier 1H (16/04) suivi d'un CHoCH haussier 1H (17/04 05:00 UTC) non encore testé ; le prix de référence est sous la VAH et à peine au-dessus de la VAL de la veille (MS-05) : la lecture haussière intraday reste fragile.",
+    "MS-03 : PDL marqué 'broken' dans pools mais présent dans sweeps (incohérence de statut signalée par market-structure).",
+    "MAC-01 : calendrier manuel vide sur 48 h mais non vérifié pour le 2026-04-17 ; un événement rang 1/2 absent du calendrier n'est pas exclu.",
+    "Aucun setup du catalogue n'est à la fois aligné sur le biais et à espérance positive à l'entraînement : va_rejection long (vers le POC veille) a un R moyen négatif (-0,0305, n = 389) ; asia_break nettement négatif (-0,1956, n = 270) ; eq_sweep (seul R moyen positif, 0,0198, n = 77, quasi nul) ne serait pertinent qu'en vente sur un sweep des equal highs 1H / PDH, contre le biais."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Une seule famille de données indépendante (G5) porte le biais ; macro neutre/unclear et corrélation or/taux faible sur 60 jours.",
+      "Probabilité du biais (53 %) trop proche de 50 % pour justifier un trade directionnel.",
+      "Pas de setup du catalogue aligné sur le biais avec un R moyen positif à l'entraînement ; va_rejection et asia_break négatifs, eq_sweep quasi nul et seulement côté vente ici.",
+      "Calendrier économique non vérifié pour la date (saisie manuelle de janvier) ; données de prix = proxy OTC, écart XAUUSD/GC non vérifié."
+    ]
+  },
+  "abstain_when": [
+    "Événement macro de rang 1 ou 2 découvert pour le 2026-04-17 (calendrier manuel non vérifié).",
+    "Données de prix dégradées (spikes, trous) pendant la séance de Londres.",
+    "Prix sans acceptation au-dessus de la VAL veille / du CHoCH 1H : pas de lecture directionnelle exploitable."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H sous le plus bas Asie (computed/sessions.json#asia_low) : la lecture haussière intraday est invalidée (MS-04).",
+    "Clôtures 15m/1H revenues sous le dernier CHoCH haussier 1H (computed/structure.json#last_break_1h) puis sous la VAL veille (computed/volume_profile.json#val_prev_day).",
+    "Apparition d'un conflit de tendance entre unités de temps dans computed/structure.json."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-03-25T07:00:00+01:00",
+  "as_of": "2026-03-25T07:00:00+01:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Deux groupes indépendants s'opposent faiblement : G4 (bougies XAU, une seule preuve) penche haussier via 4H/1H mais 1D et 15m/5m sont baissiers (MS-01) ; G1 (taux) penche baissier mais la corrélation or/taux est 'weak' sur 60 j, donc poids marginal. La règle A (4H=1H haussier) n'a que 52.5 % de réussite à l'entraînement (n=305) : pas d'avantage exploitable, volatilité très élevée (GVZ 43.36, ATR 1H 40.69).",
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [],
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "G4 (xau_bars) : 1D baissier vs 4H/1H haussiers vs 15m/5m baissiers (MS-01, MS-02) ; MS-04 et MS-05 haussiers sont des lectures des mêmes bougies, donc une seule preuve.",
+    "G1 (taux) baissier (MAC-01, MAC-02) contre G4 haussier, mais corrélation or/taux 'weak' sur 60 j : la macro ne départage pas.",
+    "Calendrier manuel vide daté du 2026-01-01 (MAC-05, stale) : absence de blackout non vérifiée."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Aucun biais net : structure multi-unités de temps en conflit (MS-01) et macro de poids faible (corrélation 'weak' 60 j).",
+      "va_rejection (R moyen -0.0305) et asia_break (R moyen -0.1956) ont un R moyen négatif à l'entraînement ; aucune raison écrite de les proposer aujourd'hui.",
+      "eq_sweep (R moyen 0.0198, quasi nul) : aucun pool d'equal highs/lows 15m intact dans computed/liquidity.json (eqh_15m_0 cassé).",
+      "Régime de forte volatilité (GVZ 43.36, +8.11 sur 1 j ; MAC-04) et zones rapprochées à l'échelle de l'ATR 1H (MS-07) : risque élevé de faux départs.",
+      "Calendrier non recoupé (MAC-05) et data_quality en statut degraded (sauts de clôture le 23/03, décalage DST US/EU)."
+    ]
+  },
+  "abstain_when": [
+    "Structure 4H/1H et 15m/5m en conflit sans clôture 15m hors de la zone asia_low/asia_high.",
+    "Événement de rang 1 ou 2 découvert dans la fenêtre de trading (calendrier non vérifié).",
+    "Setup proposé à R moyen négatif à l'entraînement sans justification écrite."
+  ],
+  "plan_invalidated_if": [
+    "Un événement macro de rang 1 absent du calendrier saisi est publié dans la journée.",
+    "Une clôture 15m au-dessus de asia_high (computed/sessions.json#asia_high) réaligne 4H/1H/15m haussiers (MS-02) : la lecture undecided serait à réexaminer.",
+    "Une clôture 1H sous le swing bas 1H (computed/structure.json#swing_low_1h_1) réaligne 1H sur le 1D baissier (MS-02)."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

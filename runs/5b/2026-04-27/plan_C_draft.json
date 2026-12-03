@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-04-27T07:00:00+02:00",
+  "as_of": "2026-04-27T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Aucun groupe indépendant directionnel (evidence_matrix : 0 bullish, 0 bearish, 4 neutral, 1 unclear). La structure (G5, une seule preuve : bougies XAU) est contradictoire entre timeframes (6 conflits). La macro taux (G1/G2) ne compte pas : corrélation or/DFII10 weak sur 20 j et 60 j, DGS2/DGS10 weak sur 60 j. Setups écartés : va_rejection (r_moyen -0.0305) et asia_break (r_moyen -0.1956) négatifs à l'entraînement ; bos_retest quarantined. Seul eq_sweep (r_moyen 0.0198, n=77) est retenu, dans les deux sens.",
+  "decision": "neutral",
+  "statistical_probability": {
+    "value_pct": 50.6,
+    "source": "backtest_entrainement:eq_sweep:2023-11-01..2025-06-30",
+    "sample_n": 77
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Sweep du pool buy-side intact au-dessus (equal highs 1H / PDH, MS-03, MS-04) puis reclaim et clôture 5m de déclenchement, tels que définis par le catalogue et vérifiés par le code. Avantage d'entraînement quasi nul (r_moyen 0.0198, n=77)."
+    },
+    {
+      "id": "S2",
+      "setup_id": "eq_sweep",
+      "direction": "long",
+      "note": "Symétrique : uniquement si le code détecte un pool d'equal lows 15m confirmé puis sweep + reclaim. Le sell-side externe (PDL = PWL) est intact ; les pools internes 1H ont déjà été balayés ou cassés (MS-03)."
+    }
+  ],
+  "evidence_for": ["MS-03"],
+  "evidence_against": ["MAC-05"],
+  "unresolved_conflicts": [
+    "Structure : 1D/1H/15m haussiers contre 4H/5m baissiers (MS-01) ; lecture 'correction sous le CHoCH 4H' (MS-02, hypothèse) non confirmée.",
+    "Prix au-dessus de la zone de valeur de la veille : acceptation au-dessus de la VAH ou retour vers le POC, non départagés (MS-05).",
+    "Taux : baisse du taux réel sur 20 j mais corrélation or/DFII10 weak : non utilisable (MAC-01, MAC-03)."
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Entrée dans une fenêtre de blackout (règle du catalogue eq_sweep).",
+    "Calendrier manuel non vérifié (MAC-05) : s'abstenir si un événement macro de rang 1/2 est identifié pendant la séance.",
+    "Aucun pool d'equal highs/lows confirmé par le code : aucun scénario ne s'active.",
+    "Écart XAUUSD vs GC non vérifié et spikes signalés dans data_quality : prudence sur les déclenchements isolés."
+  ],
+  "plan_invalidated_if": [
+    "Acceptation au-dessus du CHoCH 4H et du PDH (clôtures 4H/1H au-dessus) : S1 invalidé, la structure 4H se rouvre vers le haut (MS-04).",
+    "Publication d'un événement macro majeur non présent dans le calendrier saisi.",
+    "Données XAU dégradées (fraîcheur, trous) pendant la séance."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

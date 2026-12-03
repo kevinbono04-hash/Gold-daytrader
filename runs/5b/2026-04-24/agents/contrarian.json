@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-04-24T07:00:00+02:00",
+  "as_of": "2026-04-24T07:00:00+02:00",
+  "status": "ok",
+  "summary": "Le biais undecided à 50 % est cohérent avec la matrice (0 groupe directionnel, G4 mixed) et n'est pas contesté. Le scénario sous-estimé est la continuation baissière vers le PWL : deux sweeps sell-side réintégrés cette semaine (eql_1h_2, eql_1h_1) ont ensuite été cassés, et le prix reste sous les trois VAL. Objections : S2 (eq_sweep short) n'a aucun pool d'equal highs dans liquidity.json, et evidence_for empile trois findings du seul groupe G4.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Hypothèse (scénario sous-estimé) : continuation baissière plutôt que rejet haussier. Les deux précédents sweeps d'equal lows 1H réintégrés cette semaine (eql_1h_2 4781.85765 balayé le 21/04 06:00 UTC, réintégré 08:00 ; eql_1h_1 4694.39255 balayé le 23/04 10:00 UTC, réintégré 11:00) sont aujourd'hui marqués 'broken' : la réintégration n'a pas tenu. Le sweep actuel de eql_1h_0 / eql_15m_0 (extrême 4658.8598) pourrait suivre le même chemin, avec comme liquidité sell-side intacte suivante le PWL 4643.55787.",
+      "type": "hypothesis",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/liquidity.json#sweeps[eql_1h_2]", "timestamp": "2026-04-21T08:00:00Z", "value": "level 4781.85765, extreme 4773.28002, reclaim 2026-04-21T08:00:00Z ; pool status broken", "proxy": true},
+        {"source": "computed/liquidity.json#sweeps[eql_1h_1]", "timestamp": "2026-04-23T11:00:00Z", "value": "level 4694.39255, extreme 4684.94383, reclaim 2026-04-23T11:00:00Z ; pool status broken", "proxy": true},
+        {"source": "computed/liquidity.json#pools[pwl]", "timestamp": "2026-04-17T21:00:00Z", "value": "4643.55787 intact", "proxy": true}
+      ],
+      "depends_on_data": ["twelvedata:XAU/USD", "computed/liquidity.json"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Hypothèse : le contexte de la semaine et de la valeur penche vendeur, ce que le brouillon range en 'conflit' sans le peser. Prix de référence 4674.18852 sous l'ouverture de la semaine 4824.76252, sous l'ouverture du jour 4693.71401 et sous les trois VAL TPO (MS-04) ; PDL marqué 'broken' ; 4H, 15m et 5m baissiers (MS-01). Ces éléments proviennent tous des bougies XAU (G4) et ne constituent donc qu'un seul groupe de preuves : ils justifient de ne pas pencher haussier, pas un biais baissier.",
+      "type": "hypothesis",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/sessions.json#week_open", "timestamp": "2026-04-19T21:00:00Z", "value": 4824.76252, "proxy": true},
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-04-24T05:00:00Z", "value": 4674.18852, "proxy": true},
+        {"source": "computed/liquidity.json#pools[pdl]", "timestamp": "2026-04-23T21:00:00Z", "value": "4668.50627 broken", "proxy": true}
+      ],
+      "depends_on_data": ["twelvedata:XAU/USD", "computed/sessions.json", "computed/liquidity.json", "computed/volume_profile.json", "computed/structure.json"]
+    }
+  ],
+  "levels": [
+    {"label": "PWL (liquidité sell-side externe intacte)", "price": 4643.55787, "source_ref": "computed/sessions.json#pwl", "timeframe": "1D"},
+    {"label": "Plus bas Asie (extrême du sweep)", "price": 4658.8598, "source_ref": "computed/sessions.json#asia_low"},
+    {"label": "Ouverture de la semaine", "price": 4824.76252, "source_ref": "computed/sessions.json#week_open", "timeframe": "1D"}
+  ],
+  "challenges": [
+    {
+      "target_agent": "trading-director",
+      "finding_id": "CTR-03",
+      "argument": "Scénario S2 (eq_sweep short) sans condition de marché : le catalogue exige un 'pool d'equal highs/lows confirmé'. liquidity.json ne contient AUCUN pool d'equal highs ; la note de S2 s'appuie sur PDH/PWH (MS-05), qui sont des pools prev_day_high / prev_week_high, pas des equal highs. S2 est une zone traitée comme scénario sans déclencheur possible selon le catalogue : à retirer ou à signaler comme non armable.",
+      "evidence": [
+        {"source": "computed/liquidity.json#pools", "timestamp": "2026-04-24T05:00:00Z", "value": "pools equal_lows : eql_15m_0, eql_15m_1, eql_1h_0, eql_1h_1, eql_1h_2 ; buy_side : pdh (prev_day_high), pwh (prev_week_high) ; aucun equal_highs", "proxy": true},
+        {"source": "config/setups_catalog.yaml#eq_sweep.market_conditions", "timestamp": "2026-04-24T05:00:00Z", "value": "pool d'equal highs/lows confirmé (pool)"}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "CTR-04",
+      "argument": "Note de S1 inexacte : elle cite 'pools d'equal lows / PWL intact sous le prix', mais aucun pool d'equal lows n'est intact (deux 'swept', trois 'broken') et le PWL est un prev_week_low, pas un equal low. S1 ne peut donc être armé que par le sweep déjà en cours (eql_15m_0, reclaim 05:00 UTC) via la confirmation trigger_close, pas par un nouveau pool sous le prix. La 3e condition de plan_invalidated_if ('aucun pool d'equal highs/lows confirmé') est déjà quasi remplie à as_of.",
+      "evidence": [
+        {"source": "computed/liquidity.json#pools", "timestamp": "2026-04-24T05:00:00Z", "value": "eql_15m_0 swept ; eql_1h_0 swept ; eql_15m_1, eql_1h_1, eql_1h_2 broken ; pwl source prev_week_low intact", "proxy": true},
+        {"source": "computed/liquidity.json#sweeps[eql_15m_0]", "timestamp": "2026-04-24T05:00:00Z", "value": "sweep 04:15 UTC, extreme 4658.8598, reclaim 05:00 UTC", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "CTR-05",
+      "argument": "Double comptage dans evidence_for : MS-02, MS-05 et MS-06 appartiennent tous au groupe G4 (xau_bars) ; ils ne valent qu'une preuve. MS-04 (bearish, G4) est absent d'evidence_against. Sans effet sur la confiance de 50 %, mais les listes doivent refléter 1 groupe G4 mixte + G3 neutre, pas 4 preuves.",
+      "evidence": [
+        {"source": "evidence_matrix.json#groups[G4]", "timestamp": "2026-04-24T05:00:00Z", "value": "findings MS-01..MS-06, direction mixed, data xau_bars"},
+        {"source": "evidence_matrix.json#independent_groups_by_direction", "timestamp": "2026-04-24T05:00:00Z", "value": "bullish 0 ; bearish 0 ; neutral 3 ; mixed 1"}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "CTR-06",
+      "argument": "Avantage statistique présenté comme réel : eq_sweep est 'exploratory' au catalogue, R moyen +0.0198 et taux 50.6 % sur n=77 (chiffres du brouillon). Le brouillon ne cite aucun intervalle de confiance ; 'seul setup à R moyen positif' ne prouve pas un edge. À afficher comme non démontré.",
+      "evidence": [
+        {"source": "plan_C_draft.json#statistical_probability (backtest_entrainement:eq_sweep:2023-11-01..2025-06-30)", "timestamp": "2025-06-30T00:00:00Z", "value": "50.6 % ; n=77 ; R moyen +0.0198"},
+        {"source": "config/setups_catalog.yaml#eq_sweep.status", "timestamp": "2026-04-24T05:00:00Z", "value": "exploratory"}
+      ]
+    }
+  ],
+  "invalidations": [
+    "Scénario baissier CTR-01/CTR-02 réfuté par une clôture 15m au-dessus du swing haut 5m 4678.13772 puis acceptation au-dessus de la VAL de la veille 4695.5 (MS-03).",
+    "Clôture 1H au-dessus du plus haut Asie 4711.17216 : la lecture de continuation baissière ne tient plus.",
+    "Le plan neutre devient obsolète si une clôture 15m sous 4658.8598 se produit (invalide le rejet S1 et expose le PWL 4643.55787)."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-04-24T05:00:00Z"},
+      {"name": "twelvedata:XAU/USD:H1 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-04-24T05:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "stale", "timestamp": "2026-01-01T00:00:00Z"}
+    ],
+    "missing": [
+      "Intervalle de confiance du backtest eq_sweep : non fourni dans les entrées",
+      "futures:GC non disponible"
+    ],
+    "warnings": [
+      "data_quality.json status degraded (spikes M5/H1, spread non fourni)",
+      "Toutes les preuves de structure proviennent du même flux XAU (G4, proxy OTC)"
+    ]
+  }
+}

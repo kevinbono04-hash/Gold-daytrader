@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-07-02T07:00:00+02:00",
+  "as_of": "2026-07-02T07:00:00+02:00",
+  "bias": "bullish",
+  "confidence_pct": 52,
+  "confidence_rationale": "Une seule famille de preuves directionnelles (G5, bougies XAU/USD) : 4H et 1H haussiers, ce qui correspond à la règle A (biais naïf 4H=1H) juste 52.5 % du temps sur l'entraînement (n=305) ; le 1D baissier (même groupe) et l'absence de macro exploitable (corrélation or/DFII10 20 j 'weak') empêchent d'aller au-delà de ce taux de base. Décision no_trade : aucun setup du catalogue n'a d'avantage démontré et le calendrier n'est pas vérifié.",
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [],
+  "evidence_for": ["MS-04"],
+  "evidence_against": ["MS-01"],
+  "unresolved_conflicts": [
+    "MS-04 (haussier) et MS-01 (1D baissier vs 4H/1H/15m/5m haussiers) appartiennent au même groupe G5 (mêmes bougies) : une seule preuve, interne contradictoire.",
+    "Macro (G2/G3) : corrélation or/DFII10 20 j 'weak' (MAC-02, MAC-04) et taux mixtes (MAC-03) : la macro ne compte pas dans le biais.",
+    "Calendrier (G1, MAC-01) : aucun événement listé mais fichier manuel daté du 2026-01-01, non vérifié (stale) ; semaine de jour férié US, un événement US non saisi reste possible pendant la séance.",
+    "Setups : eq_sweep r_moyen +0.0198 (n=77, taux de gain 50.6 %) = avantage indiscernable de zéro ; va_rejection r_moyen -0.0305 et asia_break r_moyen -0.1956 négatifs à l'entraînement ; bos_retest quarantined."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Aucune preuve indépendante au-delà du groupe G5, lui-même en conflit de timeframes (MS-01).",
+      "Aucun setup du catalogue non quarantined avec un R moyen d'entraînement significativement positif (eq_sweep +0.0198 sur n=77 ; va_rejection et asia_break négatifs).",
+      "Calendrier économique non vérifié (MAC-01 stale) : risque d'événement US non modélisé, donc blackout non garanti.",
+      "data_quality en statut degraded (profil TPO sans volume, spread et GC non vérifiés)."
+    ]
+  },
+  "abstain_when": [
+    "Toute publication macro US de rang 1 ou 2 non présente dans calendar.json apparaît pendant la séance.",
+    "Le conflit 1D baissier / timeframes courts haussiers (MS-01) persiste sans clôture d'acceptation ni rejet net.",
+    "Aucun setup du catalogue ne présente un R moyen d'entraînement positif et significatif."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H sous les equal lows 15m / plus bas Asie 4028.94876 (computed/liquidity.json#eql_15m_0) : la structure courte se réaligne sur le 1D baissier et le biais haussier tombe.",
+    "Acceptation (clôture 1H puis 4H) au-dessus du PDH 4115.77285 (computed/sessions.json#pdh) : la lecture baissière 1D est remise en cause, le plan doit être réévalué.",
+    "Découverte d'un événement macro US programmé ce jour absent de calendar.json."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

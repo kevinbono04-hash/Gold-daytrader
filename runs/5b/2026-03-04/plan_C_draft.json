@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-03-04T07:00:00+01:00",
+  "as_of": "2026-03-04T07:00:00+01:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "decision": "no_trade",
+  "statistical_probability": null,
+  "confidence_rationale": "Une seule famille directionnelle exploitable (G5, bougies XAU) et elle se contredit : 1D haussier, 4H baissier, 1H/15m haussiers, 5m baissier ; la seule lecture baissière (MS-03) est une hypothèse de force 1. Prix au POC de la valeur du jour (équilibre). Macro taux non utilisable (corrélations or/taux toutes weak, G1/G3). Aucun avantage au-delà de 50 % dans un sens : biais undecided. Règle A non applicable (4H et 1H divergent).",
+  "evidence_for": ["MS-01", "MS-04", "MAC-05"],
+  "evidence_against": ["MS-03"],
+  "unresolved_conflicts": [
+    "G5 (une seule preuve, mêmes bougies) : 1D haussier vs 4H baissier vs 1H/15m haussiers vs 5m baissier ; le moteur liste 6 conflits (MS-01).",
+    "MS-03 (hypothèse baissière : rebond = correction dans un 4H baissier) vs CHoCH haussier 1H (MS-01) : non tranché avant une sortie du range asiatique (MS-06).",
+    "Calendrier manuel daté du 2026-01-01 avec 0 événement sur 48 h (MAC-06, G4 stale) : absence de risque événementiel non vérifiée.",
+    "Volatilité extrême (MS-05, MAC-04 ; spikes signalés par data_quality) : faux franchissements probables."
+  ],
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": [],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Pas de biais directionnel : une seule famille de preuves (G5) et elle est internement contradictoire ; macro taux exclue (corrélation weak).",
+      "asia_break : R moyen d'entraînement négatif (-0.1956, taux de gain 35.6 %, n=270) ; aucune raison écrite de l'utiliser ici, d'autant que la volatilité extrême favorise les faux franchissements (MS-05).",
+      "va_rejection : R moyen d'entraînement négatif (-0.0305, taux de gain 38.3 %, n=389) et zone de valeur de la veille très large (MS-04), bords éloignés du prix.",
+      "eq_sweep : R moyen d'entraînement quasi nul (0.0198, taux de gain 50.6 %, n=77) ; aucun pool d'equal lows intact, et le seul pool d'equal highs intact (eqh_1h_1, MS-02) est un pool externe éloigné du prix de référence : déclenchement improbable et avantage non démontré.",
+      "bos_retest : quarantined.",
+      "Calendrier potentiellement incomplet (MAC-06) et données dégradées (spikes, pas de spread, GC non vérifié)."
+    ]
+  },
+  "abstain_when": [
+    "Les structures 4H et 1H restent en désaccord.",
+    "Un événement macro US de rang 1 ou 2 apparaît sans avoir été saisi au calendrier.",
+    "Le prix reste dans la valeur TPO du jour, entre asia_low et asia_high (MS-06)."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus de l'asia_high maintenue sans réintégration (MS-06) : lecture baissière MS-03 affaiblie, réévaluer.",
+    "Clôture 1H sous l'asia_low (MS-06) : CHoCH haussier 1H invalidé, 4H et 1H potentiellement réalignés baissiers, réévaluer.",
+    "Clôture 4H au-dessus du CHoCH baissier 4H (MS-01) : structure 4H annulée, réévaluer.",
+    "Publication d'un événement macro US absent du calendrier saisi (MAC-06)."
+  ]
+}

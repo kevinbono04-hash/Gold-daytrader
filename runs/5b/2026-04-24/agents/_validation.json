@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "errors": {},
+  "warnings": {
+    "contrarian": [
+      "challenge vers CTR-03 : finding inexistant",
+      "challenge vers CTR-04 : finding inexistant",
+      "challenge vers CTR-05 : finding inexistant",
+      "challenge vers CTR-06 : finding inexistant"
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-03-27T07:00:00+01:00",
+  "as_of": "2026-03-27T07:00:00+01:00",
+  "status": "degraded",
+  "summary": "Le brouillon (undecided, no_trade, 50 %) est solide : pas de double comptage (une preuve G5 pour, une G2 contre), confiance cohérente avec deux groupes indépendants opposés, aucune zone traitée comme signal. Le scénario le plus sous-estimé est la reprise baissière : le CHoCH haussier 1H est marginal et le CHoCH haussier 4H a été entièrement retracé, ce qui affaiblit MS-02 sans renverser l'abstention. Petite erreur reprise de market-structure : l'ordre de l'invalidation n°1 est inversé (equal lows 15m au-dessus du CHoCH 1H).",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Hypothèse sous-estimée : le rebond asiatique est un retracement dans une séquence 1H de sommets décroissants (4546.07, 4483.22, 4417.82) sous une tendance 1D baissière ; le prix de référence 4455.542 est sous le niveau du CHoCH haussier 4H (4509.82) et approche une bande de résistance plus haut Asie 4474.52 / PWL cassé 4475.37 / VAH veille 4476.5 / swing haut 1H 4483.22. Ce n'est pas un signal : seul un déclencheur du catalogue (ex. va_rejection : mèche 15m au-delà de la VAH 4476.5 puis clôture de retour dans la zone de valeur) le rendrait exploitable, et ce setup a un R moyen d'entraînement négatif selon le brouillon.",
+      "type": "hypothesis",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#timeframes[1H].recent_swings", "timestamp": "2026-03-27T06:00:00Z", "value": "sommets 1H 4546.06827 -> 4483.21906 -> 4417.81991", "proxy": true},
+        {"source": "computed/structure.json#last_break_1d", "timestamp": "2026-03-27T06:00:00Z", "value": "CHoCH baissier 1D 5014.43471", "proxy": true},
+        {"source": "computed/structure.json#last_break_4h", "timestamp": "2026-03-27T06:00:00Z", "value": 4509.82105, "proxy": true},
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-03-27T06:00:00Z", "value": 4455.542, "proxy": true},
+        {"source": "computed/volume_profile.json#vah_prev_day", "timestamp": "2026-03-27T06:00:00Z", "value": 4476.5, "proxy": true},
+        {"source": "computed/rates.json#DFII10", "timestamp": "2026-03-26T22:00:00Z", "value": "5d +16 pb ; 20d +25 pb"}
+      ],
+      "depends_on_data": ["computed/structure.json", "computed/sessions.json", "computed/volume_profile.json", "twelvedata:XAU/USD", "computed/rates.json"]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-02",
+      "argument": "Le CHoCH haussier 1H, pilier de la lecture haussière intraday (seule preuve evidence_for du brouillon), est marginal : clôture de cassure 4417.83372 pour un niveau 4417.81991, alors que l'ATR 1H vaut 33.07. Une telle cassure ne distingue pas une vraie inversion d'un simple contact ; MS-02 mérite une force inférieure à 2.",
+      "evidence": [
+        {"source": "computed/structure.json#timeframes[1H].recent_events[choch bullish 2026-03-27T02:00:00Z]", "timestamp": "2026-03-27T06:00:00Z", "value": "level 4417.81991 ; close 4417.83372", "proxy": true},
+        {"source": "computed/volatility.json#atr[1H]", "timestamp": "2026-03-27T06:00:00Z", "value": 33.07, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-02",
+      "argument": "« 4H haussier » repose sur un CHoCH (4509.82, 25/03) entièrement retracé : après lui, le 1H a enchaîné un CHoCH baissier (4528.41) et deux BOS baissiers (4489.04, 4415.76), et le prix de référence 4455.542 est sous le niveau cassé. Le 4H est en réalité dans un range entre le swing bas 4352.84 et le swing haut 4602.63 ; le compter comme haussier gonfle le côté haussier du conflit G5.",
+      "evidence": [
+        {"source": "computed/structure.json#last_break_4h", "timestamp": "2026-03-27T06:00:00Z", "value": 4509.82105, "proxy": true},
+        {"source": "computed/structure.json#timeframes[1H].recent_events", "timestamp": "2026-03-27T06:00:00Z", "value": "choch bearish 4528.40787 (25/03 21:00Z) ; bos bearish 4489.0392 (26/03 06:00Z) ; bos bearish 4415.7574 (26/03 17:00Z)", "proxy": true},
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-03-27T06:00:00Z", "value": 4455.542, "proxy": true},
+        {"source": "computed/structure.json#swing_low_4h_0", "timestamp": "2026-03-27T06:00:00Z", "value": 4352.84304, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-04",
+      "argument": "Invalidation n°1 du brouillon (reprise de market-structure) dans le mauvais ordre : « clôture 1H sous le CHoCH 1H 4417.82 puis sous les equal lows 15m 4420.96 ». Les equal lows 15m sont au-dessus du CHoCH 1H : ils cèdent en premier. Formulation correcte : sous eql_15m_1 puis sous last_break_1h.",
+      "evidence": [
+        {"source": "computed/liquidity.json#eql_15m_1", "timestamp": "2026-03-27T06:00:00Z", "value": 4420.96394, "proxy": true},
+        {"source": "computed/structure.json#last_break_1h", "timestamp": "2026-03-27T06:00:00Z", "value": 4417.81991, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-01",
+      "argument": "evidence_matrix marque MAC-01 stale=false (âge 0 h) car il date la preuve à l'heure de calcul ; la donnée sous-jacente (calendar_manual.yaml) date du 2026-01-01, bien au-delà de stale_after_hours 168. Le brouillon en tient déjà compte (raison d'abstention), mais « 0 événement » ne doit pas être lu comme une absence d'événement.",
+      "evidence": [
+        {"source": "data_quality.json#sources[calendar:calendar_manual.yaml]", "timestamp": "2026-01-01T00:00:00Z", "value": "timestamp 2026-01-01T00:00:00Z"},
+        {"source": "computed/calendar.json", "timestamp": "2026-03-27T07:00:00+01:00", "value": "events: [] (horizon_hours 48)"}
+      ]
+    }
+  ],
+  "levels": [
+    {"label": "VAH veille (TPO)", "price": 4476.5, "source_ref": "computed/volume_profile.json#vah_prev_day"},
+    {"label": "Plus haut Asie", "price": 4474.51937, "source_ref": "computed/sessions.json#asia_high"},
+    {"label": "Swing haut 1H", "price": 4483.21906, "source_ref": "computed/structure.json#swing_high_1h_3", "timeframe": "1H"},
+    {"label": "CHoCH haussier 4H (retracé)", "price": 4509.82105, "source_ref": "computed/structure.json#last_break_4h", "timeframe": "4H"},
+    {"label": "Equal lows 15m", "price": 4420.96394, "source_ref": "computed/liquidity.json#eql_15m_1", "timeframe": "15m"},
+    {"label": "CHoCH haussier 1H (marginal)", "price": 4417.81991, "source_ref": "computed/structure.json#last_break_1h", "timeframe": "1H"}
+  ],
+  "invalidations": [
+    "Scénario baissier CTR-01 réfuté par une clôture 15m/1H avec acceptation au-dessus de la VAH veille 4476.5 et du swing haut 1H 4483.22 (computed/structure.json#swing_high_1h_3) : la séquence de sommets 1H décroissants serait rompue.",
+    "Lecture haussière intraday réfutée par une clôture 1H sous les equal lows 15m 4420.96 puis sous le CHoCH 1H 4417.82.",
+    "Le no_trade serait à revoir uniquement si un setup du catalogue se déclenche avec toutes ses confirmations ET que ses statistiques d'entraînement sont nettement positives — ce n'est le cas d'aucun setup selon le brouillon."
+  ],
+  "data_quality": {
+    "missing": [
+      "Source de la probabilité statistique du brouillon (regle_A_entrainement, 52.5 %, n=305) non retrouvée dans les fichiers computed consultés : non vérifiée par le contradicteur.",
+      "Volume réel absent (profil TPO) ; écart XAUUSD vs GC non vérifié (futures:GC not_found)."
+    ],
+    "warnings": [
+      "Calendrier manuel daté du 2026-01-01 : exhaustivité non vérifiable en rejeu.",
+      "Spikes signalés sur M5 et H1 (data_quality.json) ; données Twelve Data = proxy OTC."
+    ],
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-03-27T06:00:00Z"},
+      {"name": "twelvedata:XAU/USD:H1 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-03-27T06:00:00Z"},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "timestamp": "2026-03-26T22:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "stale", "timestamp": "2026-01-01T00:00:00Z"}
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-08-06T07:00:00+02:00",
+  "as_of": "2026-08-06T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Une seule famille de données directionnelle (G5, bougies XAU/USD) et elle est 'mixed' : 1D/4H/1H haussiers (MS-01) contre 15m/5m baissiers après rejet du PDH (MS-02, MS-03). Les groupes macro G1-G4 sont neutres/unclear (corrélation or/taux non 'weak' mais taux sans direction nette). La règle A (4H=1H, ici haussier) n'a que 52.5 % de réussite sur l'entraînement (n=305), écart à 50 % trop faible face au conflit LTF : pas de biais retenu. Aucun setup du catalogue n'offre d'avantage exploitable aujourd'hui (R moyen ≤ ~0) : no_trade.",
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": [],
+  "evidence_for": [
+    "MS-01"
+  ],
+  "evidence_against": [
+    "MS-02",
+    "MS-03"
+  ],
+  "unresolved_conflicts": [
+    "G5 (une seule preuve indépendante, mêmes bougies) : MS-01 haussier 1D/4H/1H vs MS-02 baissier 15m/5m ; MS-03 (hypothèse) : cassure asiatique du PDH non acceptée, prix revenu sous PDH et sous la VAL du jour en cours.",
+    "Macro (G1) : DFII10 -3 pb sur 1 j mais +10 pb sur 20 j ; corrélation or/taux active (MAC-05) mais sans direction tranchée.",
+    "Calendrier (G4, MAC-06) : absence d'événement non vérifiée en rejeu, donnée périmée (stale)."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Biais non tranché : la seule famille directionnelle (G5) est contradictoire, les familles macro sont neutres.",
+      "va_rejection : R moyen d'entraînement négatif (-0.0305, taux de gain 38.3 %, n=389) ; un short sur la VAH de la veille irait contre la structure HTF haussière, objectif POC de la veille très éloigné en régime de volatilité élevée (MS-05).",
+      "asia_break : R moyen d'entraînement nettement négatif (-0.1956, n=270), aucune raison écrite de le proposer.",
+      "eq_sweep : R moyen d'entraînement quasi nul (0.0198, n=77) ; pools côté acheteur déjà 'broken', pools vendeurs intacts très éloignés (MS-04) : pas de configuration pertinente.",
+      "Calendrier économique non vérifié (MAC-06) : risque d'événement omis.",
+      "bos_retest en quarantaine (non proposable)."
+    ]
+  },
+  "abstain_when": [
+    "Toute publication macro de rang 1 ou 2 découverte hors du calendrier saisi.",
+    "Biais non tranché entre unités de temps supérieures et inférieures sur les mêmes bougies.",
+    "Setup disponible uniquement avec R moyen d'entraînement négatif ou nul."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 15m au-dessus du PDH puis du POC TPO du jour en cours (réacceptation au-dessus du plus haut de la veille, MS-02 invalidé) : la structure redevient alignée haussière sur toutes les unités de temps.",
+    "Clôture 15m sous le plus bas asiatique (MS-03 / invalidations market-structure) : alignement baissier LTF renforcé vers le cœur de la valeur de la veille.",
+    "Inversion du flag de corrélation or/taux ou mouvement net des taux réels avant l'ouverture US.",
+    "Découverte d'un événement macro majeur dans la journée."
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-04-17T07:00:00+02:00",
+  "as_of": "2026-04-17T07:00:00+02:00",
+  "status": "ok",
+  "summary": "Le brouillon est solide sur l'essentiel : biais à une seule famille (G5) reconnu, confiance 53 cohérente avec un groupe haussier, abstention justifiée ; je ne conteste pas le no_trade. Deux réserves chiffrées : le passage du 1H en 'bullish' (et donc la règle A 4H = 1H qui fonde les 52,5 %) tient à un seul CHoCH daté de la barre de as_of, dont le niveau est l'extrême d'un sweep haussier réintégré ; et le 4H affiche un plus haut inférieur avec un dernier creux déjà percé. Le scénario opposé (rejet sous 4800.96 / VAL veille vers la valeur du jour) est au moins aussi plausible, mais sans pool vendeur intact proche, il ne justifie pas non plus un biais baissier.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé : la séquence 1H depuis le 16/04 est descendante (hauts 4838.06 -> 4823.74 -> 4800.96 ; bas 4788.47 -> 4779.94 -> 4769.05), et le niveau du CHoCH haussier 1H (4800.96) est l'extrême d'un sweep de la liquidité acheteuse eqh_15m_1 (4797.89) réintégré à 01:00 UTC, donc un débordement haussier déjà rejeté une fois. Le prix de référence 4803.43 reste sous le plus haut Asie 4805.72 et sous l'ancien support eql_15m_0 4806.19 (statut 'broken'). Un retour en clôture sous 4800.96 puis sous la VAL veille 4797.5 renverrait vers la valeur du jour (POC 4794.5, VAL 4787.5) puis le plus bas Asie 4769.05.",
+      "type": "hypothesis",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#timeframes[1H].recent_swings", "timestamp": "2026-04-17T05:00:00Z", "value": "highs 4838.06143, 4823.74167, 4800.96399 ; lows 4788.47055, 4779.94195, 4769.05475", "proxy": true},
+        {"source": "computed/liquidity.json#sweeps[eqh_15m_1]", "timestamp": "2026-04-17T01:00:00Z", "value": "level 4797.89359, extreme 4800.96399, sweep 00:30, reclaim 01:00 UTC", "proxy": true},
+        {"source": "computed/sessions.json#asia_high", "timestamp": "2026-04-17T05:00:00Z", "value": 4805.72124, "proxy": true},
+        {"source": "computed/liquidity.json#eql_15m_0", "timestamp": "2026-04-17T05:00:00Z", "value": "4806.18678 broken", "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "computed/liquidity.json", "computed/sessions.json", "twelvedata:XAU/USD:H1", "twelvedata:XAU/USD:M5"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Limite du scénario opposé : sous le prix, aucun pool vendeur intact proche (eql_1h_0 4788.47 et PDL 4779.94 déjà sweepés/broken) ; le seul pool externe intact est la PWL 4598.01. Le scénario baissier n'a donc pas de cible de liquidité proche et ne suffit pas à basculer le biais : il plaide pour 'undecided', pas pour 'bearish'.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/liquidity.json#pools", "timestamp": "2026-04-17T05:00:00Z", "value": "eql_1h_0 swept ; pdl broken ; pwl 4598.01008 intact", "proxy": true}
+      ],
+      "depends_on_data": ["computed/liquidity.json", "twelvedata:XAU/USD:M5", "twelvedata:XAU/USD:H1"]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-04",
+      "argument": "Le brouillon fonde sa probabilité (règle A 4H = 1H, 52,5 %, n = 305) et son biais 'bullish' sur un 1H haussier qui ne l'est que depuis un CHoCH dont break_time = 2026-04-17T05:00:00Z, soit la barre de as_of (clôture 4803.43 face au niveau 4800.96) : aucune barre de confirmation. Avant cet événement, le dernier événement 1H était un CHoCH baissier (16/04 18:00 UTC). Une seule clôture 1H sous 4800.96 fait disparaître la condition de la règle A ; le biais devrait être présenté comme conditionnel, voire 'undecided' (ce qui ne change pas la décision no_trade).",
+      "evidence": [
+        {"source": "computed/structure.json#timeframes[1H].recent_events", "timestamp": "2026-04-17T05:00:00Z", "value": "choch bearish 4788.56513 @2026-04-16T18:00Z ; choch bullish 4800.96399 @2026-04-17T05:00Z close 4803.43046", "proxy": true},
+        {"source": "computed/structure.json#last_break_1h", "timestamp": "2026-04-17T05:00:00Z", "value": 4800.96399, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-01",
+      "argument": "L'« alignement haussier 1D à 5m sans conflit » repris par le brouillon masque une structure 4H fragile : dernier haut 4H 4838.06 inférieur au précédent 4869.58, et le dernier creux 4H 4788.47 a été percé pendant la nuit (plus bas Asie 4769.05) sans clôture 4H en dessous. Le label 'bullish' du 4H repose sur le CHoCH du 14/04 ; il ne constitue pas une preuve de poursuite supplémentaire.",
+      "evidence": [
+        {"source": "computed/structure.json#timeframes[4H].recent_swings", "timestamp": "2026-04-16T17:00:00Z", "value": "high 4869.57853 (15/04) puis high 4838.06143 (16/04) ; last_swing_low 4788.47055", "proxy": true},
+        {"source": "computed/sessions.json#asia_low", "timestamp": "2026-04-17T05:00:00Z", "value": 4769.05475, "proxy": true}
+      ]
+    }
+  ],
+  "levels": [
+    {"label": "Dernier CHoCH haussier 1H (= extrême du sweep eqh_15m_1)", "price": 4800.96399, "source_ref": "computed/structure.json#last_break_1h", "timeframe": "1H"},
+    {"label": "Plus haut Asie (en cours)", "price": 4805.72124, "source_ref": "computed/sessions.json#asia_high"},
+    {"label": "Equal lows 15m cassés (ancien support)", "price": 4806.18678, "source_ref": "computed/liquidity.json#eql_15m_0", "timeframe": "15m"},
+    {"label": "Haut 1H inférieur", "price": 4823.74167, "source_ref": "computed/structure.json#swing_high_1h_3", "timeframe": "1H"},
+    {"label": "VAL veille (TPO)", "price": 4797.5, "source_ref": "computed/volume_profile.json#val_prev_day"},
+    {"label": "POC du jour en cours (TPO)", "price": 4794.5, "source_ref": "computed/volume_profile.json#poc_today_developing"},
+    {"label": "Dernier creux 4H (percé sans clôture)", "price": 4788.47055, "source_ref": "computed/structure.json#swing_low_4h_1", "timeframe": "4H"},
+    {"label": "Plus bas Asie", "price": 4769.05475, "source_ref": "computed/sessions.json#asia_low"},
+    {"label": "Haut 4H précédent", "price": 4869.57853, "source_ref": "computed/structure.json#swing_high_4h_2", "timeframe": "4H"}
+  ],
+  "invalidations": [
+    "Clôture 1H sous computed/structure.json#last_break_1h (4800.96) : le 1H n'est plus confirmé haussier, la condition de la règle A (4H = 1H) et la probabilité 52,5 % ne s'appliquent plus au biais.",
+    "Clôture 4H sous computed/structure.json#swing_low_4h_1 (4788.47) : CHoCH baissier 4H probable, le biais haussier du brouillon est réfuté.",
+    "À l'inverse, clôtures 1H au-dessus de computed/sessions.json#asia_high (4805.72) et de computed/structure.json#swing_high_1h_3 (4823.74) invalideraient le scénario opposé CTR-01."
+  ],
+  "data_quality": {
+    "missing": ["futures:GC (écart XAUUSD vs GC non vérifié)", "volume réel (profil TPO uniquement)", "calendrier externe pour le 2026-04-17"],
+    "warnings": [
+      "Toutes les preuves de ce rapport viennent des bougies Twelve Data XAU/USD (proxy OTC, groupe G5) : elles ne sont pas indépendantes de MS-01..MS-05.",
+      "CHoCH 1H daté de la barre de as_of : statut de confirmation fragile."
+    ],
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-04-17T05:00:00Z"},
+      {"name": "twelvedata:XAU/USD:H1 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-04-17T05:00:00Z"}
+    ]
+  }
+}

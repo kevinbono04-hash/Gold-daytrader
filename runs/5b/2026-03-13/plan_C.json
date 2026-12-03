@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-03-13T07:00:00+01:00",
+  "as_of": "2026-03-13T07:00:00+01:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Une seule famille de preuves directionnelle (G4, bougies XAU/USD), en conflit interne : intraday 4H/1H/15m/5m baissier contre 1D haussier ; la macro G2 est écartée (corrélations or/taux toutes 'weak') ; la seule base statistique, la règle A (biais naïf 4H=1H), vaut 52.5 % sur n=305, ce qui ne se distingue pas d'un pile ou face. CTR-01 acceptée : le prix de référence est au-dessus de l'ouverture du jour et de la clôture de la veille après un rebond d'Asie depuis le PDL, ce qui affaiblit la lecture baissière dans la même famille G4. CTR-02 acceptée : les CHoCH 4H alternent depuis le 03/03, donc le dernier CHoCH baissier n'est pas un signal persistant. Objection sur MS-02 (biais de confirmation) acceptée : evidence_against inclut désormais CTR-01. Objection sur MS-04 acceptée : MS-02 est retenu comme seul représentant du groupe G4 côté baissier (MS-04 est une hypothèse, MS-05 la même famille). Objection sur MS-01 acceptée : le biais passe de 'bearish' à 'undecided', estimation 50 % ; la décision no_trade est inchangée.",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "decision": "no_trade",
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": [],
+  "evidence_for": ["MS-02"],
+  "evidence_against": ["MS-01", "CTR-01"],
+  "unresolved_conflicts": [
+    "G4 (même famille de bougies, une seule preuve) : 1D haussier et séance en hausse depuis l'ouverture (MS-01, CTR-01) contre 4H/1H/15m/5m baissiers (MS-02) ; non tranché, d'où 'undecided'.",
+    "Régime 4H sans persistance (CTR-02) : 5 CHoCH alternés depuis le 03/03 avec GVZ élevé (MAC-05).",
+    "G2 taux : hausse des taux réels et nominaux (MAC-02, MAC-03) qui serait baissière pour l'or, mais corrélations or/taux toutes 'weak' : ignorée.",
+    "G1 calendrier : aucun événement sur 48 h, mais calendrier manuel non vérifié (MAC-01)."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Biais non décidé : une seule famille de preuves, en conflit interne, et une base statistique à 52.5 % (règle A, n=305).",
+      "asia_break : R moyen d'entraînement -0.1956 (taux de gain 35.6 %, n=270) — non proposé.",
+      "va_rejection : R moyen d'entraînement -0.0305 (taux de gain 38.3 %, n=389) — non proposé.",
+      "eq_sweep : R moyen d'entraînement 0.0198 (n=77), avantage non distinguable de zéro, et aucun pool d'equal highs/lows intact recensé (le seul pool 1H est 'broken', MS-03) — non proposé.",
+      "bos_retest : quarantined.",
+      "Calendrier macro non vérifié (MAC-01) et GVZ élevé (MAC-05)."
+    ]
+  },
+  "abstain_when": [
+    "Toute fenêtre de blackout macro (événement non saisi au calendrier manuel découvert).",
+    "Absence de setup du catalogue à R moyen d'entraînement positif dont les conditions de marché sont remplies.",
+    "Spike de clôture anormal (data_quality : sauts M5/H1 déjà signalés)."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus du dernier CHoCH 1H (computed/structure.json#last_break_1h) : la lecture baissière intraday tombe, le biais haussier redevient à évaluer.",
+    "Clôture 15m sous le plus bas asiatique (computed/sessions.json#asia_low) avec acceptation puis cassure du PDL (computed/sessions.json#pdl) : la lecture haussière de CTR-01 tombe.",
+    "Reprise du PDH (computed/sessions.json#pdh).",
+    "Publication d'un événement macro non saisi dans calendar_manual.yaml.",
+    "Retour d'une corrélation or/taux réels non 'weak' : réévaluer le poids de G2."
+  ]
+}

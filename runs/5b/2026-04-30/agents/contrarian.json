@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-04-30T07:00:00+02:00",
+  "as_of": "2026-04-30T07:00:00+02:00",
+  "status": "ok",
+  "summary": "Le brouillon est globalement prudent (G2 non compté, S1 conditionné aux déclencheurs du catalogue, calendrier périmé signalé) ; deux défauts mineurs : MS-04 compté en evidence_for alors qu'il dérive des mêmes bougies que MS-01 (G4), et une confiance de 55 % supérieure au taux de base de 50.6 % avec un seul groupe, lui-même en conflit. Scénario opposé sous-estimé : le pdl 4511.1187 (= swing bas 4H) a tenu, le 1H a fait un plus bas plus haut à 4518.74934 et le prix 4542.92899 est au POC de la veille, dans sa zone de valeur, donc en équilibre plutôt qu'en acceptation basse. Une clôture 1H au-dessus de 4582.44801 réfuterait le short bien avant le pdh.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé (haussier intraday) : la liquidité vendeuse externe pdl 4511.1187, aussi swing bas 4H confirmé le 30/04 01:00 UTC, n'a pas été cassée ; le 1H a ensuite formé un plus bas plus haut 4518.74934 puis un CHoCH haussier au-dessus de 4567.50481 (30/04 01:00 UTC). Une clôture 1H au-dessus du swing haut 1H 4582.44801 (= equal highs 15m = plus haut asiatique) confirmerait un plus haut plus haut 1H et ouvrirait le pdh 4609.97231.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#swing_low_4h_0", "timestamp": "2026-04-30T05:00:00Z", "value": 4511.1187, "proxy": true},
+        {"source": "computed/structure.json#swing_low_1h_1", "timestamp": "2026-04-30T05:00:00Z", "value": 4518.74934, "proxy": true},
+        {"source": "computed/structure.json#last_break_1h", "timestamp": "2026-04-30T05:00:00Z", "value": 4567.50481, "proxy": true},
+        {"source": "computed/structure.json#swing_high_1h_0", "timestamp": "2026-04-30T05:00:00Z", "value": 4582.44801, "proxy": true},
+        {"source": "computed/liquidity.json#pdl", "timestamp": "2026-04-30T05:00:00Z", "value": "intact", "proxy": true}
+      ],
+      "depends_on_data": ["twelvedata:XAU/USD", "computed/structure.json", "computed/liquidity.json"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Équilibre plutôt qu'acceptation basse : le prix de référence 4542.92899 est entre l'ouverture du jour 4541.80885 et la clôture de la veille 4543.91802, au POC TPO de la veille 4545.5 et dans sa zone de valeur (VAL 4522.5 / VAH 4585.5) ; aucun sweep détecté. Rien dans les données calculées n'indique encore une sortie baissière de la valeur.",
+      "type": "hypothesis",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-04-30T05:00:00Z", "value": 4542.92899, "proxy": true},
+        {"source": "computed/sessions.json#day_open", "timestamp": "2026-04-30T05:00:00Z", "value": 4541.80885, "proxy": true},
+        {"source": "computed/sessions.json#pdc", "timestamp": "2026-04-30T05:00:00Z", "value": 4543.91802, "proxy": true},
+        {"source": "computed/volume_profile.json#poc_prev_day", "timestamp": "2026-04-30T05:00:00Z", "value": 4545.5, "proxy": true},
+        {"source": "computed/volume_profile.json#val_prev_day", "timestamp": "2026-04-30T05:00:00Z", "value": 4522.5, "proxy": true},
+        {"source": "computed/volume_profile.json#vah_prev_day", "timestamp": "2026-04-30T05:00:00Z", "value": 4585.5, "proxy": true}
+      ],
+      "depends_on_data": ["twelvedata:XAU/USD", "computed/sessions.json", "computed/volume_profile.json"]
+    }
+  ],
+  "levels": [
+    {"label": "Swing haut 1H = equal highs 15m = plus haut asiatique : clôture 1H au-dessus réfute le short S1", "price": 4582.44801, "source_ref": "computed/structure.json#swing_high_1h_0", "timeframe": "1H"},
+    {"label": "Plus bas plus haut 1H", "price": 4518.74934, "source_ref": "computed/structure.json#swing_low_1h_1", "timeframe": "1H"},
+    {"label": "Swing bas 4H = pdl, intact", "price": 4511.1187, "source_ref": "computed/structure.json#swing_low_4h_0", "timeframe": "4H"},
+    {"label": "POC TPO veille", "price": 4545.5, "source_ref": "computed/volume_profile.json#poc_prev_day"}
+  ],
+  "challenges": [
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MS-04",
+      "argument": "Double comptage : evidence_for liste MS-01 et MS-04, tous deux dans le groupe G4 (mêmes bougies XAU/USD) ; MS-04 est une hypothèse dérivée de la structure de MS-01, pas une preuve supplémentaire. Le rationale le reconnaît (une seule preuve indépendante) mais la liste evidence_for devrait refléter un seul groupe.",
+      "evidence": [
+        {"source": "evidence_matrix.json#groups.G4", "timestamp": "2026-04-30T05:00:00Z", "value": "MS-01, MS-02, MS-03, MS-04, MS-05, MS-06 ; data: xau_bars", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MS-01",
+      "argument": "Confiance incohérente : 55 % dépasse le taux de base du seul setup proposé (50.6 %, n=77, R moyen 0.0198) alors que la seule preuve directionnelle (G4) est en conflit interne (1D/4H baissiers contre 1H haussier). Une confiance au plus égale au taux de base, ou un biais undecided avec S1 conditionnel, serait plus cohérent.",
+      "evidence": [
+        {"source": "plan_C_draft.json#statistical_probability", "timestamp": "2026-04-30T05:00:00Z", "value": "50.6 % ; backtest_entrainement:eq_sweep:2023-11-01..2025-06-30 ; n=77"},
+        {"source": "computed/structure.json#trend_conflicts", "timestamp": "2026-04-30T05:00:00Z", "value": "1D bearish vs 1H bullish; 4H bearish vs 1H bullish; 1H bullish vs 15m bearish; 1H bullish vs 5m bearish", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MS-05",
+      "argument": "Biais de confirmation léger : evidence_against ne retient que MS-02 et omet que le prix est au POC de la veille, dans sa zone de valeur (équilibre), et que le pdl / swing bas 4H a tenu avec un plus bas plus haut 1H. La première invalidation du plan (clôture 1H au-dessus du pdh 4609.97231) est lointaine ; la structure 1H serait déjà haussière confirmée au-dessus de 4582.44801.",
+      "evidence": [
+        {"source": "computed/volume_profile.json#poc_prev_day", "timestamp": "2026-04-30T05:00:00Z", "value": 4545.5, "proxy": true},
+        {"source": "computed/structure.json#swing_low_1h_1", "timestamp": "2026-04-30T05:00:00Z", "value": 4518.74934, "proxy": true},
+        {"source": "computed/structure.json#swing_high_1h_0", "timestamp": "2026-04-30T05:00:00Z", "value": 4582.44801, "proxy": true}
+      ]
+    }
+  ],
+  "invalidations": [
+    "Clôture 1H au-dessus de 4582.44801 (computed/structure.json#swing_high_1h_0) sans retour 15m en dessous : plus haut plus haut 1H, short S1 réfuté.",
+    "Sweep du pdl 4511.1187 (computed/liquidity.json#pdl) suivi d'une clôture 15m de retour au-dessus : cible baissière consommée.",
+    "Prix qui reste dans la zone de valeur de la veille (VAL 4522.5 / VAH 4585.5, computed/volume_profile.json) pendant Londres : journée d'équilibre, aucun avantage directionnel."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-04-30T05:00:00Z"},
+      {"name": "twelvedata:XAU/USD:H1 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-04-30T05:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "stale", "timestamp": "2026-01-01T00:00:00Z"}
+    ],
+    "missing": ["volume réel (profil TPO uniquement)", "futures:GC", "spread bid/ask"],
+    "warnings": ["Les objections reposent sur le seul groupe G4 (bougies XAU/USD, proxy) : pas de preuve indépendante haussière.", "Calendrier manuel périmé : déjà traité par le brouillon (abstain_when), non recompté ici."]
+  }
+}

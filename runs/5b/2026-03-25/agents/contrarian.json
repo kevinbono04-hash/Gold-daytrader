@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-03-25T07:00:00+01:00",
+  "as_of": "2026-03-25T07:00:00+01:00",
+  "status": "ok",
+  "summary": "Le brouillon undecided / no_trade est solide : pas de double comptage (MS-04/MS-05 déjà regroupés en G4), fait périmé MAC-05 signalé, confiance 50 % cohérente avec un groupe haussier (G4) contre un groupe baissier faible (G1). Le scénario le plus sous-estimé est une reprise haussière intraday (4H CHoCH haussier, valeur du jour au-dessus de la veille), mais il repose sur le seul groupe G4 et n'a ni déclencheur ni confirmation à 07:00. Aucune objection prouvée n'est formulée.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario le plus sous-estimé (hypothèse) : reprise haussière intraday. Le 4H a basculé haussier (CHoCH 4509.82, clôture 25/03 01:00 UTC), le prix de référence 4557.60 est au-dessus de l'ouverture du jour 4474.54 et du PDH cassé 4481.40, et la value area TPO du jour (VAL 4536.5 / VAH 4597.5) est construite au-dessus de celle de la veille (VAH 4430.5). Le repli 15m/5m pourrait n'être qu'un retracement. Limite : toutes ces lectures viennent des mêmes bougies XAU (groupe G4, proxy OTC) ; elles ne constituent qu'une preuve et aucun déclencheur (clôture 15m au-dessus de asia_high 4602.63) n'existe à as_of.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#last_break_4h", "timestamp": "2026-03-25T01:00:00Z", "value": 4509.82105, "proxy": true},
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-03-25T06:00:00Z", "value": 4557.60212, "proxy": true},
+        {"source": "computed/sessions.json#day_open", "timestamp": "2026-03-24T21:00:00Z", "value": 4474.54421, "proxy": true},
+        {"source": "computed/liquidity.json#pdh", "timestamp": "2026-03-25T06:00:00Z", "value": "broken", "proxy": true}
+      ],
+      "depends_on_data": ["twelvedata:XAU/USD:M5", "computed/structure.json", "computed/sessions.json", "computed/liquidity.json"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Le vent contraire des taux (G1) est encore plus faible que ne le suggère le brouillon : sur 1 jour DGS2 et DGS10 reculent (-5.0 pb chacun) et DFII10 est inchangé (0.0 pb) ; la hausse est un fait 5-20 j, et les corrélations 60 j sont toutes 'weak' (DFII10 -0.1897, DGS10 -0.0597, DGS2 -0.0949). Cela renforce, sans la contredire, la conclusion que la macro ne départage pas.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/correlations.json#XAU vs DFII10 60j", "timestamp": "2026-03-25T06:00:00Z", "value": -0.1897},
+        {"source": "computed/rates.json#DGS2", "timestamp": "2026-03-24T22:00:00Z", "value": 3.83}
+      ],
+      "depends_on_data": ["FRED:DGS2", "FRED:DGS10", "FRED:DFII10", "computed/correlations.json"]
+    },
+    {
+      "id": "CTR-03",
+      "statement": "La justification de l'abstention par la volatilité est cohérente avec les données : range du jour déjà 145.62 pour un ADR20 de 169.57, ATR 1H 40.69, et range Londres très dispersé (moyenne 124.03, médiane 86.57) ; les zones asia_low 4534.68 / asia_high 4602.63 sont serrées à cette échelle.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/volatility.json#atr", "timestamp": "2026-03-25T06:00:00Z", "value": "ATR1H 40.68835850192194 ; ADR20 169.56778449999993 ; today_range 145.61553000000004", "proxy": true},
+        {"source": "computed/volatility.json#session_ranges", "timestamp": "2026-03-25T06:00:00Z", "value": "london mean 124.0345 / median 86.5668", "proxy": true}
+      ],
+      "depends_on_data": ["twelvedata:XAU/USD:H1", "computed/volatility.json"]
+    }
+  ],
+  "events": [],
+  "levels": [
+    {"label": "Asia high (pool buy-side intact)", "price": 4602.63009, "source_ref": "computed/sessions.json#asia_high"},
+    {"label": "Asia low (pool sell-side intact)", "price": 4534.67652, "source_ref": "computed/sessions.json#asia_low"},
+    {"label": "Dernier CHoCH haussier 4H", "price": 4509.82105, "source_ref": "computed/structure.json#last_break_4h", "timeframe": "4H"},
+    {"label": "Swing bas 1H", "price": 4374.98042, "source_ref": "computed/structure.json#swing_low_1h_1", "timeframe": "1H"}
+  ],
+  "challenges": [],
+  "invalidations": [
+    "Clôture 15m au-dessus de asia_high 4602.63 (computed/sessions.json#asia_high) : le scénario haussier CTR-01 obtient un déclencheur et l'abstention par conflit 4H/1H vs 15m/5m serait à réexaminer.",
+    "Clôture 15m sous asia_low 4534.68 puis sous le CHoCH 4H 4509.82 : le scénario CTR-01 est réfuté.",
+    "Un événement macro de rang 1 ou 2 absent du calendrier manuel (daté 2026-01-01, MAC-05) est publié dans la journée."
+  ],
+  "data_quality": {
+    "missing": [
+      "Source du taux de réussite de la règle A (52.5 %, n=305) non vérifiable dans les fichiers lus : pas d'objection formulée faute de preuve"
+    ],
+    "warnings": [
+      "data_quality.json en statut degraded : sauts de clôture le 23/03 (M5 et H1), spread non fourni, XAU vs GC non vérifié",
+      "Calendrier manuel daté 2026-01-01 (stale), déjà signalé par le brouillon",
+      "Bougies XAU = proxy OTC (Twelve Data)"
+    ],
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-03-25T06:00:00Z"},
+      {"name": "twelvedata:XAU/USD:H1 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-03-25T06:00:00Z"},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "timestamp": "2026-03-24T22:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "stale", "timestamp": "2026-01-01T00:00:00Z"}
+    ]
+  }
+}

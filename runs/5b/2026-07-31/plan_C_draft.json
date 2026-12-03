@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-07-31T07:00:00+02:00",
+  "as_of": "2026-07-31T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Une seule famille indépendante orientée (G1 taux : DFII10 en hausse sur 20 j, corrélation or/DFII10 conforme, non 'weak') est baissière ; la famille prix (G4, mêmes bougies XAU/USD) est en conflit (1D baissier vs 4H/1H haussiers, 15m vs 5m) et place le prix dans la zone de valeur de la veille près du POC (rotation). Une preuve macro modérée contre une structure 4H/1H haussière ne suffit pas à dépasser 50 % pour un sens.",
+  "decision": "no_trade",
+  "statistical_probability": null,
+  "catalog_scenarios": [],
+  "evidence_for": ["MS-01", "MAC-06"],
+  "evidence_against": ["MAC-01"],
+  "unresolved_conflicts": [
+    "G1 (taux réels, MAC-01) baissier vs G4 (structure 4H/1H haussière après CHoCH du 29/07, MS-01) : non résolu, pas de hiérarchie justifiable sur un jour.",
+    "Intraday G4 : BOS baissier 15m vs CHoCH haussier 5m (MS-02), mêmes bougies, aucune lecture dominante.",
+    "Calendrier (G3, MAC-06) périmé et non recoupé : absence d'événement à risque non garantie."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Biais undecided : une seule famille indépendante orientée (G1), contredite par la structure 4H/1H (G4).",
+      "eq_sweep (seul setup à R moyen d'entraînement positif, +0.0198, n=77) n'a pas de condition de marché remplie : aucun pool d'equal highs/lows interne intact (MS-03).",
+      "va_rejection (R moyen −0.0305) et asia_break (R moyen −0.1956) ont un R moyen négatif sur l'entraînement, et le prix est au cœur de la zone de valeur près du POC (MS-05) : pas de raison écrite justifiant de les proposer.",
+      "bos_retest est quarantined.",
+      "Calendrier non vérifiable en rejeu (MAC-06, stale) : risque événementiel non exclu."
+    ]
+  },
+  "abstain_when": [
+    "Aucune famille de données indépendante autre que les taux n'est orientée.",
+    "Seuls des setups à R moyen d'entraînement négatif sont applicables.",
+    "Le calendrier ne peut pas être vérifié pour la journée."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus de PDH (computed/sessions.json#pdh) : alignement 4H/1H haussier, la lecture de rotation tombe (MS-07).",
+    "Clôture 1H sous PDL (computed/sessions.json#pdl) : réalignement sur le 1D baissier, cohérent avec G1 (MS-07).",
+    "Formation d'un nouveau pool d'equal highs/lows 15m confirmé par le code (condition de eq_sweep remplie).",
+    "Apparition d'un événement de rang 1 ou 2 dans le calendrier."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

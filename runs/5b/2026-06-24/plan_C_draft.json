@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-06-24T07:00:00+02:00",
+  "as_of": "2026-06-24T07:00:00+02:00",
+  "bias": "bearish",
+  "confidence_pct": 55,
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "confidence_rationale": "Deux groupes indépendants baissiers : structure XAU (G5 : 1D/4H/1H/15m bearish, prix sous les deux zones de valeur TPO) et taux (G1 : réels et 2 ans en hausse, corrélation or/taux négative as_expected, non weak). Base statistique faible (règle A 52.5 %), Asie déjà étendue (79.76 vs moyenne 53.54), aucune liquidité sell-side intacte en dessous et CHoCH haussier 5m : biais baissier modeste. Aucun setup du catalogue n'offre d'avantage applicable aujourd'hui (asia_break et va_rejection à R moyen négatif ; eq_sweep à R moyen quasi nul et sans pool confirmé côté vente), donc pas de trade.",
+  "evidence_for": ["MS-01", "MAC-01"],
+  "evidence_against": ["MS-02", "MS-06"],
+  "unresolved_conflicts": [
+    "5m bullish (CHoCH haussier) contre 1D/4H/1H/15m bearish : rebond interne non confirmé tant que le swing haut 15m n'est pas repris en clôture (MS-02).",
+    "Range asiatique déjà étendu et aucune liquidité sell-side intacte listée sous le prix : une partie du mouvement baissier est peut-être consommée (MS-03, MS-06).",
+    "Calendrier manuel vide sur 48 h, exhaustivité non vérifiable en rejeu : absence de blackout possiblement fictive (MAC-06)."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "asia_break : R moyen d'entraînement négatif (-0.1956) ; aucune raison de le proposer.",
+      "va_rejection : R moyen d'entraînement négatif (-0.0305) et prix déjà sous la VAL de la veille (configuration de rejet non présente).",
+      "eq_sweep : R moyen d'entraînement quasi nul (0.0198) et aucun pool d'equal highs/lows intact proche dans le sens du biais (MS-03).",
+      "Biais baissier de faible probabilité (55 %) avec risque de retour à la moyenne après une séance asiatique étendue."
+    ]
+  },
+  "abstain_when": [
+    "Publication macro de rang 1 ou 2 non listée dans le calendrier saisi.",
+    "Clôture 1H au-dessus du PDL cassé avec réintégration de la zone de valeur du jour.",
+    "Écart XAUUSD vs GC non vérifiable et données de spread absentes : prudence accrue sur toute exécution."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus du PDL (computed/sessions.json#pdl) et réintégration de la zone de valeur du jour (MS-04, invalidation market-structure).",
+    "Clôture 15m au-dessus du swing haut 15m (computed/structure.json#swing_high_15m_0) confirmant le rebond 5m.",
+    "Mouvement de taux réels de sens inverse (baisse de DFII10) sur une publication non listée."
+  ],
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": []
+}

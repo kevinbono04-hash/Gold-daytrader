@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-03-13T07:00:00+01:00",
+  "as_of": "2026-03-13T07:00:00+01:00",
+  "bias": "bearish",
+  "confidence_pct": 52,
+  "confidence_rationale": "Une seule famille de preuves directionnelle (G4, bougies XAU/USD) : 4H et 1H baissiers (CHoCH), BOS 15m/5m baissiers, prix sous la VAL TPO de la veille ; mais 1D haussier en contradiction. La macro (G2) ne compte pas : toutes les corrélations or/taux sont 'weak'. La seule base statistique applicable est la règle A (biais naïf 4H=1H) à 52.5 % sur l'entraînement (n=305), soit quasiment un pile ou face : biais baissier à peine au-dessus de 50.",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "decision": "no_trade",
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": [],
+  "evidence_for": ["MS-02", "MS-04", "MS-05"],
+  "evidence_against": ["MS-01"],
+  "unresolved_conflicts": [
+    "G4 (même famille de bougies) : 1D haussier (MS-01) contre 4H/1H/15m/5m baissiers (MS-02) ; ce n'est pas un vote, une seule preuve indépendante au total, de direction baissière fragile.",
+    "G2 taux : hausse des taux réels et nominaux (MAC-02, MAC-03) qui serait baissière pour l'or, mais corrélations or/taux toutes 'weak' : ignorée dans le biais.",
+    "G1 calendrier : aucun événement sur 48 h, mais calendrier manuel non vérifié (MAC-01)."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Biais à 52 % seulement (règle A 52.5 %, n=305) : pas d'avantage directionnel exploitable.",
+      "asia_break : R moyen d'entraînement -0.1956 (taux de gain 35.6 %, n=270) — non proposé.",
+      "va_rejection : R moyen d'entraînement -0.0305 (taux de gain 38.3 %, n=389) ; prix déjà sous la zone de valeur de la veille, seul un achat au rejet de la VAL serait possible, contre la structure intraday — non proposé.",
+      "eq_sweep : R moyen d'entraînement 0.0198 (n=77), avantage non distinguable de zéro, et aucun pool d'equal highs/lows intact recensé (le seul pool 1H est 'broken', MS-03) — non proposé.",
+      "bos_retest : quarantined.",
+      "Calendrier macro non vérifié (MAC-01) et GVZ élevé (MAC-05) : amplitudes larges sans catalyseur identifié."
+    ]
+  },
+  "abstain_when": [
+    "Toute fenêtre de blackout macro (événement non saisi au calendrier manuel découvert).",
+    "Absence de setup du catalogue à R moyen d'entraînement positif dont les conditions de marché sont remplies.",
+    "Spike de clôture anormal (data_quality : sauts M5/H1 déjà signalés)."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus du dernier CHoCH 1H (computed/structure.json#last_break_1h) : lecture baissière intraday invalidée.",
+    "Reprise du PDH (computed/sessions.json#pdh) : lecture baissière 4H remise en cause.",
+    "Plus bas asiatique (computed/sessions.json#asia_low) balayé puis réintégré rapidement : hypothèse de recherche du PDL caduque.",
+    "Publication d'un événement macro non saisi dans calendar_manual.yaml.",
+    "Retour d'une corrélation or/taux réels non 'weak' : réévaluer le poids de G2."
+  ]
+}
