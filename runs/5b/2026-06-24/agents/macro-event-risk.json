@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "agent": "macro-event-risk",
+  "run_id": "2026-06-24T07:00:00+02:00",
+  "as_of": "2026-06-24T07:00:00+02:00",
+  "status": "degraded",
+  "summary": "Aucun événement dans calendar.json sur 48 h (calendrier manuel saisi le 2026-01-01, exhaustivité non vérifiable en mode rejeu sans web) : pas de blackout calculé. Les taux réels 10 ans (DFII10 2.28 %, +7 pb sur 1 j, +11 pb sur 5 j) et le 2 ans (+15 pb sur 5 j) montent, contexte défavorable à l'or, la corrélation or/taux étant négative comme attendu sur 20 et 60 j. GVZ à 26.15, en baisse de 1.75 point sur 1 j.",
+  "events": [],
+  "findings": [
+    {
+      "id": "MAC-01",
+      "statement": "DFII10 (taux réel 10 ans) = 2.28 % au 2026-06-22 ; variations +7.0 pb (1 j), +11.0 pb (5 j), +10.0 pb (20 j).",
+      "type": "fact",
+      "xau_implication": "bearish",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/rates.json#DFII10", "timestamp": "2026-06-23T22:00:00Z", "value": 2.28}
+      ],
+      "depends_on_data": ["FRED:DFII10", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-02",
+      "statement": "DGS2 = 4.24 % (+5.0 pb 1 j, +15.0 pb 5 j, +16.0 pb 20 j) ; DGS10 = 4.51 % (+5.0 pb 1 j, +3.0 pb 5 j, -6.0 pb 20 j) au 2026-06-22 : remontée des taux nominaux, surtout sur le 2 ans.",
+      "type": "fact",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#DGS2", "timestamp": "2026-06-23T22:00:00Z", "value": 4.24},
+        {"source": "computed/rates.json#DGS10", "timestamp": "2026-06-23T22:00:00Z", "value": 4.51}
+      ],
+      "depends_on_data": ["FRED:DGS2", "FRED:DGS10", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-03",
+      "statement": "T10YIE (point mort d'inflation 10 ans) = 2.23 % ; -2.0 pb (1 j), -8.0 pb (5 j), -16.0 pb (20 j) : la hausse du 10 ans nominal sur 5 j se fait via le taux réel, pas via les anticipations d'inflation.",
+      "type": "fact",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#T10YIE", "timestamp": "2026-06-23T22:00:00Z", "value": 2.23}
+      ],
+      "depends_on_data": ["FRED:T10YIE", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-04",
+      "statement": "Corrélation or / taux négative comme attendu (flag as_expected) : XAU vs DFII10 -0.3678 (20 j) et -0.3805 (60 j) ; vs DGS10 -0.5027 / -0.5389 ; vs DGS2 -0.4059 / -0.5586. Le lien taux réels -> or est modéré, pas déterministe.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/correlations.json", "timestamp": "2026-06-24T05:00:00Z", "value": -0.3678}
+      ],
+      "depends_on_data": ["computed/correlations.json", "FRED:DFII10", "twelvedata:XAU/USD:H1"]
+    },
+    {
+      "id": "MAC-05",
+      "statement": "GVZ (volatilité implicite or) = 26.15 au 2026-06-22 ; -1.75 point (1 j), -0.7 (5 j), +1.56 (20 j).",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#GVZCLS", "timestamp": "2026-06-23T22:00:00Z", "value": 26.15}
+      ],
+      "depends_on_data": ["FRED:GVZCLS", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-06",
+      "statement": "Aucun événement macro dans calendar.json sur 48 h, donc aucune fenêtre de blackout calculée ; ce vide peut refléter un calendrier manuel non renseigné pour cette date (non vérifiable sans web en rejeu).",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/calendar.json", "timestamp": "2026-01-01T00:00:00Z", "value": "events: []"}
+      ],
+      "depends_on_data": ["calendar:calendar_manual.yaml", "computed/calendar.json"]
+    }
+  ],
+  "levels": [],
+  "challenges": [],
+  "invalidations": [
+    "Publication macro non listée dans le calendrier saisi provoquant un mouvement de taux réels de sens inverse."
+  ],
+  "data_quality": {
+    "missing": [
+      "Consensus, précédents et révisions : not_found (rejeu historique, web interdit)",
+      "FedWatch / probabilités de marché : not_found"
+    ],
+    "warnings": [
+      "calendar.json vide sur 48 h (source calendar_manual.yaml horodatée 2026-01-01) : exhaustivité non vérifiée",
+      "Dernières valeurs FRED datées du 2026-06-22 (pas de séance du 2026-06-23 disponible à as_of)"
+    ],
+    "sources": [
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "timestamp": "2026-06-23T22:00:00Z"},
+      {"name": "FRED:GVZCLS", "status": "ok", "timestamp": "2026-06-23T22:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "ok", "timestamp": "2026-01-01T00:00:00Z"},
+      {"name": "computed/correlations.json", "status": "ok", "timestamp": "2026-06-24T05:00:00Z"}
+    ]
+  }
+}

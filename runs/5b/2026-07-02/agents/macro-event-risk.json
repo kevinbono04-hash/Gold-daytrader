@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "agent": "macro-event-risk",
+  "run_id": "2026-07-02T07:00:00+02:00",
+  "as_of": "2026-07-02T07:00:00+02:00",
+  "status": "ok",
+  "summary": "Aucun événement dans calendar.json sur 48 h : pas de blackout calculé, mais le calendrier manuel (saisi le 2026-01-01) n'a pas été vérifié en ligne (mode rejeu). Taux réel 10 ans à 2.2 % (+4 pb sur 1 j, -9 pb sur 5 j, +13 pb sur 20 j) ; corrélation or/DFII10 faible sur 20 j (flag weak), conforme sur 60 j. Implication macro pour l'or : unclear, findings fondés sur les taux à force réduite.",
+  "events": [],
+  "findings": [
+    {
+      "id": "MAC-01",
+      "statement": "calendar.json ne liste aucun événement sur l'horizon de 48 h : aucune fenêtre de blackout calculée. Calendrier manuel non vérifié en ligne (rejeu sans web) : son exhaustivité n'est pas garantie.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/calendar.json (calendar:calendar_manual.yaml)",
+          "timestamp": "2026-01-01T00:00:00Z",
+          "value": "events: [] ; horizon_hours: 48"
+        }
+      ],
+      "depends_on_data": ["computed/calendar.json"]
+    },
+    {
+      "id": "MAC-02",
+      "statement": "Taux réel 10 ans (DFII10) au 2026-06-30 : 2.2 % ; variations +4.0 pb (1 j), -9.0 pb (5 j), +13.0 pb (20 j). Corrélation or/DFII10 faible sur 20 j (flag weak) : la lecture « taux réels en hausse = or baissier » n'est pas fiable à court terme.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/rates.json#DFII10",
+          "timestamp": "2026-07-01T22:00:00Z",
+          "value": "2.2 ; 1d +4.0 pb ; 5d -9.0 pb ; 20d +13.0 pb"
+        }
+      ],
+      "depends_on_data": ["FRED:DFII10", "computed/rates.json", "computed/correlations.json"]
+    },
+    {
+      "id": "MAC-03",
+      "statement": "Taux nominaux au 2026-06-30 : DGS10 4.44 % (+6.0 / -6.0 / -3.0 pb sur 1/5/20 j), DGS2 4.14 % (+4.0 / -2.0 / +9.0 pb). Point mort d'inflation T10YIE 2.24 % (+2.0 / +3.0 / -16.0 pb). Hausse des taux sur la dernière séance, baisse sur 5 j : signal directionnel mixte.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/rates.json#DGS10",
+          "timestamp": "2026-07-01T22:00:00Z",
+          "value": "4.44 ; 1d +6.0 pb ; 5d -6.0 pb ; 20d -3.0 pb"
+        },
+        {
+          "source": "computed/rates.json#DGS2",
+          "timestamp": "2026-07-01T22:00:00Z",
+          "value": "4.14 ; 1d +4.0 pb ; 5d -2.0 pb ; 20d +9.0 pb"
+        },
+        {
+          "source": "computed/rates.json#T10YIE",
+          "timestamp": "2026-07-01T22:00:00Z",
+          "value": "2.24 ; 1d +2.0 pb ; 5d +3.0 pb ; 20d -16.0 pb"
+        }
+      ],
+      "depends_on_data": ["FRED:DGS10", "FRED:DGS2", "FRED:T10YIE", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-04",
+      "statement": "Corrélations or/taux : XAU vs DFII10 -0.2962 sur 20 j (weak) et -0.3946 sur 60 j (as_expected) ; XAU vs DGS10 -0.3376 (20 j) / -0.4921 (60 j) et XAU vs DGS2 -0.3466 (20 j) / -0.4743 (60 j), toutes as_expected. Le lien taux réels / or est affaibli à 20 j.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 2,
+      "evidence": [
+        {
+          "source": "computed/correlations.json",
+          "timestamp": "2026-07-02T05:00:00Z",
+          "value": "DFII10 20j -0.2962 weak ; 60j -0.3946 as_expected"
+        }
+      ],
+      "depends_on_data": ["computed/correlations.json", "FRED:DFII10", "FRED:DGS10", "FRED:DGS2"]
+    },
+    {
+      "id": "MAC-05",
+      "statement": "Volatilité implicite de l'or (GVZCLS) au 2026-06-30 : 27.2 ; variations -0.5 (1 j), -0.21 (5 j), +1.56 (20 j) points.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/rates.json#GVZCLS",
+          "timestamp": "2026-07-01T22:00:00Z",
+          "value": "27.2 ; 1d -0.5 ; 5d -0.21 ; 20d +1.56"
+        }
+      ],
+      "depends_on_data": ["FRED:GVZCLS", "computed/rates.json"]
+    }
+  ],
+  "levels": [],
+  "challenges": [],
+  "invalidations": [
+    "Publication d'un événement macro US non saisi dans calendar_manual.yaml pendant la séance."
+  ],
+  "data_quality": {
+    "missing": [
+      "consensus/précédent/révision : non recherchés (mode rejeu sans web) — aucun événement dans calendar.json"
+    ],
+    "warnings": [
+      "Calendrier manuel daté du 2026-01-01, non vérifié en ligne : exhaustivité non garantie.",
+      "Corrélation or/DFII10 20 j flag weak : findings fondés sur les taux réels à force réduite.",
+      "Dernières valeurs FRED au 2026-06-30 (séance du 2026-07-01 non disponible à as_of)."
+    ],
+    "sources": [
+      {"name": "calendar:calendar_manual.yaml", "status": "ok", "timestamp": "2026-01-01T00:00:00Z", "proxy": false},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "timestamp": "2026-07-01T22:00:00Z", "proxy": false},
+      {"name": "FRED:GVZCLS", "status": "ok", "timestamp": "2026-07-01T22:00:00Z", "proxy": false},
+      {"name": "computed/correlations.json", "status": "ok", "timestamp": "2026-07-02T05:00:00Z", "proxy": false}
+    ]
+  }
+}
