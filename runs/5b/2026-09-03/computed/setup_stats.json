@@ -1,0 +1,29 @@
+{
+ "description": "Statistiques calculées par le code sur la période d'entraînement 2023-11-01..2025-06-30 uniquement (taux de gain = % de trades gagnants après coûts ; règle A = % de jours où le biais naïf 4H=1H était juste).",
+ "stats": {
+  "eq_sweep": {
+   "value_pct": 50.6,
+   "source": "backtest_entrainement:eq_sweep:2023-11-01..2025-06-30",
+   "sample_n": 77,
+   "r_moyen": 0.0198
+  },
+  "va_rejection": {
+   "value_pct": 38.3,
+   "source": "backtest_entrainement:va_rejection:2023-11-01..2025-06-30",
+   "sample_n": 389,
+   "r_moyen": -0.0305
+  },
+  "asia_break": {
+   "value_pct": 35.6,
+   "source": "backtest_entrainement:asia_break:2023-11-01..2025-06-30",
+   "sample_n": 270,
+   "r_moyen": -0.1956
+  },
+  "regle_A": {
+   "value_pct": 52.5,
+   "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+   "sample_n": 305,
+   "r_moyen": null
+  }
+ }
+}
