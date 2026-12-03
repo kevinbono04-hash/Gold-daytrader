@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "module": "volatility",
+  "run_id": "2026-03-04T07:00:00+01:00",
+  "as_of": "2026-03-04T07:00:00+01:00",
+  "status": "ok",
+  "inputs": [
+    {
+      "name": "twelvedata:XAU/USD:M5 (historique long)",
+      "timestamp": "2026-03-04T06:00:00Z",
+      "proxy": true,
+      "status": "ok"
+    },
+    {
+      "name": "twelvedata:XAU/USD:H1 (historique long)",
+      "timestamp": "2026-03-04T06:00:00Z",
+      "proxy": true,
+      "status": "ok"
+    }
+  ],
+  "method_notes": [
+    "ATR de Wilder 14 ; ranges de session à partir des barres 1H (bornes arrondies à l'heure)"
+  ],
+  "levels": [],
+  "atr": [
+    {
+      "timeframe": "1D",
+      "period": 14,
+      "value": 168.79224089312848
+    },
+    {
+      "timeframe": "4H",
+      "period": 14,
+      "value": 75.80959859682604
+    },
+    {
+      "timeframe": "1H",
+      "period": 14,
+      "value": 45.304870683284555
+    },
+    {
+      "timeframe": "15m",
+      "period": 14,
+      "value": 14.269432402570468
+    },
+    {
+      "timeframe": "5m",
+      "period": 14,
+      "value": 6.900106899451758
+    }
+  ],
+  "adr_20": 156.6776565,
+  "today_range": 102.9359000000004,
+  "session_ranges": [
+    {
+      "session": "asia",
+      "days": 20,
+      "mean_range": 79.27041244999987,
+      "median_range": 72.64734999999973,
+      "last_range": 83.54611999999997
+    },
+    {
+      "session": "london",
+      "days": 20,
+      "mean_range": 115.60701669999995,
+      "median_range": 92.85334499999999,
+      "last_range": 349.64066
+    },
+    {
+      "session": "new_york",
+      "days": 20,
+      "mean_range": 102.86568799999986,
+      "median_range": 83.33117999999968,
+      "last_range": 236.6280999999999
+    }
+  ]
+}

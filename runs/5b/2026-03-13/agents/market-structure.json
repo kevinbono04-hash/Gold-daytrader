@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0",
+  "agent": "market-structure",
+  "run_id": "2026-03-13T07:00:00+01:00",
+  "as_of": "2026-03-13T07:00:00+01:00",
+  "status": "degraded",
+  "summary": "Conflit de timeframes : 1D haussier (dernier BOS haussier 5250.6274) contre 4H/1H/15m/5m baissiers (CHoCH 4H 5125.12604, BOS 15m/5m à 05:45 UTC). Le prix de référence 5104.01603 est sous la VAL TPO de la veille (5133.5), dans la valeur du jour en formation, entre asia_low 5098.0565 et asia_high 5127.98504. Liquidité externe intacte des deux côtés (PDL 5058.12993 / PDH 5191.16983) : pas de biais structurel net, à confirmer par la réaction aux bornes d'Asie.",
+  "findings": [
+    {
+      "id": "MS-01",
+      "statement": "Contradiction de timeframes : 1D bullish (dernier BOS haussier au niveau 5250.6274, cassé le 2026-02-27) alors que 4H, 1H, 15m et 5m sont bearish (trend_conflicts : 1D vs 4H/1H/15m/5m).",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/structure.json#last_break_1d", "timestamp": "2026-03-13T06:00:00Z", "value": 5250.6274, "proxy": true},
+        {"source": "computed/structure.json (trend_conflicts)", "timestamp": "2026-03-13T06:00:00Z", "value": "1D bullish vs 4H/1H/15m/5m bearish", "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "twelvedata:XAU/USD"]
+    },
+    {
+      "id": "MS-02",
+      "statement": "Structure intraday baissière : CHoCH baissier 4H sous 5125.12604 (clôture 5123.43588, 12/03 17:00 UTC), CHoCH baissier 1H sous 5138.11143, puis BOS baissiers 15m (5102.33351) et 5m (5103.04644) à 05:45 UTC le 13/03.",
+      "type": "fact",
+      "xau_implication": "bearish",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/structure.json#last_break_4h", "timestamp": "2026-03-12T17:00:00Z", "value": 5125.12604, "proxy": true},
+        {"source": "computed/structure.json#last_break_1h", "timestamp": "2026-03-12T16:00:00Z", "value": 5138.11143, "proxy": true},
+        {"source": "computed/structure.json#last_break_15m", "timestamp": "2026-03-13T05:45:00Z", "value": 5102.33351, "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "twelvedata:XAU/USD"]
+    },
+    {
+      "id": "MS-03",
+      "statement": "Liquidité : externe intacte au-dessous (PDL 5058.12993, PWL 4986.15049) et au-dessus (PDH 5191.16983, PWH 5417.76449) ; interne intacte aux bornes d'Asie (5098.0565 / 5127.98504). Seul sweep recensé : equal lows 1H 5157.29102 balayés le 11/03 22:00 UTC et réintégrés le 12/03 02:00 UTC, pool désormais 'broken'.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/liquidity.json#pdl", "timestamp": "2026-03-12T21:00:00Z", "value": 5058.12993, "proxy": true},
+        {"source": "computed/liquidity.json#pdh", "timestamp": "2026-03-12T21:00:00Z", "value": 5191.16983, "proxy": true},
+        {"source": "computed/liquidity.json#eql_1h_0", "timestamp": "2026-03-12T02:00:00Z", "value": 5157.29102, "proxy": true}
+      ],
+      "depends_on_data": ["computed/liquidity.json", "twelvedata:XAU/USD"]
+    },
+    {
+      "id": "MS-04",
+      "statement": "Hypothèse : le sweep/réintégration des equal lows 1H n'a pas tenu (CHoCH 4H baissier ensuite) ; la liquidité vendeuse externe la plus proche est le PDL 5058.12993, qui reste un aimant probable si asia_low 5098.0565 cède en clôture.",
+      "type": "hypothesis",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/liquidity.json (sweeps)", "timestamp": "2026-03-12T02:00:00Z", "value": 5157.29102, "proxy": true},
+        {"source": "computed/structure.json#last_break_4h", "timestamp": "2026-03-12T17:00:00Z", "value": 5125.12604, "proxy": true}
+      ],
+      "depends_on_data": ["computed/liquidity.json", "computed/structure.json", "twelvedata:XAU/USD"]
+    },
+    {
+      "id": "MS-05",
+      "statement": "Profil TPO (temps passé par prix, pas de volume) : veille VAL 5133.5 / POC 5153.5 / VAH 5186.5 ; jour en formation VAL 5098.5 / POC 5114.5 / VAH 5121.5 ; VAL 5 jours 5099.5. Le prix de référence 5104.01603 (06:00 UTC) est sous la valeur de la veille et dans la valeur du jour en formation.",
+      "type": "fact",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/volume_profile.json#val_prev_day", "timestamp": "2026-03-12T21:00:00Z", "value": 5133.5, "proxy": true},
+        {"source": "computed/volume_profile.json#poc_today_developing", "timestamp": "2026-03-13T06:00:00Z", "value": 5114.5, "proxy": true},
+        {"source": "computed/sessions.json (reference_price)", "timestamp": "2026-03-13T06:00:00Z", "value": 5104.01603, "proxy": true}
+      ],
+      "depends_on_data": ["computed/volume_profile.json", "twelvedata:XAU/USD"]
+    },
+    {
+      "id": "MS-06",
+      "statement": "Volatilité : ATR14 1H 17.97, 15m 7.14, 1D 150.94 ; ADR20 135.32 ; range du jour 51.83. Range Asie du jour 29.93 contre moyenne 20 j 64.05 : Asie comprimée, Londres (moyenne 97.13) reste à venir.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/volatility.json (atr 1H)", "timestamp": "2026-03-13T06:00:00Z", "value": 17.96940712749962, "proxy": true},
+        {"source": "computed/volatility.json (adr_20)", "timestamp": "2026-03-13T06:00:00Z", "value": 135.31787600000007, "proxy": true},
+        {"source": "computed/volatility.json (session_ranges asia last_range)", "timestamp": "2026-03-13T06:00:00Z", "value": 29.928539999999884, "proxy": true}
+      ],
+      "depends_on_data": ["computed/volatility.json", "twelvedata:XAU/USD"]
+    },
+    {
+      "id": "MS-07",
+      "statement": "Zones de réaction (pas des signaux) : continuation baissière seulement si clôture 15m sous asia_low 5098.0565 avec acceptation (pas de réintégration rapide) ; scénario inverse seulement si clôture 1H au-dessus de asia_high / swing 1H 5127.98504 puis reprise de 5138.11143 (dernier CHoCH 1H). Un rejet sous la VAL veille 5133.5 confirmerait la structure baissière.",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/sessions.json#asia_low", "timestamp": "2026-03-13T06:00:00Z", "value": 5098.0565, "proxy": true},
+        {"source": "computed/structure.json#swing_high_1h_0", "timestamp": "2026-03-13T06:00:00Z", "value": 5127.98504, "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "computed/sessions.json", "twelvedata:XAU/USD"]
+    }
+  ],
+  "levels": [
+    {"label": "PDH (liquidité acheteuse externe)", "price": 5191.16983, "source_ref": "computed/sessions.json#pdh", "timeframe": "1D"},
+    {"label": "PDL (liquidité vendeuse externe)", "price": 5058.12993, "source_ref": "computed/sessions.json#pdl", "timeframe": "1D"},
+    {"label": "PWH", "price": 5417.76449, "source_ref": "computed/sessions.json#pwh", "timeframe": "1D"},
+    {"label": "PWL", "price": 4986.15049, "source_ref": "computed/sessions.json#pwl", "timeframe": "1D"},
+    {"label": "Plus haut Asie", "price": 5127.98504, "source_ref": "computed/sessions.json#asia_high"},
+    {"label": "Plus bas Asie", "price": 5098.0565, "source_ref": "computed/sessions.json#asia_low"},
+    {"label": "Dernier CHoCH baissier 4H", "price": 5125.12604, "source_ref": "computed/structure.json#last_break_4h", "timeframe": "4H"},
+    {"label": "Dernier CHoCH baissier 1H", "price": 5138.11143, "source_ref": "computed/structure.json#last_break_1h", "timeframe": "1H"},
+    {"label": "Swing haut 1H", "price": 5127.98504, "source_ref": "computed/structure.json#swing_high_1h_0", "timeframe": "1H"},
+    {"label": "Dernier BOS baissier 15m", "price": 5102.33351, "source_ref": "computed/structure.json#last_break_15m", "timeframe": "15m"},
+    {"label": "Swing haut 15m", "price": 5117.31723, "source_ref": "computed/structure.json#swing_high_15m_1", "timeframe": "15m"},
+    {"label": "Dernier BOS haussier 1D", "price": 5250.6274, "source_ref": "computed/structure.json#last_break_1d", "timeframe": "1D"},
+    {"label": "VAH veille (TPO)", "price": 5186.5, "source_ref": "computed/volume_profile.json#vah_prev_day"},
+    {"label": "POC veille (TPO)", "price": 5153.5, "source_ref": "computed/volume_profile.json#poc_prev_day"},
+    {"label": "VAL veille (TPO)", "price": 5133.5, "source_ref": "computed/volume_profile.json#val_prev_day"},
+    {"label": "VAH jour en formation (TPO)", "price": 5121.5, "source_ref": "computed/volume_profile.json#vah_today_developing"},
+    {"label": "POC jour en formation (TPO)", "price": 5114.5, "source_ref": "computed/volume_profile.json#poc_today_developing"},
+    {"label": "VAL jour en formation (TPO)", "price": 5098.5, "source_ref": "computed/volume_profile.json#val_today_developing"},
+    {"label": "VAL 5 jours (TPO)", "price": 5099.5, "source_ref": "computed/volume_profile.json#val_last_5_days"}
+  ],
+  "invalidations": [
+    "Lecture baissière intraday invalidée par une clôture 1H au-dessus de 5138.11143 (dernier CHoCH 1H).",
+    "Lecture baissière 4H remise en cause par une reprise du PDH 5191.16983.",
+    "Hypothèse de recherche du PDL caduque si asia_low 5098.0565 est balayé puis réintégré rapidement (sweep)."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5", "status": "ok", "proxy": true, "timestamp": "2026-03-13T06:00:00Z"},
+      {"name": "twelvedata:XAU/USD:H1", "status": "ok", "proxy": true, "timestamp": "2026-03-13T06:00:00Z"},
+      {"name": "futures:GC", "status": "not_found", "proxy": false}
+    ],
+    "missing": ["futures:GC (écart XAUUSD vs GC non vérifié)", "volume réel (profil en TPO uniquement)", "spread bid/ask"],
+    "warnings": [
+      "volume_profile.json en statut degraded : profil TPO, pas de volume",
+      "Sauts de clôture détectés (M5 : 3, H1 : 7) — spikes à surveiller",
+      "Décalage d'heure d'été US/EU : sessions NY décalées d'1 h vs Paris",
+      "Données OTC agrégées (proxy), pas le flux global du marché"
+    ]
+  }
+}

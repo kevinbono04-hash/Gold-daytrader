@@ -1,0 +1,338 @@
+{
+  "schema_version": "1.0",
+  "module": "volume_profile",
+  "run_id": "2026-07-31T07:00:00+02:00",
+  "as_of": "2026-07-31T07:00:00+02:00",
+  "status": "degraded",
+  "inputs": [
+    {
+      "name": "twelvedata:XAU/USD:M5 (historique long)",
+      "timestamp": "2026-07-31T05:00:00Z",
+      "proxy": true,
+      "status": "ok"
+    },
+    {
+      "name": "twelvedata:XAU/USD:H1 (historique long)",
+      "timestamp": "2026-07-31T05:00:00Z",
+      "proxy": true,
+      "status": "ok"
+    }
+  ],
+  "method_notes": [
+    "TPO (temps passé par prix) : la source ne fournit pas de volume",
+    "Cases de 1.0 $ ; zone de valeur 70.0 % ; prix = centre des cases"
+  ],
+  "levels": [
+    {
+      "id": "poc_prev_day",
+      "price": 4076.5,
+      "kind": "poc",
+      "timeframe": null,
+      "time": "2026-07-30T21:00:00Z",
+      "label": "POC prev_day",
+      "status": "n/a"
+    },
+    {
+      "id": "vah_prev_day",
+      "price": 4110.5,
+      "kind": "vah",
+      "timeframe": null,
+      "time": "2026-07-30T21:00:00Z",
+      "label": "VAH prev_day",
+      "status": "n/a"
+    },
+    {
+      "id": "val_prev_day",
+      "price": 4064.5,
+      "kind": "val",
+      "timeframe": null,
+      "time": "2026-07-30T21:00:00Z",
+      "label": "VAL prev_day",
+      "status": "n/a"
+    },
+    {
+      "id": "hvn_prev_day_0",
+      "price": 4066.5,
+      "kind": "hvn",
+      "timeframe": null,
+      "time": "2026-07-30T21:00:00Z",
+      "label": "HVN prev_day",
+      "status": "n/a"
+    },
+    {
+      "id": "hvn_prev_day_1",
+      "price": 4093.5,
+      "kind": "hvn",
+      "timeframe": null,
+      "time": "2026-07-30T21:00:00Z",
+      "label": "HVN prev_day",
+      "status": "n/a"
+    },
+    {
+      "id": "hvn_prev_day_2",
+      "price": 4104.5,
+      "kind": "hvn",
+      "timeframe": null,
+      "time": "2026-07-30T21:00:00Z",
+      "label": "HVN prev_day",
+      "status": "n/a"
+    },
+    {
+      "id": "lvn_prev_day_0",
+      "price": 4040.5,
+      "kind": "lvn",
+      "timeframe": null,
+      "time": "2026-07-30T21:00:00Z",
+      "label": "LVN prev_day",
+      "status": "n/a"
+    },
+    {
+      "id": "lvn_prev_day_1",
+      "price": 4049.5,
+      "kind": "lvn",
+      "timeframe": null,
+      "time": "2026-07-30T21:00:00Z",
+      "label": "LVN prev_day",
+      "status": "n/a"
+    },
+    {
+      "id": "lvn_prev_day_2",
+      "price": 4057.5,
+      "kind": "lvn",
+      "timeframe": null,
+      "time": "2026-07-30T21:00:00Z",
+      "label": "LVN prev_day",
+      "status": "n/a"
+    },
+    {
+      "id": "poc_last_5_days",
+      "price": 4027.5,
+      "kind": "poc",
+      "timeframe": null,
+      "time": "2026-07-30T21:00:00Z",
+      "label": "POC last_5_days",
+      "status": "n/a"
+    },
+    {
+      "id": "vah_last_5_days",
+      "price": 4085.5,
+      "kind": "vah",
+      "timeframe": null,
+      "time": "2026-07-30T21:00:00Z",
+      "label": "VAH last_5_days",
+      "status": "n/a"
+    },
+    {
+      "id": "val_last_5_days",
+      "price": 4021.5,
+      "kind": "val",
+      "timeframe": null,
+      "time": "2026-07-30T21:00:00Z",
+      "label": "VAL last_5_days",
+      "status": "n/a"
+    },
+    {
+      "id": "hvn_last_5_days_0",
+      "price": 4046.5,
+      "kind": "hvn",
+      "timeframe": null,
+      "time": "2026-07-30T21:00:00Z",
+      "label": "HVN last_5_days",
+      "status": "n/a"
+    },
+    {
+      "id": "hvn_last_5_days_1",
+      "price": 4048.5,
+      "kind": "hvn",
+      "timeframe": null,
+      "time": "2026-07-30T21:00:00Z",
+      "label": "HVN last_5_days",
+      "status": "n/a"
+    },
+    {
+      "id": "hvn_last_5_days_2",
+      "price": 4075.5,
+      "kind": "hvn",
+      "timeframe": null,
+      "time": "2026-07-30T21:00:00Z",
+      "label": "HVN last_5_days",
+      "status": "n/a"
+    },
+    {
+      "id": "lvn_last_5_days_0",
+      "price": 4006.5,
+      "kind": "lvn",
+      "timeframe": null,
+      "time": "2026-07-30T21:00:00Z",
+      "label": "LVN last_5_days",
+      "status": "n/a"
+    },
+    {
+      "id": "lvn_last_5_days_1",
+      "price": 4010.5,
+      "kind": "lvn",
+      "timeframe": null,
+      "time": "2026-07-30T21:00:00Z",
+      "label": "LVN last_5_days",
+      "status": "n/a"
+    },
+    {
+      "id": "lvn_last_5_days_2",
+      "price": 4111.5,
+      "kind": "lvn",
+      "timeframe": null,
+      "time": "2026-07-30T21:00:00Z",
+      "label": "LVN last_5_days",
+      "status": "n/a"
+    },
+    {
+      "id": "poc_today_developing",
+      "price": 4076.5,
+      "kind": "poc",
+      "timeframe": null,
+      "time": "2026-07-31T07:00:00+02:00",
+      "label": "POC today_developing",
+      "status": "n/a"
+    },
+    {
+      "id": "vah_today_developing",
+      "price": 4101.5,
+      "kind": "vah",
+      "timeframe": null,
+      "time": "2026-07-31T07:00:00+02:00",
+      "label": "VAH today_developing",
+      "status": "n/a"
+    },
+    {
+      "id": "val_today_developing",
+      "price": 4073.5,
+      "kind": "val",
+      "timeframe": null,
+      "time": "2026-07-31T07:00:00+02:00",
+      "label": "VAL today_developing",
+      "status": "n/a"
+    },
+    {
+      "id": "hvn_today_developing_0",
+      "price": 4075.5,
+      "kind": "hvn",
+      "timeframe": null,
+      "time": "2026-07-31T07:00:00+02:00",
+      "label": "HVN today_developing",
+      "status": "n/a"
+    },
+    {
+      "id": "hvn_today_developing_1",
+      "price": 4093.5,
+      "kind": "hvn",
+      "timeframe": null,
+      "time": "2026-07-31T07:00:00+02:00",
+      "label": "HVN today_developing",
+      "status": "n/a"
+    },
+    {
+      "id": "hvn_today_developing_2",
+      "price": 4106.5,
+      "kind": "hvn",
+      "timeframe": null,
+      "time": "2026-07-31T07:00:00+02:00",
+      "label": "HVN today_developing",
+      "status": "n/a"
+    },
+    {
+      "id": "lvn_today_developing_0",
+      "price": 4080.5,
+      "kind": "lvn",
+      "timeframe": null,
+      "time": "2026-07-31T07:00:00+02:00",
+      "label": "LVN today_developing",
+      "status": "n/a"
+    },
+    {
+      "id": "lvn_today_developing_1",
+      "price": 4089.5,
+      "kind": "lvn",
+      "timeframe": null,
+      "time": "2026-07-31T07:00:00+02:00",
+      "label": "LVN today_developing",
+      "status": "n/a"
+    },
+    {
+      "id": "lvn_today_developing_2",
+      "price": 4096.5,
+      "kind": "lvn",
+      "timeframe": null,
+      "time": "2026-07-31T07:00:00+02:00",
+      "label": "LVN today_developing",
+      "status": "n/a"
+    }
+  ],
+  "profiles": [
+    {
+      "name": "prev_day",
+      "method": "tpo",
+      "start": "2026-07-29T21:00:00Z",
+      "end": "2026-07-30T21:00:00Z",
+      "complete": true,
+      "bin_size": 1.0,
+      "poc": 4076.5,
+      "vah": 4110.5,
+      "val": 4064.5,
+      "value_area_pct": 70.0,
+      "hvn": [
+        4066.5,
+        4093.5,
+        4104.5
+      ],
+      "lvn": [
+        4040.5,
+        4049.5,
+        4057.5
+      ]
+    },
+    {
+      "name": "last_5_days",
+      "method": "tpo",
+      "start": "2026-07-23T21:00:00Z",
+      "end": "2026-07-30T21:00:00Z",
+      "complete": true,
+      "bin_size": 1.0,
+      "poc": 4027.5,
+      "vah": 4085.5,
+      "val": 4021.5,
+      "value_area_pct": 70.0,
+      "hvn": [
+        4046.5,
+        4048.5,
+        4075.5
+      ],
+      "lvn": [
+        4006.5,
+        4010.5,
+        4111.5
+      ]
+    },
+    {
+      "name": "today_developing",
+      "method": "tpo",
+      "start": "2026-07-30T21:00:00Z",
+      "end": "2026-07-31T07:00:00+02:00",
+      "complete": false,
+      "bin_size": 1.0,
+      "poc": 4076.5,
+      "vah": 4101.5,
+      "val": 4073.5,
+      "value_area_pct": 70.0,
+      "hvn": [
+        4075.5,
+        4093.5,
+        4106.5
+      ],
+      "lvn": [
+        4080.5,
+        4089.5,
+        4096.5
+      ]
+    }
+  ]
+}

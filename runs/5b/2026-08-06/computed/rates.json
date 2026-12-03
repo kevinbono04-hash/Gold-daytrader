@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "module": "rates",
+  "run_id": "2026-08-06T07:00:00+02:00",
+  "as_of": "2026-08-06T07:00:00+02:00",
+  "status": "ok",
+  "inputs": [
+    {
+      "name": "FRED:DGS2+DGS10+DFII10+T10YIE",
+      "timestamp": "2026-08-05T22:00:00Z",
+      "proxy": false,
+      "status": "ok"
+    },
+    {
+      "name": "FRED:GVZCLS",
+      "timestamp": "2026-08-05T22:00:00Z",
+      "proxy": false,
+      "status": "ok"
+    }
+  ],
+  "method_notes": [
+    "Variations sur 1, 5 et 20 observations ; taux en points de base",
+    "Valeurs FRED disponibles à as_of uniquement"
+  ],
+  "levels": [],
+  "series": [
+    {
+      "series": "DFII10",
+      "last_value": 2.4,
+      "last_date": "2026-08-04",
+      "change_unit": "pb",
+      "change": {
+        "1d": -3.0,
+        "5d": -1.0,
+        "20d": 10.0
+      },
+      "observations": 103
+    },
+    {
+      "series": "DGS10",
+      "last_value": 4.63,
+      "last_date": "2026-08-04",
+      "change_unit": "pb",
+      "change": {
+        "1d": -7.0,
+        "5d": 2.0,
+        "20d": 8.0
+      },
+      "observations": 103
+    },
+    {
+      "series": "DGS2",
+      "last_value": 4.2,
+      "last_date": "2026-08-04",
+      "change_unit": "pb",
+      "change": {
+        "1d": -5.0,
+        "5d": -6.0,
+        "20d": 1.0
+      },
+      "observations": 103
+    },
+    {
+      "series": "GVZCLS",
+      "last_value": 23.5,
+      "last_date": "2026-08-04",
+      "change_unit": "points",
+      "change": {
+        "1d": -0.15,
+        "5d": -1.12,
+        "20d": -2.71
+      },
+      "observations": 102
+    },
+    {
+      "series": "T10YIE",
+      "last_value": 2.23,
+      "last_date": "2026-08-04",
+      "change_unit": "pb",
+      "change": {
+        "1d": -4.0,
+        "5d": 3.0,
+        "20d": -2.0
+      },
+      "observations": 103
+    }
+  ]
+}

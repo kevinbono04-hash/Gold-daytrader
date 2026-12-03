@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "module": "correlations",
+  "run_id": "2026-08-24T07:00:00+02:00",
+  "as_of": "2026-08-24T07:00:00+02:00",
+  "status": "ok",
+  "inputs": [
+    {
+      "name": "twelvedata:XAU/USD:M5 (historique long)",
+      "timestamp": "2026-08-24T05:00:00Z",
+      "proxy": true,
+      "status": "ok"
+    },
+    {
+      "name": "twelvedata:XAU/USD:H1 (historique long)",
+      "timestamp": "2026-08-24T05:00:00Z",
+      "proxy": true,
+      "status": "ok"
+    },
+    {
+      "name": "FRED:DGS2+DGS10+DFII10+T10YIE",
+      "timestamp": "2026-08-22T22:00:00Z",
+      "proxy": false,
+      "status": "ok"
+    }
+  ],
+  "method_notes": [
+    "Pearson : rendements journaliers XAU vs variations journalières des taux (points de %)",
+    "Journées XAU 17:00 NY alignées sur la date FRED"
+  ],
+  "levels": [],
+  "correlations": [
+    {
+      "pair": "XAU vs DFII10",
+      "window_days": 20,
+      "n": 20,
+      "pearson": -0.0952,
+      "expected_sign": "negative",
+      "flag": "weak"
+    },
+    {
+      "pair": "XAU vs DFII10",
+      "window_days": 60,
+      "n": 60,
+      "pearson": -0.2892,
+      "expected_sign": "negative",
+      "flag": "weak"
+    },
+    {
+      "pair": "XAU vs DGS10",
+      "window_days": 20,
+      "n": 20,
+      "pearson": -0.0988,
+      "expected_sign": "negative",
+      "flag": "weak"
+    },
+    {
+      "pair": "XAU vs DGS10",
+      "window_days": 60,
+      "n": 60,
+      "pearson": -0.2579,
+      "expected_sign": "negative",
+      "flag": "weak"
+    },
+    {
+      "pair": "XAU vs DGS2",
+      "window_days": 20,
+      "n": 20,
+      "pearson": -0.0121,
+      "expected_sign": "negative",
+      "flag": "weak"
+    },
+    {
+      "pair": "XAU vs DGS2",
+      "window_days": 60,
+      "n": 60,
+      "pearson": -0.3049,
+      "expected_sign": "negative",
+      "flag": "as_expected"
+    }
+  ]
+}

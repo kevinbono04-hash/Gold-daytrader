@@ -1,0 +1,1104 @@
+{
+  "schema_version": "1.0",
+  "module": "structure",
+  "run_id": "2026-09-01T07:00:00+02:00",
+  "as_of": "2026-09-01T07:00:00+02:00",
+  "status": "ok",
+  "inputs": [
+    {
+      "name": "twelvedata:XAU/USD:M5 (historique long)",
+      "timestamp": "2026-09-01T05:00:00Z",
+      "proxy": true,
+      "status": "ok"
+    },
+    {
+      "name": "twelvedata:XAU/USD:H1 (historique long)",
+      "timestamp": "2026-09-01T05:00:00Z",
+      "proxy": true,
+      "status": "ok"
+    }
+  ],
+  "method_notes": [
+    "Fractales n={'5m': 3, '15m': 3, '1H': 3, '4H': 2, '1D': 2} ; cassure = clôture au-delà du dernier swing confirmé ; barres complètes uniquement"
+  ],
+  "levels": [
+    {
+      "id": "swing_high_1d_0",
+      "price": 4695.93801,
+      "kind": "swing_high",
+      "timeframe": "1D",
+      "time": "2026-08-27T21:00:00Z",
+      "label": "Swing haut 1D (24/08 21:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_low_1d_1",
+      "price": 4325.9749,
+      "kind": "swing_low",
+      "timeframe": "1D",
+      "time": "2026-08-21T21:00:00Z",
+      "label": "Swing bas 1D (18/08 21:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_low_1d_2",
+      "price": 4310.61379,
+      "kind": "swing_low",
+      "timeframe": "1D",
+      "time": "2026-08-18T21:00:00Z",
+      "label": "Swing bas 1D (13/08 21:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_high_1d_3",
+      "price": 4449.78419,
+      "kind": "swing_high",
+      "timeframe": "1D",
+      "time": "2026-08-17T21:00:00Z",
+      "label": "Swing haut 1D (12/08 21:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_high_1d_4",
+      "price": 4119.46447,
+      "kind": "swing_high",
+      "timeframe": "1D",
+      "time": "2026-08-03T21:00:00Z",
+      "label": "Swing haut 1D (29/07 21:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_low_1d_5",
+      "price": 3996.32338,
+      "kind": "swing_low",
+      "timeframe": "1D",
+      "time": "2026-07-31T21:00:00Z",
+      "label": "Swing bas 1D (28/07 21:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_high_1d_6",
+      "price": 4165.68194,
+      "kind": "swing_high",
+      "timeframe": "1D",
+      "time": "2026-07-24T21:00:00Z",
+      "label": "Swing haut 1D (21/07 21:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_low_1d_7",
+      "price": 3961.80817,
+      "kind": "swing_low",
+      "timeframe": "1D",
+      "time": "2026-07-21T21:00:00Z",
+      "label": "Swing bas 1D (16/07 21:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "last_break_1d",
+      "price": 4449.78419,
+      "kind": "bos",
+      "timeframe": "1D",
+      "time": "2026-08-19T21:00:00Z",
+      "label": "Dernier BOS haussier 1D",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_low_4h_0",
+      "price": 4416.75722,
+      "kind": "swing_low",
+      "timeframe": "4H",
+      "time": "2026-09-01T01:00:00Z",
+      "label": "Swing bas 4H (31/08 13:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_low_4h_1",
+      "price": 4400.09589,
+      "kind": "swing_low",
+      "timeframe": "4H",
+      "time": "2026-08-31T13:00:00Z",
+      "label": "Swing bas 4H (31/08 01:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_high_4h_2",
+      "price": 4637.16814,
+      "kind": "swing_high",
+      "timeframe": "4H",
+      "time": "2026-08-31T01:00:00Z",
+      "label": "Swing haut 4H (28/08 13:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_high_4h_3",
+      "price": 4617.91464,
+      "kind": "swing_high",
+      "timeframe": "4H",
+      "time": "2026-08-28T05:00:00Z",
+      "label": "Swing haut 4H (27/08 17:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_low_4h_4",
+      "price": 4567.49602,
+      "kind": "swing_low",
+      "timeframe": "4H",
+      "time": "2026-08-28T01:00:00Z",
+      "label": "Swing bas 4H (27/08 13:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_high_4h_5",
+      "price": 4642.31001,
+      "kind": "swing_high",
+      "timeframe": "4H",
+      "time": "2026-08-27T13:00:00Z",
+      "label": "Swing haut 4H (27/08 01:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_low_4h_6",
+      "price": 4582.25287,
+      "kind": "swing_low",
+      "timeframe": "4H",
+      "time": "2026-08-27T01:00:00Z",
+      "label": "Swing bas 4H (26/08 13:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_high_4h_7",
+      "price": 4673.71074,
+      "kind": "swing_high",
+      "timeframe": "4H",
+      "time": "2026-08-26T09:00:00Z",
+      "label": "Swing haut 4H (25/08 21:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "last_break_4h",
+      "price": 4567.49602,
+      "kind": "bos",
+      "timeframe": "4H",
+      "time": "2026-08-28T17:00:00Z",
+      "label": "Dernier BOS baissier 4H",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_high_1h_0",
+      "price": 4462.05653,
+      "kind": "swing_high",
+      "timeframe": "1H",
+      "time": "2026-09-01T04:00:00Z",
+      "label": "Swing haut 1H (01/09 00:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_low_1h_1",
+      "price": 4416.75722,
+      "kind": "swing_low",
+      "timeframe": "1H",
+      "time": "2026-08-31T18:00:00Z",
+      "label": "Swing bas 1H (31/08 14:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_high_1h_2",
+      "price": 4464.48502,
+      "kind": "swing_high",
+      "timeframe": "1H",
+      "time": "2026-08-31T15:00:00Z",
+      "label": "Swing haut 1H (31/08 11:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_low_1h_3",
+      "price": 4400.09589,
+      "kind": "swing_low",
+      "timeframe": "1H",
+      "time": "2026-08-31T06:00:00Z",
+      "label": "Swing bas 1H (31/08 02:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_high_1h_4",
+      "price": 4470.87227,
+      "kind": "swing_high",
+      "timeframe": "1H",
+      "time": "2026-08-31T04:00:00Z",
+      "label": "Swing haut 1H (31/08 00:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_high_1h_5",
+      "price": 4637.16814,
+      "kind": "swing_high",
+      "timeframe": "1H",
+      "time": "2026-08-28T18:00:00Z",
+      "label": "Swing haut 1H (28/08 14:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_high_1h_6",
+      "price": 4614.67467,
+      "kind": "swing_high",
+      "timeframe": "1H",
+      "time": "2026-08-28T11:00:00Z",
+      "label": "Swing haut 1H (28/08 07:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_low_1h_7",
+      "price": 4572.24391,
+      "kind": "swing_low",
+      "timeframe": "1H",
+      "time": "2026-08-28T09:00:00Z",
+      "label": "Swing bas 1H (28/08 05:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "last_break_1h",
+      "price": 4572.24391,
+      "kind": "choch",
+      "timeframe": "1H",
+      "time": "2026-08-28T16:00:00Z",
+      "label": "Dernier CHOCH baissier 1H",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_low_15m_0",
+      "price": 4428.50184,
+      "kind": "swing_low",
+      "timeframe": "15m",
+      "time": "2026-09-01T03:45:00Z",
+      "label": "Swing bas 15m (01/09 02:45 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_high_15m_1",
+      "price": 4449.19025,
+      "kind": "swing_high",
+      "timeframe": "15m",
+      "time": "2026-09-01T03:00:00Z",
+      "label": "Swing haut 15m (01/09 02:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_low_15m_2",
+      "price": 4436.12131,
+      "kind": "swing_low",
+      "timeframe": "15m",
+      "time": "2026-09-01T02:30:00Z",
+      "label": "Swing bas 15m (01/09 01:30 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_high_15m_3",
+      "price": 4462.05653,
+      "kind": "swing_high",
+      "timeframe": "15m",
+      "time": "2026-09-01T01:15:00Z",
+      "label": "Swing haut 15m (01/09 00:15 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_low_15m_4",
+      "price": 4442.07534,
+      "kind": "swing_low",
+      "timeframe": "15m",
+      "time": "2026-09-01T00:15:00Z",
+      "label": "Swing bas 15m (31/08 23:15 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_high_15m_5",
+      "price": 4456.12941,
+      "kind": "swing_high",
+      "timeframe": "15m",
+      "time": "2026-08-31T23:00:00Z",
+      "label": "Swing haut 15m (31/08 22:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_high_15m_6",
+      "price": 4455.53377,
+      "kind": "swing_high",
+      "timeframe": "15m",
+      "time": "2026-08-31T21:00:00Z",
+      "label": "Swing haut 15m (31/08 20:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_low_15m_7",
+      "price": 4426.34561,
+      "kind": "swing_low",
+      "timeframe": "15m",
+      "time": "2026-08-31T19:30:00Z",
+      "label": "Swing bas 15m (31/08 18:30 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "last_break_15m",
+      "price": 4428.50184,
+      "kind": "bos",
+      "timeframe": "15m",
+      "time": "2026-09-01T04:45:00Z",
+      "label": "Dernier BOS baissier 15m",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_high_5m_0",
+      "price": 4443.45701,
+      "kind": "swing_high",
+      "timeframe": "5m",
+      "time": "2026-09-01T04:10:00Z",
+      "label": "Swing haut 5m (01/09 03:50 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_low_5m_1",
+      "price": 4430.12136,
+      "kind": "swing_low",
+      "timeframe": "5m",
+      "time": "2026-09-01T03:45:00Z",
+      "label": "Swing bas 5m (01/09 03:25 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_high_5m_2",
+      "price": 4443.45701,
+      "kind": "swing_high",
+      "timeframe": "5m",
+      "time": "2026-09-01T03:20:00Z",
+      "label": "Swing haut 5m (01/09 03:00 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_low_5m_3",
+      "price": 4428.50184,
+      "kind": "swing_low",
+      "timeframe": "5m",
+      "time": "2026-09-01T03:05:00Z",
+      "label": "Swing bas 5m (01/09 02:45 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_high_5m_4",
+      "price": 4449.19025,
+      "kind": "swing_high",
+      "timeframe": "5m",
+      "time": "2026-09-01T02:25:00Z",
+      "label": "Swing haut 5m (01/09 02:05 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_low_5m_5",
+      "price": 4439.97929,
+      "kind": "swing_low",
+      "timeframe": "5m",
+      "time": "2026-09-01T02:15:00Z",
+      "label": "Swing bas 5m (01/09 01:55 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_high_5m_6",
+      "price": 4446.42063,
+      "kind": "swing_high",
+      "timeframe": "5m",
+      "time": "2026-09-01T02:05:00Z",
+      "label": "Swing haut 5m (01/09 01:45 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "swing_low_5m_7",
+      "price": 4436.12131,
+      "kind": "swing_low",
+      "timeframe": "5m",
+      "time": "2026-09-01T01:50:00Z",
+      "label": "Swing bas 5m (01/09 01:30 UTC)",
+      "status": "n/a"
+    },
+    {
+      "id": "last_break_5m",
+      "price": 4430.12136,
+      "kind": "bos",
+      "timeframe": "5m",
+      "time": "2026-09-01T04:35:00Z",
+      "label": "Dernier BOS baissier 5m",
+      "status": "n/a"
+    }
+  ],
+  "timeframes": [
+    {
+      "timeframe": "1D",
+      "bars": 106,
+      "trend": "bullish",
+      "last_swing_high": {
+        "kind": "high",
+        "price": 4695.93801,
+        "time": "2026-08-24T21:00:00Z",
+        "confirmed_at": "2026-08-27T21:00:00Z"
+      },
+      "last_swing_low": {
+        "kind": "low",
+        "price": 4325.9749,
+        "time": "2026-08-18T21:00:00Z",
+        "confirmed_at": "2026-08-21T21:00:00Z"
+      },
+      "recent_swings": [
+        {
+          "kind": "low",
+          "price": 3961.80817,
+          "time": "2026-07-16T21:00:00Z",
+          "confirmed_at": "2026-07-21T21:00:00Z"
+        },
+        {
+          "kind": "high",
+          "price": 4165.68194,
+          "time": "2026-07-21T21:00:00Z",
+          "confirmed_at": "2026-07-24T21:00:00Z"
+        },
+        {
+          "kind": "low",
+          "price": 3996.32338,
+          "time": "2026-07-28T21:00:00Z",
+          "confirmed_at": "2026-07-31T21:00:00Z"
+        },
+        {
+          "kind": "high",
+          "price": 4119.46447,
+          "time": "2026-07-29T21:00:00Z",
+          "confirmed_at": "2026-08-03T21:00:00Z"
+        },
+        {
+          "kind": "high",
+          "price": 4449.78419,
+          "time": "2026-08-12T21:00:00Z",
+          "confirmed_at": "2026-08-17T21:00:00Z"
+        },
+        {
+          "kind": "low",
+          "price": 4310.61379,
+          "time": "2026-08-13T21:00:00Z",
+          "confirmed_at": "2026-08-18T21:00:00Z"
+        },
+        {
+          "kind": "low",
+          "price": 4325.9749,
+          "time": "2026-08-18T21:00:00Z",
+          "confirmed_at": "2026-08-21T21:00:00Z"
+        },
+        {
+          "kind": "high",
+          "price": 4695.93801,
+          "time": "2026-08-24T21:00:00Z",
+          "confirmed_at": "2026-08-27T21:00:00Z"
+        }
+      ],
+      "recent_events": [
+        {
+          "type": "bos",
+          "direction": "bearish",
+          "level": 4668.28518,
+          "swing_time": "2026-04-20T21:00:00Z",
+          "break_time": "2026-04-28T21:00:00Z",
+          "close": 4596.47098
+        },
+        {
+          "type": "choch",
+          "direction": "bullish",
+          "level": 4659.80668,
+          "swing_time": "2026-04-30T21:00:00Z",
+          "break_time": "2026-05-06T21:00:00Z",
+          "close": 4690.91268
+        },
+        {
+          "type": "choch",
+          "direction": "bearish",
+          "level": 4641.66357,
+          "swing_time": "2026-05-11T21:00:00Z",
+          "break_time": "2026-05-15T21:00:00Z",
+          "close": 4540.14677
+        },
+        {
+          "type": "bos",
+          "direction": "bearish",
+          "level": 4367.19364,
+          "swing_time": "2026-05-27T21:00:00Z",
+          "break_time": "2026-06-05T21:00:00Z",
+          "close": 4328.95948
+        },
+        {
+          "type": "bos",
+          "direction": "bearish",
+          "level": 4023.49722,
+          "swing_time": "2026-06-10T21:00:00Z",
+          "break_time": "2026-06-24T21:00:00Z",
+          "close": 4001.11524
+        },
+        {
+          "type": "bos",
+          "direction": "bearish",
+          "level": 4022.20256,
+          "swing_time": "2026-07-07T21:00:00Z",
+          "break_time": "2026-07-13T21:00:00Z",
+          "close": 4001.23284
+        },
+        {
+          "type": "choch",
+          "direction": "bullish",
+          "level": 4119.46447,
+          "swing_time": "2026-07-29T21:00:00Z",
+          "break_time": "2026-08-05T21:00:00Z",
+          "close": 4246.99711
+        },
+        {
+          "type": "bos",
+          "direction": "bullish",
+          "level": 4449.78419,
+          "swing_time": "2026-08-12T21:00:00Z",
+          "break_time": "2026-08-19T21:00:00Z",
+          "close": 4523.24519
+        }
+      ]
+    },
+    {
+      "timeframe": "4H",
+      "bars": 638,
+      "trend": "bearish",
+      "last_swing_high": {
+        "kind": "high",
+        "price": 4637.16814,
+        "time": "2026-08-28T13:00:00Z",
+        "confirmed_at": "2026-08-31T01:00:00Z"
+      },
+      "last_swing_low": {
+        "kind": "low",
+        "price": 4416.75722,
+        "time": "2026-08-31T13:00:00Z",
+        "confirmed_at": "2026-09-01T01:00:00Z"
+      },
+      "recent_swings": [
+        {
+          "kind": "high",
+          "price": 4673.71074,
+          "time": "2026-08-25T21:00:00Z",
+          "confirmed_at": "2026-08-26T09:00:00Z"
+        },
+        {
+          "kind": "low",
+          "price": 4582.25287,
+          "time": "2026-08-26T13:00:00Z",
+          "confirmed_at": "2026-08-27T01:00:00Z"
+        },
+        {
+          "kind": "high",
+          "price": 4642.31001,
+          "time": "2026-08-27T01:00:00Z",
+          "confirmed_at": "2026-08-27T13:00:00Z"
+        },
+        {
+          "kind": "low",
+          "price": 4567.49602,
+          "time": "2026-08-27T13:00:00Z",
+          "confirmed_at": "2026-08-28T01:00:00Z"
+        },
+        {
+          "kind": "high",
+          "price": 4617.91464,
+          "time": "2026-08-27T17:00:00Z",
+          "confirmed_at": "2026-08-28T05:00:00Z"
+        },
+        {
+          "kind": "high",
+          "price": 4637.16814,
+          "time": "2026-08-28T13:00:00Z",
+          "confirmed_at": "2026-08-31T01:00:00Z"
+        },
+        {
+          "kind": "low",
+          "price": 4400.09589,
+          "time": "2026-08-31T01:00:00Z",
+          "confirmed_at": "2026-08-31T13:00:00Z"
+        },
+        {
+          "kind": "low",
+          "price": 4416.75722,
+          "time": "2026-08-31T13:00:00Z",
+          "confirmed_at": "2026-09-01T01:00:00Z"
+        }
+      ],
+      "recent_events": [
+        {
+          "type": "bos",
+          "direction": "bullish",
+          "level": 4434.78647,
+          "swing_time": "2026-08-11T01:00:00Z",
+          "break_time": "2026-08-12T13:00:00Z",
+          "close": 4435.24642
+        },
+        {
+          "type": "choch",
+          "direction": "bearish",
+          "level": 4361.2892,
+          "swing_time": "2026-08-11T17:00:00Z",
+          "break_time": "2026-08-13T21:00:00Z",
+          "close": 4351.17522
+        },
+        {
+          "type": "choch",
+          "direction": "bullish",
+          "level": 4415.05846,
+          "swing_time": "2026-08-17T01:00:00Z",
+          "break_time": "2026-08-17T17:00:00Z",
+          "close": 4424.71751
+        },
+        {
+          "type": "choch",
+          "direction": "bearish",
+          "level": 4377.70871,
+          "swing_time": "2026-08-17T09:00:00Z",
+          "break_time": "2026-08-18T17:00:00Z",
+          "close": 4363.71052
+        },
+        {
+          "type": "choch",
+          "direction": "bullish",
+          "level": 4404.70422,
+          "swing_time": "2026-08-18T13:00:00Z",
+          "break_time": "2026-08-19T13:00:00Z",
+          "close": 4437.9365
+        },
+        {
+          "type": "bos",
+          "direction": "bullish",
+          "level": 4544.49492,
+          "swing_time": "2026-08-20T13:00:00Z",
+          "break_time": "2026-08-21T09:00:00Z",
+          "close": 4583.29476
+        },
+        {
+          "type": "choch",
+          "direction": "bearish",
+          "level": 4607.65793,
+          "swing_time": "2026-08-25T13:00:00Z",
+          "break_time": "2026-08-26T17:00:00Z",
+          "close": 4591.347
+        },
+        {
+          "type": "bos",
+          "direction": "bearish",
+          "level": 4567.49602,
+          "swing_time": "2026-08-27T13:00:00Z",
+          "break_time": "2026-08-28T17:00:00Z",
+          "close": 4480.47495
+        }
+      ]
+    },
+    {
+      "timeframe": "1H",
+      "bars": 2445,
+      "trend": "bearish",
+      "last_swing_high": {
+        "kind": "high",
+        "price": 4462.05653,
+        "time": "2026-09-01T00:00:00Z",
+        "confirmed_at": "2026-09-01T04:00:00Z"
+      },
+      "last_swing_low": {
+        "kind": "low",
+        "price": 4416.75722,
+        "time": "2026-08-31T14:00:00Z",
+        "confirmed_at": "2026-08-31T18:00:00Z"
+      },
+      "recent_swings": [
+        {
+          "kind": "low",
+          "price": 4572.24391,
+          "time": "2026-08-28T05:00:00Z",
+          "confirmed_at": "2026-08-28T09:00:00Z"
+        },
+        {
+          "kind": "high",
+          "price": 4614.67467,
+          "time": "2026-08-28T07:00:00Z",
+          "confirmed_at": "2026-08-28T11:00:00Z"
+        },
+        {
+          "kind": "high",
+          "price": 4637.16814,
+          "time": "2026-08-28T14:00:00Z",
+          "confirmed_at": "2026-08-28T18:00:00Z"
+        },
+        {
+          "kind": "high",
+          "price": 4470.87227,
+          "time": "2026-08-31T00:00:00Z",
+          "confirmed_at": "2026-08-31T04:00:00Z"
+        },
+        {
+          "kind": "low",
+          "price": 4400.09589,
+          "time": "2026-08-31T02:00:00Z",
+          "confirmed_at": "2026-08-31T06:00:00Z"
+        },
+        {
+          "kind": "high",
+          "price": 4464.48502,
+          "time": "2026-08-31T11:00:00Z",
+          "confirmed_at": "2026-08-31T15:00:00Z"
+        },
+        {
+          "kind": "low",
+          "price": 4416.75722,
+          "time": "2026-08-31T14:00:00Z",
+          "confirmed_at": "2026-08-31T18:00:00Z"
+        },
+        {
+          "kind": "high",
+          "price": 4462.05653,
+          "time": "2026-09-01T00:00:00Z",
+          "confirmed_at": "2026-09-01T04:00:00Z"
+        }
+      ],
+      "recent_events": [
+        {
+          "type": "bos",
+          "direction": "bearish",
+          "level": 4620.64504,
+          "swing_time": "2026-08-25T08:00:00Z",
+          "break_time": "2026-08-25T14:00:00Z",
+          "close": 4610.69197
+        },
+        {
+          "type": "choch",
+          "direction": "bullish",
+          "level": 4647.23562,
+          "swing_time": "2026-08-25T11:00:00Z",
+          "break_time": "2026-08-25T16:00:00Z",
+          "close": 4651.92655
+        },
+        {
+          "type": "bos",
+          "direction": "bullish",
+          "level": 4657.66185,
+          "swing_time": "2026-08-25T15:00:00Z",
+          "break_time": "2026-08-25T20:00:00Z",
+          "close": 4666.54585
+        },
+        {
+          "type": "choch",
+          "direction": "bearish",
+          "level": 4634.24324,
+          "swing_time": "2026-08-26T00:00:00Z",
+          "break_time": "2026-08-26T07:00:00Z",
+          "close": 4633.71522
+        },
+        {
+          "type": "choch",
+          "direction": "bullish",
+          "level": 4633.22009,
+          "swing_time": "2026-08-26T12:00:00Z",
+          "break_time": "2026-08-27T02:00:00Z",
+          "close": 4639.19431
+        },
+        {
+          "type": "choch",
+          "direction": "bearish",
+          "level": 4584.42213,
+          "swing_time": "2026-08-26T20:00:00Z",
+          "break_time": "2026-08-27T10:00:00Z",
+          "close": 4579.78406
+        },
+        {
+          "type": "choch",
+          "direction": "bullish",
+          "level": 4614.67467,
+          "swing_time": "2026-08-28T07:00:00Z",
+          "break_time": "2026-08-28T14:00:00Z",
+          "close": 4625.76549
+        },
+        {
+          "type": "choch",
+          "direction": "bearish",
+          "level": 4572.24391,
+          "swing_time": "2026-08-28T05:00:00Z",
+          "break_time": "2026-08-28T16:00:00Z",
+          "close": 4526.23566
+        }
+      ]
+    },
+    {
+      "timeframe": "15m",
+      "bars": 552,
+      "trend": "bearish",
+      "last_swing_high": {
+        "kind": "high",
+        "price": 4449.19025,
+        "time": "2026-09-01T02:00:00Z",
+        "confirmed_at": "2026-09-01T03:00:00Z"
+      },
+      "last_swing_low": {
+        "kind": "low",
+        "price": 4428.50184,
+        "time": "2026-09-01T02:45:00Z",
+        "confirmed_at": "2026-09-01T03:45:00Z"
+      },
+      "recent_swings": [
+        {
+          "kind": "low",
+          "price": 4426.34561,
+          "time": "2026-08-31T18:30:00Z",
+          "confirmed_at": "2026-08-31T19:30:00Z"
+        },
+        {
+          "kind": "high",
+          "price": 4455.53377,
+          "time": "2026-08-31T20:00:00Z",
+          "confirmed_at": "2026-08-31T21:00:00Z"
+        },
+        {
+          "kind": "high",
+          "price": 4456.12941,
+          "time": "2026-08-31T22:00:00Z",
+          "confirmed_at": "2026-08-31T23:00:00Z"
+        },
+        {
+          "kind": "low",
+          "price": 4442.07534,
+          "time": "2026-08-31T23:15:00Z",
+          "confirmed_at": "2026-09-01T00:15:00Z"
+        },
+        {
+          "kind": "high",
+          "price": 4462.05653,
+          "time": "2026-09-01T00:15:00Z",
+          "confirmed_at": "2026-09-01T01:15:00Z"
+        },
+        {
+          "kind": "low",
+          "price": 4436.12131,
+          "time": "2026-09-01T01:30:00Z",
+          "confirmed_at": "2026-09-01T02:30:00Z"
+        },
+        {
+          "kind": "high",
+          "price": 4449.19025,
+          "time": "2026-09-01T02:00:00Z",
+          "confirmed_at": "2026-09-01T03:00:00Z"
+        },
+        {
+          "kind": "low",
+          "price": 4428.50184,
+          "time": "2026-09-01T02:45:00Z",
+          "confirmed_at": "2026-09-01T03:45:00Z"
+        }
+      ],
+      "recent_events": [
+        {
+          "type": "bos",
+          "direction": "bullish",
+          "level": 4443.45701,
+          "swing_time": "2026-08-31T05:45:00Z",
+          "break_time": "2026-08-31T07:30:00Z",
+          "close": 4447.75851
+        },
+        {
+          "type": "bos",
+          "direction": "bullish",
+          "level": 4449.98906,
+          "swing_time": "2026-08-31T08:00:00Z",
+          "break_time": "2026-08-31T10:15:00Z",
+          "close": 4450.35573
+        },
+        {
+          "type": "choch",
+          "direction": "bearish",
+          "level": 4434.36487,
+          "swing_time": "2026-08-31T08:30:00Z",
+          "break_time": "2026-08-31T13:45:00Z",
+          "close": 4433.74461
+        },
+        {
+          "type": "choch",
+          "direction": "bullish",
+          "level": 4440.19711,
+          "swing_time": "2026-08-31T17:45:00Z",
+          "break_time": "2026-08-31T19:30:00Z",
+          "close": 4441.17197
+        },
+        {
+          "type": "bos",
+          "direction": "bullish",
+          "level": 4456.12941,
+          "swing_time": "2026-08-31T22:00:00Z",
+          "break_time": "2026-09-01T00:15:00Z",
+          "close": 4456.80518
+        },
+        {
+          "type": "choch",
+          "direction": "bearish",
+          "level": 4442.07534,
+          "swing_time": "2026-08-31T23:15:00Z",
+          "break_time": "2026-09-01T01:30:00Z",
+          "close": 4440.52452
+        },
+        {
+          "type": "bos",
+          "direction": "bearish",
+          "level": 4436.12131,
+          "swing_time": "2026-09-01T01:30:00Z",
+          "break_time": "2026-09-01T02:45:00Z",
+          "close": 4433.44247
+        },
+        {
+          "type": "bos",
+          "direction": "bearish",
+          "level": 4428.50184,
+          "swing_time": "2026-09-01T02:45:00Z",
+          "break_time": "2026-09-01T04:45:00Z",
+          "close": 4428.47877
+        }
+      ]
+    },
+    {
+      "timeframe": "5m",
+      "bars": 1656,
+      "trend": "bearish",
+      "last_swing_high": {
+        "kind": "high",
+        "price": 4443.45701,
+        "time": "2026-09-01T03:50:00Z",
+        "confirmed_at": "2026-09-01T04:10:00Z"
+      },
+      "last_swing_low": {
+        "kind": "low",
+        "price": 4430.12136,
+        "time": "2026-09-01T03:25:00Z",
+        "confirmed_at": "2026-09-01T03:45:00Z"
+      },
+      "recent_swings": [
+        {
+          "kind": "low",
+          "price": 4436.12131,
+          "time": "2026-09-01T01:30:00Z",
+          "confirmed_at": "2026-09-01T01:50:00Z"
+        },
+        {
+          "kind": "high",
+          "price": 4446.42063,
+          "time": "2026-09-01T01:45:00Z",
+          "confirmed_at": "2026-09-01T02:05:00Z"
+        },
+        {
+          "kind": "low",
+          "price": 4439.97929,
+          "time": "2026-09-01T01:55:00Z",
+          "confirmed_at": "2026-09-01T02:15:00Z"
+        },
+        {
+          "kind": "high",
+          "price": 4449.19025,
+          "time": "2026-09-01T02:05:00Z",
+          "confirmed_at": "2026-09-01T02:25:00Z"
+        },
+        {
+          "kind": "low",
+          "price": 4428.50184,
+          "time": "2026-09-01T02:45:00Z",
+          "confirmed_at": "2026-09-01T03:05:00Z"
+        },
+        {
+          "kind": "high",
+          "price": 4443.45701,
+          "time": "2026-09-01T03:00:00Z",
+          "confirmed_at": "2026-09-01T03:20:00Z"
+        },
+        {
+          "kind": "low",
+          "price": 4430.12136,
+          "time": "2026-09-01T03:25:00Z",
+          "confirmed_at": "2026-09-01T03:45:00Z"
+        },
+        {
+          "kind": "high",
+          "price": 4443.45701,
+          "time": "2026-09-01T03:50:00Z",
+          "confirmed_at": "2026-09-01T04:10:00Z"
+        }
+      ],
+      "recent_events": [
+        {
+          "type": "choch",
+          "direction": "bullish",
+          "level": 4434.98315,
+          "swing_time": "2026-08-31T18:50:00Z",
+          "break_time": "2026-08-31T19:25:00Z",
+          "close": 4437.31928
+        },
+        {
+          "type": "bos",
+          "direction": "bullish",
+          "level": 4449.79828,
+          "swing_time": "2026-08-31T20:35:00Z",
+          "break_time": "2026-08-31T22:05:00Z",
+          "close": 4453.00812
+        },
+        {
+          "type": "choch",
+          "direction": "bearish",
+          "level": 4446.97668,
+          "swing_time": "2026-08-31T20:50:00Z",
+          "break_time": "2026-08-31T22:50:00Z",
+          "close": 4446.86494
+        },
+        {
+          "type": "bos",
+          "direction": "bearish",
+          "level": 4445.82759,
+          "swing_time": "2026-08-31T22:50:00Z",
+          "break_time": "2026-08-31T23:15:00Z",
+          "close": 4444.05657
+        },
+        {
+          "type": "choch",
+          "direction": "bullish",
+          "level": 4456.12941,
+          "swing_time": "2026-08-31T22:10:00Z",
+          "break_time": "2026-09-01T00:15:00Z",
+          "close": 4456.80518
+        },
+        {
+          "type": "choch",
+          "direction": "bearish",
+          "level": 4442.07534,
+          "swing_time": "2026-08-31T23:20:00Z",
+          "break_time": "2026-09-01T01:25:00Z",
+          "close": 4440.35731
+        },
+        {
+          "type": "bos",
+          "direction": "bearish",
+          "level": 4439.97929,
+          "swing_time": "2026-09-01T01:55:00Z",
+          "break_time": "2026-09-01T02:35:00Z",
+          "close": 4439.11309
+        },
+        {
+          "type": "bos",
+          "direction": "bearish",
+          "level": 4430.12136,
+          "swing_time": "2026-09-01T03:25:00Z",
+          "break_time": "2026-09-01T04:35:00Z",
+          "close": 4429.50339
+        }
+      ]
+    }
+  ],
+  "trend_conflicts": [
+    "1D bullish vs 4H bearish",
+    "1D bullish vs 1H bearish",
+    "1D bullish vs 15m bearish",
+    "1D bullish vs 5m bearish"
+  ]
+}
