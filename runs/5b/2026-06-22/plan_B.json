@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-06-22T07:00:00+02:00",
+  "as_of": "2026-06-22T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Structure en conflit (1D et 4H baissiers, 1H/15m/5m haussiers après CHOCH de la nuit : une seule famille de données, les bougies XAU, qui se contredit). Taux réels DFII10 en hausse sur 5 et 20 jours (corrélation or/taux non faible, signe attendu) penchent baissier, mais dernière donnée FRED au 18/06. Orderflow indisponible, profil TPO dégradé (pas de volume). Aucun avantage directionnel mesurable : biais non décidé.",
+  "decision": "no_trade",
+  "statistical_probability": null,
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": [],
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Tendance 1D/4H baissière (dernier BOS baissier 4H) contre tendance 1H/15m/5m haussière (CHOCH haussiers de la session asiatique).",
+    "Taux réels (DFII10) en hausse sur 5 et 20 jours = pression baissière, contre rebond intraday depuis le plus bas de la semaine précédente."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Conflit d'unités de temps non résolu ; règle A (4H = 1H) non applicable aujourd'hui car 4H et 1H divergent.",
+      "asia_break (R moyen entraînement -0,1956) et va_rejection (R moyen -0,0305) ont un R moyen négatif sur l'entraînement : non proposés.",
+      "eq_sweep : R moyen +0,0198 et taux de gain 50,6 % (n = 77), avantage statistiquement indiscernable de zéro ; de plus tous les pools d'equal highs/lows recensés sont déjà swept ou broken (aucun pool intact pour la condition de marché).",
+      "Orderflow non disponible et profil en mode TPO dégradé : aucune confirmation indépendante."
+    ]
+  },
+  "abstain_when": [
+    "Conflit de tendance entre 4H et 1H persistant.",
+    "Aucun pool d'equal highs/lows intact.",
+    "Entrée dans une fenêtre de blackout rang 1 ou 2."
+  ],
+  "plan_invalidated_if": [
+    "Le code détecte une réalignement 4H/1H (BOS 1H baissier ou CHOCH 4H haussier) avant l'ouverture de Londres : plan à refaire.",
+    "Formation d'un nouveau pool d'equal highs/lows confirmé par computed/liquidity.json : réévaluer eq_sweep.",
+    "Nouvelle donnée de taux (FRED) ou événement calendrier rang 1/2 apparaissant dans computed/calendar.json."
+  ]
+}

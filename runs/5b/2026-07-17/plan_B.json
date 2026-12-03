@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-07-17T07:00:00+02:00",
+  "as_of": "2026-07-17T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Structure de prix (une seule famille : bougies XAU) baissière en 1D/4H/1H (BOS baissier 4H, CHoCH baissier 1H) mais CHoCH haussier 15m/5m après sweep des equal lows 15m (eql_15m_0) près du PDL intact. Taux (corrélation non weak sur 60j et DGS2 20j) en baisse à 1j et DGS2 à 5j, plutôt favorable à l'or : contredit la structure. Règle A (4H=1H) n'a que 52,5 % sur l'entraînement : pas d'avantage directionnel exploitable, biais non tranché.",
+  "decision": "neutral",
+  "statistical_probability": {
+    "value_pct": 50.6,
+    "source": "backtest_entrainement:eq_sweep:2023-11-01..2025-06-30",
+    "sample_n": 77
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Sweep d'un pool d'equal highs (buy-side) puis reclaim : dans le sens de la structure 1D/4H/1H baissière."
+    },
+    {
+      "id": "S2",
+      "setup_id": "eq_sweep",
+      "direction": "long",
+      "note": "Sweep d'un pool d'equal lows (sell-side) puis reclaim : cohérent avec la baisse des taux et le CHoCH haussier 15m."
+    }
+  ],
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Structure 1D/4H/1H baissière vs 15m/5m haussière (trend_conflicts de computed/structure.json).",
+    "Structure baissière vs baisse des taux nominaux (DGS2, DGS10) favorable à l'or ; corrélations 20j weak pour DFII10 et DGS10, as_expected sur 60j.",
+    "eq_sweep : R moyen d'entraînement à peine positif (0.0198, n=77), avantage statistique marginal."
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Entrée dans une fenêtre de blackout (rang 1 ou 2) ; aucun événement au calendrier sur 48 h à as_of.",
+    "Aucun pool d'equal highs/lows confirmé et intact n'est balayé puis reclaimé selon les règles du catalogue.",
+    "Volume/orderflow non disponibles (orderflow.json not_available) : aucune confirmation par le flux n'est possible ; ne pas en inventer.",
+    "va_rejection et asia_break non proposés : R moyen d'entraînement négatif (-0.0305 et -0.1956)."
+  ],
+  "plan_invalidated_if": [
+    "Publication d'un événement macro de rang 1 ou 2 non présent dans computed/calendar.json.",
+    "Données de prix XAU/USD indisponibles ou dégradées pendant la session.",
+    "Statut de eq_sweep passé à quarantined dans config/setups_catalog.yaml."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

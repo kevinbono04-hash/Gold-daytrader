@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-06-24T07:00:00+02:00",
+  "as_of": "2026-06-24T07:00:00+02:00",
+  "bias": "bearish",
+  "confidence_pct": 55,
+  "confidence_rationale": "Deux familles indépendantes vont dans le même sens : la structure des prix (tendance baissière en 1D, 4H, 1H et 15m, dernier BOS 4H baissier à 05:00 UTC sous le PDL 4092.15534) et les taux (DFII10 +7 pb sur 1 j et +11 pb sur 5 j, DGS2 +15 pb sur 5 j, avec une corrélation or/taux négative comme attendu et non faible, Pearson -0.3805 à -0.5586 sur 60 j). Confiance modérée seulement, car le 5m a fait un CHOCH haussier à 4066.48476, l'Asie a déjà couvert un range de 79.76 contre une médiane de 51.90, le prix est proche du swing bas 1D 4023.49722 et la règle A n'a que 52.5 % de réussite à l'entraînement.",
+  "decision": "bearish",
+  "statistical_probability": {
+    "value_pct": 50.6,
+    "source": "backtest_entrainement:eq_sweep:2023-11-01..2025-06-30",
+    "sample_n": 77
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Seul setup non quarantined avec un R moyen positif à l'entraînement (0.0198, n=77), donc un avantage quasi nul. Short uniquement, dans le sens du biais : sweep d'un pool d'equal highs puis reclaim. va_rejection (R -0.0305) et asia_break (R -0.1956) ne sont pas proposés."
+    }
+  ],
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "La tendance 5m est haussière (CHOCH haussier 4066.48476 à 05:00 UTC), alors que 1D, 4H, 1H et 15m sont baissiers.",
+    "La session Asie est déjà étendue (last_range 79.76 contre une médiane de 51.90) : risque de rebond ou de range à Londres plutôt que de poursuite.",
+    "Le prix de référence 4066.55553 est sous la zone de valeur de la veille (VAL 4109.5) et sous la VAL des 5 jours (4102.5) : il y a un risque de retour vers la valeur.",
+    "Le CVD n'est pas disponible (orderflow not_available) : aucune confirmation par le flux."
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Aucun pool d'equal highs confirmé n'est disponible : pas de déclenchement possible, donc pas de trade.",
+    "Entrée dans une fenêtre de blackout (calendrier vide à as_of, mais à revérifier).",
+    "Le pool balayé se situe au-dessus de la zone de valeur de la veille, ce qui contredit le biais baissier : s'abstenir."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus du dernier swing haut 1H/4H 4143.01694 (structure baissière intraday invalidée).",
+    "Retour et acceptation dans la zone de valeur de la veille (clôtures 1H au-dessus de VAL 4109.5).",
+    "Retournement des taux réels (forte baisse de DFII10) publié avant ou pendant la séance."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

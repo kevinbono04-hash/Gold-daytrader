@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-07-31T07:00:00+02:00",
+  "as_of": "2026-07-31T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "decision": "no_trade",
+  "statistical_probability": null,
+  "catalog_scenarios": [],
+  "confidence_rationale": "Prix (une seule famille de données) contradictoire : 1D baissier, 4H/1H haussiers, 15m baissier, 5m haussier ; prix de référence dans la zone de valeur de la veille, près du POC. Taux 20j en hausse (DFII10 +21 pb, DGS10 +23 pb, corrélation DFII10 as_expected) = léger vent contraire, mais variations 1j/5j quasi nulles. Aucun avantage directionnel au-dessus de 50 %.",
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "structure : 1D bearish vs 4H/1H bullish ; 15m bearish vs 5m bullish (mêmes bougies, une seule preuve)",
+    "macro : taux réels en hausse sur 20 jours (baissier or) mais stables sur 1 et 5 jours",
+    "calendar.json ne liste aucun événement sur 48 h (calendrier manuel) : absence non vérifiable de publication macro"
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "biais undecided : pas de lecture directionnelle exploitable",
+      "va_rejection (R moyen -0,0305, n=389) et asia_break (R moyen -0,1956, n=270) négatifs sur l'entraînement : non proposés",
+      "eq_sweep : R moyen +0,0198 (n=77), avantage non distinguable de zéro ; aucun pool d'equal highs/lows intact (eql_15m_0 et eqh_1h_0 broken, eqh_1h_1 swept)",
+      "orderflow non disponible, profil TPO en statut degraded"
+    ]
+  },
+  "abstain_when": [
+    "fenêtre de blackout rang 1 ou 2",
+    "absence de pool d'equal highs/lows confirmé et intact pour eq_sweep"
+  ],
+  "plan_invalidated_if": [
+    "publication macro non listée dans calendar.json survenant en séance",
+    "formation d'un nouveau pool d'equal highs/lows 15m confirmé, à réévaluer au prochain run"
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

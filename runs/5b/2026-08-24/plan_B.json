@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-08-24T07:00:00+02:00",
+  "as_of": "2026-08-24T07:00:00+02:00",
+  "bias": "bullish",
+  "confidence_pct": 52,
+  "confidence_rationale": "Une seule famille de preuve (bougies XAU/USD) : tendance haussière sur 1D, 4H, 1H, 15m et 5m, sans conflit, avec BOS haussier 1H à 02:00 UTC au-dessus de PDH/PWH 4631.91226 et prix de référence 4638.1624 au-dessus de la VAH de la veille 4630.5. Base statistique : la règle A (biais naïf 4H=1H) était juste 52.5 % des jours sur l'entraînement (n=305), donc la confiance reste proche de 50. Macro écartée : corrélations or/taux 'weak' sauf DGS2 60j ; orderflow indisponible ; calendrier vide.",
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": [],
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Le sweep de PDH/PWH 4631.91226 (extrême 4642.84562, reprise à 00:20 UTC) est suivi d'un BOS haussier 1H au-dessus de ce même niveau : signal de prise de liquidité contre continuation, non tranché.",
+    "DGS2 corrélation 60j 'as_expected' avec taux en hausse sur 5j (+7 pb) contre tendance prix haussière ; les autres corrélations or/taux sont 'weak'."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Seul eq_sweep a un R moyen positif sur l'entraînement (0.0198, n=77, taux de gain 50.6 %), avantage négligeable ; et aucun pool d'equal highs/lows intact dans computed/liquidity.json (eqh_1h_0 et eql_1h_0 'broken').",
+      "va_rejection : R moyen négatif sur l'entraînement (-0.0305) ; prix déjà au-dessus de la VAH de la veille.",
+      "asia_break : R moyen nettement négatif sur l'entraînement (-0.1956).",
+      "Biais directionnel à peine au-dessus du hasard (règle A 52.5 %), une seule famille de données, orderflow non disponible, profil TPO en statut 'degraded' (pas de volume)."
+    ]
+  },
+  "abstain_when": [
+    "Aucun setup du catalogue avec R moyen d'entraînement nettement positif et conditions de marché réunies.",
+    "Entrée dans une fenêtre de blackout rang 1 ou 2."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H sous le swing bas 1H 4596.85575 (plus bas Asie) : la lecture haussière 1H/15m tombe.",
+    "Clôture 4H sous le swing bas 4H 4451.3688."
+  ]
+}

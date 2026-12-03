@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-09-01T07:00:00+02:00",
+  "as_of": "2026-09-01T07:00:00+02:00",
+  "bias": "bearish",
+  "confidence_pct": 53,
+  "confidence_rationale": "Famille prix (une seule preuve) : 4H, 1H, 15m et 5m baissiers (dernier BOS baissier 4H, BOS baissiers 15m/5m en Asie, prix de référence sous POC/VAH de la veille et sous pwl cassé), mais 1D toujours haussier. Famille taux : corrélation XAU/DGS2 as_expected (20j et 60j) avec DGS2 +14 pb sur 1j et +10 pb sur 5j, légèrement baissier pour l'or ; données FRED du 28/08 (pas de mise à jour depuis). Base statistique : règle A (4H=1H) juste 52,5 % des jours sur l'entraînement (n=305) ; ajout macro marginal, d'où 53 %.",
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": [],
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Tendance 1D haussière (dernier BOS haussier 1D) contre 4H/1H/15m/5m baissiers.",
+    "Corrélation or/taux : DGS2 as_expected mais DGS10 weak (20j et 60j) et DFII10 weak sur 20j ; signal macro fragile."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Biais à peine au-dessus de 50 % (53 %), sans avantage directionnel exploitable.",
+      "asia_break : R moyen d'entraînement -0,1956 (n=270) ; non proposé.",
+      "va_rejection : R moyen d'entraînement -0,0305 (n=389) ; non proposé.",
+      "eq_sweep : R moyen d'entraînement +0,0198 (n=77, taux de gain 50,6 %), avantage indiscernable de zéro ; aucun pool d'equal highs/lows intact à as_of (eqh_15m_0 swept, eql_1h_0 broken).",
+      "bos_retest en quarantaine."
+    ]
+  },
+  "abstain_when": [
+    "Aucun setup du catalogue à R moyen d'entraînement nettement positif.",
+    "Conflit 1D contre unités intraday non résolu.",
+    "Entrée dans une fenêtre de blackout rang 1 ou 2."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 4H au-dessus du dernier swing haut 4H (computed/structure.json#swing_high_4h_2), qui casserait la structure baissière 4H.",
+    "Publication d'un événement calendrier rang 1/2 non présent dans computed/calendar.json (aucun événement listé sur 48 h)."
+  ]
+}

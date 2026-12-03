@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-08-12T07:00:00+02:00",
+  "as_of": "2026-08-12T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "confidence_rationale": "Structure 1D/4H/1H/15m haussière (une seule famille : bougies XAU), mais la règle A n'a que 52,5 % de réussite en entraînement, le 5m est passé baissier (CHOCH) et les taux réels (DFII10, corrélation 'as_expected') ont monté sur 1 jour, ce qui pèse contre l'or. Pas d'avantage net au-delà de 50 %.",
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Tendance 1D/4H/1H/15m haussière vs 5m baissier (CHOCH baissier 5m) — mêmes bougies XAU, une seule famille de preuve",
+    "Structure haussière vs hausse des taux réels DFII10 (+3 pb sur 1 jour) avec corrélation or/DFII10 'as_expected' sur 20 et 60 jours",
+    "Prix de référence collé à la VAH de la veille : acceptation au-dessus ou rejet non tranché"
+  ],
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": [],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Aucun setup à espérance démontrée : asia_break (R moyen -0,1956) et va_rejection (R moyen -0,0305) négatifs en entraînement ; bos_retest en quarantaine",
+      "eq_sweep (R moyen +0,0198, 50,6 %) quasi nul, et aucun pool d'equal highs/lows confirmé dans computed/liquidity.json",
+      "Biais non tranché : règle A à 52,5 %, conflit structure haussière / taux réels en hausse",
+      "Order flow non disponible (pas de volume ni de CVD) ; profil TPO dégradé (temps, pas volume)"
+    ]
+  },
+  "abstain_when": [
+    "Absence de setup du catalogue à R moyen positif dont les conditions de marché sont réunies",
+    "Entrée dans une fenêtre de blackout rang 1 ou 2"
+  ],
+  "plan_invalidated_if": [
+    "Apparition d'un pool d'equal highs/lows confirmé par computed/liquidity.json permettant un eq_sweep",
+    "Publication d'un événement macro de rang 1 non présent dans computed/calendar.json"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-07-02T07:00:00+02:00",
+  "as_of": "2026-07-02T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Structure contradictoire : 1D baissier (dernier BOS baissier 1D à 4023.49722) contre 4H/1H/15m/5m haussiers ; ce sont les mêmes bougies XAU, donc une seule famille de preuves, en conflit avec elle-même. Taux : DGS10 +6 pb et DFII10 +4 pb sur 1 jour (vent contraire) mais −6 pb / −9 pb sur 5 jours, et la corrélation XAU/DFII10 20 j est 'weak' : la macro ne tranche pas. Règle A d'entraînement à 52.5 % (n=305), quasi aléatoire. Pas d'estimation directionnelle au-dessus de 50 %.",
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 50.6,
+    "source": "backtest_entrainement:eq_sweep:2023-11-01..2025-06-30",
+    "sample_n": 77
+  },
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": [],
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Tendance 1D baissière contre 4H, 1H, 15m et 5m haussières (structure.json trend_conflicts).",
+    "Taux : hausse sur 1 jour (DGS10 +6 pb, DFII10 +4 pb, DGS2 +4 pb) contre baisse sur 5 jours (DGS10 −6 pb, DFII10 −9 pb) ; corrélation XAU/DFII10 20 j 'weak', DGS10/DGS2 'as_expected'.",
+    "Prix de référence 4061.92557 au-dessus de la VAH de la veille 4056.5 mais sous le plus haut asiatique 4074.31551 : acceptation hors valeur non établie."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Aucun setup du catalogue n'a d'avantage démontré à l'entraînement : eq_sweep r_moyen 0.0198 (taux de gain 50.6 %, n=77), va_rejection r_moyen −0.0305, asia_break r_moyen −0.1956 ; bos_retest est en quarantaine.",
+      "va_rejection et asia_break ont un R moyen négatif sur l'entraînement : non proposés faute de raison spécifique au jour.",
+      "eq_sweep : R moyen quasi nul sur un petit échantillon, et seul le pool sell_side eql_15m_0 (4028.94876) existe, ce qui ne justifie pas un pari long isolé avec un biais indécis.",
+      "Biais indécis : structure multi-unités de temps en conflit, macro non concluante.",
+      "Orderflow indisponible (status not_available) et profil TPO en mode dégradé (pas de volume) : aucune confirmation indépendante."
+    ]
+  },
+  "abstain_when": [
+    "Aucun setup du catalogue ne présente un R moyen d'entraînement positif et significatif.",
+    "Structure 1D en désaccord avec les unités de temps intraday sans preuve indépendante pour départager.",
+    "Corrélation or/taux 'weak' sur la fenêtre courte et variations de taux de sens opposés entre 1 j et 5 j."
+  ],
+  "plan_invalidated_if": [
+    "Une nouvelle statistique d'entraînement (setup_stats.json) montre un setup non quarantined à R moyen nettement positif.",
+    "Les données computed sont recalculées avec un as_of différent ou un module passe en status failed."
+  ]
+}

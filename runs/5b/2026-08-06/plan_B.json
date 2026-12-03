@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-08-06T07:00:00+02:00",
+  "as_of": "2026-08-06T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "confidence_rationale": "Une seule famille de prix (XAU/USD) : 1D/4H/1H haussiers (CHOCH 1D, BOS 4H et 1H) mais 15m/5m baissiers (CHOCH 15m, BOS 5m) depuis le plus haut asiatique ; la règle A naïve n'est juste que 52,5 % du temps à l'entraînement. Taux (corrélation non faible, as_expected) en baisse sur 1 jour, favorables à l'or, mais datés du 04/08 donc déjà intégrés dans la hausse du 05/08. Range Asie (101) très au-dessus de sa médiane 20 j (36) : marché étendu, risque de retour. Aucun avantage directionnel au-delà du hasard.",
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Tendance 1D/4H/1H haussière vs 15m/5m baissière (pullback ou début de retournement non tranché)",
+    "Taux réels et nominaux en baisse sur 1 jour (favorable) vs hausse sur 20 jours (défavorable)",
+    "Prix de référence juste au-dessus de la VAH de la veille : acceptation au-dessus ou rejet vers le POC non déterminé"
+  ],
+  "catalog_scenarios": [],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Pas de biais directionnel exploitable : conflit d'unités de temps sur la même famille de données et règle A à 52,5 % seulement.",
+      "va_rejection (R moyen -0,0305) et asia_break (R moyen -0,1956) ont un R moyen négatif à l'entraînement : non proposés.",
+      "eq_sweep a un R moyen quasi nul (0,0198) et aucun pool d'equal highs/lows intact proche du prix (seul pool intact : equal lows 1H à 4021,07, loin du prix de référence 4262,56).",
+      "Orderflow non disponible (pas de volume) et profil TPO dégradé : pas de confirmation indépendante.",
+      "Session asiatique déjà très étendue (range 101 vs médiane 36) : risque de mouvements erratiques à l'ouverture de Londres."
+    ]
+  },
+  "abstain_when": [
+    "Aucune confirmation indépendante du prix (orderflow indisponible)",
+    "Setups proposables à R moyen négatif ou nul à l'entraînement",
+    "Conflit d'unités de temps non résolu entre 1H+ et 15m/5m"
+  ],
+  "plan_invalidated_if": [
+    "Publication d'un événement macro non prévu au calendrier (calendrier vide sur 48 h)",
+    "Formation d'un nouveau pool d'equal highs/lows 15m proche du prix (réévaluer eq_sweep)"
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

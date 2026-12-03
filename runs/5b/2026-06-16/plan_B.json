@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-06-16T07:00:00+02:00",
+  "as_of": "2026-06-16T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Structure en conflit (1D baissier avec BOS 4367.19364, 4H CHoCH haussier 4245.20292, 1H CHoCH baissier 4325.82082, 15m/5m haussiers) : une seule famille de données (bougies XAU) qui ne tranche pas. Taux : corrélation or/taux non faible (XAU vs DGS10 20j -0.6435) mais variations contradictoires (DFII10 5j -2 pb, 20j +17 pb). Orderflow non disponible. Pas d'avantage directionnel identifiable.",
+  "decision": "neutral",
+  "statistical_probability": {
+    "value_pct": 50.6,
+    "source": "backtest_entrainement:eq_sweep:2023-11-01..2025-06-30",
+    "sample_n": 77
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Pool buy-side 15m intact (computed/liquidity.json#eqh_15m_0) au niveau du plus haut asiatique ; seul setup non quarantined à R moyen positif à l'entraînement (r_moyen 0.0198, n=77, avantage faible)."
+    },
+    {
+      "id": "S2",
+      "setup_id": "eq_sweep",
+      "direction": "long",
+      "note": "Uniquement si un pool d'equal lows confirmé est balayé puis repris selon le catalogue ; pools sell-side actuels éloignés (computed/liquidity.json#eql_1h_0)."
+    }
+  ],
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Tendance 1D baissière vs 4H haussière vs 1H baissière vs 15m/5m haussières (computed/structure.json trend_conflicts)",
+    "Taux : DFII10 en baisse sur 5j mais en hausse sur 20j ; DGS2/DGS10 +1j mais -5j",
+    "va_rejection (r_moyen -0.0305) et asia_break (r_moyen -0.1956) négatifs à l'entraînement : non proposés"
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Entrée dans une fenêtre de blackout (règle du catalogue)",
+    "Publication macro imprévue non présente dans computed/calendar.json",
+    "Absence de reclaim / de clôture de déclenchement conforme au catalogue eq_sweep"
+  ],
+  "plan_invalidated_if": [
+    "Le pool eqh_15m_0 est cassé par une clôture d'acceptation au-dessus sans reclaim (S1 caduc)",
+    "Événement macro majeur non anticipé modifiant le régime de volatilité"
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}
