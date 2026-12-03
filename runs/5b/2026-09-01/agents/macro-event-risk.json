@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "agent": "macro-event-risk",
+  "run_id": "2026-09-01T07:00:00+02:00",
+  "as_of": "2026-09-01T07:00:00+02:00",
+  "status": "degraded",
+  "summary": "Le calendrier saisi ne contient aucun événement sur 48 h, donc aucune fenêtre de blackout calculée, mais ce calendrier manuel n'a pas pu être vérifié (rejeu historique sans web). Au 28/08, les taux remontent sur 1 jour, surtout le 2 ans (DGS2 +14 pb), ce qui pèse plutôt sur l'or puisque la corrélation or/DGS2 est conforme au signe attendu sur 20 et 60 jours. La corrélation or/DFII10 est faible sur 20 jours (flag weak) et celle or/DGS10 l'est sur les deux fenêtres : les constats fondés sur les taux réels et le 10 ans restent de faible force.",
+  "events": [],
+  "findings": [
+    {
+      "id": "MAC-01",
+      "statement": "DGS2 (taux 2 ans) à 4.34 % le 2026-08-28 : variation +14 pb sur 1 jour, +10 pb sur 5 jours, +6 pb sur 20 jours. La corrélation or/DGS2 est conforme au signe attendu (négatif) sur 20 et 60 jours (flag as_expected), donc cette hausse pèse plutôt sur l'or.",
+      "type": "fact",
+      "xau_implication": "bearish",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/rates.json#DGS2", "timestamp": "2026-08-29T22:00:00Z", "value": "last 4.34 ; 1d +14.0 pb ; 5d +10.0 pb ; 20d +6.0 pb"},
+        {"source": "computed/correlations.json#XAU vs DGS2", "timestamp": "2026-09-01T07:00:00+02:00", "value": "20j -0.3063 as_expected ; 60j -0.3412 as_expected"}
+      ],
+      "depends_on_data": ["FRED:DGS2", "computed/rates.json", "computed/correlations.json"]
+    },
+    {
+      "id": "MAC-02",
+      "statement": "DFII10 (taux réel 10 ans) à 2.42 % le 2026-08-28 : +8 pb sur 1 jour, +2 pb sur 5 jours, -5 pb sur 20 jours, donc des signaux contradictoires selon l'horizon. La corrélation or/DFII10 est faible sur 20 jours (flag weak) et conforme au signe attendu sur 60 jours : on ne suppose pas que l'or réagira mécaniquement aux taux réels.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#DFII10", "timestamp": "2026-08-29T22:00:00Z", "value": "last 2.42 ; 1d +8.0 pb ; 5d +2.0 pb ; 20d -5.0 pb"},
+        {"source": "computed/correlations.json#XAU vs DFII10", "timestamp": "2026-09-01T07:00:00+02:00", "value": "20j -0.2842 weak ; 60j -0.3292 as_expected"}
+      ],
+      "depends_on_data": ["FRED:DFII10", "computed/rates.json", "computed/correlations.json"]
+    },
+    {
+      "id": "MAC-03",
+      "statement": "DGS10 à 4.73 % le 2026-08-28 (+6 pb sur 1 jour, -1 pb sur 5 jours, -2 pb sur 20 jours). Le point mort d'inflation T10YIE est à 2.31 % (-2 pb sur 1 jour, -3 pb sur 5 jours, +3 pb sur 20 jours). La corrélation or/DGS10 est faible sur 20 et 60 jours (flag weak) : pas de signal net pour l'or.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 0,
+      "evidence": [
+        {"source": "computed/rates.json#DGS10", "timestamp": "2026-08-29T22:00:00Z", "value": "last 4.73 ; 1d +6.0 pb ; 5d -1.0 pb ; 20d -2.0 pb"},
+        {"source": "computed/rates.json#T10YIE", "timestamp": "2026-08-29T22:00:00Z", "value": "last 2.31 ; 1d -2.0 pb ; 5d -3.0 pb ; 20d +3.0 pb"},
+        {"source": "computed/correlations.json#XAU vs DGS10", "timestamp": "2026-09-01T07:00:00+02:00", "value": "20j -0.2245 weak ; 60j -0.2801 weak"}
+      ],
+      "depends_on_data": ["FRED:DGS10", "FRED:T10YIE", "computed/rates.json", "computed/correlations.json"]
+    },
+    {
+      "id": "MAC-04",
+      "statement": "GVZ (volatilité implicite de l'or) à 25.17 le 2026-08-28 : -1.63 point sur 1 jour, -2.12 points sur 5 jours, +1.86 point sur 20 jours. Ce chiffre renseigne sur l'ampleur attendue des mouvements, pas sur leur direction.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#GVZCLS", "timestamp": "2026-08-29T22:00:00Z", "value": "last 25.17 ; 1d -1.63 ; 5d -2.12 ; 20d +1.86"}
+      ],
+      "depends_on_data": ["FRED:GVZCLS", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-05",
+      "statement": "Le calendrier calculé ne liste aucun événement dans les 48 h et aucune fenêtre de blackout. La source est un calendrier manuel (calendar_manual.yaml, horodaté 2026-01-01) qui n'a pas pu être vérifié en rejeu : l'absence d'événement n'est pas confirmée.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 0,
+      "evidence": [
+        {"source": "computed/calendar.json", "timestamp": "2026-09-01T07:00:00+02:00", "value": "events: [] ; horizon_hours 48"}
+      ],
+      "depends_on_data": ["computed/calendar.json"]
+    }
+  ],
+  "levels": [],
+  "challenges": [],
+  "invalidations": [
+    "Un événement de rang 1 ou 2 absent du calendrier manuel et publié dans les 48 h rendrait caduque l'absence de blackout.",
+    "Une nouvelle publication FRED (séance du 2026-08-31) modifierait les variations de taux citées."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "timestamp": "2026-08-29T22:00:00Z", "proxy": false, "status": "ok"},
+      {"name": "FRED:GVZCLS", "timestamp": "2026-08-29T22:00:00Z", "proxy": false, "status": "ok"},
+      {"name": "calendar:calendar_manual.yaml", "timestamp": "2026-01-01T00:00:00Z", "proxy": false, "status": "ok"},
+      {"name": "twelvedata:XAU/USD (corrélations)", "timestamp": "2026-09-01T05:00:00Z", "proxy": true, "status": "ok"}
+    ],
+    "missing": [
+      "consensus / previous / revision : not_found (rejeu historique, aucune recherche web)",
+      "FedWatch / probabilités de marché : not_found"
+    ],
+    "warnings": [
+      "Calendrier manuel (saisi le 2026-01-01) non vérifié : l'absence d'événement est à confirmer.",
+      "Dernières valeurs FRED datées du 2026-08-28.",
+      "Corrélation or/DFII10 faible sur 20 jours et or/DGS10 faible sur 20 et 60 jours : la force des constats fondés sur les taux a été réduite.",
+      "data_quality.json global en état degraded (spikes XAU le 28/08 à 14:00 et 14:30 UTC, GC non disponible)."
+    ]
+  }
+}
