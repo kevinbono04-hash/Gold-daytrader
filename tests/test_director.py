@@ -227,3 +227,16 @@ def test_challenge_to_other_agent_found_when_validating_one_agent(run_dir: Path,
     _write_agents(run, {"contrarian": _agent("contrarian", "CTR", [], challenges=[ch])})
     res = validate_agents(run, cfg.settings, ["contrarian"])
     assert res.ok and not res.warnings.get("contrarian")
+
+
+def test_load_run_ignores_non_compute_files(tmp_path: Path) -> None:
+    import shutil
+
+    from gold_daytrader.director.io import load_run
+
+    src = Path("runs/5b/2026-03-04")
+    dst = tmp_path / "run"
+    shutil.copytree(src, dst)
+    run = load_run(dst)
+    assert "structure" in run.computed
+    assert (dst / "computed" / "setup_stats.json").exists()

@@ -1,0 +1,252 @@
+{
+  "schema_version": "1.0",
+  "as_of": "2026-04-17T07:00:00+02:00",
+  "rows": [
+    {
+      "finding_id": "MAC-01",
+      "agent": "macro-event-risk",
+      "statement": "calendar.json ne contient aucun événement dans l'horizon de 48 h : aucune fenêtre de blackout calculée. Source = saisie manuelle (calendar_manual.yaml, horodatée 2026-01-01) ; absence d'événement non confirmée par une source externe (recherche web interdite en rejeu).",
+      "type": "fact",
+      "implication": "neutral",
+      "strength": 1,
+      "sources": [
+        "calendar",
+        "calendar:calendar_manual.yaml"
+      ],
+      "newest_evidence": "2026-04-17T07:00:00+02:00",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G1"
+    },
+    {
+      "finding_id": "MAC-02",
+      "agent": "macro-event-risk",
+      "statement": "Taux réel 10 ans US (DFII10) : 1.9 % au 2026-04-15 ; variations +1 pb (1 j), -6 pb (5 j), +4 pb (20 j). Baisse récente sur 5 jours mais hausse sur 20 jours : orientation mitigée pour l'or.",
+      "type": "fact",
+      "implication": "unclear",
+      "strength": 1,
+      "sources": [
+        "fred_rates"
+      ],
+      "newest_evidence": "2026-04-16T22:00:00Z",
+      "age_hours": 7.0,
+      "stale": false,
+      "group": "G2"
+    },
+    {
+      "finding_id": "MAC-03",
+      "agent": "macro-event-risk",
+      "statement": "Taux nominaux : DGS10 4.29 % (+3 pb 1 j, 0 pb 5 j, +3 pb 20 j) ; DGS2 3.76 % (0 pb 1 j, -3 pb 5 j, 0 pb 20 j). Point mort d'inflation T10YIE 2.39 % (+2 pb 1 j, +6 pb 5 j, -1 pb 20 j). Pas de mouvement directionnel marqué.",
+      "type": "fact",
+      "implication": "neutral",
+      "strength": 1,
+      "sources": [
+        "fred_rates"
+      ],
+      "newest_evidence": "2026-04-16T22:00:00Z",
+      "age_hours": 7.0,
+      "stale": false,
+      "group": "G2"
+    },
+    {
+      "finding_id": "MAC-04",
+      "agent": "macro-event-risk",
+      "statement": "Volatilité implicite de l'or (GVZCLS) : 29.97 au 2026-04-15 ; -1.07 point (1 j), -4.24 points (5 j), +1.99 point (20 j). Volatilité implicite en repli à court terme, mais toujours plus haute qu'il y a 20 jours.",
+      "type": "fact",
+      "implication": "neutral",
+      "strength": 1,
+      "sources": [
+        "fred_gvz",
+        "fred_rates"
+      ],
+      "newest_evidence": "2026-04-16T22:00:00Z",
+      "age_hours": 7.0,
+      "stale": false,
+      "group": "G3"
+    },
+    {
+      "finding_id": "MAC-05",
+      "agent": "macro-event-risk",
+      "statement": "Corrélation or / taux : de signe attendu (négatif) sur 20 jours (DFII10 -0.3624, DGS10 -0.3801, DGS2 -0.4893 ; flag as_expected), mais faible sur 60 jours (DFII10 -0.207, DGS10 -0.1394, DGS2 -0.1778 ; flag weak). La relation taux/or n'est pas robuste : on ne suppose pas que l'or monte si les taux réels baissent.",
+      "type": "fact",
+      "implication": "unclear",
+      "strength": 1,
+      "sources": [
+        "correlations",
+        "fred_rates",
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-04-17T07:00:00+02:00",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G4"
+    },
+    {
+      "finding_id": "MS-01",
+      "agent": "market-structure",
+      "statement": "Alignement haussier multi-timeframe : trend = bullish sur 1D, 4H, 1H, 15m et 5m ; trend_conflicts vide. Derniers événements : CHoCH haussier 1D (niveau 4602.63, 31/03), CHoCH haussier 4H (4795.34, 14/04), CHoCH haussier 1H (4800.96, 17/04 05:00 UTC, clôture 4803.43), CHoCH haussier 15m (4796.85), BOS haussier 5m (4795.95).",
+      "type": "fact",
+      "implication": "bullish",
+      "strength": 2,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-04-17T05:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G5"
+    },
+    {
+      "finding_id": "MS-02",
+      "agent": "market-structure",
+      "statement": "Nuance de structure : le 1H a enchaîné un CHoCH baissier (4788.57, 16/04 18:00 UTC) puis un CHoCH haussier (4800.96, 17/04 05:00 UTC) ; le CHoCH haussier est très récent et non encore testé. Le 1D garde un dernier swing bas à 4643.56, soit une structure journalière large et une ATR 1D élevée (133.81) face à un range du jour de 36.67 et un ADR20 de 150.24.",
+      "type": "fact",
+      "implication": "neutral",
+      "strength": 1,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-04-17T05:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G5"
+    },
+    {
+      "finding_id": "MS-03",
+      "agent": "market-structure",
+      "statement": "Liquidité : au-dessus, pool externe PDH 4838.06 intact, confondu avec equal highs 1H 4838.06 (interne, intact) ; PWH 4855.11 déjà sweepée le 15/04. En dessous, la PWL 4598.01 est le seul pool externe intact ; PDL 4779.94 sweepé (extrême 4776.34, 17/04 00:55 UTC, réintégré à 01:00) mais marqué 'broken' dans pools, et equal lows 1H 4788.47 sweepés le 16/04.",
+      "type": "fact",
+      "implication": "neutral",
+      "strength": 2,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-04-17T05:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G5"
+    },
+    {
+      "finding_id": "MS-04",
+      "agent": "market-structure",
+      "statement": "Hypothèse : la liquidité vendeuse sous PDL a été prise pendant la nuit (sweep puis CHoCH haussier 1H), ce qui oriente vers une recherche de la liquidité acheteuse intacte au PDH / equal highs 1H 4838.06. Ne compte que si le prix tient au-dessus de 4800.96 (clôtures 15m/1H) ; une clôture 1H sous le plus bas Asie 4769.05 invaliderait cette lecture.",
+      "type": "hypothesis",
+      "implication": "bullish",
+      "strength": 1,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-04-17T05:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G5"
+    },
+    {
+      "finding_id": "MS-05",
+      "agent": "market-structure",
+      "statement": "Zones de valeur (profil TPO, temps passé par prix, pas de volume) : veille VAL 4797.5 / POC 4818.5 / VAH 4830.5 ; jour en cours (incomplet) VAL 4787.5 / POC 4794.5 / VAH 4797.5 ; 5 jours VAL 4742.5 / POC 4766.5 / VAH 4830.5. Prix de référence 4803.43 (05:00 UTC) juste au-dessus de la VAL veille : une acceptation (clôtures) au-dessus de 4797.5 favorise une rotation vers le POC 4818.5, un rejet renvoie vers la valeur du jour.",
+      "type": "fact",
+      "implication": "neutral",
+      "strength": 1,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-04-17T05:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G5"
+    }
+  ],
+  "groups": [
+    {
+      "id": "G1",
+      "data": [
+        "calendar",
+        "calendar:calendar_manual.yaml"
+      ],
+      "findings": [
+        "MAC-01"
+      ],
+      "implications": [
+        "neutral"
+      ],
+      "max_strength": 1,
+      "direction": "neutral"
+    },
+    {
+      "id": "G2",
+      "data": [
+        "fred_rates"
+      ],
+      "findings": [
+        "MAC-02",
+        "MAC-03"
+      ],
+      "implications": [
+        "neutral",
+        "unclear"
+      ],
+      "max_strength": 1,
+      "direction": "neutral"
+    },
+    {
+      "id": "G3",
+      "data": [
+        "fred_gvz",
+        "fred_rates"
+      ],
+      "findings": [
+        "MAC-04"
+      ],
+      "implications": [
+        "neutral"
+      ],
+      "max_strength": 1,
+      "direction": "neutral"
+    },
+    {
+      "id": "G4",
+      "data": [
+        "correlations",
+        "fred_rates",
+        "xau_bars"
+      ],
+      "findings": [
+        "MAC-05"
+      ],
+      "implications": [
+        "unclear"
+      ],
+      "max_strength": 1,
+      "direction": "unclear"
+    },
+    {
+      "id": "G5",
+      "data": [
+        "xau_bars"
+      ],
+      "findings": [
+        "MS-01",
+        "MS-02",
+        "MS-03",
+        "MS-04",
+        "MS-05"
+      ],
+      "implications": [
+        "bullish",
+        "neutral"
+      ],
+      "max_strength": 2,
+      "direction": "bullish"
+    }
+  ],
+  "independent_groups_by_direction": {
+    "bullish": 1,
+    "bearish": 0,
+    "neutral": 3,
+    "unclear": 1,
+    "mixed": 0
+  },
+  "disagreements": [],
+  "stale_after_hours": 168.0
+}

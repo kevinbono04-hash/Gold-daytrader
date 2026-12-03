@@ -43,5 +43,7 @@ def load_run(run_dir: Path | str) -> Run:
     computed: dict[str, ComputedBase] = {}
     for p in sorted((d / "computed").glob("*.json")):
         raw = json.loads(p.read_text(encoding="utf-8"))
+        if "module" not in raw:  # ex. setup_stats.json (labo) : pas une sortie du compute engine
+            continue
         computed[raw["module"]] = COMPUTED_MODELS[raw["module"]].model_validate(raw)
     return Run(dir=d, dq=dq, computed=computed)

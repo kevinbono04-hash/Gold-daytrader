@@ -1,0 +1,273 @@
+{
+  "schema_version": "1.0",
+  "as_of": "2026-10-13T07:00:00+02:00",
+  "rows": [
+    {
+      "finding_id": "MAC-01",
+      "agent": "macro-event-risk",
+      "statement": "Calendrier saisi : 0 événement sur l'horizon de 48 h, aucune fenêtre de blackout calculée.",
+      "type": "fact",
+      "implication": "neutral",
+      "strength": 1,
+      "sources": [
+        "calendar",
+        "calendar:calendar_manual.yaml"
+      ],
+      "newest_evidence": "2026-10-13T07:00:00+02:00",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G1"
+    },
+    {
+      "finding_id": "MAC-02",
+      "agent": "macro-event-risk",
+      "statement": "DFII10 (taux réel 10 ans) = 2.91 % au 2026-10-09 ; variations +4 pb (1 j), -1 pb (5 j), +31 pb (20 j).",
+      "type": "fact",
+      "implication": "bearish",
+      "strength": 2,
+      "sources": [
+        "fred_rates"
+      ],
+      "newest_evidence": "2026-10-10T22:00:00Z",
+      "age_hours": 55.0,
+      "stale": false,
+      "group": "G2"
+    },
+    {
+      "finding_id": "MAC-03",
+      "agent": "macro-event-risk",
+      "statement": "Nominaux : DGS10 = 5.24 % (+2 / -4 / +28 pb sur 1/5/20 j), DGS2 = 4.8 % (+5 / -3 / +17 pb). Point mort T10YIE = 2.33 % (-2 / -3 / -3 pb) : la hausse des 20 derniers jours est portée par le taux réel.",
+      "type": "fact",
+      "implication": "bearish",
+      "strength": 1,
+      "sources": [
+        "fred_rates"
+      ],
+      "newest_evidence": "2026-10-10T22:00:00Z",
+      "age_hours": 55.0,
+      "stale": false,
+      "group": "G2"
+    },
+    {
+      "finding_id": "MAC-04",
+      "agent": "macro-event-risk",
+      "statement": "Corrélation or/taux négative comme attendu (flag as_expected) : DFII10 -0.4424 (20 j) / -0.3654 (60 j), DGS10 -0.4764 / -0.3627, DGS2 -0.5588 / -0.4063. Le lien taux -> or est actif mais d'intensité modérée.",
+      "type": "fact",
+      "implication": "neutral",
+      "strength": 2,
+      "sources": [
+        "correlations",
+        "fred_rates",
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-10-13T07:00:00+02:00",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G3"
+    },
+    {
+      "finding_id": "MAC-05",
+      "agent": "macro-event-risk",
+      "statement": "Hypothèse : la hausse des taux réels sur 20 j constitue un vent contraire de fond pour l'or, mais la stabilisation sur 5 j et l'absence de catalyseur au calendrier ne fournissent pas d'impulsion macro pour la séance.",
+      "type": "hypothesis",
+      "implication": "bearish",
+      "strength": 1,
+      "sources": [
+        "correlations",
+        "fred_rates"
+      ],
+      "newest_evidence": "2026-10-13T07:00:00+02:00",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G2"
+    },
+    {
+      "finding_id": "MAC-06",
+      "agent": "macro-event-risk",
+      "statement": "Volatilité implicite de l'or GVZ = 22.79 au 2026-10-09 ; variations +0.11 (1 j), -0.44 (5 j), -2.89 points (20 j).",
+      "type": "fact",
+      "implication": "neutral",
+      "strength": 1,
+      "sources": [
+        "fred_gvz",
+        "fred_rates"
+      ],
+      "newest_evidence": "2026-10-10T22:00:00Z",
+      "age_hours": 55.0,
+      "stale": false,
+      "group": "G4"
+    },
+    {
+      "finding_id": "MS-01",
+      "agent": "market-structure",
+      "statement": "Biais de fond baissier : trend 1D bearish (dernier BOS baissier 1D à 4111.79963, clôture 07/10) et trend 4H bearish (dernier CHoCH baissier 4H à 4156.44873, cassé le 13/10 01:00 UTC).",
+      "type": "fact",
+      "implication": "bearish",
+      "strength": 2,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-10-13T05:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G5"
+    },
+    {
+      "finding_id": "MS-02",
+      "agent": "market-structure",
+      "statement": "Biais intraday haussier : CHoCH haussier 1H et 15m (4175.19101 / 4175.05274, 13/10 03:00 UTC) puis BOS haussier 5m à 4183.22527 (03:50 UTC). trend_conflicts signale explicitement 1D/4H bearish contre 1H/15m/5m bullish.",
+      "type": "fact",
+      "implication": "bullish",
+      "strength": 1,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-10-13T05:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G5"
+    },
+    {
+      "finding_id": "MS-03",
+      "agent": "market-structure",
+      "statement": "Le PDL 4156.44873 a été balayé (extrême 4154.04354, 00:55 UTC) puis réintégré (01:05 UTC) ; le PWH 4206.98359 est cassé. Hypothèse : le sweep du PDL a servi de prise de liquidité vendeuse avant la remontée intraday ; le PDH 4216.2071 (intact) est la prochaine liquidité acheteuse externe, le PWL 4061.73421 (intact) la liquidité vendeuse externe.",
+      "type": "hypothesis",
+      "implication": "bullish",
+      "strength": 1,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-10-13T05:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G5"
+    },
+    {
+      "finding_id": "MS-04",
+      "agent": "market-structure",
+      "statement": "Profil TPO (temps passé par prix, pas de volume ; module degraded) : veille VAL 4160.5 / POC 4170.5 / VAH 4196.5 ; jour en cours (incomplet) VAL 4154.5 / POC 4172.5 / VAH 4175.5. Le prix de référence 4195.11042 (asia_high 4196.3911) est au-dessus de la valeur du jour et teste le VAH de la veille : une acceptation au-dessus de 4196.5 ouvrirait le PDH, un rejet ramènerait vers le POC de la veille.",
+      "type": "hypothesis",
+      "implication": "unclear",
+      "strength": 1,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-10-13T05:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G5"
+    },
+    {
+      "finding_id": "MS-05",
+      "agent": "market-structure",
+      "statement": "Volatilité : ATR 1H 11.24, ATR 15m 6.28, ADR20 80.84 ; range du jour déjà 45.87 et range Asie en cours au-dessus de la médiane Asie 39.88 (moyenne 44.86). Les distances entre niveaux voisins sont à lire en unités d'ATR 15m/1H, pas en points absolus.",
+      "type": "fact",
+      "implication": "neutral",
+      "strength": 1,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-10-13T05:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G5"
+    }
+  ],
+  "groups": [
+    {
+      "id": "G1",
+      "data": [
+        "calendar",
+        "calendar:calendar_manual.yaml"
+      ],
+      "findings": [
+        "MAC-01"
+      ],
+      "implications": [
+        "neutral"
+      ],
+      "max_strength": 1,
+      "direction": "neutral"
+    },
+    {
+      "id": "G2",
+      "data": [
+        "correlations",
+        "fred_rates"
+      ],
+      "findings": [
+        "MAC-02",
+        "MAC-03",
+        "MAC-05"
+      ],
+      "implications": [
+        "bearish"
+      ],
+      "max_strength": 2,
+      "direction": "bearish"
+    },
+    {
+      "id": "G3",
+      "data": [
+        "correlations",
+        "fred_rates",
+        "xau_bars"
+      ],
+      "findings": [
+        "MAC-04"
+      ],
+      "implications": [
+        "neutral"
+      ],
+      "max_strength": 2,
+      "direction": "neutral"
+    },
+    {
+      "id": "G4",
+      "data": [
+        "fred_gvz",
+        "fred_rates"
+      ],
+      "findings": [
+        "MAC-06"
+      ],
+      "implications": [
+        "neutral"
+      ],
+      "max_strength": 1,
+      "direction": "neutral"
+    },
+    {
+      "id": "G5",
+      "data": [
+        "xau_bars"
+      ],
+      "findings": [
+        "MS-01",
+        "MS-02",
+        "MS-03",
+        "MS-04",
+        "MS-05"
+      ],
+      "implications": [
+        "bearish",
+        "bullish",
+        "neutral",
+        "unclear"
+      ],
+      "max_strength": 2,
+      "direction": "mixed"
+    }
+  ],
+  "independent_groups_by_direction": {
+    "bullish": 0,
+    "bearish": 1,
+    "neutral": 3,
+    "unclear": 0,
+    "mixed": 1
+  },
+  "disagreements": [
+    "G5 (MS-01, MS-02, MS-03, MS-04, MS-05) : implications contradictoires"
+  ],
+  "stale_after_hours": 168.0
+}

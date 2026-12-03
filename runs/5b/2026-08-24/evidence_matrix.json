@@ -1,0 +1,254 @@
+{
+  "schema_version": "1.0",
+  "as_of": "2026-08-24T07:00:00+02:00",
+  "rows": [
+    {
+      "finding_id": "MAC-01",
+      "agent": "macro-event-risk",
+      "statement": "Calendrier : 0 événement dans l'horizon de 48 h (dont 0 de rang 1), donc aucune fenêtre de blackout macro calculée pour la séance. Calendrier saisi manuellement, non revérifié sur le web (mode rejeu).",
+      "type": "fact",
+      "implication": "neutral",
+      "strength": 2,
+      "sources": [
+        "calendar",
+        "calendar:calendar_manual.yaml"
+      ],
+      "newest_evidence": "2026-08-24T07:00:00+02:00",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G1"
+    },
+    {
+      "finding_id": "MAC-02",
+      "agent": "macro-event-risk",
+      "statement": "Taux réel 10 ans DFII10 = 2.4 % au 2026-08-21 ; variations +5 pb (1 j), -1 pb (5 j), -3 pb (20 j). Corrélation or / DFII10 faible (flag weak sur 20 j et 60 j) : on ne peut pas en déduire une direction pour l'or.",
+      "type": "fact",
+      "implication": "unclear",
+      "strength": 1,
+      "sources": [
+        "correlations",
+        "fred_rates"
+      ],
+      "newest_evidence": "2026-08-24T07:00:00+02:00",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G2"
+    },
+    {
+      "finding_id": "MAC-03",
+      "agent": "macro-event-risk",
+      "statement": "Taux nominaux au 2026-08-21 : DGS10 = 4.74 % (+5 pb 1 j, +6 pb 5 j, +5 pb 20 j) ; DGS2 = 4.24 % (+5 pb 1 j, +7 pb 5 j, -9 pb 20 j). Corrélation or / DGS10 faible (20 j et 60 j) ; or / DGS2 faible sur 20 j, conforme au signe attendu seulement sur 60 j (-0.3049).",
+      "type": "fact",
+      "implication": "unclear",
+      "strength": 1,
+      "sources": [
+        "correlations",
+        "fred_rates"
+      ],
+      "newest_evidence": "2026-08-24T07:00:00+02:00",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G2"
+    },
+    {
+      "finding_id": "MAC-04",
+      "agent": "macro-event-risk",
+      "statement": "Point mort d'inflation 10 ans T10YIE = 2.34 % au 2026-08-21 ; variations 0 pb (1 j), +7 pb (5 j), +8 pb (20 j).",
+      "type": "fact",
+      "implication": "unclear",
+      "strength": 1,
+      "sources": [
+        "fred_rates"
+      ],
+      "newest_evidence": "2026-08-22T22:00:00Z",
+      "age_hours": 31.0,
+      "stale": false,
+      "group": "G2"
+    },
+    {
+      "finding_id": "MAC-05",
+      "agent": "macro-event-risk",
+      "statement": "Volatilité implicite de l'or GVZ = 27.29 au 2026-08-21 ; +0.01 point (1 j), +3.37 points (5 j), +2.96 points (20 j). Volatilité implicite en hausse sur la semaine, sans indication de direction.",
+      "type": "fact",
+      "implication": "neutral",
+      "strength": 2,
+      "sources": [
+        "fred_gvz",
+        "fred_rates"
+      ],
+      "newest_evidence": "2026-08-22T22:00:00Z",
+      "age_hours": 31.0,
+      "stale": false,
+      "group": "G3"
+    },
+    {
+      "finding_id": "MS-01",
+      "agent": "market-structure",
+      "statement": "La tendance est haussière sur 1D, 4H, 1H, 15m et 5m, et trend_conflicts est vide. Derniers événements : BOS haussier 1D à 4449.78419 (clôture 4523.24519, 19/08), BOS haussier 4H à 4544.49492 (21/08 09:00 UTC), BOS haussier 1H à 4631.91226 (24/08 02:00 UTC, clôture 4636.32495).",
+      "type": "fact",
+      "implication": "bullish",
+      "strength": 2,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-08-24T02:00:00Z",
+      "age_hours": 3.0,
+      "stale": false,
+      "group": "G4"
+    },
+    {
+      "finding_id": "MS-02",
+      "agent": "market-structure",
+      "statement": "Il n'y a pas de conflit formel entre timeframes, mais le 15m et le 5m restent instables : CHoCH baissier à 00:30 UTC (4605.32375 en 15m), puis CHoCH haussier à 02:15 UTC (4642.84562 en 15m) et à 02:10 UTC (4637.93429 en 5m). Depuis, les sommets 15m baissent (4656.14378 puis 4650.08438) et le dernier creux 15m est à 4632.41766 : sur le court terme, la poussée s'essouffle.",
+      "type": "hypothesis",
+      "implication": "unclear",
+      "strength": 1,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-08-24T05:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G4"
+    },
+    {
+      "finding_id": "MS-03",
+      "agent": "market-structure",
+      "statement": "Le PDH/PWH 4631.91226 (liquidité externe acheteuse) a été balayé à 00:05 UTC (extrême 4642.84562), avec un retour sous le niveau à 00:20 UTC. Le prix a ensuite clôturé au-dessus en 1H (BOS 02:00 UTC) : le sweep ressemble moins à un rejet qu'à une prise de liquidité suivie d'une acceptation au-dessus, ce qui reste à confirmer.",
+      "type": "hypothesis",
+      "implication": "bullish",
+      "strength": 1,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-08-24T02:00:00Z",
+      "age_hours": 3.0,
+      "stale": false,
+      "group": "G4"
+    },
+    {
+      "finding_id": "MS-04",
+      "agent": "market-structure",
+      "statement": "Liquidité : au-dessus, aucun pool intact (PDH, PWH et eqh_1h_0 sont tous broken) ; le seul repère est le plus haut asiatique 4656.14378. Au-dessous, il reste deux pools externes intacts, le PDL 4509.73245 et le PWL 4325.9749. Aucun equal high ou equal low interne intact n'est recensé.",
+      "type": "fact",
+      "implication": "neutral",
+      "strength": 1,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-08-24T05:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G4"
+    },
+    {
+      "finding_id": "MS-05",
+      "agent": "market-structure",
+      "statement": "Profil TPO (temps passé par prix, sans volume) : la veille donne VAL 4543.5, POC 4583.5 et VAH 4630.5 ; le jour en formation donne VAL 4605.5, POC 4616.5 et VAH 4637.5. Le prix de référence 4638.1624 est au-dessus de la valeur de la veille et sur la VAH du jour : la valeur se déplace vers le haut.",
+      "type": "fact",
+      "implication": "bullish",
+      "strength": 1,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-08-24T05:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G4"
+    },
+    {
+      "finding_id": "MS-06",
+      "agent": "market-structure",
+      "statement": "Volatilité : l'ATR 1H vaut 20.61, l'ATR 5m 4.84 et l'ADR20 101.59. Le range du jour (59.29) dépasse déjà la moyenne des ranges asiatiques (48.03) : une partie de l'amplitude quotidienne est consommée avant Londres.",
+      "type": "fact",
+      "implication": "neutral",
+      "strength": 1,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-08-24T05:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G4"
+    }
+  ],
+  "groups": [
+    {
+      "id": "G1",
+      "data": [
+        "calendar",
+        "calendar:calendar_manual.yaml"
+      ],
+      "findings": [
+        "MAC-01"
+      ],
+      "implications": [
+        "neutral"
+      ],
+      "max_strength": 2,
+      "direction": "neutral"
+    },
+    {
+      "id": "G2",
+      "data": [
+        "correlations",
+        "fred_rates"
+      ],
+      "findings": [
+        "MAC-02",
+        "MAC-03",
+        "MAC-04"
+      ],
+      "implications": [
+        "unclear"
+      ],
+      "max_strength": 1,
+      "direction": "unclear"
+    },
+    {
+      "id": "G3",
+      "data": [
+        "fred_gvz",
+        "fred_rates"
+      ],
+      "findings": [
+        "MAC-05"
+      ],
+      "implications": [
+        "neutral"
+      ],
+      "max_strength": 2,
+      "direction": "neutral"
+    },
+    {
+      "id": "G4",
+      "data": [
+        "xau_bars"
+      ],
+      "findings": [
+        "MS-01",
+        "MS-02",
+        "MS-03",
+        "MS-04",
+        "MS-05",
+        "MS-06"
+      ],
+      "implications": [
+        "bullish",
+        "neutral",
+        "unclear"
+      ],
+      "max_strength": 2,
+      "direction": "bullish"
+    }
+  ],
+  "independent_groups_by_direction": {
+    "bullish": 1,
+    "bearish": 0,
+    "neutral": 2,
+    "unclear": 1,
+    "mixed": 0
+  },
+  "disagreements": [],
+  "stale_after_hours": 168.0
+}

@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0",
+  "as_of": "2026-10-30T07:00:00+01:00",
+  "rows": [
+    {
+      "finding_id": "MAC-01",
+      "agent": "macro-event-risk",
+      "statement": "Le calendrier calculé ne contient aucun événement dans les 48 h (horizon_hours 48, events vide), donc aucun blackout. La source est un calendrier manuel horodaté 2026-01-01 : son exhaustivité n'est pas vérifiée.",
+      "type": "fact",
+      "implication": "neutral",
+      "strength": 1,
+      "sources": [
+        "calendar",
+        "calendar:calendar_manual.yaml"
+      ],
+      "newest_evidence": "2026-10-30T07:00:00+01:00",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G1"
+    },
+    {
+      "finding_id": "MAC-02",
+      "agent": "macro-event-risk",
+      "statement": "Taux réel 10 ans DFII10 = 2.67 au 2026-10-28 ; variations : +3 pb sur 1 jour, -9 pb sur 5 jours, -24 pb sur 20 jours. La corrélation or/DFII10 est faible (flag weak : +0.1691 sur 20 jours, -0.229 sur 60 jours), donc cette baisse ne se traduit pas de façon fiable par une hausse de l'or.",
+      "type": "fact",
+      "implication": "unclear",
+      "strength": 1,
+      "sources": [
+        "correlations",
+        "fred_rates"
+      ],
+      "newest_evidence": "2026-10-30T06:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G2"
+    },
+    {
+      "finding_id": "MAC-03",
+      "agent": "macro-event-risk",
+      "statement": "Taux nominaux : DGS2 = 4.67 (-3 pb sur 1 jour, -14 pb sur 5 jours, -22 pb sur 20 jours) et DGS10 = 5.05 (+6 / -8 / -21 pb), au 2026-10-28. La corrélation or/DGS2 n'a le signe attendu (flag as_expected, -0.3097) que sur 60 jours ; elle est faible, et de signe positif, sur 20 jours (+0.245). Pour DGS10, elle est faible sur les deux fenêtres.",
+      "type": "fact",
+      "implication": "unclear",
+      "strength": 1,
+      "sources": [
+        "correlations",
+        "fred_rates"
+      ],
+      "newest_evidence": "2026-10-30T06:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G2"
+    },
+    {
+      "finding_id": "MAC-04",
+      "agent": "macro-event-risk",
+      "statement": "Point mort d'inflation 10 ans T10YIE = 2.38 (+3 pb sur 1 jour, +1 pb sur 5 jours, +3 pb sur 20 jours) : quasi stable. Volatilité implicite de l'or GVZ = 22.9 (+0.32 point sur 1 jour, +1.54 sur 5 jours, -0.84 sur 20 jours), au 2026-10-28.",
+      "type": "fact",
+      "implication": "neutral",
+      "strength": 1,
+      "sources": [
+        "fred_gvz",
+        "fred_rates"
+      ],
+      "newest_evidence": "2026-10-29T22:00:00Z",
+      "age_hours": 8.0,
+      "stale": false,
+      "group": "G2"
+    },
+    {
+      "finding_id": "MS-01",
+      "agent": "market-structure",
+      "statement": "Biais par timeframe : 1D bearish (dernier BOS baissier à 4073.82, cassé le 22/10), 4H bearish (CHoCH baissier à 4029.63 le 29/10 09:00 UTC), 1H bearish (BOS baissier à 4006.15 le 30/10 03:00 UTC). Les timeframes supérieurs sont alignés à la baisse.",
+      "type": "fact",
+      "implication": "bearish",
+      "strength": 2,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-10-30T06:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G3"
+    },
+    {
+      "finding_id": "MS-02",
+      "agent": "market-structure",
+      "statement": "Conflit de timeframes : 15m bullish (CHoCH haussier à 4002.60, 30/10 05:30 UTC) et 5m bullish (BOS haussier à 3996.00) contredisent 1D/4H/1H bearish (trend_conflicts : 6 paires). Le prix de référence 3991.57 (06:00 UTC) est déjà revenu sous le niveau du CHoCH 15m, ce qui fragilise ce retournement intraday.",
+      "type": "hypothesis",
+      "implication": "unclear",
+      "strength": 1,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-10-30T06:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G3"
+    },
+    {
+      "finding_id": "MS-03",
+      "agent": "market-structure",
+      "statement": "Liquidité sous le prix : plus bas Asie 3988.10 et equal lows 1H 3988.67 (intacts), puis plus bas de la semaine précédente 3975.83 (externe, intact, = dernier swing bas 1D). Le PDL 4006.15 a été balayé (sweep 5m à 00:05 UTC, reprise à 00:10) puis cassé en clôture 1H : le sweep n'a pas tenu comme retournement.",
+      "type": "fact",
+      "implication": "bearish",
+      "strength": 2,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-10-30T06:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G3"
+    },
+    {
+      "finding_id": "MS-04",
+      "agent": "market-structure",
+      "statement": "Liquidité au-dessus : plus haut Asie 4019.75 (interne), equal highs 1H 4030.80 et equal highs 15m 4036.49 (internes, intacts), puis PDH 4069.89 et PWH 4190.13 (externes, intacts). Hypothèse : tant que 4030.80 n'est pas repris en clôture 1H, une hausse reste une correction dans la structure baissière.",
+      "type": "hypothesis",
+      "implication": "bearish",
+      "strength": 1,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-10-30T06:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G3"
+    },
+    {
+      "finding_id": "MS-05",
+      "agent": "market-structure",
+      "statement": "Profil TPO (temps passé par prix, pas de volume) : veille VAL 4018.5 / POC 4027.5 / VAH 4044.5 ; jour en cours (incomplet) VAL 3993.5 / POC 3998.5 / VAH 4012.5. La valeur du jour s'est déplacée sous celle de la veille, et le prix de référence est sous la VAL du jour.",
+      "type": "fact",
+      "implication": "bearish",
+      "strength": 1,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-10-30T06:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G3"
+    },
+    {
+      "finding_id": "MS-06",
+      "agent": "market-structure",
+      "statement": "Volatilité : ATR 1H 14.79, ATR 15m 7.69, ATR 5m 4.07, ADR(20) 67.41 et range du jour déjà 38.16 ; range moyen Londres 48.96 et New York 49.32 sur 20 jours. Les zones 3988/3976 et 4019/4031 sont donc à l'échelle d'une session normale.",
+      "type": "fact",
+      "implication": "neutral",
+      "strength": 1,
+      "sources": [
+        "xau_bars"
+      ],
+      "newest_evidence": "2026-10-30T06:00:00Z",
+      "age_hours": 0.0,
+      "stale": false,
+      "group": "G3"
+    }
+  ],
+  "groups": [
+    {
+      "id": "G1",
+      "data": [
+        "calendar",
+        "calendar:calendar_manual.yaml"
+      ],
+      "findings": [
+        "MAC-01"
+      ],
+      "implications": [
+        "neutral"
+      ],
+      "max_strength": 1,
+      "direction": "neutral"
+    },
+    {
+      "id": "G2",
+      "data": [
+        "correlations",
+        "fred_gvz",
+        "fred_rates"
+      ],
+      "findings": [
+        "MAC-02",
+        "MAC-03",
+        "MAC-04"
+      ],
+      "implications": [
+        "neutral",
+        "unclear"
+      ],
+      "max_strength": 1,
+      "direction": "neutral"
+    },
+    {
+      "id": "G3",
+      "data": [
+        "xau_bars"
+      ],
+      "findings": [
+        "MS-01",
+        "MS-02",
+        "MS-03",
+        "MS-04",
+        "MS-05",
+        "MS-06"
+      ],
+      "implications": [
+        "bearish",
+        "neutral",
+        "unclear"
+      ],
+      "max_strength": 2,
+      "direction": "bearish"
+    }
+  ],
+  "independent_groups_by_direction": {
+    "bullish": 0,
+    "bearish": 1,
+    "neutral": 2,
+    "unclear": 0,
+    "mixed": 0
+  },
+  "disagreements": [],
+  "stale_after_hours": 168.0
+}
