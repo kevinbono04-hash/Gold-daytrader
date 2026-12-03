@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "agent": "macro-event-risk",
+  "run_id": "2026-05-21T07:00:00+02:00",
+  "as_of": "2026-05-21T07:00:00+02:00",
+  "status": "ok",
+  "summary": "Aucun événement dans le calendrier saisi sur 48 h, donc aucun blackout calculé ; la couverture du calendrier manuel reste à vérifier. Les taux US montent nettement (DFII10 2.18 %, +19 pb sur 5 jours et +26 pb sur 20 jours ; DGS2 +13 pb sur 5 jours), un vent contraire pour l'or. La corrélation or/taux est conforme au signe attendu (négative) sur 20 et 60 jours, ce qui donne du poids à cette lecture.",
+  "events": [],
+  "findings": [
+    {
+      "id": "MAC-01",
+      "statement": "Taux réel 10 ans (DFII10) à 2.18 % au 2026-05-19 : +5 pb sur 1 jour, +19 pb sur 5 jours, +26 pb sur 20 jours.",
+      "type": "fact",
+      "xau_implication": "bearish",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/rates.json#DFII10", "timestamp": "2026-05-20T22:00:00Z", "value": 2.18}
+      ],
+      "depends_on_data": ["FRED:DFII10", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-02",
+      "statement": "Taux nominaux en hausse : DGS10 à 4.67 % (+6 pb sur 1 j, +21 pb sur 5 j, +37 pb sur 20 j) ; DGS2 à 4.13 % (+6 pb sur 1 j, +13 pb sur 5 j, +35 pb sur 20 j). Point mort T10YIE à 2.49 % (+2 pb sur 5 j) : la hausse du 10 ans vient surtout du taux réel.",
+      "type": "fact",
+      "xau_implication": "bearish",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/rates.json#DGS10", "timestamp": "2026-05-20T22:00:00Z", "value": 4.67},
+        {"source": "computed/rates.json#DGS2", "timestamp": "2026-05-20T22:00:00Z", "value": 4.13},
+        {"source": "computed/rates.json#T10YIE", "timestamp": "2026-05-20T22:00:00Z", "value": 2.49}
+      ],
+      "depends_on_data": ["FRED:DGS10", "FRED:DGS2", "FRED:T10YIE", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-03",
+      "statement": "Corrélation or/taux conforme au signe attendu (flag as_expected) : XAU vs DFII10 de -0.666 (20 j) et -0.4063 (60 j) ; vs DGS2 de -0.8176 (20 j). La sensibilité de l'or aux taux est donc active à court terme.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/correlations.json#XAU vs DFII10:20", "timestamp": "2026-05-21T05:00:00Z", "value": -0.666},
+        {"source": "computed/correlations.json#XAU vs DGS2:20", "timestamp": "2026-05-21T05:00:00Z", "value": -0.8176}
+      ],
+      "depends_on_data": ["computed/correlations.json", "FRED:DFII10", "FRED:DGS2", "twelvedata:XAU/USD:H1"]
+    },
+    {
+      "id": "MAC-04",
+      "statement": "Volatilité implicite de l'or (GVZCLS) à 26.63 au 2026-05-19 : +0.43 sur 1 j, -0.53 sur 5 j, -2.68 sur 20 j. Elle se détend sur 20 jours mais reste élevée.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#GVZCLS", "timestamp": "2026-05-20T22:00:00Z", "value": 26.63}
+      ],
+      "depends_on_data": ["FRED:GVZCLS", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-05",
+      "statement": "Hypothèse : avec des taux réels en hausse et une corrélation négative active, le contexte macro est défavorable à l'or tant que la tendance des taux ne se retourne pas. Ce n'est pas un signal de timing intraday.",
+      "type": "hypothesis",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#DFII10", "timestamp": "2026-05-20T22:00:00Z", "value": 2.18},
+        {"source": "computed/correlations.json#XAU vs DFII10:20", "timestamp": "2026-05-21T05:00:00Z", "value": -0.666}
+      ],
+      "depends_on_data": ["FRED:DFII10", "computed/rates.json", "computed/correlations.json"]
+    }
+  ],
+  "levels": [],
+  "invalidations": [
+    "Repli marqué de DFII10 / DGS2 lors des prochaines publications FRED",
+    "Passage du flag de corrélation or/taux à weak ou inverted",
+    "Événement de rang 1 absent du calendrier manuel"
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "timestamp": "2026-05-20T22:00:00Z", "proxy": false, "status": "ok"},
+      {"name": "FRED:GVZCLS", "timestamp": "2026-05-20T22:00:00Z", "proxy": false, "status": "ok"},
+      {"name": "calendar:calendar_manual.yaml", "timestamp": "2026-01-01T00:00:00Z", "proxy": false, "status": "ok"},
+      {"name": "twelvedata:XAU/USD:H1 (historique long)", "timestamp": "2026-05-21T05:00:00Z", "proxy": true, "status": "ok"}
+    ],
+    "missing": [
+      "consensus/previous/revision : aucun événement dans le calendrier (mode rejeu, pas de recherche web)"
+    ],
+    "warnings": [
+      "Calendrier manuel vide sur 48 h : ne garantit pas l'absence réelle d'événements, à vérifier",
+      "Dernières valeurs FRED datées du 2026-05-19 (pas de valeur du 2026-05-20 disponible à as_of)"
+    ]
+  }
+}

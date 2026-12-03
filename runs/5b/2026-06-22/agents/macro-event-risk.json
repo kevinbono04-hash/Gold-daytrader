@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "agent": "macro-event-risk",
+  "run_id": "2026-06-22T07:00:00+02:00",
+  "as_of": "2026-06-22T07:00:00+02:00",
+  "status": "degraded",
+  "summary": "Aucun événement dans calendar.json sur 48 h : pas de blackout calculé, mais le calendrier saisi date du 2026-01-01 et n'a pas pu être vérifié (mode rejeu, pas de web). Taux réels 10 ans en hausse sur 5 et 20 jours (+5 pb, +8 pb) et 2 ans en forte hausse (+14 pb sur 5 jours), avec une corrélation or/taux négative comme attendu (flag as_expected) : contexte taux plutôt défavorable à l'or. GVZ à 27.9, en baisse sur 1 et 5 jours mais en hausse sur 20 jours.",
+  "events": [],
+  "findings": [
+    {
+      "id": "MAC-01",
+      "statement": "Taux réel 10 ans (DFII10) à 2.21 % au 2026-06-18 : -2 pb sur 1 jour, +5 pb sur 5 jours, +8 pb sur 20 jours (valeurs recopiées de rates.json).",
+      "type": "fact",
+      "xau_implication": "bearish",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/rates.json#DFII10", "timestamp": "2026-06-19T22:00:00Z", "value": 2.21}
+      ],
+      "depends_on_data": ["FRED:DFII10", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-02",
+      "statement": "Taux 2 ans (DGS2) à 4.19 % : -1 pb sur 1 jour, +14 pb sur 5 jours, +15 pb sur 20 jours ; taux 10 ans (DGS10) à 4.46 % : -3 pb sur 1 jour, +1 pb sur 5 jours, -11 pb sur 20 jours. La remontée récente concerne surtout la partie courte (anticipations de politique Fed).",
+      "type": "fact",
+      "xau_implication": "bearish",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/rates.json#DGS2", "timestamp": "2026-06-19T22:00:00Z", "value": 4.19},
+        {"source": "computed/rates.json#DGS10", "timestamp": "2026-06-19T22:00:00Z", "value": 4.46}
+      ],
+      "depends_on_data": ["FRED:DGS2", "FRED:DGS10", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-03",
+      "statement": "Point mort d'inflation 10 ans (T10YIE) à 2.25 % : -1 pb sur 1 jour, -4 pb sur 5 jours, -19 pb sur 20 jours ; la baisse des anticipations d'inflation retire un soutien à l'or.",
+      "type": "fact",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#T10YIE", "timestamp": "2026-06-19T22:00:00Z", "value": 2.25}
+      ],
+      "depends_on_data": ["FRED:T10YIE", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-04",
+      "statement": "Corrélation or / taux négative comme attendu sur 20 et 60 jours (flag as_expected pour DFII10, DGS10, DGS2 ; Pearson 20 j : -0.4375, -0.5812, -0.4326). La lecture « hausse des taux = pression sur l'or » est cohérente avec le régime récent, sans être une loi.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/correlations.json#XAU vs DFII10:20", "timestamp": "2026-06-22T07:00:00+02:00", "value": -0.4375},
+        {"source": "computed/correlations.json#XAU vs DGS10:20", "timestamp": "2026-06-22T07:00:00+02:00", "value": -0.5812},
+        {"source": "computed/correlations.json#XAU vs DGS2:20", "timestamp": "2026-06-22T07:00:00+02:00", "value": -0.4326}
+      ],
+      "depends_on_data": ["computed/correlations.json", "FRED:DFII10", "FRED:DGS10", "FRED:DGS2", "twelvedata:XAU/USD:H1"]
+    },
+    {
+      "id": "MAC-05",
+      "statement": "Volatilité implicite de l'or (GVZCLS) à 27.9 : -0.55 point sur 1 jour, -0.43 sur 5 jours, +2.73 sur 20 jours ; volatilité implicite élevée par rapport au mois précédent.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#GVZCLS", "timestamp": "2026-06-19T22:00:00Z", "value": 27.9}
+      ],
+      "depends_on_data": ["FRED:GVZCLS", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-06",
+      "statement": "Aucun événement macro dans les 48 h selon calendar.json, donc aucune fenêtre de blackout calculée ; le calendrier saisi (horodaté 2026-01-01) n'a pas pu être recoupé : l'absence d'événement est à vérifier avant de trader.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/calendar.json", "timestamp": "2026-01-01T00:00:00Z", "value": "0 événement sur 48 h"}
+      ],
+      "depends_on_data": ["computed/calendar.json", "calendar:calendar_manual.yaml"]
+    }
+  ],
+  "levels": [],
+  "challenges": [],
+  "invalidations": [
+    "Publication d'un événement macro US non présent dans calendar.json",
+    "Inversion du signe de la corrélation or / taux (flag weak ou inverted) lors d'un prochain run"
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "timestamp": "2026-06-19T22:00:00Z"},
+      {"name": "FRED:GVZCLS", "status": "ok", "timestamp": "2026-06-19T22:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "ok", "timestamp": "2026-01-01T00:00:00Z"},
+      {"name": "computed/correlations.json", "status": "ok", "timestamp": "2026-06-22T07:00:00+02:00"}
+    ],
+    "missing": [
+      "consensus / previous / revision : non recherchés (mode rejeu, web interdit)",
+      "FedWatch / probabilités de marché"
+    ],
+    "warnings": [
+      "Calendrier manuel horodaté 2026-01-01 : exhaustivité non vérifiée pour la semaine du 2026-06-22",
+      "Dernières valeurs FRED datées du 2026-06-18 (pas d'observation le 2026-06-19)"
+    ]
+  }
+}
