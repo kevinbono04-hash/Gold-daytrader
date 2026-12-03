@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "agent": "macro-event-risk",
+  "run_id": "2026-10-23T07:00:00+02:00",
+  "as_of": "2026-10-23T07:00:00+02:00",
+  "status": "degraded",
+  "summary": "Aucun événement dans le calendrier saisi sur 48 h, donc aucun blackout calculé ; l'exhaustivité du calendrier n'a pas pu être vérifiée (rejeu sans web). Le taux réel 10 ans (DFII10 = 2.76 %) recule de 8 pb sur 5 jours mais reste en hausse de 13 pb sur 20 jours : signal taux mitigé pour l'or. La corrélation or/taux est conforme au signe attendu (négative) sur 20 et 60 jours, et le GVZ baisse (21.36).",
+  "events": [],
+  "findings": [
+    {
+      "id": "MAC-01",
+      "statement": "Calendrier saisi : 0 événement dans l'horizon de 48 h, aucune fenêtre de blackout calculée. Source manuelle (calendar_manual.yaml) non recoupée par le web en mode rejeu : un événement non saisi reste possible.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/calendar.json (calendar:calendar_manual.yaml)", "timestamp": "2026-01-01T00:00:00Z", "value": "events: []"}
+      ],
+      "depends_on_data": ["computed/calendar.json", "calendar:calendar_manual.yaml"]
+    },
+    {
+      "id": "MAC-02",
+      "statement": "DFII10 (taux réel 10 ans) = 2.76 au 2026-10-21 ; variations -1 pb (1 j), -8 pb (5 j), +13 pb (20 j). Détente récente sur 5 jours après une hausse sur 20 jours.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/rates.json#DFII10 (FRED:DFII10)", "timestamp": "2026-10-22T22:00:00Z", "value": "2.76 ; 1d -1.0 pb ; 5d -8.0 pb ; 20d +13.0 pb"}
+      ],
+      "depends_on_data": ["FRED:DFII10", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-03",
+      "statement": "Taux nominaux au 2026-10-21 : DGS2 = 4.81 (1 j +2 pb, 5 j -1 pb, 20 j +10 pb) ; DGS10 = 5.13 (1 j +1 pb, 5 j -6 pb, 20 j +17 pb) ; point mort T10YIE = 2.37 (1 j +2 pb, 5 j +2 pb, 20 j +4 pb).",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#DGS2 (FRED:DGS2)", "timestamp": "2026-10-22T22:00:00Z", "value": "4.81 ; 1d +2.0 ; 5d -1.0 ; 20d +10.0 pb"},
+        {"source": "computed/rates.json#DGS10 (FRED:DGS10)", "timestamp": "2026-10-22T22:00:00Z", "value": "5.13 ; 1d +1.0 ; 5d -6.0 ; 20d +17.0 pb"},
+        {"source": "computed/rates.json#T10YIE (FRED:T10YIE)", "timestamp": "2026-10-22T22:00:00Z", "value": "2.37 ; 1d +2.0 ; 5d +2.0 ; 20d +4.0 pb"}
+      ],
+      "depends_on_data": ["FRED:DGS10", "FRED:DGS2", "FRED:T10YIE", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-04",
+      "statement": "Corrélation or/taux conforme au signe attendu (flag as_expected) : XAU vs DFII10 -0.474 (20 j) et -0.342 (60 j) ; vs DGS10 -0.5399 / -0.3687 ; vs DGS2 -0.6342 / -0.4429. Le canal taux reste actif, plus marqué sur 20 j que sur 60 j.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/correlations.json (XAU vs DFII10/DGS10/DGS2, Pearson)", "timestamp": "2026-10-23T05:00:00Z", "value": "DFII10 20j -0.474 / 60j -0.342 ; flag as_expected"}
+      ],
+      "depends_on_data": ["computed/correlations.json", "twelvedata:XAU/USD:M5", "FRED:DFII10", "FRED:DGS10", "FRED:DGS2"]
+    },
+    {
+      "id": "MAC-05",
+      "statement": "Hypothèse : la baisse de 8 pb du taux réel sur 5 jours, avec une corrélation négative conforme, offre un soutien modeste à l'or à court terme, mais la hausse de 13 pb sur 20 jours reste un vent contraire de fond ; pas de catalyseur calendaire identifié pour trancher.",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#DFII10", "timestamp": "2026-10-22T22:00:00Z", "value": "5d -8.0 pb ; 20d +13.0 pb"},
+        {"source": "computed/correlations.json#XAU vs DFII10 20j", "timestamp": "2026-10-23T05:00:00Z", "value": -0.474}
+      ],
+      "depends_on_data": ["FRED:DFII10", "computed/rates.json", "computed/correlations.json"]
+    },
+    {
+      "id": "MAC-06",
+      "statement": "Volatilité implicite de l'or : GVZCLS = 21.36 au 2026-10-21 ; variations -0.47 (1 j), -1.42 (5 j), -1.41 (20 j) points. La volatilité anticipée se détend.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#GVZCLS (FRED:GVZCLS)", "timestamp": "2026-10-22T22:00:00Z", "value": "21.36 ; 1d -0.47 ; 5d -1.42 ; 20d -1.41 points"}
+      ],
+      "depends_on_data": ["FRED:GVZCLS", "computed/rates.json"]
+    }
+  ],
+  "levels": [],
+  "challenges": [],
+  "invalidations": [
+    "Publication macro US non saisie dans le calendrier manuel (à vérifier hors rejeu).",
+    "Reprise de la hausse de DFII10 effaçant la détente sur 5 jours."
+  ],
+  "data_quality": {
+    "missing": [
+      "Vérification web de l'exhaustivité du calendrier (interdite en mode rejeu)",
+      "Consensus / précédents / révisions : sans objet (aucun événement)"
+    ],
+    "warnings": [
+      "Calendrier manuel horodaté 2026-01-01, non recoupé : absence d'événement non garantie.",
+      "Dernières valeurs FRED au 2026-10-21 (pas de valeur du 2026-10-22 disponible à as_of).",
+      "Prix XAU des corrélations : source OTC agrégée (proxy)."
+    ],
+    "sources": [
+      {"name": "calendar:calendar_manual.yaml", "timestamp": "2026-01-01T00:00:00Z", "proxy": false, "status": "ok"},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "timestamp": "2026-10-22T22:00:00Z", "proxy": false, "status": "ok"},
+      {"name": "FRED:GVZCLS", "timestamp": "2026-10-22T22:00:00Z", "proxy": false, "status": "ok"},
+      {"name": "twelvedata:XAU/USD:M5 (historique long)", "timestamp": "2026-10-23T05:00:00Z", "proxy": true, "status": "ok"}
+    ]
+  }
+}

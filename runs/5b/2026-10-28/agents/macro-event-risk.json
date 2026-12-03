@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "agent": "macro-event-risk",
+  "run_id": "2026-10-28T07:00:00+01:00",
+  "as_of": "2026-10-28T07:00:00+01:00",
+  "status": "degraded",
+  "summary": "Aucun événement dans calendar.json sur 48 h, donc aucun blackout calculé, mais le calendrier manuel est daté du 2026-01-01 et doit être vérifié. Taux réels 10 ans (DFII10) à 2.66 %, -14 pb sur 5 jours et -17 pb sur 20 jours, baisse des nominaux portée par le réel (T10YIE -1 pb sur 5 jours). La corrélation or/taux est faible (flag weak sauf DGS2 60 j), donc la baisse des taux réels n'est qu'un soutien faible et non fiable pour l'or.",
+  "findings": [
+    {
+      "id": "MAC-01",
+      "statement": "DFII10 = 2.66 (2026-10-26) ; variations 1j 0.0 pb, 5j -14.0 pb, 20j -17.0 pb. Soutien théorique pour l'or, mais corrélation XAU/DFII10 faible (20 j -0.1006, 60 j -0.2413, flag weak) : force réduite.",
+      "type": "fact",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#DFII10", "timestamp": "2026-10-27T22:00:00Z", "value": 2.66},
+        {"source": "computed/correlations.json#XAU vs DFII10", "timestamp": "2026-10-28T06:00:00Z", "value": "20j -0.1006 weak ; 60j -0.2413 weak"}
+      ],
+      "depends_on_data": ["FRED:DFII10", "computed/rates.json", "computed/correlations.json"]
+    },
+    {
+      "id": "MAC-02",
+      "statement": "DGS10 = 5.0 (5j -15.0 pb, 20j -17.0 pb) ; DGS2 = 4.68 (1j -1.0 pb, 5j -9.0 pb, 20j -13.0 pb) ; T10YIE = 2.34 (5j -1.0 pb, 20j 0.0 pb). La baisse des taux nominaux vient du taux réel, pas des anticipations d'inflation.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#DGS10", "timestamp": "2026-10-27T22:00:00Z", "value": 5.0},
+        {"source": "computed/rates.json#DGS2", "timestamp": "2026-10-27T22:00:00Z", "value": 4.68},
+        {"source": "computed/rates.json#T10YIE", "timestamp": "2026-10-27T22:00:00Z", "value": 2.34}
+      ],
+      "depends_on_data": ["FRED:DGS10", "FRED:DGS2", "FRED:T10YIE", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-03",
+      "statement": "Corrélations or/taux de signe attendu (négatif) mais faibles : flag weak sur DFII10, DGS10 (20 et 60 j) et DGS2 20 j (-0.1758) ; seul DGS2 60 j est as_expected (-0.3226). Ne pas supposer que l'or suit les taux réels aujourd'hui.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 2,
+      "evidence": [
+        {"source": "computed/correlations.json", "timestamp": "2026-10-28T06:00:00Z", "value": "DGS2 60j -0.3226 as_expected ; autres paires weak"}
+      ],
+      "depends_on_data": ["computed/correlations.json", "FRED:DGS2", "FRED:DGS10", "FRED:DFII10", "twelvedata:XAU/USD:H1"]
+    },
+    {
+      "id": "MAC-04",
+      "statement": "GVZ (GVZCLS) = 23.55 au 2026-10-26 ; variations 1j -0.79, 5j +1.32, 20j -1.28 points.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#GVZCLS", "timestamp": "2026-10-27T22:00:00Z", "value": 23.55}
+      ],
+      "depends_on_data": ["FRED:GVZCLS", "computed/rates.json"]
+    },
+    {
+      "id": "MAC-05",
+      "statement": "calendar.json ne liste aucun événement sur 48 h : aucune fenêtre de blackout calculée. Source = calendrier manuel horodaté 2026-01-01, complétude non garantie : à vérifier avant de trader.",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/calendar.json", "timestamp": "2026-01-01T00:00:00Z", "value": "0 événement"}
+      ],
+      "depends_on_data": ["computed/calendar.json"]
+    }
+  ],
+  "events": [],
+  "levels": [],
+  "challenges": [],
+  "invalidations": [
+    "Publication d'un événement macro non saisi dans calendar.json (calendrier manuel possiblement incomplet).",
+    "Retour à une corrélation or/taux réels nettement négative ou inversion du flag."
+  ],
+  "data_quality": {
+    "missing": [],
+    "warnings": [
+      "Mode rejeu : aucune recherche web ; consensus/précédent/révision non recherchés.",
+      "Calendrier manuel daté 2026-01-01 et vide sur 48 h : complétude à vérifier.",
+      "Données FRED au 2026-10-26 (pas de valeur du 2026-10-27 à as_of).",
+      "dst_offset : changement d'heure US/EU décalé, sessions NY décalées d'1 h vs Paris."
+    ],
+    "sources": [
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "timestamp": "2026-10-27T22:00:00Z", "proxy": false},
+      {"name": "FRED:GVZCLS", "status": "ok", "timestamp": "2026-10-27T22:00:00Z", "proxy": false},
+      {"name": "calendar:calendar_manual.yaml", "status": "ok", "timestamp": "2026-01-01T00:00:00Z", "proxy": false},
+      {"name": "computed/correlations.json", "status": "ok", "timestamp": "2026-10-28T06:00:00Z", "proxy": false}
+    ]
+  }
+}
