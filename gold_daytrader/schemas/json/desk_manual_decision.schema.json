@@ -1,0 +1,34 @@
+{
+  "additionalProperties": false,
+  "description": "Décision prise par l'utilisateur, enregistrée telle qu'il la décrit (aucune exécution).",
+  "properties": {
+    "recorded_at": {
+      "format": "date-time",
+      "title": "Recorded At",
+      "type": "string"
+    },
+    "scenario_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scenario Id"
+    },
+    "text": {
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+    }
+  },
+  "required": [
+    "recorded_at",
+    "text"
+  ],
+  "title": "ManualDecision",
+  "type": "object"
+}

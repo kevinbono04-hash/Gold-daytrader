@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from pathlib import Path
 
 from ..schemas.agent_report import AgentReport
 from ..schemas.config import load_config
@@ -79,12 +80,15 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"ok": not errors, "errors": errors, "warnings": warnings}, ensure_ascii=False, indent=2))
         return 0 if plan and not errors else 1
     if a.cmd == "report":
+        from ..desk.freeze import latest
         from ..report.render import write_report
 
-        plan = Plan.model_validate_json((run.dir / "plan.json").read_text())
+        last = latest(run.dir)  # par défaut : dernière version gelée (plan du matin ou mise à jour)
+        plan_file = a.file if a.file != "plan.json" or last is None else last.file
+        plan = Plan.model_validate_json((run.dir / plan_file).read_text())
         mp = run.dir / "evidence_matrix.json"
         matrix = EvidenceMatrix.model_validate_json(mp.read_text()) if mp.exists() else None
-        rc = run.dir / "risk_check.json"
+        rc = run.dir / ("risk_check.json" if plan_file == "plan.json" else f"risk_check_{Path(plan_file).stem}.json")
         risk = RiskCheckReport.model_validate_json(rc.read_text()) if rc.exists() else None
         md, ht = write_report(run, plan, matrix, _reports(a.run, [*analysis, "contrarian"]), cfg, risk)
         print(md, ht)

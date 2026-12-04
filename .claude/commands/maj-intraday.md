@@ -1,14 +1,20 @@
 ---
-description: Mise à jour intraday après une news (macro-event-risk en mode intraday, puis révision du plan).
-argument-hint: "<nom de l'événement> [as_of]"
+description: Mise à jour intraday après une news ou un changement de contexte (nouvelle version du plan, jamais de réécriture).
+argument-hint: "<événement ou raison> [as_of]"
 ---
 
-Tu es le Trading Director. Événement : `$ARGUMENTS`.
+Tu es le Trading Director. Raison : `$ARGUMENTS`. `RUN` = dossier du jour. Le plan du matin est
+gelé et **ne se modifie jamais** : une mise à jour est un nouveau fichier `plan_update_N.json`.
 
-1. `python -m gold_daytrader.compute --as-of <maintenant>` (nouveau `as_of`, même dossier du jour).
-2. Lance `macro-event-risk` en **mode intraday** pour cet événement uniquement
-   (chiffre publié sourcé + heure, écart au consensus sourcé, réaction attendue).
-3. Lance `market-structure` pour relire structure et liquidité après la réaction.
-4. `python -m gold_daytrader.director validate --run RUN --agents macro-event-risk market-structure`.
-5. Révise `plan.json` (mêmes règles que `/plan-du-jour`), `check-plan`, puis `report`.
-   Indique en tête de rapport : « Mise à jour intraday — <événement> — <heure Paris> ».
+1. `python -m gold_daytrader.desk track --run RUN` : statut actuel des scénarios (code, 0 agent).
+2. Si la raison est une publication : lance `macro-event-risk` en **mode intraday** (chiffre publié
+   sourcé + heure, écart au consensus enregistré le matin, réaction). Si la structure a changé
+   (niveau clé cassé, scénario invalidé) : lance `market-structure`. Sinon, aucun agent.
+3. `python -m gold_daytrader.director validate --run RUN --agents <agents relancés>`.
+4. Écris `RUN/plan_update_N.json` (v1.2, `as_of` = maintenant) en expliquant dans
+   `confidence_rationale` ce qui a changé depuis la version précédente.
+5. `python -m gold_daytrader.director check-plan --run RUN --file plan_update_N.json`,
+   `python -m gold_daytrader.risk --run RUN --file plan_update_N.json`,
+   `python -m gold_daytrader.desk freeze --run RUN --file plan_update_N.json --reason "<raison>"`,
+   commit + push, puis `python -m gold_daytrader.director report --run RUN`.
+6. Réponds en 3 lignes : ce qui change, scénarios actifs, prochain niveau à surveiller.

@@ -1,0 +1,220 @@
+{
+  "$defs": {
+    "LevelEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "distance_usd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Distance Usd"
+        },
+        "importance": {
+          "title": "Importance",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "approche",
+            "touche"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "level_label": {
+          "title": "Level Label",
+          "type": "string"
+        },
+        "level_price": {
+          "exclusiveMinimum": 0,
+          "title": "Level Price",
+          "type": "number"
+        },
+        "time": {
+          "format": "date-time",
+          "title": "Time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "time",
+        "kind",
+        "level_label",
+        "level_price",
+        "importance"
+      ],
+      "title": "LevelEvent",
+      "type": "object"
+    },
+    "ScenarioTrack": {
+      "additionalProperties": false,
+      "properties": {
+        "confirmation": {
+          "enum": [
+            "observée",
+            "non observée",
+            "non codée"
+          ],
+          "title": "Confirmation",
+          "type": "string"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/$defs/TrackEvent"
+          },
+          "title": "Events",
+          "type": "array"
+        },
+        "label": {
+          "enum": [
+            "TESTÉ",
+            "NON TESTÉ"
+          ],
+          "title": "Label",
+          "type": "string"
+        },
+        "scenario_id": {
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "EN ATTENTE",
+            "DÉCLENCHÉ",
+            "OBJECTIF ATTEINT",
+            "INVALIDÉ",
+            "EXPIRÉ"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "label",
+        "status",
+        "confirmation"
+      ],
+      "title": "ScenarioTrack",
+      "type": "object"
+    },
+    "TrackEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "default": "",
+          "title": "Detail",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "zone_atteinte",
+            "declenche",
+            "confirme",
+            "invalide_avant_declenchement",
+            "stop_touche",
+            "objectif_atteint",
+            "expire"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "price": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Price"
+        },
+        "time": {
+          "description": "Heure de clôture de la bougie qui constate l'événement (UTC)",
+          "format": "date-time",
+          "title": "Time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "time",
+        "kind"
+      ],
+      "title": "TrackEvent",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "data_until": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Clôture de la dernière bougie 5m lue (aucune donnée après)",
+      "title": "Data Until"
+    },
+    "final": {
+      "title": "Final",
+      "type": "boolean"
+    },
+    "levels": {
+      "items": {
+        "$ref": "#/$defs/LevelEvent"
+      },
+      "title": "Levels",
+      "type": "array"
+    },
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+    },
+    "plan_file": {
+      "title": "Plan File",
+      "type": "string"
+    },
+    "plan_sha256": {
+      "title": "Plan Sha256",
+      "type": "string"
+    },
+    "run_id": {
+      "format": "date-time",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "scenarios": {
+      "items": {
+        "$ref": "#/$defs/ScenarioTrack"
+      },
+      "title": "Scenarios",
+      "type": "array"
+    }
+  },
+  "required": [
+    "run_id",
+    "plan_file",
+    "plan_sha256",
+    "data_until",
+    "final",
+    "scenarios"
+  ],
+  "title": "TrackingReport",
+  "type": "object"
+}

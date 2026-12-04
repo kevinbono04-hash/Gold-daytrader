@@ -23,6 +23,7 @@ from ..schemas.computed import (
     VolatilityOutput,
 )
 from ..schemas.config import ProjectConfig
+from ..schemas.desk import ScenarioLabels, TrackingReport
 from ..schemas.evidence import EvidenceMatrix
 from ..schemas.plan import Plan
 from ..schemas.risk_check import RiskCheckReport
@@ -43,6 +44,15 @@ def _p(x: float | None) -> str:
     return "—" if x is None else f"{x:,.2f}".replace(",", " ")
 
 
+EVENT_FR = {
+    "zone_atteinte": "zone atteinte",
+    "declenche": "déclenché",
+    "confirme": "confirmé",
+    "invalide_avant_declenchement": "invalidé avant déclenchement",
+    "stop_touche": "stop touché",
+    "objectif_atteint": "objectif atteint",
+    "expire": "expiré",
+}
 VERDICT_ICON = {"PASS": "✅ PASS", "WARN": "⚠️ WARN", "BLOCK": "⛔ BLOCK"}
 
 
@@ -53,6 +63,22 @@ def _profile(run: Run, name: str) -> tuple[float | None, float | None, float | N
             if pr.name == name:
                 return pr.val, pr.poc, pr.vah
     return None, None, None
+
+
+def _desk_files(run: Run) -> tuple[ScenarioLabels | None, TrackingReport | None]:
+    lp, tp = run.dir / "scenario_labels.json", run.dir / "tracking.json"
+    lab = ScenarioLabels.model_validate_json(lp.read_text(encoding="utf-8")) if lp.exists() else None
+    trk = TrackingReport.model_validate_json(tp.read_text(encoding="utf-8")) if tp.exists() else None
+    return lab, trk
+
+
+def _evidence_line(lab: object) -> str:
+    ev = getattr(lab, "evidence", None)
+    if ev is None:
+        return ""
+    ci = f" IC95 [{ev.r_mean_ci95[0]:+.2f} ; {ev.r_mean_ci95[1]:+.2f}]" if ev.r_mean_ci95 else ""
+    r = f"R moyen {ev.r_mean:+.3f}{ci}" if ev.r_mean is not None else "R moyen not_found"
+    return f"{ev.setup_id} — {ev.period} — {ev.n_trades} trades — {r} — limites : " + " ; ".join(ev.limits)
 
 
 def build_sections(
@@ -81,8 +107,18 @@ def build_sections(
     a.paragraphs.append(f"Biais **{plan.bias}** — confiance **{plan.confidence_pct} %**.")
     if ref is not None:
         a.paragraphs.append(f"Prix de référence **{_p(ref)}** ({value_area_position(ref, val, vah)}).")
+    if plan.synthesis:
+        syn = plan.synthesis
+        a.paragraphs.append(syn.direction)
+        a.bullets += [
+            f"**Macro** : {syn.macro}",
+            f"**Technique multi-unités de temps** : {syn.technical}",
+            f"**Dollar et taux** : {syn.dollar_rates}",
+            f"**Événements** : {syn.events}",
+        ]
     a.paragraphs.append(plan.confidence_rationale)
-    a.bullets = [f"Lecture invalidée si : {x}" for x in plan.plan_invalidated_if]
+    a.bullets += [f"Élément contraire : {x}" for x in plan.unresolved_conflicts] if plan.synthesis else []
+    a.bullets += [f"Lecture invalidée si : {x}" for x in plan.plan_invalidated_if]
     a.paragraphs.append(
         f"_{as_paris:%d/%m/%Y %H:%M} Paris — données {run.dq.status.upper()} — directions uniquement : aucun ordre, la taille et l'exécution restent ta décision._"
     )
@@ -126,7 +162,17 @@ def build_sections(
     secs.append(b)
 
     # --- C. Carte des niveaux
-    c = Section("C. Carte des niveaux")
+    c = Section("C. Niveaux à surveiller")
+    if plan.key_levels:
+        c.paragraphs.append("**Niveaux retenus par le Director** (prix calculés par le code) :")
+        order = {"haute": 0, "moyenne": 1, "faible": 2}
+        c.bullets += [
+            f"**{_p(k.price)}** — {k.label} — importance {k.importance}"
+            + (f" ({(k.price - ref) / atr15:+.1f} ATR15m)" if ref is not None and atr15 else "")
+            + f" : {k.justification}"
+            for k in sorted(plan.key_levels, key=lambda k: (order[k.importance], -k.price))
+        ]
+        c.paragraphs.append("Carte complète des niveaux calculés :")
     rows = level_map([lv for _, lv in run.levels().values()], ref, atr15)
     c.table = [["Niveau", "Prix", "Écart $", "Écart ATR15m"]] + [
         [
@@ -161,10 +207,15 @@ def build_sections(
 
     # --- D. Scénarios
     d = Section("D. Scénarios")
+    labels, tracking = _desk_files(run)
+    lab_by = {x.scenario_id: x for x in labels.labels} if labels else {}
+    trk_by = {x.scenario_id: x for x in tracking.scenarios} if tracking else {}
     by_id = {x.scenario_id: x for x in risk.scenarios} if risk else {}
     d.table = [
         [
             "Scénario",
+            "Classement",
+            "Suivi",
             "Zone",
             "Déclencheur",
             "Confirmation",
@@ -178,9 +229,13 @@ def build_sections(
     ]
     for s in plan.scenarios:
         rc = by_id.get(s.id)
+        lab = lab_by.get(s.id)
+        trk = trk_by.get(s.id)
         d.table.append(
             [
                 f"{s.id} {s.name}",
+                lab.label if lab else "NON TESTÉ",
+                f"{trk.status} (confirmation {trk.confirmation})" if trk else "EN ATTENTE",
                 f"{_p(s.zone_of_interest[0])} – {_p(s.zone_of_interest[1])}",
                 s.trigger,
                 s.confirmation,
@@ -196,6 +251,18 @@ def build_sections(
         )
         if rc:
             d.bullets += [f"{s.id} — {VERDICT_ICON[r.verdict]} {r.detail}" for r in rc.rules if r.verdict != "PASS"]
+        if s.risk_management:
+            d.bullets.append(f"{s.id} — gestion du risque : {s.risk_management}")
+        if lab and lab.evidence:
+            d.bullets.append(f"{s.id} — {lab.explanation} {_evidence_line(lab)}")
+    for cs in plan.catalog_scenarios:
+        lab = lab_by.get(cs.id)
+        d.bullets.append(
+            f"{cs.id} — setup du catalogue **{cs.setup_id}** ({cs.direction}) — "
+            f"**{lab.label if lab else 'NON TESTÉ'}** — prix fixés par le code au déclenchement. "
+            + (_evidence_line(lab) if lab else "")
+            + (f" {cs.note}" if cs.note else "")
+        )
     if plan.scalping_zones:
         d.bullets += [
             f"Scalping {_p(z.zone[0])} – {_p(z.zone[1])} ({z.valid_window_paris[0]}–{z.valid_window_paris[1]} Paris) : {z.required_confirmation}"
@@ -205,10 +272,46 @@ def build_sections(
     d.paragraphs.append(
         "Entrée de référence = bord de zone le moins favorable, glissement inclus. Le risque par lot est une information : la taille reste ta décision."
     )
+    if plan.schema_version == "1.2":
+        d.paragraphs.append(
+            "**TESTÉ** = résultats historiques disponibles (période et limites indiquées), pas une stratégie rentable. "
+            "**NON TESTÉ** = hypothèse des agents, sans avantage statistique démontré."
+        )
     secs.append(d)
 
+    # --- Plan intraday (v1.2)
+    if plan.synthesis:
+        it = Section("Plan intraday")
+        it.paragraphs.append(plan.synthesis.intraday)
+        if tracking:
+            until = tracking.data_until.astimezone(tz).strftime("%H:%M") if tracking.data_until else "—"
+            it.paragraphs.append(f"Suivi par le code jusqu'à {until} Paris ({tracking.plan_file}).")
+            for t in tracking.scenarios:
+                it.bullets += [
+                    f"{e.time.astimezone(tz):%H:%M} — {t.scenario_id} {EVENT_FR[e.kind]}"
+                    + (f" à {_p(e.price)}" if e.price is not None else "")
+                    + (f" ({e.detail})" if e.detail else "")
+                    for e in t.events
+                ]
+            it.bullets += [
+                f"{e.time.astimezone(tz):%H:%M} — {e.kind} {e.level_label} {_p(e.level_price)} (importance {e.importance})"
+                for e in tracking.levels
+            ]
+            it.bullets += tracking.notes
+        from ..desk.decisions import load as load_decisions
+
+        it.bullets += [
+            f"{d.recorded_at.astimezone(tz):%H:%M} — décision manuelle"
+            + (f" ({d.scenario_id})" if d.scenario_id else "")
+            + f" : {d.text}"
+            for d in load_decisions(run.dir)
+        ]
+        secs.append(it)
+
     # --- E. Vigilance et limites
-    sec_e = Section("E. Vigilance et limites")
+    sec_e = Section("E. Confrontation des agents et limites")
+    for dis in plan.agent_disagreements:
+        sec_e.bullets.append(f"**Désaccord — {dis.topic}** : " + " | ".join(dis.positions) + f" → {dis.resolution}")
     if plan.evidence_for:
         sec_e.bullets.append("Preuves pour : " + ", ".join(plan.evidence_for))
     if plan.evidence_against:
@@ -218,7 +321,8 @@ def build_sections(
             "Groupes de preuves indépendants : "
             + ", ".join(f"{k} {v}" for k, v in matrix.independent_groups_by_direction.items() if v)
         )
-    sec_e.bullets += [f"Conflit non résolu : {x}" for x in plan.unresolved_conflicts]
+    if not plan.synthesis:
+        sec_e.bullets += [f"Conflit non résolu : {x}" for x in plan.unresolved_conflicts]
     ctr = reports.get("contrarian")
     if ctr:
         sec_e.bullets.append(f"Contradicteur : {ctr.summary}")

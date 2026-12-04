@@ -41,7 +41,7 @@ def main(argv: list[str] | None = None) -> int:
     plan = Plan.model_validate_json((run.dir / "plan.json").read_text())
     rc_path = run.dir / "risk_check.json"
     risk = RiskCheckReport.model_validate_json(rc_path.read_text()) if rc_path.exists() else None
-    if plan.schema_version == "1.1":
+    if plan.schema_version == "1.1" or plan.catalog_scenarios:
         from ..quant.run import load_setups
         from ..research.engine import load_catalog
         from .review import review_catalog_day
@@ -50,6 +50,9 @@ def main(argv: list[str] | None = None) -> int:
         j = review_catalog_day(
             run, plan, hist, until, load_setups(), load_catalog(), cfg.risk.contract.tick_size, cfg.settings
         )
+        if plan.schema_version == "1.2":  # scénarios libres (géométrie du plan) + scénarios du catalogue (moteur)
+            free = review_day(run, plan, bars, until, risk)
+            j = free.model_copy(update={"scenarios": free.scenarios + j.scenarios, "notes": free.notes + j.notes})
     else:
         j = review_day(run, plan, bars, until, risk)
     (run.dir / "journal.json").write_text(j.model_dump_json(indent=2) + "\n", encoding="utf-8")

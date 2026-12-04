@@ -1,13 +1,17 @@
 ---
-description: Journal du soir — plan du jour contre réalité (biais, scénarios, Brier), puis évaluation cumulée.
+description: Journal du soir — plan du matin contre réalité (suivi des scénarios, biais, Brier, décisions manuelles).
 argument-hint: "[date AAAA-MM-JJ, défaut = aujourd'hui]"
 ---
 
 Tu es le Trading Director. `RUN` = `runs/<date>` (défaut : aujourd'hui, heure de Paris).
 
-1. `python -m gold_daytrader.journal --run RUN` (prix jusqu'à 17:00 New York, ou maintenant).
-2. Lis `RUN/journal.md` et résume en 5 lignes maximum : biais juste/faux, scénarios déclenchés,
-   objectifs atteints ou invalidations, ce que le plan aurait dû voir. Aucun chiffre de tête :
-   uniquement ceux du journal.
-3. Rappelle que la calibration se juge sur des dizaines de jours (`python -m gold_daytrader.replay evaluate`),
-   jamais sur une seule séance.
+1. `python -m gold_daytrader.desk track --run RUN --final` : chronologie des déclencheurs,
+   confirmations, invalidations et objectifs (code, bougies 5m jusqu'à 17:00 New York).
+2. `python -m gold_daytrader.journal --run RUN` : biais juste/faux, Brier, scénarios du catalogue.
+3. Lis `RUN/tracking.json`, `RUN/journal.md` et `RUN/decisions.jsonl` (décisions de l'utilisateur).
+   Résume en 5 lignes maximum : biais, scénarios déclenchés ou non, ce que le plan aurait dû voir,
+   l'agent dont la lecture a été la plus fausse. Aucun chiffre de tête : uniquement ceux des fichiers.
+4. Commit + push de `RUN`. La calibration se juge sur des dizaines de jours, jamais sur une séance.
+
+Pour enregistrer une décision manuelle de l'utilisateur à tout moment :
+`python -m gold_daytrader.desk decision --run RUN --text "<sa phrase>" [--scenario S1]`.

@@ -207,7 +207,13 @@ def test_report_written_and_mobile_friendly(run_dir: Path, cfg: ProjectConfig) -
     assert errors == []  # R:R recopié par le code : accepté
     md, ht = write_report(run, plan, build_matrix(reports), reports, cfg, risk)
     text = md.read_text()
-    for section in ("A. Direction du jour", "B. Agenda", "C. Carte des niveaux", "D. Scénarios", "E. Vigilance"):
+    for section in (
+        "A. Direction du jour",
+        "B. Agenda",
+        "C. Niveaux à surveiller",
+        "D. Scénarios",
+        "E. Confrontation des agents",
+    ):
         assert f"## {section}" in text
     assert "aucun ordre" in text and "élevé pour du scalping" in text and "PRIX DE RÉFÉRENCE" in text
     assert "Risque / lot" in text and "spread non vérifiable" in text
@@ -240,3 +246,53 @@ def test_load_run_ignores_non_compute_files(tmp_path: Path) -> None:
     run = load_run(dst)
     assert "structure" in run.computed
     assert (dst / "computed" / "setup_stats.json").exists()
+
+
+def test_report_v12_full_analysis(run_dir: Path, cfg: ProjectConfig) -> None:
+    """Plan v1.2 : l'analyse complète reste le livrable ; étiquettes et suivi s'y ajoutent."""
+    from gold_daytrader.desk.labels import label_plan, load_stage1
+    from gold_daytrader.research.engine import load_catalog
+    from gold_daytrader.schemas.desk import TrackingReport
+
+    run = load_run(run_dir)
+    _write_agents(run)
+    reports = validate_agents(run, cfg.settings).reports
+    pdl, pdh = _level(run, "pdl")[1], _level(run, "pdh")[1]
+    raw = _plan(run, schema_version="1.2", confidence_pct=52)
+    raw["scenarios"][0]["trigger_rule"] = {"kind": "close_above", "level": pdl, "timeframe": "15m"}
+    raw["scenarios"][0]["related_setup"] = "va_rejection"
+    raw["synthesis"] = {
+        "direction": "Biais légèrement haussier.",
+        "macro": "MACRO-TEXTE",
+        "technical": "TECH-TEXTE",
+        "dollar_rates": "TAUX-TEXTE",
+        "events": "EVT-TEXTE",
+        "intraday": "INTRADAY-TEXTE",
+    }
+    raw["key_levels"] = [{"price": pdh, "label": "PDH", "justification": "plus haut d'hier", "importance": "haute"}]
+    raw["agent_disagreements"] = [
+        {"topic": "taux", "positions": ["MAC-01 haussier", "GD-01 baissier"], "resolution": "non tranché"}
+    ]
+    raw["catalog_scenarios"] = [{"id": "S2", "setup_id": "va_rejection", "direction": "long"}]
+    plan, errors, _ = check_plan(json.dumps(raw), run, cfg.settings, reports)
+    assert plan is not None and errors == []
+    lab = label_plan(
+        plan, load_stage1(ROOT / "docs/phase5b/results/stage1.json"), load_catalog(ROOT / "config/setups_catalog.yaml")
+    )
+    (run.dir / "scenario_labels.json").write_text(lab.model_dump_json())
+    trk = TrackingReport(
+        run_id=plan.run_id, plan_file="plan.json", plan_sha256="0" * 64, data_until=None, final=False,
+        scenarios=[], levels=[], notes=["SUIVI-NOTE"],
+    )  # fmt: skip
+    (run.dir / "tracking.json").write_text(trk.model_dump_json())
+    try:
+        md, _ = write_report(run, plan, build_matrix(reports), reports, cfg, None)
+        text = md.read_text()
+    finally:
+        (run.dir / "scenario_labels.json").unlink()
+        (run.dir / "tracking.json").unlink()
+    for x in ("MACRO-TEXTE", "TECH-TEXTE", "TAUX-TEXTE", "EVT-TEXTE", "INTRADAY-TEXTE", "SUIVI-NOTE"):
+        assert x in text
+    for x in ("## Plan intraday", "Niveaux retenus", "plus haut d'hier", "Désaccord — taux", "NON TESTÉ", "TESTÉ"):
+        assert x in text
+    assert "ne s'appliquent pas tels quels" in text and "aucun avantage démontré" in text

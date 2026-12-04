@@ -18,6 +18,17 @@ def _check_zone(zone: PriceZone, what: str) -> None:
         raise ValueError(f"{what}: borne basse > borne haute ({zone[0]} > {zone[1]})")
 
 
+Timeframe = Literal["5m", "15m", "1h"]
+
+
+class TriggerRule(StrictModel):
+    """Règle vérifiable par le code (v1.2) : clôture d'une bougie au-delà d'un niveau calculé."""
+
+    kind: Literal["close_above", "close_below"]
+    level: Price
+    timeframe: Timeframe
+
+
 class Scenario(StrictModel):
     id: Annotated[str, Field(pattern=r"^S\d+$")]
     name: ScenarioDirection
@@ -32,6 +43,20 @@ class Scenario(StrictModel):
         default=None, ge=0, description="Rempli par le Risk Manager (script), jamais par le LLM"
     )
     risk_check_ref: str | None = Field(default=None, pattern=r"^risk_check\.json#S\d+$")
+    # --- v1.2 (Trading Desk) : règles suivies par le code, gestion du risque, lien éventuel au labo
+    trigger_rule: TriggerRule | None = None
+    confirmation_rule: TriggerRule | None = Field(
+        default=None, description="Facultatif : sans règle, la confirmation reste à observer manuellement"
+    )
+    invalidation_other_side: Price | None = Field(
+        default=None, description="Scénario neutre (range) : invalidation de l'autre côté de la zone"
+    )
+    risk_management: str = Field(default="", description="Gestion du risque en clair (ex. stop au point mort après T1)")
+    related_setup: str | None = Field(
+        default=None,
+        pattern=r"^[a-z][a-z0-9_]*$",
+        description="Setup du catalogue qui ressemble au scénario : information seulement, le scénario reste NON TESTÉ",
+    )
 
     @model_validator(mode="after")
     def _geometry(self) -> Scenario:
@@ -47,6 +72,10 @@ class Scenario(StrictModel):
                 raise ValueError(f"{self.id}: invalidation baissière doit être au-dessus de la zone")
             if any(t >= low for t in self.targets):
                 raise ValueError(f"{self.id}: objectifs baissiers doivent être sous la zone")
+        elif self.invalidation_other_side is not None:
+            lo, hi = sorted((self.invalidation, self.invalidation_other_side))
+            if not (lo < low and hi > high):
+                raise ValueError(f"{self.id}: un range s'invalide de part et d'autre de la zone")
         return self
 
 
@@ -92,8 +121,39 @@ class StatisticalProbability(StrictModel):
     sample_n: int = Field(ge=0)
 
 
+Importance = Literal["haute", "moyenne", "faible"]
+
+
+class KeyLevel(StrictModel):
+    """Niveau à surveiller (v1.2) : prix recopié de computed/, justification et importance."""
+
+    price: Price
+    label: str = Field(min_length=1, description="Ex. 'PDH', 'High Asie', 'EQH 15m'")
+    justification: str = Field(min_length=1)
+    importance: Importance
+
+
+class Synthesis(StrictModel):
+    """Analyse du jour rédigée par le Director (v1.2) : c'est le cœur du rapport."""
+
+    direction: str = Field(min_length=1, description="Direction de la journée et pourquoi")
+    macro: str = Field(min_length=1, description="Contexte macro (Fed, données, consensus trouvé ou not_found)")
+    technical: str = Field(min_length=1, description="Lecture multi-unités de temps (1D → 5m)")
+    dollar_rates: str = Field(min_length=1, description="Influence du dollar et des taux")
+    events: str = Field(min_length=1, description="Événements du jour et risques de surprise")
+    intraday: str = Field(min_length=1, description="Plan de séance : zones à surveiller, moments à éviter")
+
+
+class Disagreement(StrictModel):
+    """Désaccord entre agents (v1.2), et comment le Director le tranche (ou non)."""
+
+    topic: str = Field(min_length=1)
+    positions: list[str] = Field(min_length=2, description="Une ligne par agent, avec l'identifiant du finding")
+    resolution: str = Field(min_length=1, description="Arbitrage du Director, ou 'non tranché'")
+
+
 class Plan(StrictModel):
-    schema_version: Literal["1.0", "1.1"] = SCHEMA_VERSION
+    schema_version: Literal["1.0", "1.1", "1.2"] = SCHEMA_VERSION
     run_id: AwareDatetime
     as_of: AwareDatetime
     bias: Bias
@@ -111,11 +171,17 @@ class Plan(StrictModel):
     decision: Literal["bullish", "bearish", "neutral", "no_trade"] | None = None
     statistical_probability: StatisticalProbability | None = None
     catalog_scenarios: list[CatalogScenario] = Field(default_factory=list)
+    # --- v1.2 (Trading Desk) : analyse complète + scénarios libres suivis par le code
+    synthesis: Synthesis | None = None
+    key_levels: list[KeyLevel] = Field(default_factory=list)
+    agent_disagreements: list[Disagreement] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _consistency(self) -> Plan:
         if self.schema_version == "1.1":
             return self._check_v11()
+        if self.schema_version == "1.2":
+            return self._check_v12()
         ids = [s.id for s in self.scenarios]
         if len(ids) != len(set(ids)):
             raise ValueError("identifiants de scénarios dupliqués")
@@ -160,6 +226,31 @@ class Plan(StrictModel):
             raise ValueError("identifiants de scénarios dupliqués")
         return self
 
+    def _check_v12(self) -> Plan:
+        """Règles v1.2 : analyse obligatoire, scénarios libres suivables, catalogue permis."""
+        if self.synthesis is None:
+            raise ValueError("v1.2 : 'synthesis' (analyse du jour) est obligatoire")
+        if not self.key_levels:
+            raise ValueError("v1.2 : au moins un niveau clé (key_levels) est obligatoire")
+        if self.bias in ("bullish", "bearish") and self.confidence_pct < 50:
+            raise ValueError("v1.2 : biais directionnel avec une confiance < 50 % → 'neutral' ou 'undecided'")
+        if self.decision is not None:
+            raise ValueError("v1.2 : 'decision' est réservé au plan de laboratoire v1.1")
+        ids = [s.id for s in self.scenarios] + [c.id for c in self.catalog_scenarios]
+        if len(ids) != len(set(ids)):
+            raise ValueError("identifiants de scénarios dupliqués (libres et catalogue confondus)")
+        overlap = set(self.evidence_for) & set(self.evidence_against)
+        if overlap:
+            raise ValueError(f"preuves à la fois pour et contre : {sorted(overlap)}")
+        if not self.abstention.active and not ids:
+            raise ValueError("sans scénario, le plan doit être une abstention")
+        for s in self.scenarios:
+            if s.trigger_rule is None:
+                raise ValueError(f"{s.id} : v1.2 exige trigger_rule (déclencheur suivi par le code)")
+            if s.name == "neutral" and s.invalidation_other_side is None:
+                raise ValueError(f"{s.id} : un scénario neutre exige invalidation_other_side")
+        return self
+
     @property
     def p_up(self) -> float | None:
         """Probabilité de hausse implicite (None si undecided : la climatologie s'applique)."""
@@ -173,6 +264,13 @@ class Plan(StrictModel):
             out += [(f"{s.id}.zone_of_interest[{i}]", p) for i, p in enumerate(s.zone_of_interest)]
             out.append((f"{s.id}.invalidation", s.invalidation))
             out += [(f"{s.id}.targets[{i}]", p) for i, p in enumerate(s.targets)]
+            for name in ("trigger_rule", "confirmation_rule"):
+                rule = getattr(s, name)
+                if rule is not None:
+                    out.append((f"{s.id}.{name}.level", rule.level))
+            if s.invalidation_other_side is not None:
+                out.append((f"{s.id}.invalidation_other_side", s.invalidation_other_side))
+        out += [(f"key_levels[{i}].price", k.price) for i, k in enumerate(self.key_levels)]
         for n, z in enumerate(self.scalping_zones):
             out += [(f"scalping_zones[{n}].zone[{i}]", p) for i, p in enumerate(z.zone)]
         return out

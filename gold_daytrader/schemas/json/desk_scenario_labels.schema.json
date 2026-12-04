@@ -1,0 +1,186 @@
+{
+  "$defs": {
+    "ScenarioLabel": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SetupEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "explanation": {
+          "minLength": 1,
+          "title": "Explanation",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "libre",
+            "catalogue"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "enum": [
+            "TESTÉ",
+            "NON TESTÉ"
+          ],
+          "title": "Label",
+          "type": "string"
+        },
+        "scenario_id": {
+          "title": "Scenario Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "kind",
+        "label",
+        "explanation"
+      ],
+      "title": "ScenarioLabel",
+      "type": "object"
+    },
+    "SetupEvidence": {
+      "additionalProperties": false,
+      "description": "Résultat historique d'un setup du catalogue, toujours avec sa période et ses limites.",
+      "properties": {
+        "catalog_status": {
+          "description": "validated / exploratory / quarantined (config/setups_catalog.yaml)",
+          "title": "Catalog Status",
+          "type": "string"
+        },
+        "limits": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Limits",
+          "type": "array"
+        },
+        "n_trades": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "N Trades"
+        },
+        "period": {
+          "description": "Période de mesure, ex. 'test 2026-03-01 → 2026-12-01'",
+          "title": "Period",
+          "type": "string"
+        },
+        "profit_factor": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Profit Factor"
+        },
+        "r_mean": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "R moyen après coûts",
+          "title": "R Mean"
+        },
+        "r_mean_ci95": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "R Mean Ci95"
+        },
+        "setup_id": {
+          "title": "Setup Id",
+          "type": "string"
+        },
+        "source": {
+          "description": "Fichier et clé d'origine",
+          "title": "Source",
+          "type": "string"
+        },
+        "win_rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Win Rate"
+        }
+      },
+      "required": [
+        "setup_id",
+        "catalog_status",
+        "period",
+        "n_trades",
+        "r_mean",
+        "r_mean_ci95",
+        "win_rate",
+        "profit_factor",
+        "source",
+        "limits"
+      ],
+      "title": "SetupEvidence",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "labels": {
+      "items": {
+        "$ref": "#/$defs/ScenarioLabel"
+      },
+      "title": "Labels",
+      "type": "array"
+    },
+    "run_id": {
+      "format": "date-time",
+      "title": "Run Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "generated_at",
+    "labels"
+  ],
+  "title": "ScenarioLabels",
+  "type": "object"
+}

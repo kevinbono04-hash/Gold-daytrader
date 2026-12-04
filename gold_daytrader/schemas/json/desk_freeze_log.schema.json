@@ -1,0 +1,65 @@
+{
+  "$defs": {
+    "FreezeRecord": {
+      "additionalProperties": false,
+      "description": "Empreinte d'une version de plan. Le plan du matin est la version 1 ; une mise à jour intraday\ncrée une nouvelle version, elle ne remplace jamais la précédente.",
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "frozen_at": {
+          "format": "date-time",
+          "title": "Frozen At",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "file",
+        "version",
+        "sha256",
+        "frozen_at",
+        "reason"
+      ],
+      "title": "FreezeRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {
+      "format": "date-time",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "versions": {
+      "items": {
+        "$ref": "#/$defs/FreezeRecord"
+      },
+      "minItems": 1,
+      "title": "Versions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "run_id",
+    "versions"
+  ],
+  "title": "FreezeLog",
+  "type": "object"
+}

@@ -15,8 +15,12 @@ chiffre. Règles : `CLAUDE.md`. Aucun ordre n'est jamais passé.
 - Puis `python -m gold_daytrader.director abstention --run RUN` : s'il renvoie des raisons,
   le plan final sera une abstention (tu peux quand même lancer les analystes pour le contexte).
 
-## 2. Analystes en parallèle (un seul message, 4 appels Agent)
-Lance `macro-event-risk` (mode matin), `gold-drivers`, `market-structure`, `order-flow`.
+## 2. Analystes en parallèle (un seul message) — lancement ciblé
+Toujours : `macro-event-risk` (mode matin, recherche web) et `market-structure`.
+Selon le contexte (décide et dis pourquoi en une ligne) :
+- `gold-drivers` : actualité forte (banques centrales, géopolitique, ETF/COT), lundi, ou demande de l'utilisateur ;
+- `order-flow` : **seulement** si `RUN/computed/orderflow.json` a `status: ok` (volume présent). Sinon,
+  écris dans le plan que le volume et le flux sont indisponibles (proxy absent).
 Prompt de chacun : `run_dir=RUN`, `as_of=<as_of>`, « lis tes règles et écris ton JSON ».
 
 ## 3. Validation
@@ -32,12 +36,23 @@ Un **groupe** = une preuve (les findings d'un même groupe partagent des donnée
 Liste-les. Si un point décisif est ambigu, pose **une** question ciblée à **un** agent
 (un seul tour), puis revalide.
 
-## 6. Brouillon → contrarian → plan
-Consulte d'abord `docs/examples/backtest/backtest.md` (statistiques des setups) : ne présente
-pas comme fiable un type de scénario dont le backtest est négatif ou non significatif ; dis-le
-dans `confidence_rationale`. (En rejeu historique, ne l'utilise PAS : il contient l'avenir.)
+## 6. Brouillon → contrarian → plan (plan **v1.2**, le livrable est l'analyse complète)
+Référence du labo : `docs/phase5b/rapport.md` — aucun setup n'a d'avantage démontré ; la confiance
+directionnelle reste proche du taux de base (≈ 52 %). N'annonce jamais plus que ce que le labo mesure.
 
-1. Écris `RUN/plan_draft.json` (schéma `gold_daytrader/schemas/json/plan.schema.json`) :
+1. Écris `RUN/plan_draft.json` (`schema_version: "1.2"`, schéma `gold_daytrader/schemas/json/plan.schema.json`) :
+   - `synthesis` : direction, macro (consensus trouvé ou `not_found`), technique multi-unités de
+     temps, dollar et taux, événements et risques de surprise, plan intraday (zones, moments à éviter) ;
+   - `key_levels` : veille, Asie, semaine, sommets/creux 4H et 1H, liquidité, zone de valeur (TPO,
+     pas du volume) — chacun avec justification et importance ;
+   - scénarios haussier, baissier et/ou neutre (range) : `trigger` + `trigger_rule` (clôture 5m/15m/1h
+     au-delà d'un niveau calculé), `confirmation` (+ `confirmation_rule` si elle est mécanique),
+     invalidation (range : `invalidation_other_side`), objectifs, `risk_management` ;
+     `related_setup` seulement s'il ressemble vraiment à un setup du catalogue (il reste NON TESTÉ) ;
+   - `catalog_scenarios` : setups du catalogue (non quarantined) si leurs conditions sont plausibles
+     aujourd'hui — ce sont les seuls TESTÉS (prix fixés par le code) ;
+   - `agent_disagreements` : chaque désaccord entre agents, avec ton arbitrage ou « non tranché » ;
+   - `confidence_pct` ≥ 50 si biais directionnel, sinon `neutral` ou `undecided` ; jamais de chiffre de tête.
    - pas de vote : pèse chaque **groupe** par qualité, fraîcheur et indépendance ;
    - `bias: "undecided"` si les preuves ne suffisent pas ; abstention si pas de scénario neutre ;
    - tous les prix recopiés de `python -m gold_daytrader.director levels --run RUN` ;
@@ -56,8 +71,11 @@ code dans `plan.json` (ne les saisis jamais). Puis `check-plan --run RUN` doit r
 Un scénario BLOCK (déjà invalidé ou impossible) : retire-le ou explique-le dans le plan.
 Les WARN sont des informations pour l'utilisateur : ne les transforme pas en interdictions.
 
-## 8. Rapport
-`python -m gold_daytrader.director matrix --run RUN` (avec contrarian), puis
-`python -m gold_daytrader.director report --run RUN` → `report.md` + `report.html`.
+## 8. Étiquettes, gel, rapport
+1. `python -m gold_daytrader.desk labels --run RUN` (TESTÉ / NON TESTÉ : le code décide).
+2. `python -m gold_daytrader.desk freeze --run RUN` → `plan.json` devient **immuable** (SHA-256).
+3. `git add -f RUN && git commit -m "Plan du <date>" && git push` (horodatage indépendant).
+4. `python -m gold_daytrader.director matrix --run RUN` (avec contrarian), puis
+   `python -m gold_daytrader.director report --run RUN` → `report.md` + `report.html`.
 Termine par un résumé de 5 lignes maximum : biais, confiance, scénarios (verdicts du Risk
 Manager), fenêtres à éviter, limites des données. Ce sont des directions, pas des consignes.

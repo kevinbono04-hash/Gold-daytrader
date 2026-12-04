@@ -57,6 +57,78 @@
       "title": "CatalogScenario",
       "type": "object"
     },
+    "Disagreement": {
+      "additionalProperties": false,
+      "description": "Désaccord entre agents (v1.2), et comment le Director le tranche (ou non).",
+      "properties": {
+        "positions": {
+          "description": "Une ligne par agent, avec l'identifiant du finding",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "title": "Positions",
+          "type": "array"
+        },
+        "resolution": {
+          "description": "Arbitrage du Director, ou 'non tranché'",
+          "minLength": 1,
+          "title": "Resolution",
+          "type": "string"
+        },
+        "topic": {
+          "minLength": 1,
+          "title": "Topic",
+          "type": "string"
+        }
+      },
+      "required": [
+        "topic",
+        "positions",
+        "resolution"
+      ],
+      "title": "Disagreement",
+      "type": "object"
+    },
+    "KeyLevel": {
+      "additionalProperties": false,
+      "description": "Niveau à surveiller (v1.2) : prix recopié de computed/, justification et importance.",
+      "properties": {
+        "importance": {
+          "enum": [
+            "haute",
+            "moyenne",
+            "faible"
+          ],
+          "title": "Importance",
+          "type": "string"
+        },
+        "justification": {
+          "minLength": 1,
+          "title": "Justification",
+          "type": "string"
+        },
+        "label": {
+          "description": "Ex. 'PDH', 'High Asie', 'EQH 15m'",
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "price": {
+          "exclusiveMinimum": 0,
+          "title": "Price",
+          "type": "number"
+        }
+      },
+      "required": [
+        "price",
+        "label",
+        "justification",
+        "importance"
+      ],
+      "title": "KeyLevel",
+      "type": "object"
+    },
     "ScalpingZone": {
       "additionalProperties": false,
       "properties": {
@@ -115,6 +187,18 @@
           "title": "Confirmation",
           "type": "string"
         },
+        "confirmation_rule": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TriggerRule"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Facultatif : sans règle, la confirmation reste à observer manuellement"
+        },
         "id": {
           "pattern": "^S\\d+$",
           "title": "Id",
@@ -125,6 +209,20 @@
           "title": "Invalidation",
           "type": "number"
         },
+        "invalidation_other_side": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Scénario neutre (range) : invalidation de l'autre côté de la zone",
+          "title": "Invalidation Other Side"
+        },
         "name": {
           "enum": [
             "bullish",
@@ -133,6 +231,20 @@
           ],
           "title": "Name",
           "type": "string"
+        },
+        "related_setup": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Setup du catalogue qui ressemble au scénario : information seulement, le scénario reste NON TESTÉ",
+          "title": "Related Setup"
         },
         "reward_risk": {
           "anyOf": [
@@ -161,6 +273,12 @@
           "default": null,
           "title": "Risk Check Ref"
         },
+        "risk_management": {
+          "default": "",
+          "description": "Gestion du risque en clair (ex. stop au point mort après T1)",
+          "title": "Risk Management",
+          "type": "string"
+        },
         "targets": {
           "items": {
             "exclusiveMinimum": 0,
@@ -175,6 +293,17 @@
           "minLength": 1,
           "title": "Trigger",
           "type": "string"
+        },
+        "trigger_rule": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TriggerRule"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "zone_of_interest": {
           "maxItems": 2,
@@ -234,6 +363,93 @@
       ],
       "title": "StatisticalProbability",
       "type": "object"
+    },
+    "Synthesis": {
+      "additionalProperties": false,
+      "description": "Analyse du jour rédigée par le Director (v1.2) : c'est le cœur du rapport.",
+      "properties": {
+        "direction": {
+          "description": "Direction de la journée et pourquoi",
+          "minLength": 1,
+          "title": "Direction",
+          "type": "string"
+        },
+        "dollar_rates": {
+          "description": "Influence du dollar et des taux",
+          "minLength": 1,
+          "title": "Dollar Rates",
+          "type": "string"
+        },
+        "events": {
+          "description": "Événements du jour et risques de surprise",
+          "minLength": 1,
+          "title": "Events",
+          "type": "string"
+        },
+        "intraday": {
+          "description": "Plan de séance : zones à surveiller, moments à éviter",
+          "minLength": 1,
+          "title": "Intraday",
+          "type": "string"
+        },
+        "macro": {
+          "description": "Contexte macro (Fed, données, consensus trouvé ou not_found)",
+          "minLength": 1,
+          "title": "Macro",
+          "type": "string"
+        },
+        "technical": {
+          "description": "Lecture multi-unités de temps (1D → 5m)",
+          "minLength": 1,
+          "title": "Technical",
+          "type": "string"
+        }
+      },
+      "required": [
+        "direction",
+        "macro",
+        "technical",
+        "dollar_rates",
+        "events",
+        "intraday"
+      ],
+      "title": "Synthesis",
+      "type": "object"
+    },
+    "TriggerRule": {
+      "additionalProperties": false,
+      "description": "Règle vérifiable par le code (v1.2) : clôture d'une bougie au-delà d'un niveau calculé.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "close_above",
+            "close_below"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "level": {
+          "exclusiveMinimum": 0,
+          "title": "Level",
+          "type": "number"
+        },
+        "timeframe": {
+          "enum": [
+            "5m",
+            "15m",
+            "1h"
+          ],
+          "title": "Timeframe",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "level",
+        "timeframe"
+      ],
+      "title": "TriggerRule",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -247,6 +463,13 @@
     },
     "abstention": {
       "$ref": "#/$defs/Abstention"
+    },
+    "agent_disagreements": {
+      "items": {
+        "$ref": "#/$defs/Disagreement"
+      },
+      "title": "Agent Disagreements",
+      "type": "array"
     },
     "as_of": {
       "format": "date-time",
@@ -315,6 +538,13 @@
       "title": "Evidence For",
       "type": "array"
     },
+    "key_levels": {
+      "items": {
+        "$ref": "#/$defs/KeyLevel"
+      },
+      "title": "Key Levels",
+      "type": "array"
+    },
     "plan_invalidated_if": {
       "items": {
         "type": "string"
@@ -345,7 +575,8 @@
       "default": "1.0",
       "enum": [
         "1.0",
-        "1.1"
+        "1.1",
+        "1.2"
       ],
       "title": "Schema Version",
       "type": "string"
@@ -354,6 +585,17 @@
       "anyOf": [
         {
           "$ref": "#/$defs/StatisticalProbability"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "synthesis": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Synthesis"
         },
         {
           "type": "null"
