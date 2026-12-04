@@ -11,3 +11,4 @@ secrets*.yaml
 data_inbox/
 runs/*/
 docs/phase5b/results/progress.txt
+web/build/

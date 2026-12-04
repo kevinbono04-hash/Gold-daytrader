@@ -79,3 +79,6 @@ Les WARN sont des informations pour l'utilisateur : ne les transforme pas en int
    `python -m gold_daytrader.director report --run RUN` → `report.md` + `report.html`.
 Termine par un résumé de 5 lignes maximum : biais, confiance, scénarios (verdicts du Risk
 Manager), fenêtres à éviter, limites des données. Ce sont des directions, pas des consignes.
+
+## GOLD DESK
+`python -m gold_daytrader.export --run RUN --bars`, puis republier `web/build/gold-desk.html` sur la page Gold Desk existante (https://claude.ai/artifact/E9T5HaC2tLnR7SCpwCXmAJ, même URL).

@@ -18,3 +18,6 @@ gelé et **ne se modifie jamais** : une mise à jour est un nouveau fichier `pla
    `python -m gold_daytrader.desk freeze --run RUN --file plan_update_N.json --reason "<raison>"`,
    commit + push, puis `python -m gold_daytrader.director report --run RUN`.
 6. Réponds en 3 lignes : ce qui change, scénarios actifs, prochain niveau à surveiller.
+
+## GOLD DESK
+`python -m gold_daytrader.export --run RUN --bars`, puis republier `web/build/gold-desk.html` sur la page Gold Desk existante (https://claude.ai/artifact/E9T5HaC2tLnR7SCpwCXmAJ, même URL).

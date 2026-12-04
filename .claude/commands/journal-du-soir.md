@@ -15,3 +15,6 @@ Tu es le Trading Director. `RUN` = `runs/<date>` (défaut : aujourd'hui, heure d
 
 Pour enregistrer une décision manuelle de l'utilisateur à tout moment :
 `python -m gold_daytrader.desk decision --run RUN --text "<sa phrase>" [--scenario S1]`.
+
+## GOLD DESK
+`python -m gold_daytrader.export --run RUN --bars`, puis republier `web/build/gold-desk.html` sur la page Gold Desk existante (https://claude.ai/artifact/E9T5HaC2tLnR7SCpwCXmAJ, même URL).

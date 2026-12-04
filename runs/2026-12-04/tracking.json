@@ -1,0 +1,49 @@
+{
+  "run_id": "2026-12-04T12:43:36Z",
+  "plan_file": "plan.json",
+  "plan_sha256": "4e3135f986232922f9418aae4d2f5b83d8c66c349d683190b2f4619a42c5cc75",
+  "data_until": "2026-12-04T12:55:00Z",
+  "final": false,
+  "scenarios": [
+    {
+      "scenario_id": "S1",
+      "label": "NON TESTÉ",
+      "status": "EN ATTENTE",
+      "confirmation": "non observée",
+      "events": []
+    },
+    {
+      "scenario_id": "S2",
+      "label": "NON TESTÉ",
+      "status": "INVALIDÉ",
+      "confirmation": "non observée",
+      "events": [
+        {
+          "time": "2026-12-04T12:50:00Z",
+          "kind": "invalide_avant_declenchement",
+          "price": 3650.96115,
+          "detail": "clôture 5m"
+        }
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "time": "2026-12-04T12:50:00Z",
+      "kind": "approche",
+      "level_label": "POC 5 jours (TPO)",
+      "level_price": 3654.5,
+      "importance": "moyenne",
+      "distance_usd": 3.4
+    },
+    {
+      "time": "2026-12-04T12:50:00Z",
+      "kind": "approche",
+      "level_label": "CHoCH baissier 1H / equal lows 1H",
+      "level_price": 3646.57404,
+      "importance": "haute",
+      "distance_usd": 1.6
+    }
+  ],
+  "notes": []
+}
