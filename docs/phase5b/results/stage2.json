@@ -1,0 +1,2317 @@
+{
+ "jours_communs": 30,
+ "p0": 0.5461,
+ "systemes": {
+  "A": {
+   "jours_directionnels": 20,
+   "justes": 15,
+   "precision": 0.75,
+   "precision_ic95": [
+    0.5313,
+    0.8881
+   ],
+   "brier": 0.2429,
+   "bss": 0.0481,
+   "bss_ic95": [
+    -0.0032,
+    0.0974
+   ],
+   "decisions": {
+    "bullish": 12,
+    "bearish": 8,
+    "neutral": 0,
+    "no_trade": 10
+   },
+   "scenarios_proposes": 60,
+   "trades_confirmes": {
+    "n": 10,
+    "r_moyen": 0.0056,
+    "r_moyen_ic95": [
+     -0.7169,
+     0.7855
+    ],
+    "taux_gain": 0.4,
+    "taux_gain_ic95": [
+     0.1682,
+     0.6873
+    ],
+    "r_total": 0.056,
+    "profit_factor": 1.01,
+    "drawdown_max_r": 3.0609
+   }
+  },
+  "B": {
+   "jours_directionnels": 10,
+   "justes": 8,
+   "precision": 0.8,
+   "precision_ic95": [
+    0.4902,
+    0.9433
+   ],
+   "brier": 0.2468,
+   "bss": 0.0328,
+   "bss_ic95": [
+    -0.0318,
+    0.0902
+   ],
+   "decisions": {
+    "bullish": 0,
+    "bearish": 6,
+    "neutral": 7,
+    "no_trade": 17
+   },
+   "scenarios_proposes": 20,
+   "trades_confirmes": {
+    "n": 2,
+    "r_moyen": -0.4155,
+    "r_moyen_ic95": [
+     -1.0406,
+     0.2096
+    ],
+    "taux_gain": 0.5,
+    "taux_gain_ic95": [
+     0.0945,
+     0.9055
+    ],
+    "r_total": -0.831,
+    "profit_factor": 0.2014,
+    "drawdown_max_r": 1.0406
+   }
+  },
+  "C": {
+   "jours_directionnels": 8,
+   "justes": 8,
+   "precision": 1.0,
+   "precision_ic95": [
+    0.6756,
+    1.0
+   ],
+   "brier": 0.2463,
+   "bss": 0.0347,
+   "bss_ic95": [
+    -0.0029,
+    0.0745
+   ],
+   "decisions": {
+    "bullish": 0,
+    "bearish": 2,
+    "neutral": 4,
+    "no_trade": 24
+   },
+   "scenarios_proposes": 10,
+   "trades_confirmes": {
+    "n": 0,
+    "r_moyen": null,
+    "r_moyen_ic95": null,
+    "taux_gain": null,
+    "taux_gain_ic95": null,
+    "r_total": 0.0,
+    "profit_factor": null,
+    "drawdown_max_r": 0.0
+   }
+  },
+  "C_brouillon": {
+   "jours_directionnels": 15,
+   "justes": 11,
+   "precision": 0.7333,
+   "precision_ic95": [
+    0.4805,
+    0.891
+   ],
+   "brier": 0.2497,
+   "bss": 0.0216,
+   "bss_ic95": [
+    -0.0565,
+    0.0925
+   ],
+   "decisions": {
+    "bullish": 0,
+    "bearish": 6,
+    "neutral": 5,
+    "no_trade": 19
+   },
+   "scenarios_proposes": 16,
+   "trades_confirmes": {
+    "n": 1,
+    "r_moyen": -1.0406,
+    "r_moyen_ic95": null,
+    "taux_gain": 0.0,
+    "taux_gain_ic95": [
+     0.0,
+     0.7935
+    ],
+    "r_total": -1.041,
+    "profit_factor": 0.0,
+    "drawdown_max_r": 1.0406
+   }
+  }
+ },
+ "comparaisons": {
+  "C-A": {
+   "diff_brier (négatif = C meilleur)": [
+    0.0034,
+    [
+     -0.0052,
+     0.0128
+    ]
+   ],
+   "diff_r_par_jour (positif = C meilleur)": [
+    -0.0019,
+    [
+     -0.2694,
+     0.2383
+    ]
+   ]
+  },
+  "C-B": {
+   "diff_brier (négatif = C meilleur)": [
+    -0.0005,
+    [
+     -0.0116,
+     0.009
+    ]
+   ],
+   "diff_r_par_jour (positif = C meilleur)": [
+    0.0277,
+    [
+     -0.021,
+     0.1041
+    ]
+   ]
+  },
+  "B-A": {
+   "diff_brier (négatif = B meilleur)": [
+    0.0039,
+    [
+     -0.0069,
+     0.016
+    ]
+   ],
+   "diff_r_par_jour (positif = B meilleur)": [
+    -0.0296,
+    [
+     -0.3082,
+     0.2185
+    ]
+   ]
+  },
+  "C-C_brouillon": {
+   "diff_brier (négatif = C meilleur)": [
+    -0.0033,
+    [
+     -0.0175,
+     0.01
+    ]
+   ],
+   "diff_r_par_jour (positif = C meilleur)": [
+    0.0347,
+    [
+     0.0,
+     0.1041
+    ]
+   ]
+  }
+ },
+ "detail": [
+  {
+   "jour": "2026-03-04",
+   "y": 0,
+   "regime_vol": "haute",
+   "regime_tendance": "plat",
+   "A": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "B": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-03-13",
+   "y": 0,
+   "regime_vol": "haute",
+   "regime_tendance": "hausse",
+   "A": {
+    "biais": "bearish",
+    "confiance": 52.459999999999994,
+    "decision": "bearish",
+    "p_up": 0.47540000000000004,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "va_rejection",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "asia_break",
+      "direction": "short",
+      "statut": "trade",
+      "r": -1.0329,
+      "conditions": [
+       [
+        "asia_range",
+        "2026-03-13T06:00:00+00:00"
+       ],
+       [
+        "break_close",
+        "2026-03-13T08:15:00+00:00"
+       ]
+      ]
+     }
+    ],
+    "r_jour": -1.0329
+   },
+   "B": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "bearish",
+    "confiance": 52,
+    "decision": "no_trade",
+    "p_up": 0.48,
+    "scenarios": [],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-03-25",
+   "y": 0,
+   "regime_vol": "haute",
+   "regime_tendance": "baisse",
+   "A": {
+    "biais": "bullish",
+    "confiance": 52.459999999999994,
+    "decision": "bullish",
+    "p_up": 0.5246,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "trade",
+      "r": -1.008,
+      "conditions": [
+       [
+        "pool",
+        "2026-03-25T15:00:00+00:00"
+       ],
+       [
+        "sweep",
+        "2026-03-25T15:15:00+00:00"
+       ],
+       [
+        "reclaim",
+        "2026-03-25T15:30:00+00:00"
+       ],
+       [
+        "trigger_close",
+        "2026-03-25T15:35:00+00:00"
+       ]
+      ]
+     },
+     {
+      "setup": "va_rejection",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "asia_break",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": -1.008
+   },
+   "B": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-03-27",
+   "y": 1,
+   "regime_vol": "haute",
+   "regime_tendance": "baisse",
+   "A": {
+    "biais": "bullish",
+    "confiance": 52.459999999999994,
+    "decision": "bullish",
+    "p_up": 0.5246,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "va_rejection",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "asia_break",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "B": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-04-17",
+   "y": 1,
+   "regime_vol": "moyenne",
+   "regime_tendance": "hausse",
+   "A": {
+    "biais": "bullish",
+    "confiance": 52.459999999999994,
+    "decision": "bullish",
+    "p_up": 0.5246,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "va_rejection",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "asia_break",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "B": {
+    "biais": "bullish",
+    "confiance": 52,
+    "decision": "no_trade",
+    "p_up": 0.52,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "bullish",
+    "confiance": 52,
+    "decision": "no_trade",
+    "p_up": 0.52,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "bullish",
+    "confiance": 53,
+    "decision": "no_trade",
+    "p_up": 0.53,
+    "scenarios": [],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-04-24",
+   "y": 1,
+   "regime_vol": "moyenne",
+   "regime_tendance": "hausse",
+   "A": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "B": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "neutral",
+    "p_up": 0.5461,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-04-27",
+   "y": 0,
+   "regime_vol": "moyenne",
+   "regime_tendance": "hausse",
+   "A": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "B": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "neutral",
+    "p_up": 0.5461,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "trade",
+      "r": -1.0406,
+      "conditions": [
+       [
+        "pool",
+        "2026-04-27T08:00:00+00:00"
+       ],
+       [
+        "sweep",
+        "2026-04-27T08:30:00+00:00"
+       ],
+       [
+        "reclaim",
+        "2026-04-27T08:45:00+00:00"
+       ],
+       [
+        "trigger_close",
+        "2026-04-27T08:50:00+00:00"
+       ]
+      ]
+     }
+    ],
+    "r_jour": -1.0406
+   },
+   "C": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "neutral",
+    "p_up": 0.5461,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "trade",
+      "r": -1.0406,
+      "conditions": [
+       [
+        "pool",
+        "2026-04-27T08:00:00+00:00"
+       ],
+       [
+        "sweep",
+        "2026-04-27T08:30:00+00:00"
+       ],
+       [
+        "reclaim",
+        "2026-04-27T08:45:00+00:00"
+       ],
+       [
+        "trigger_close",
+        "2026-04-27T08:50:00+00:00"
+       ]
+      ]
+     }
+    ],
+    "r_jour": -1.0406
+   }
+  },
+  {
+   "jour": "2026-04-30",
+   "y": 1,
+   "regime_vol": "moyenne",
+   "regime_tendance": "baisse",
+   "A": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "B": {
+    "biais": "bearish",
+    "confiance": 55,
+    "decision": "bearish",
+    "p_up": 0.44999999999999996,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "bearish",
+    "confiance": 55,
+    "decision": "bearish",
+    "p_up": 0.44999999999999996,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-05-21",
+   "y": 1,
+   "regime_vol": "moyenne",
+   "regime_tendance": "baisse",
+   "A": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "B": {
+    "biais": "bearish",
+    "confiance": 54,
+    "decision": "no_trade",
+    "p_up": 0.45999999999999996,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "bearish",
+    "confiance": 55,
+    "decision": "bearish",
+    "p_up": 0.44999999999999996,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-05-27",
+   "y": 0,
+   "regime_vol": "basse",
+   "regime_tendance": "plat",
+   "A": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "B": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-06-16",
+   "y": 1,
+   "regime_vol": "moyenne",
+   "regime_tendance": "baisse",
+   "A": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "B": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "neutral",
+    "p_up": 0.5461,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "bearish",
+    "confiance": 52,
+    "decision": "no_trade",
+    "p_up": 0.48,
+    "scenarios": [],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-06-22",
+   "y": 1,
+   "regime_vol": "moyenne",
+   "regime_tendance": "baisse",
+   "A": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "B": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "bearish",
+    "confiance": 54,
+    "decision": "no_trade",
+    "p_up": 0.45999999999999996,
+    "scenarios": [],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-06-24",
+   "y": 0,
+   "regime_vol": "basse",
+   "regime_tendance": "baisse",
+   "A": {
+    "biais": "bearish",
+    "confiance": 52.459999999999994,
+    "decision": "bearish",
+    "p_up": 0.47540000000000004,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "va_rejection",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "asia_break",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "B": {
+    "biais": "bearish",
+    "confiance": 55,
+    "decision": "bearish",
+    "p_up": 0.44999999999999996,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "bearish",
+    "confiance": 53,
+    "decision": "no_trade",
+    "p_up": 0.47,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "bearish",
+    "confiance": 55,
+    "decision": "no_trade",
+    "p_up": 0.44999999999999996,
+    "scenarios": [],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-07-02",
+   "y": 1,
+   "regime_vol": "moyenne",
+   "regime_tendance": "baisse",
+   "A": {
+    "biais": "bullish",
+    "confiance": 52.459999999999994,
+    "decision": "bullish",
+    "p_up": 0.5246,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "va_rejection",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "asia_break",
+      "direction": "long",
+      "statut": "trade",
+      "r": -1.02,
+      "conditions": [
+       [
+        "asia_range",
+        "2026-07-02T06:00:00+00:00"
+       ],
+       [
+        "break_close",
+        "2026-07-02T07:45:00+00:00"
+       ]
+      ]
+     }
+    ],
+    "r_jour": -1.02
+   },
+   "B": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "bullish",
+    "confiance": 52,
+    "decision": "no_trade",
+    "p_up": 0.52,
+    "scenarios": [],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-07-17",
+   "y": 1,
+   "regime_vol": "basse",
+   "regime_tendance": "baisse",
+   "A": {
+    "biais": "bearish",
+    "confiance": 52.459999999999994,
+    "decision": "bearish",
+    "p_up": 0.47540000000000004,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "va_rejection",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "asia_break",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "B": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "neutral",
+    "p_up": 0.5461,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-07-31",
+   "y": 0,
+   "regime_vol": "basse",
+   "regime_tendance": "plat",
+   "A": {
+    "biais": "bullish",
+    "confiance": 52.459999999999994,
+    "decision": "bullish",
+    "p_up": 0.5246,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "va_rejection",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "asia_break",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "B": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-08-06",
+   "y": 0,
+   "regime_vol": "basse",
+   "regime_tendance": "hausse",
+   "A": {
+    "biais": "bullish",
+    "confiance": 52.459999999999994,
+    "decision": "bullish",
+    "p_up": 0.5246,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "va_rejection",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "asia_break",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "B": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-08-12",
+   "y": 1,
+   "regime_vol": "basse",
+   "regime_tendance": "hausse",
+   "A": {
+    "biais": "bullish",
+    "confiance": 52.459999999999994,
+    "decision": "bullish",
+    "p_up": 0.5246,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "va_rejection",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "asia_break",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "B": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "bullish",
+    "confiance": 51,
+    "decision": "no_trade",
+    "p_up": 0.51,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "bullish",
+    "confiance": 51,
+    "decision": "no_trade",
+    "p_up": 0.51,
+    "scenarios": [],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-08-24",
+   "y": 1,
+   "regime_vol": "basse",
+   "regime_tendance": "hausse",
+   "A": {
+    "biais": "bullish",
+    "confiance": 52.459999999999994,
+    "decision": "bullish",
+    "p_up": 0.5246,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "va_rejection",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "asia_break",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "B": {
+    "biais": "bullish",
+    "confiance": 52,
+    "decision": "no_trade",
+    "p_up": 0.52,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "bullish",
+    "confiance": 52,
+    "decision": "no_trade",
+    "p_up": 0.52,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "bullish",
+    "confiance": 53,
+    "decision": "no_trade",
+    "p_up": 0.53,
+    "scenarios": [],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-09-01",
+   "y": 0,
+   "regime_vol": "basse",
+   "regime_tendance": "hausse",
+   "A": {
+    "biais": "bearish",
+    "confiance": 52.459999999999994,
+    "decision": "bearish",
+    "p_up": 0.47540000000000004,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "va_rejection",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "asia_break",
+      "direction": "short",
+      "statut": "trade",
+      "r": 1.9145,
+      "conditions": [
+       [
+        "asia_range",
+        "2026-09-01T06:00:00+00:00"
+       ],
+       [
+        "break_close",
+        "2026-09-01T07:45:00+00:00"
+       ]
+      ]
+     }
+    ],
+    "r_jour": 1.9145
+   },
+   "B": {
+    "biais": "bearish",
+    "confiance": 53,
+    "decision": "no_trade",
+    "p_up": 0.47,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "bearish",
+    "confiance": 53,
+    "decision": "no_trade",
+    "p_up": 0.47,
+    "scenarios": [],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-09-03",
+   "y": 1,
+   "regime_vol": "moyenne",
+   "regime_tendance": "hausse",
+   "A": {
+    "biais": "bullish",
+    "confiance": 52.459999999999994,
+    "decision": "bullish",
+    "p_up": 0.5246,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "va_rejection",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "asia_break",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "B": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "neutral",
+    "p_up": 0.5461,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "neutral",
+    "p_up": 0.5461,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-09-15",
+   "y": 0,
+   "regime_vol": "moyenne",
+   "regime_tendance": "baisse",
+   "A": {
+    "biais": "bearish",
+    "confiance": 52.459999999999994,
+    "decision": "bearish",
+    "p_up": 0.47540000000000004,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "va_rejection",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "asia_break",
+      "direction": "short",
+      "statut": "trade",
+      "r": 1.9392,
+      "conditions": [
+       [
+        "asia_range",
+        "2026-09-15T06:00:00+00:00"
+       ],
+       [
+        "break_close",
+        "2026-09-15T07:45:00+00:00"
+       ]
+      ]
+     }
+    ],
+    "r_jour": 1.9392
+   },
+   "B": {
+    "biais": "bearish",
+    "confiance": 54,
+    "decision": "bearish",
+    "p_up": 0.45999999999999996,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "bearish",
+    "confiance": 52,
+    "decision": "bearish",
+    "p_up": 0.48,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "bearish",
+    "confiance": 54,
+    "decision": "bearish",
+    "p_up": 0.45999999999999996,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-09-18",
+   "y": 1,
+   "regime_vol": "moyenne",
+   "regime_tendance": "baisse",
+   "A": {
+    "biais": "bullish",
+    "confiance": 52.459999999999994,
+    "decision": "bullish",
+    "p_up": 0.5246,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "va_rejection",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "asia_break",
+      "direction": "long",
+      "statut": "trade",
+      "r": 1.5828,
+      "conditions": [
+       [
+        "asia_range",
+        "2026-09-18T06:00:00+00:00"
+       ],
+       [
+        "break_close",
+        "2026-09-18T07:15:00+00:00"
+       ]
+      ]
+     }
+    ],
+    "r_jour": 1.5828
+   },
+   "B": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "neutral",
+    "p_up": 0.5461,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "neutral",
+    "p_up": 0.5461,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "neutral",
+    "p_up": 0.5461,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-09-23",
+   "y": 0,
+   "regime_vol": "basse",
+   "regime_tendance": "baisse",
+   "A": {
+    "biais": "bullish",
+    "confiance": 52.459999999999994,
+    "decision": "bullish",
+    "p_up": 0.5246,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "va_rejection",
+      "direction": "long",
+      "statut": "trade",
+      "r": -1.104,
+      "conditions": [
+       [
+        "prev_day_profile",
+        "2026-09-23T10:00:00+00:00"
+       ],
+       [
+        "wick_beyond_edge",
+        "2026-09-23T10:15:00+00:00"
+       ],
+       [
+        "close_back_inside",
+        "2026-09-23T10:15:00+00:00"
+       ],
+       [
+        "rr_to_poc",
+        "2026-09-23T10:15:00+00:00"
+       ]
+      ]
+     },
+     {
+      "setup": "asia_break",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": -1.104
+   },
+   "B": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "neutral",
+    "p_up": 0.5461,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "neutral",
+    "p_up": 0.5461,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "neutral",
+    "p_up": 0.5461,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-09-24",
+   "y": 0,
+   "regime_vol": "basse",
+   "regime_tendance": "baisse",
+   "A": {
+    "biais": "bearish",
+    "confiance": 52.459999999999994,
+    "decision": "bearish",
+    "p_up": 0.47540000000000004,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "va_rejection",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "asia_break",
+      "direction": "short",
+      "statut": "trade",
+      "r": -0.3753,
+      "conditions": [
+       [
+        "asia_range",
+        "2026-09-24T06:00:00+00:00"
+       ],
+       [
+        "break_close",
+        "2026-09-24T08:30:00+00:00"
+       ]
+      ]
+     }
+    ],
+    "r_jour": -0.3753
+   },
+   "B": {
+    "biais": "bearish",
+    "confiance": 54,
+    "decision": "bearish",
+    "p_up": 0.45999999999999996,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "bearish",
+    "confiance": 52,
+    "decision": "no_trade",
+    "p_up": 0.48,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "bearish",
+    "confiance": 55,
+    "decision": "bearish",
+    "p_up": 0.44999999999999996,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-10-13",
+   "y": 0,
+   "regime_vol": "basse",
+   "regime_tendance": "baisse",
+   "A": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "B": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-10-23",
+   "y": 0,
+   "regime_vol": "basse",
+   "regime_tendance": "baisse",
+   "A": {
+    "biais": "bearish",
+    "confiance": 52.459999999999994,
+    "decision": "bearish",
+    "p_up": 0.47540000000000004,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "va_rejection",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "asia_break",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "B": {
+    "biais": "bearish",
+    "confiance": 52,
+    "decision": "bearish",
+    "p_up": 0.48,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "bearish",
+    "confiance": 53,
+    "decision": "bearish",
+    "p_up": 0.47,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "bearish",
+    "confiance": 55,
+    "decision": "bearish",
+    "p_up": 0.44999999999999996,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-10-28",
+   "y": 1,
+   "regime_vol": "basse",
+   "regime_tendance": "baisse",
+   "A": {
+    "biais": "bullish",
+    "confiance": 52.459999999999994,
+    "decision": "bullish",
+    "p_up": 0.5246,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "trade",
+      "r": 0.2096,
+      "conditions": [
+       [
+        "pool",
+        "2026-10-28T17:45:00+00:00"
+       ],
+       [
+        "sweep",
+        "2026-10-28T18:00:00+00:00"
+       ],
+       [
+        "reclaim",
+        "2026-10-28T18:30:00+00:00"
+       ],
+       [
+        "trigger_close",
+        "2026-10-28T18:40:00+00:00"
+       ]
+      ]
+     },
+     {
+      "setup": "va_rejection",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "asia_break",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0.2096
+   },
+   "B": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "neutral",
+    "p_up": 0.5461,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "trade",
+      "r": 0.2096,
+      "conditions": [
+       [
+        "pool",
+        "2026-10-28T17:45:00+00:00"
+       ],
+       [
+        "sweep",
+        "2026-10-28T18:00:00+00:00"
+       ],
+       [
+        "reclaim",
+        "2026-10-28T18:30:00+00:00"
+       ],
+       [
+        "trigger_close",
+        "2026-10-28T18:40:00+00:00"
+       ]
+      ]
+     },
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0.2096
+   },
+   "C": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-10-29",
+   "y": 0,
+   "regime_vol": "basse",
+   "regime_tendance": "baisse",
+   "A": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "B": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "neutral",
+    "p_up": 0.5461,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "undecided",
+    "confiance": null,
+    "decision": "no_trade",
+    "p_up": 0.5461,
+    "scenarios": [],
+    "r_jour": 0
+   }
+  },
+  {
+   "jour": "2026-10-30",
+   "y": 0,
+   "regime_vol": "basse",
+   "regime_tendance": "baisse",
+   "A": {
+    "biais": "bearish",
+    "confiance": 52.459999999999994,
+    "decision": "bearish",
+    "p_up": 0.47540000000000004,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "va_rejection",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "asia_break",
+      "direction": "short",
+      "statut": "trade",
+      "r": -1.0498,
+      "conditions": [
+       [
+        "asia_range",
+        "2026-10-30T06:00:00+00:00"
+       ],
+       [
+        "break_close",
+        "2026-10-30T08:15:00+00:00"
+       ]
+      ]
+     }
+    ],
+    "r_jour": -1.0498
+   },
+   "B": {
+    "biais": "bearish",
+    "confiance": 52,
+    "decision": "bearish",
+    "p_up": 0.48,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "C": {
+    "biais": "bearish",
+    "confiance": 51,
+    "decision": "neutral",
+    "p_up": 0.49,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     },
+     {
+      "setup": "eq_sweep",
+      "direction": "long",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   },
+   "C_brouillon": {
+    "biais": "bearish",
+    "confiance": 53,
+    "decision": "bearish",
+    "p_up": 0.47,
+    "scenarios": [
+     {
+      "setup": "eq_sweep",
+      "direction": "short",
+      "statut": "pas de déclencheur",
+      "r": null,
+      "conditions": []
+     }
+    ],
+    "r_jour": 0
+   }
+  }
+ ],
+ "exploratoire": {
+  "C_brouillon": "évalué hors critères (effet du contradicteur)"
+ }
+}
