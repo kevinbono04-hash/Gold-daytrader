@@ -130,3 +130,23 @@ troncature) ; aucune donnée inventée ; aucune significativité affirmée sans 
 - **2026-12-02, avant l'étape 1 — précision (pas un changement)** : lorsque la règle A est
   `undecided`, sa décision est `no_trade` (aucun setup du catalogue n'est « neutre ») ; elle n'a
   donc des scénarios que les jours directionnels.
+- **2026-12-03, après l'étape 1 — erreur de décompte (pas un changement)** : la section 6
+  annonçait « 171 jours ouvrés » pour le test. Le décompte exact des jours ouvrés avec données
+  du 2026-03-01 au 2026-12-01 est **197**. La période, la règle et le code sont inchangés ; seul
+  le chiffre annoncé était faux. Les 30 jours de l'étape 2 restent ceux tirés ci-dessus.
+- **2026-12-03, pendant l'étape 2 — interruptions de quota** : la limite d'usage des agents LLM
+  (fenêtre de 5 h) a interrompu plusieurs agents avant qu'ils n'écrivent leur fichier. Un agent
+  interrompu n'a rien produit ; il est **relancé avec la même consigne** (même fichiers autorisés,
+  même jour). Aucun plan déjà écrit n'a été régénéré ni retouché, et aucun résultat n'avait été
+  calculé à ce moment (le calcul ne se fait qu'après le gel des plans).
+- **2026-12-03, pendant l'étape 2 — correctif du chargeur (pas un changement de méthode)** :
+  `director/io.py::load_run` plantait sur `computed/setup_stats.json` (fichier du labo, sans
+  champ `module`). Il ignore désormais ces fichiers ; test ajouté
+  (`test_load_run_ignores_non_compute_files`). Le contenu vu par les agents est inchangé.
+- **2026-12-03, pendant l'étape 2 — détail du déroulé de C (précision)** : pour chaque jour,
+  (1) l'agent `director-catalog` écrit `plan_C_draft.json` à partir des rapports
+  `macro-event-risk` et `market-structure` et de la matrice des preuves ; (2) l'agent
+  `contrarian` lit ce brouillon et écrit `agents/contrarian.json` ; (3) le **même** agent
+  Director (même contexte, relancé par message) lit le contradicteur et écrit `plan_C.json`, en
+  acceptant ou réfutant chaque objection. B et C n'ont jamais accès au plan de l'autre système.
+  Seul `plan_C.json` est évalué ; le brouillon est conservé pour mesurer l'effet du contradicteur.
