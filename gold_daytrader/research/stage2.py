@@ -1,8 +1,11 @@
 """Étape 2 : comparaison appariée A (règle naïve) / B (Director seul) / C (multi-agents).
 
-1. `freeze` : empreinte SHA-256 de chaque plan_B.json / plan_C.json, enregistrée AVANT tout calcul
-   d'issue (docs/phase5b/results/plans_manifest.json).
+1. `freeze` : empreinte SHA-256 de chaque plan_B.json / plan_C.json (et du brouillon de C),
+   enregistrée AVANT tout calcul d'issue (docs/phase5b/results/plans_manifest.json).
 2. `evaluate` : vérifie les empreintes, puis calcule les issues (mêmes données, mêmes règles).
+
+Le brouillon de C (`plan_C_draft.json`, avant contradicteur) est évalué à titre **exploratoire**
+seulement : il ne compte pour aucun critère (S1/S2/S3) et sert à mesurer l'effet du contradicteur.
 """
 
 from __future__ import annotations
@@ -25,6 +28,8 @@ from .metrics import accuracy, brier, bss_with_ci, p_up, paired_diff_ci, trade_s
 from .stage1 import SignalBank, a_bias
 
 SYSTEMS = ("B", "C")
+EXPLORATORY = {"C_brouillon": "plan_C_draft.json"}  # hors critères
+PLAN_GLOB = ("plan_B.json", "plan_C.json", "plan_C_draft.json")
 
 
 def sha256(p: Path) -> str:
@@ -32,7 +37,8 @@ def sha256(p: Path) -> str:
 
 
 def freeze(root: Path, out: Path) -> dict[str, str]:
-    manifest = {str(p.relative_to(root)): sha256(p) for p in sorted(root.glob("*/plan_[BC].json"))}
+    files = sorted(p for name in PLAN_GLOB for p in root.glob(f"*/{name}"))
+    manifest = {str(p.relative_to(root)): sha256(p) for p in files}
     out.write_text(json.dumps({"cree_le": datetime.now().astimezone().isoformat(), "plans": manifest}, indent=1) + "\n")
     return manifest
 
@@ -81,8 +87,9 @@ def evaluate_stage2(
             else [(s, "long" if ba == "bullish" else "short") for s in params if catalog[s]["status"] != "quarantined"]
         )
         entries = {"A": (ba, 100 * conf_a, scen_a, "no_trade" if ba == "undecided" else ba)}
-        for sysname in SYSTEMS:
-            f = run / f"plan_{sysname}.json"
+        plan_files = {sysname: f"plan_{sysname}.json" for sysname in SYSTEMS} | EXPLORATORY
+        for sysname, fname in plan_files.items():
+            f = run / fname
             if f.exists():
                 pl = load_plan(f)
                 entries[sysname] = (
@@ -127,7 +134,8 @@ def evaluate_stage2(
     common = [r for r in rows if all(s in r for s in ("A", *SYSTEMS))]
     res: dict[str, Any] = {"jours_communs": len(common), "p0": p0, "systemes": {}, "comparaisons": {}, "detail": rows}
     y = [r["y"] for r in common]
-    for s in ("A", *SYSTEMS):
+    explo = [s for s in EXPLORATORY if common and all(s in r for r in common)]
+    for s in ("A", *SYSTEMS, *explo):
         p = [r[s]["p_up"] for r in common]
         trades = [o["r"] for r in common for o in r[s]["scenarios"] if o["statut"] == "trade"]
         bss, ci = bss_with_ci(p, y, p0) if common else (None, None)
@@ -143,7 +151,8 @@ def evaluate_stage2(
             "scenarios_proposes": sum(len(r[s]["scenarios"]) for r in common),
             "trades_confirmes": trade_stats(trades),
         }
-    for a, b in (("C", "A"), ("C", "B"), ("B", "A")):
+    pairs = [("C", "A"), ("C", "B"), ("B", "A")] + [("C", e) for e in explo]
+    for a, b in pairs:
         if not common:
             break
 
@@ -156,4 +165,5 @@ def evaluate_stage2(
                 [r[a]["r_jour"] for r in common], [r[b]["r_jour"] for r in common]
             ),
         }
+    res["exploratoire"] = {e: "évalué hors critères (effet du contradicteur)" for e in explo}
     return res

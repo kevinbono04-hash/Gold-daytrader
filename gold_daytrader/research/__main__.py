@@ -2,6 +2,8 @@
 
 python -m gold_daytrader.research qc      : contrôle qualité de l'historique long
 python -m gold_daytrader.research stage1  : walk-forward, test final, système A
+python -m gold_daytrader.research freeze  : gel SHA-256 des plans B/C (avant toute issue)
+python -m gold_daytrader.research stage2  : comparaison appariée A/B/C (vérifie le gel)
 """
 
 from __future__ import annotations
@@ -23,10 +25,12 @@ from ..schemas.config import load_config
 from .days import build_days
 from .engine import load_catalog
 from .stage1 import TEST, TRAIN, run_stage1
+from .stage2 import evaluate_stage2, freeze
 
 M5 = "tests/fixtures/xauusd/long_XAUUSD_M5.csv.gz"
 H1 = "tests/fixtures/xauusd/long_XAUUSD_H1.csv.gz"
 OUT = Path("docs/phase5b/results")
+RUNS_5B = Path("runs/5b")
 
 
 def load_bars(path: str) -> pd.DataFrame:
@@ -72,9 +76,13 @@ def qc(m5: pd.DataFrame, h1: pd.DataFrame) -> dict[str, Any]:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser()
-    p.add_argument("cmd", choices=["qc", "stage1"])
+    p.add_argument("cmd", choices=["qc", "stage1", "freeze", "stage2"])
     a = p.parse_args(argv)
     OUT.mkdir(parents=True, exist_ok=True)
+    if a.cmd == "freeze":
+        man = freeze(RUNS_5B, OUT / "plans_manifest.json")
+        print(f"{len(man)} plans gelés -> {OUT / 'plans_manifest.json'}")
+        return 0
     m5, h1 = load_bars(M5), load_bars(H1)
     if a.cmd == "qc":
         res = qc(m5, h1)
@@ -82,6 +90,13 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(res, ensure_ascii=False, indent=1))
         return 0
     cfg = load_config("config")
+    if a.cmd == "stage2":
+        days2 = build_days(m5, h1, TRAIN[0], TEST[1], {k: v for k, v in cfg.settings.compute.swing_lookback.items()})
+        s1 = json.loads((OUT / "stage1.json").read_text())
+        res2 = evaluate_stage2(RUNS_5B, days2, s1, m5, OUT / "plans_manifest.json")
+        (OUT / "stage2.json").write_text(json.dumps(res2, ensure_ascii=False, indent=1, default=str) + "\n")
+        print(json.dumps({k: v for k, v in res2.items() if k != "detail"}, ensure_ascii=False, indent=1, default=str))
+        return 0
     setups = load_setups("config/setups.yaml")
     days = build_days(m5, h1, TRAIN[0], TEST[1], {k: v for k, v in cfg.settings.compute.swing_lookback.items()})
     res = run_stage1(m5, days, setups, cfg.settings, load_catalog(), cfg.risk.contract.tick_size, OUT)
