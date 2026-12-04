@@ -2,7 +2,7 @@
   "run_id": "2026-12-04T13:49:10Z",
   "plan_file": "plan_update_1.json",
   "plan_sha256": "8487827b5a30a0ceb57c0027d4aa6b235472baf742ecc400afed0fe67f7b784d",
-  "data_until": null,
+  "data_until": "2026-12-04T13:55:00Z",
   "final": false,
   "scenarios": [
     {
@@ -10,18 +10,55 @@
       "label": "NON TESTÉ",
       "status": "EN ATTENTE",
       "confirmation": "non observée",
-      "events": []
+      "events": [
+        {
+          "time": "2026-12-04T13:55:00Z",
+          "kind": "zone_atteinte",
+          "price": 3712.34042,
+          "detail": ""
+        }
+      ]
     },
     {
       "scenario_id": "S2",
       "label": "NON TESTÉ",
       "status": "EN ATTENTE",
       "confirmation": "non observée",
-      "events": []
+      "events": [
+        {
+          "time": "2026-12-04T13:55:00Z",
+          "kind": "zone_atteinte",
+          "price": 3712.34042,
+          "detail": ""
+        }
+      ]
     }
   ],
-  "levels": [],
-  "notes": [
-    "Aucune bougie 5m après as_of : rien à suivre pour l'instant."
-  ]
+  "levels": [
+    {
+      "time": "2026-12-04T13:55:00Z",
+      "kind": "touche",
+      "level_label": "Plus haut de la séance US",
+      "level_price": 3712.50371,
+      "importance": "haute",
+      "distance_usd": null
+    },
+    {
+      "time": "2026-12-04T13:55:00Z",
+      "kind": "touche",
+      "level_label": "CHoCH haussier 1D",
+      "level_price": 3703.97807,
+      "importance": "haute",
+      "distance_usd": null
+    },
+    {
+      "time": "2026-12-04T13:55:00Z",
+      "kind": "approche",
+      "level_label": "LVN 5 jours (TPO)",
+      "level_price": 3701.5,
+      "importance": "haute",
+      "distance_usd": 1.93
+    }
+  ],
+  "notes": []
 }
