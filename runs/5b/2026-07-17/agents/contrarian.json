@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-07-17T07:00:00+02:00",
+  "as_of": "2026-07-17T07:00:00+02:00",
+  "status": "ok",
+  "summary": "Le brouillon (undecided, no_trade) est solide : G5 est compté une seule fois, la confiance de 50 % correspond à un groupe structurel mixte face à un canal taux faible, et le calendrier manuel périmé est signalé. Le scénario le plus sous-estimé est un retour haussier vers la valeur de la veille : sweep réintégré des equal lows 15m, creux 5m plus haut et proximité des creux 1D de fin juin. Deux réserves mineures, sans effet sur la conclusion : le 1H baissier repose sur une suite de CHoCH qui alternent depuis le 14/07, avec un spike signalé ce jour-là, et les taux FRED datent du 15/07, donc d'avant la cassure 4H du 16/07.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario sous-estimé (hypothèse) : retour haussier intraday vers la valeur de la veille. Les equal lows 15m 3980.00159 ont été balayés (extrême 3971.5636) puis réintégrés à 03:15 UTC, et le CHoCH haussier 15m a clôturé à 4000.16004. Le dernier creux 5m (3980.0995, 04:40 UTC) est au-dessus du creux du sweep (3971.5636). Cibles possibles au-dessus : VAL veille 3989.5, puis asia_high 4008.6587 (proche de la LVN veille 4007.5). Ce n'est pas un signal : il manque un déclencheur du catalogue, car eq_sweep est déjà consommé et aucun pool 15m d'equal highs n'est intact.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/liquidity.json#sweeps[eql_15m_0]", "timestamp": "2026-07-17T05:00:00Z", "value": "level 3980.00159 ; extreme 3971.5636 ; reclaim 2026-07-17T03:15:00Z", "proxy": true},
+        {"source": "computed/structure.json#swing_low_5m_0", "timestamp": "2026-07-17T05:00:00Z", "value": 3980.0995, "proxy": true},
+        {"source": "computed/structure.json#last_break_15m", "timestamp": "2026-07-17T05:00:00Z", "value": "choch bullish 3996.004, close 4000.16004", "proxy": true},
+        {"source": "computed/volume_profile.json#lvn_prev_day_0", "timestamp": "2026-07-17T05:00:00Z", "value": 4007.5, "proxy": true}
+      ],
+      "depends_on_data": ["computed/liquidity.json", "computed/structure.json", "computed/volume_profile.json", "twelvedata:XAU/USD:M5"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Hypothèse : la baisse 1D arrive sur une zone de creux 1D de fin juin (3961.49428 le 23/06, 3949.44708 le 29/06), juste sous le PDL 3968.99714. Cassé, le PDL n'ouvre donc qu'une liquidité baissière limitée avant ces anciens supports. Cela réduit le potentiel d'une poursuite baissière en scalping sous le PDL, sans valider de biais haussier.",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#swing_low_1d_3", "timestamp": "2026-07-17T05:00:00Z", "value": 3961.49428, "proxy": true},
+        {"source": "computed/structure.json#swing_low_1d_2", "timestamp": "2026-07-17T05:00:00Z", "value": 3949.44708, "proxy": true},
+        {"source": "computed/sessions.json#pdl", "timestamp": "2026-07-17T05:00:00Z", "value": 3968.99714, "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "computed/sessions.json", "twelvedata:XAU/USD:H1"]
+    }
+  ],
+  "levels": [
+    {"label": "VAL veille (TPO)", "price": 3989.5, "source_ref": "computed/volume_profile.json#val_prev_day"},
+    {"label": "Plus haut Asie (en cours)", "price": 4008.6587, "source_ref": "computed/sessions.json#asia_high"},
+    {"label": "Creux 5m post-sweep", "price": 3980.0995, "source_ref": "computed/structure.json#swing_low_5m_0", "timeframe": "5m"},
+    {"label": "Plus bas de la veille (PDL)", "price": 3968.99714, "source_ref": "computed/sessions.json#pdl", "timeframe": "1D"},
+    {"label": "Swing bas 1D (23/06)", "price": 3961.49428, "source_ref": "computed/structure.json#swing_low_1d_3", "timeframe": "1D"},
+    {"label": "Swing bas 1D (29/06)", "price": 3949.44708, "source_ref": "computed/structure.json#swing_low_1d_2", "timeframe": "1D"}
+  ],
+  "challenges": [
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-01",
+      "argument": "Le brouillon place MS-01 en evidence_for. Or la tendance 1H « bearish » repose sur des CHoCH qui alternent : haussier le 14/07 13:00, baissier le 15/07 02:00, haussier le 15/07 13:00, baissier le 16/07 13:00 UTC. De plus, data_quality signale un spike M5 le 14/07 à 12:30 UTC (écart 67.66), juste avant le CHoCH haussier 1H du 14/07. La composante 1H est donc peu persistante. Cela renforce l'abstention plutôt que de la contester.",
+      "evidence": [
+        {"source": "computed/structure.json#timeframes[1H].recent_events", "timestamp": "2026-07-17T05:00:00Z", "value": "choch bullish 2026-07-14T13:00Z ; choch bearish 2026-07-15T02:00Z ; choch bullish 2026-07-15T13:00Z ; choch bearish 2026-07-16T13:00Z", "proxy": true},
+        {"source": "data_quality.json#spikes(xauusd_bars)", "timestamp": "2026-07-17T05:00:00Z", "value": "14/07 12:30 UTC écart 67.66", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-03",
+      "argument": "G2 est le seul groupe que la matrice classe « bullish ». Mais les variations DGS2 (1j -5 pb) s'arrêtent au 2026-07-15 : elles sont antérieures au BOS baissier 4H du 16/07 13:00 UTC et ne reflètent pas la dernière jambe. Ce n'est pas stale au sens du seuil, mais il y a un décalage d'une séance. Cela confirme le poids faible que le brouillon donne à G2.",
+      "evidence": [
+        {"source": "data_quality.json#freshness:DGS2", "timestamp": "2026-07-16T22:00:00Z", "value": "dernière valeur 2026-07-15 = 4.13"},
+        {"source": "computed/structure.json#last_break_4h", "timestamp": "2026-07-17T05:00:00Z", "value": "bos bearish 4016.65246, break 2026-07-16T13:00:00Z", "proxy": true}
+      ]
+    }
+  ],
+  "invalidations": [
+    "CTR-01 est réfuté par une clôture 15m sous asia_low (computed/sessions.json#asia_low) sans réintégration : le sweep des equal lows est alors invalidé.",
+    "CTR-01 gagne un déclencheur, et le no_trade devrait être réexaminé, si les clôtures 15m sont acceptées au-dessus de la VAL veille (computed/volume_profile.json#val_prev_day) puis qu'une clôture dépasse asia_high (computed/sessions.json#asia_high) en séance de Londres, seulement si un setup du catalogue se déclenche.",
+    "CTR-02 est réfuté par une clôture 1D sous le swing bas 1D du 29/06 (computed/structure.json#swing_low_1d_2).",
+    "L'abstention est confirmée, et non réfutée, en l'absence de déclencheur du catalogue ; elle tombe si un calendrier officiel révèle un événement de rang 1 non saisi."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique long)", "proxy": true, "status": "ok", "timestamp": "2026-07-17T05:00:00Z"},
+      {"name": "twelvedata:XAU/USD:H1 (historique long)", "proxy": true, "status": "ok", "timestamp": "2026-07-17T05:00:00Z"},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "proxy": false, "status": "ok", "timestamp": "2026-07-16T22:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "proxy": false, "status": "stale", "timestamp": "2026-01-01T00:00:00Z"}
+    ],
+    "missing": [
+      "Statistiques d'entraînement citées par le brouillon (règle A 52.5 %, R moyens des setups) : fichier source non ouvert dans ce rejeu, non revérifiées",
+      "futures:GC (écart XAUUSD vs GC non vérifié)",
+      "volume réel (profil TPO uniquement)"
+    ],
+    "warnings": [
+      "Tous les constats CTR proviennent des mêmes bougies XAU/USD (groupe G5) : aucune preuve indépendante supplémentaire.",
+      "Spikes M5 signalés le 10/07, le 12/07 et le 14/07 (data_quality warn)."
+    ]
+  }
+}

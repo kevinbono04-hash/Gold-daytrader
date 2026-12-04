@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-05-21T07:00:00+02:00",
+  "as_of": "2026-05-21T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Révision après contradicteur : je passe de bearish 55 à undecided. Les seules preuves baissières sont deux groupes (G1 taux, G4 bougies XAU), un groupe = une preuve, et chacun est affaibli. Le setup restant (eq_sweep, 50.6 %, R +0.0198, n=77) n'a ni avantage mesurable ni pool déclenchable. Décision no_trade. CTR-01 accepté : le prix de référence 4538.54662 est déjà repassé au-dessus du CHoCH 15m 4534.60488 et du BOS 5m 4531.85897, donc la suite baissière du sweep (MS-03) n'est pas confirmée. CTR-02 accepté : G1 s'arrête au 2026-05-19 et ne voit pas la séance du 20/05, où l'or est remonté du PDL 4454.14458 au PDC 4544.05897 ; le vent contraire des taux n'est donc pas vérifiable à as_of. Objection sur MS-02 acceptée : « rebond 1H invalidé » était exagéré, et l'invalidation 15m du brouillon est presque remplie. Objection sur MAC-05 (double comptage) acceptée : je ne liste plus qu'un identifiant par groupe. Objection sur MS-03 (confiance contre avantage) acceptée : un biais à 55 % sans scénario déclenchable n'était pas justifié face à undecided. Objection sur MAC-01 acceptée en partie : les données ne sont pas périmées au sens du seuil, mais la force 2 suppose une poursuite des taux non observable.",
+  "decision": "no_trade",
+  "statistical_probability": null,
+  "catalog_scenarios": [],
+  "evidence_for": ["MAC-01", "MS-01"],
+  "evidence_against": ["CTR-01", "CTR-02", "MS-02"],
+  "unresolved_conflicts": [
+    "G4 (mêmes bougies XAU) : 1D/4H bearish contre 1H bullish, et le 15m/5m baissier est déjà en partie repris par le prix.",
+    "G1 : taux réels et nominaux en hausse jusqu'au 2026-05-19 avec une corrélation as_expected, mais l'or a rebondi le 20/05 et revient à l'ouverture de semaine 4540.07868 ; la valeur FRED du 20/05 n'est pas disponible à as_of.",
+    "Calendrier manuel vide sur 48 h (fichier daté du 2026-01-01) : l'absence d'événements n'est pas garantie."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Aucun biais au-dessus de 50 % : deux groupes baissiers, chacun affaibli (G1 sans la séance du 20/05, G4 en conflit interne et déclencheur 15m repris).",
+      "Aucun setup du catalogue n'a d'avantage d'entraînement exploitable : eq_sweep à R +0.0198 sans pool d'equal highs intact, va_rejection à R -0.0305, asia_break à R -0.1956, bos_retest en quarantaine.",
+      "Calendrier macro du jour non fiable."
+    ]
+  },
+  "abstain_when": [
+    "Toute la journée du 2026-05-21 (no_trade).",
+    "Publication macro US de rang 1 ou 2 découverte en séance."
+  ],
+  "plan_invalidated_if": [
+    "Pour une relecture baissière : clôture 15m sous 4527.55014 (asia_low), qui confirmerait le CHoCH 15m par un plus bas plus bas.",
+    "Pour une relecture haussière : clôtures 15m tenues au-dessus de 4534.60488 avec acceptation dans la valeur du jour, puis clôture 1H au-dessus de 4571.01065.",
+    "Publication FRED du 2026-05-20 : un repli de DFII10/DGS2 retirerait G1 des preuves baissières ; une hausse confirmée suivie d'une cassure sous 4502.5 (VAH de la veille) le renforcerait."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

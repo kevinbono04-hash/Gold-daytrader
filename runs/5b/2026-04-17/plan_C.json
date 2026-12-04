@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-04-17T07:00:00+02:00",
+  "as_of": "2026-04-17T07:00:00+02:00",
+  "bias": "bullish",
+  "confidence_pct": 52,
+  "confidence_rationale": "Une seule famille de preuves directionnelles (G5, bougies XAU/USD proxy) : tendance haussière 1D à 5m, sweep nocturne du PDL réintégré puis CHoCH haussier 1H, liquidité intacte au-dessus (PDH / EQH 1H) ; les taux (G2, G4) ne comptent pas, car la corrélation or/taux est 'weak' sur 60 jours. Seule base chiffrée : règle A (4H = 1H, tous deux haussiers à as_of) juste 52,5 % des jours à l'entraînement (n = 305). Objection du contradicteur sur MS-04 acceptée en partie : le 1H n'est haussier que depuis la barre de as_of, donc le biais est conditionnel et la confiance passe de 53 à 52 ; je ne passe pas à 'undecided', car la condition de la règle A est bien remplie à as_of. Objection sur MS-01 acceptée : le plus haut 4H inférieur (4838.06 contre 4869.58) et le creux 4H percé sans clôture montrent que le 4H n'apporte pas de preuve de poursuite en plus ; ce n'était déjà pas compté comme une preuve à part (même groupe G5). CTR-01 accepté comme scénario opposé plausible et ajouté aux preuves contre, mais il vient des mêmes bougies (G5) et n'a pas de cible de liquidité vendeuse proche. CTR-02 accepté : il confirme qu'il n'y a pas de base pour un biais baissier.",
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [],
+  "evidence_for": ["MS-01", "MS-04"],
+  "evidence_against": ["MS-02", "CTR-01"],
+  "unresolved_conflicts": [
+    "CTR-01 contre MS-04 (même groupe G5) : séquence 1H descendante depuis le 16/04 et CHoCH 1H fixé à l'extrême d'un sweep haussier déjà réintégré, face au sweep du PDL suivi d'un CHoCH haussier ; ce conflit n'est pas tranché avant des clôtures 1H au-dessus du plus haut Asie ou sous le CHoCH 1H.",
+    "MS-02 / défi sur MS-04 : le CHoCH haussier 1H date de la barre de as_of et n'est pas encore confirmé ; le prix de référence est sous le plus haut Asie et à peine au-dessus de la VAL de la veille.",
+    "MS-03 : le PDL est marqué 'broken' dans pools mais figure aussi dans sweeps (statut incohérent).",
+    "MAC-01 : calendrier manuel vide sur 48 h mais non vérifié pour le 2026-04-17.",
+    "Aucun setup du catalogue n'est à la fois dans le sens du biais et à espérance positive sur l'entraînement : va_rejection R moyen -0,0305 (n = 389), asia_break -0,1956 (n = 270), eq_sweep 0,0198 (n = 77, quasi nul) ne jouerait ici qu'en vente sur les equal highs 1H / PDH."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Une seule famille de données indépendante (G5) porte le biais, et elle contient aussi le scénario opposé (CTR-01) ; macro neutre ou unclear, corrélation or/taux faible sur 60 jours.",
+      "Probabilité du biais (52 %) quasi égale à 50 % et conditionnelle à un CHoCH 1H non confirmé.",
+      "Pas de setup du catalogue dans le sens du biais avec un R moyen positif sur l'entraînement.",
+      "Calendrier économique non vérifié pour la date ; prix = proxy OTC, écart XAUUSD/GC non vérifié."
+    ]
+  },
+  "abstain_when": [
+    "Événement macro de rang 1 ou 2 découvert pour le 2026-04-17 (calendrier manuel non vérifié).",
+    "Données de prix dégradées (spikes, trous) pendant la séance de Londres.",
+    "Prix bloqué entre le CHoCH 1H et le plus haut Asie, sans acceptation d'un côté : aucune lecture directionnelle exploitable."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H sous le dernier CHoCH haussier 1H (computed/structure.json#last_break_1h) : la condition de la règle A ne tient plus et le biais haussier n'a plus de base chiffrée.",
+    "Clôture 4H sous le dernier creux 4H (computed/structure.json#swing_low_4h_1) : biais haussier réfuté.",
+    "Clôture 1H sous le plus bas Asie (computed/sessions.json#asia_low) : la lecture haussière intraday est invalidée (MS-04).",
+    "Apparition d'un conflit de tendance entre unités de temps dans computed/structure.json."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

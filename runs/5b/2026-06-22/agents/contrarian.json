@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-06-22T07:00:00+02:00",
+  "as_of": "2026-06-22T07:00:00+02:00",
+  "status": "ok",
+  "summary": "La décision no_trade est solide et ne doit pas changer, mais le biais baissier à 54 % est surévalué : G5 n'est pas une preuve baissière nette (1H/15m/5m haussiers, prix au-dessus de la VAH de la veille et de l'ouverture du jour/de la semaine), et G1 repose sur des variations 5j/20j alors que la dernière observation des taux est en baisse. Le scénario sous-estimé est une reprise haussière intraday après balayage des equal lows 15m et CHoCH 1H. Un biais undecided serait plus cohérent avec un seul groupe directionnel non contesté.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé (haussier intraday) : les equal lows internes 15m (4143.36027 / 4144.90591) ont été balayés dimanche soir, puis CHoCH haussiers 15m (4164.58437), 1H (4183.38096) et 5m (4178.59504) ; le prix de référence 4181.30687 est au-dessus de l'ouverture du jour et de la semaine 4156.55584, au-dessus de la VAH de la veille 4178.5, et le POC du jour a migré à 4177.5. Lecture possible : prise de liquidité vendeuse puis renversement, avec acceptation au-dessus de la valeur de la veille comme confirmation à attendre.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#last_break_1h", "timestamp": "2026-06-22T05:00:00Z", "value": 4183.38096, "proxy": true},
+        {"source": "computed/sessions.json#day_open", "timestamp": "2026-06-22T05:00:00Z", "value": 4156.55584, "proxy": true},
+        {"source": "computed/sessions.json (reference_price)", "timestamp": "2026-06-22T05:00:00Z", "value": 4181.30687, "proxy": true},
+        {"source": "computed/volume_profile.json#vah_prev_day", "timestamp": "2026-06-22T05:00:00Z", "value": 4178.5, "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "computed/sessions.json", "computed/volume_profile.json", "twelvedata:XAU/USD"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Le signal taux n'est pas uniformément baissier : sur la dernière observation (2026-06-18), DFII10 -2 pb, DGS10 -3 pb, DGS2 -1 pb ; sur 20 jours DGS10 est à -11 pb. Seules les variations 5j/20j de DFII10 et 5j/20j de DGS2 sont haussières pour les taux. Le signal est daté de 4 jours calendaires et a déjà pu être intégré au prix.",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#DFII10", "timestamp": "2026-06-19T22:00:00Z", "value": "last 2.21 (2026-06-18) ; 1d -2.0 ; 5d 5.0 ; 20d 8.0 pb"},
+        {"source": "computed/rates.json#DGS10", "timestamp": "2026-06-19T22:00:00Z", "value": "last 4.46 ; 1d -3.0 ; 5d 1.0 ; 20d -11.0 pb"}
+      ],
+      "depends_on_data": ["FRED:DGS2+DGS10+DFII10+T10YIE", "computed/rates.json"]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "director",
+      "finding_id": "MS-01",
+      "argument": "Confiance incohérente avec les groupes indépendants : le brouillon compte G5 comme un groupe baissier, alors que G5 (mêmes bougies xau_bars) contient MS-01 baissier, MS-02 avec 1H/15m/5m haussiers et MS-05 avec le prix au-dessus de la VAH de la veille. La direction 'bearish' de G5 dans la matrice vient seulement de la plus forte strength de MS-01. En réalité, il reste un seul groupe directionnel non contesté (G1), lui-même ambigu (CTR-02) : 54 % bearish surestime l'avantage, et undecided serait plus cohérent.",
+      "evidence": [
+        {"source": "evidence_matrix.json#groups.G5", "timestamp": "2026-06-22T07:00:00+02:00", "value": "findings MS-01..MS-07 ; implications bearish/neutral/unclear ; data xau_bars"},
+        {"source": "computed/structure.json#last_break_1h", "timestamp": "2026-06-22T05:00:00Z", "value": 4183.38096, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "director",
+      "finding_id": "MAC-01",
+      "argument": "Biais de confirmation : MAC-01 est présenté comme une preuve baissière, mais la dernière variation sur 1 jour de DFII10, DGS10 et DGS2 est négative (soutien à l'or), et DGS10 recule de 11 pb sur 20 jours. Le brouillon mentionne l'ancienneté des taux, mais pas ces composantes contraires.",
+      "evidence": [
+        {"source": "computed/rates.json#DFII10", "timestamp": "2026-06-19T22:00:00Z", "value": "1d -2.0 pb"},
+        {"source": "computed/rates.json#DGS10", "timestamp": "2026-06-19T22:00:00Z", "value": "1d -3.0 pb ; 20d -11.0 pb"}
+      ]
+    },
+    {
+      "target_agent": "director",
+      "finding_id": "MS-03",
+      "argument": "Hypothèse 5m traitée comme contrepoids structurel : le rejet du sweep PDH (MS-03, hypothesis, 01:05 UTC) est antérieur au CHoCH haussier 5m de 04:55 UTC, qui l'a déjà neutralisé. Le citer comme conflit non résolu de même rang que le CHoCH 1H lui donne trop de poids.",
+      "evidence": [
+        {"source": "computed/liquidity.json (sweeps, pool pdh)", "timestamp": "2026-06-22T01:05:00Z", "value": 4216.38487, "proxy": true},
+        {"source": "computed/structure.json#last_break_5m", "timestamp": "2026-06-22T05:00:00Z", "value": 4178.59504, "proxy": true}
+      ]
+    }
+  ],
+  "invalidations": [
+    "Clôtures 15m qui tiennent au-dessus de la VAH de la veille 4178.5 (computed/volume_profile.json#vah_prev_day) puis clôture 1H au-dessus de 4216.38487 (computed/sessions.json#asia_high) : le scénario haussier CTR-01 se confirme et le biais baissier est réfuté.",
+    "Clôture 1H sous 4170.81089 (computed/structure.json#swing_low_15m_0) puis sous 4135.46633 (dernier swing bas 1H) : CTR-01 est réfuté et la structure se réaligne sur le 4H baissier.",
+    "Nouvelle valeur FRED postérieure au 2026-06-18 montrant une hausse de DFII10 : CTR-02 perd sa portée."
+  ],
+  "levels": [
+    {"label": "Ouverture du jour / de la semaine", "price": 4156.55584, "source_ref": "computed/sessions.json#day_open", "timeframe": "1D"},
+    {"label": "VAH TPO veille", "price": 4178.5, "source_ref": "computed/volume_profile.json#vah_prev_day"},
+    {"label": "CHoCH haussier 1H", "price": 4183.38096, "source_ref": "computed/structure.json#last_break_1h", "timeframe": "1H"},
+    {"label": "Plus haut Asie", "price": 4216.38487, "source_ref": "computed/sessions.json#asia_high"}
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-06-22T05:00:00Z"},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "proxy": false, "timestamp": "2026-06-19T22:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "stale", "proxy": false, "timestamp": "2026-01-01T00:00:00Z"}
+    ],
+    "missing": ["futures:GC not_found (écart XAUUSD vs GC non vérifié)", "Volume réel absent (profils TPO)"],
+    "warnings": ["Calendrier manuel non recoupé (MAC-06 stale) : l'abstention reste justifiée quel que soit le biais."]
+  }
+}

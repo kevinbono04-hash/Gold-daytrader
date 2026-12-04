@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-07-02T07:00:00+02:00",
+  "as_of": "2026-07-02T07:00:00+02:00",
+  "status": "degraded",
+  "summary": "Le brouillon est solide sur l'essentiel (no_trade, G5 reconnu comme groupe unique, calendrier stale signalé), mais son biais bullish repose sur une seule hypothèse (MS-04) et ignore des faits G5 baissiers. Le scénario opposé (rejet du PDH 4115.77285, clôture de la veille 4031.56804 sous le BOS 4H 4063.05867, prix de référence 4061.92557 encore sous ce niveau) est aussi plausible. Avec un taux de base de 52.5 % sans intervalle de confiance fourni, la cohérence voudrait un biais undecided.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé (hypothèse) : la cassure haussière 4H/1H du 01/07 a échoué en clôture. Le plus haut 4115.77285 (PDH) a été suivi d'un CHoCH baissier 15m à 4077.9708 (01/07 16:45 UTC), puis d'une clôture journalière à 4031.56804, sous le niveau du BOS 4H / CHoCH 1H 4063.05867. Le rebond asiatique plafonne à 4074.31551, sous le niveau 4077.9708 cassé à la baisse, et le prix de référence 4061.92557 reste sous 4063.05867 et sous l'ouverture de la semaine 4089.63666. Dans une tendance 1D baissière (sommets 1D 4594.65168 puis 4383.61801, BOS baissier 1D 4023.49722), un échec sous 4063.05867 / 4074.31551 pendant Londres rouvrirait les equal lows 4028.94876, puis 4023.49722 et le PDL 3959.59368. Même groupe G5 que le brouillon : ce scénario n'est pas une preuve indépendante, il neutralise MS-04 plutôt qu'il ne justifie un biais baissier.",
+      "type": "hypothesis",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/sessions.json#pdc", "timestamp": "2026-07-02T05:00:00Z", "value": 4031.56804, "proxy": true},
+        {"source": "computed/structure.json#last_break_4h", "timestamp": "2026-07-02T05:00:00Z", "value": 4063.05867, "proxy": true},
+        {"source": "computed/structure.json#timeframes[15m].recent_events (choch bearish)", "timestamp": "2026-07-02T05:00:00Z", "value": "4077.9708, break 2026-07-01T16:45Z", "proxy": true},
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-07-02T05:00:00Z", "value": 4061.92557, "proxy": true},
+        {"source": "computed/sessions.json#week_open", "timestamp": "2026-07-02T05:00:00Z", "value": 4089.63666, "proxy": true},
+        {"source": "computed/structure.json#timeframes[1D].recent_swings", "timestamp": "2026-07-02T05:00:00Z", "value": "highs 4594.65168 -> 4383.61801 ; last_break_1d bearish 4023.49722", "proxy": true}
+      ],
+      "depends_on_data": ["twelvedata:XAU/USD", "computed/structure.json", "computed/sessions.json"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Le récit MS-04 (sweep du PWL le 30/06 ayant alimenté le rebond) est contredit par la suite des bougies : après la réintégration du 30/06, un BOS baissier 15m à 3970.45978 (01/07 06:15 UTC) a mené à un nouveau plus bas 3959.59368 (PDL, swing bas 4H/1H du 01/07), sous le PWL 3961.49428. Le bas de référence du rebond est donc le PDL du 01/07, pas le sweep du 30/06.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/liquidity.json#sweeps", "timestamp": "2026-07-02T05:00:00Z", "value": "pwl 3961.49428 swept 2026-06-30T01:05Z, reclaim 01:20Z", "proxy": true},
+        {"source": "computed/structure.json#timeframes[15m].recent_events (bos bearish)", "timestamp": "2026-07-02T05:00:00Z", "value": "3970.45978, break 2026-07-01T06:15Z", "proxy": true},
+        {"source": "computed/structure.json#swing_low_4h_1", "timestamp": "2026-07-02T05:00:00Z", "value": 3959.59368, "proxy": true}
+      ],
+      "depends_on_data": ["twelvedata:XAU/USD", "computed/structure.json", "computed/liquidity.json"]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MS-04",
+      "argument": "Biais de confirmation : evidence_for ne contient qu'une hypothèse (MS-04) et evidence_against seulement MS-01, alors que des faits G5 baissiers ne sont pas pesés (clôture de la veille sous le BOS 4H 4063.05867, prix de référence encore sous ce niveau, CHoCH baissier 15m 4077.9708 non repris, ouverture de semaine au-dessus du prix). Voir CTR-01 et CTR-02.",
+      "evidence": [
+        {"source": "computed/sessions.json#pdc", "timestamp": "2026-07-02T05:00:00Z", "value": 4031.56804, "proxy": true},
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-07-02T05:00:00Z", "value": 4061.92557, "proxy": true},
+        {"source": "computed/structure.json#last_break_4h", "timestamp": "2026-07-02T05:00:00Z", "value": 4063.05867, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MS-01",
+      "argument": "Confiance et biais incohérents avec le critère du brouillon lui-même : il juge eq_sweep (taux de gain 50.6 %, n=77) indiscernable du hasard, mais fonde un biais bullish sur la règle A à 52.5 % (n=305) sans intervalle de confiance calculé par le code. Avec 1 seul groupe directionnel (G5) en conflit interne, et 0 groupe indépendant confirmant, le biais cohérent est undecided, sauf si un IC calculé exclut 50 %.",
+      "evidence": [
+        {"source": "plan_C_draft.json#statistical_probability (regle_A_entrainement:2023-11-01..2025-06-30)", "timestamp": "2026-07-02T05:00:00Z", "value": "52.5 % ; sample_n 305 ; aucun IC fourni"},
+        {"source": "evidence_matrix.json#independent_groups_by_direction", "timestamp": "2026-07-02T05:00:00Z", "value": "bullish 1 ; bearish 0 ; neutral 3 ; unclear 1"},
+        {"source": "computed/structure.json#trend_conflicts", "timestamp": "2026-07-02T05:00:00Z", "value": "1D bearish vs 4H/1H/15m/5m bullish", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MAC-01",
+      "argument": "Le check data_quality upcoming_events est 'ok' (0 événement) alors que sa seule source est un calendrier manuel daté du 2026-01-01 (stale, 4373 h). Le brouillon le signale correctement ; il faut seulement que le rapport n'affiche pas ce 'ok' comme une absence vérifiée d'événement.",
+      "evidence": [
+        {"source": "data_quality.json#checks[upcoming_events]", "timestamp": "2026-07-02T05:00:00Z", "value": "ok : 0 événement(s) dans les 24 h"},
+        {"source": "calendar:calendar_manual.yaml", "timestamp": "2026-01-01T00:00:00Z", "value": "events: [] ; stale: true"}
+      ]
+    }
+  ],
+  "levels": [
+    {"label": "BOS 4H / CHoCH 1H : clôture de la veille et prix de référence en dessous", "price": 4063.05867, "source_ref": "computed/structure.json#last_break_4h", "timeframe": "4H"},
+    {"label": "Plus haut Asie : plafond du rebond, sous le CHoCH baissier 15m 4077.9708", "price": 4074.31551, "source_ref": "computed/sessions.json#asia_high"},
+    {"label": "Ouverture de la semaine", "price": 4089.63666, "source_ref": "computed/sessions.json#week_open", "timeframe": "1D"},
+    {"label": "PDH : plus haut rejeté le 01/07", "price": 4115.77285, "source_ref": "computed/sessions.json#pdh", "timeframe": "1D"},
+    {"label": "Equal lows 15m / plus bas Asie", "price": 4028.94876, "source_ref": "computed/liquidity.json#eql_15m_0", "timeframe": "15m"},
+    {"label": "Dernier BOS baissier 1D", "price": 4023.49722, "source_ref": "computed/structure.json#last_break_1d", "timeframe": "1D"},
+    {"label": "PDL : nouveau plus bas sous le PWL le 01/07", "price": 3959.59368, "source_ref": "computed/sessions.json#pdl", "timeframe": "1D"}
+  ],
+  "invalidations": [
+    "Le scénario opposé (CTR-01) est réfuté par une clôture 1H puis 4H au-dessus du plus haut Asie 4074.31551 (computed/sessions.json#asia_high) tenant au-dessus de 4063.05867 (computed/structure.json#last_break_4h), puis par une acceptation au-dessus du PDH 4115.77285.",
+    "Le biais bullish du brouillon est réfuté par une clôture 1H sous 4028.94876 (computed/liquidity.json#eql_15m_0), ou par l'absence de clôture 1H au-dessus de 4063.05867 pendant la séance de Londres.",
+    "Toute la lecture est suspendue si un événement macro US de rang 1 ou 2 non présent dans calendar.json est publié ce jour."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-07-02T05:00:00Z"},
+      {"name": "twelvedata:XAU/USD:H1 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-07-02T05:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "stale", "proxy": false, "timestamp": "2026-01-01T00:00:00Z"}
+    ],
+    "missing": [
+      "intervalle de confiance de la règle A (52.5 %, n=305) : non fourni dans les fichiers lus",
+      "futures:GC (écart XAUUSD vs GC non vérifié)",
+      "bid/ask (spread non vérifié)"
+    ],
+    "warnings": [
+      "CTR-01 et CTR-02 relèvent du groupe G5 (mêmes bougies XAU/USD, proxy) : ils ne constituent pas une preuve indépendante.",
+      "data_quality.json en statut degraded."
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-07-31T07:00:00+02:00",
+  "as_of": "2026-07-31T07:00:00+02:00",
+  "status": "ok",
+  "summary": "Le brouillon (undecided, no_trade, 50 %) est solide et cohérent avec une seule famille indépendante orientée (G1) et des setups sans condition remplie ou à R moyen négatif ; aucune objection ne renverse la décision. Le scénario le plus sous-estimé est haussier (4H/1H alignés, règle A 52.5 % sur n=305, impulsion des taux plate à 5 jours), mais il reste trop faible pour un biais. Deux réserves mineures : MAC-06 (périmé, force 0) figure dans evidence_for, et la lecture baissière de G1 repose sur la variation 20 j alors que la variation 5 j est plate.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé le plus sous-estimé (haussier) : 4H et 1H sont alignés haussiers après CHoCH du 29/07, avec plus haut 4H 4119.46447 au-dessus du précédent 4114.04122 et plus bas 4H 4029.1712 au-dessus du précédent 3996.32338 ; la règle A (biais naïf 4H=1H) a été juste 52.5 % des jours sur l'entraînement (n=305). Cet avantage historique est mince et ne suffit pas à sortir de undecided.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#swing_high_4h_0", "timestamp": "2026-07-31T05:00:00Z", "value": 4119.46447, "proxy": true},
+        {"source": "computed/structure.json#swing_high_4h_2", "timestamp": "2026-07-31T05:00:00Z", "value": 4114.04122, "proxy": true},
+        {"source": "computed/structure.json#swing_low_4h_1", "timestamp": "2026-07-31T05:00:00Z", "value": 4029.1712, "proxy": true},
+        {"source": "computed/structure.json#swing_low_4h_3", "timestamp": "2026-07-31T05:00:00Z", "value": 3996.32338, "proxy": true},
+        {"source": "computed/setup_stats.json#regle_A", "timestamp": "2026-07-31T05:00:00Z", "value": "52.5 % (n=305, entraînement 2023-11-01..2025-06-30)"}
+      ],
+      "depends_on_data": ["computed/structure.json", "twelvedata:XAU/USD:H1", "computed/setup_stats.json"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "L'impulsion récente des taux ne confirme pas la lecture baissière de G1 à l'horizon intraday : DFII10 variation 1j 0.0 pb et 5j +2.0 pb, DGS10 5j 0.0 pb, DGS2 5j -9.0 pb ; seule la variation 20 j (+21.0 pb DFII10) est nettement haussière.",
+      "type": "hypothesis",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#DFII10", "timestamp": "2026-07-30T22:00:00Z", "value": "1d 0.0 ; 5d 2.0 ; 20d 21.0 pb"},
+        {"source": "computed/rates.json#DGS2", "timestamp": "2026-07-30T22:00:00Z", "value": "1d -4.0 ; 5d -9.0 ; 20d 8.0 pb"},
+        {"source": "computed/rates.json#DGS10", "timestamp": "2026-07-30T22:00:00Z", "value": "1d 6.0 ; 5d 0.0 ; 20d 23.0 pb"}
+      ],
+      "depends_on_data": ["FRED:DFII10", "FRED:DGS2", "FRED:DGS10", "computed/rates.json"]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MAC-06",
+      "argument": "MAC-06 est listé dans evidence_for alors qu'il est périmé (stale, 5069 h) et de force 0 : il ne peut pas soutenir la conclusion. Le brouillon le reconnaît dans unresolved_conflicts ; il devrait être retiré de evidence_for et rester seulement comme motif d'abstention. Sans effet sur la décision no_trade.",
+      "evidence": [
+        {"source": "evidence_matrix.json#MAC-06", "timestamp": "2026-01-01T00:00:00Z", "value": "stale=true ; age_hours=5069.0 ; strength=0"}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MAC-01",
+      "argument": "Le brouillon qualifie G1 de famille baissière sur la seule variation 20 j de DFII10 ; à 5 j et 1 j, DFII10 est quasi plat et DGS2 recule, et la corrélation or/DFII10 20 j (-0.3894, n=20) reste modérée. Le poids de G1 est donc plutôt surestimé, ce qui renforce undecided plutôt que de le contester.",
+      "evidence": [
+        {"source": "computed/rates.json#DFII10", "timestamp": "2026-07-30T22:00:00Z", "value": "1d 0.0 ; 5d 2.0 ; 20d 21.0 pb"},
+        {"source": "computed/rates.json#DGS2", "timestamp": "2026-07-30T22:00:00Z", "value": "5d -9.0 pb"},
+        {"source": "computed/correlations.json#XAU vs DFII10 20j", "timestamp": "2026-07-31T05:00:00Z", "value": -0.3894}
+      ]
+    }
+  ],
+  "levels": [
+    {"label": "Swing haut 15m (clôture au-dessus = invalidation du BOS baissier 15m)", "price": 4112.01118, "source_ref": "computed/structure.json#swing_high_15m_1", "timeframe": "15m"},
+    {"label": "Swing haut 4H / PDH", "price": 4119.46447, "source_ref": "computed/structure.json#swing_high_4h_0", "timeframe": "4H"},
+    {"label": "Swing bas 4H / PDL", "price": 4029.1712, "source_ref": "computed/structure.json#swing_low_4h_1", "timeframe": "4H"}
+  ],
+  "invalidations": [
+    "Clôture 15m au-dessus du swing haut 15m 4112.01118 (computed/structure.json#swing_high_15m_1) : réaligne 15m sur 4H/1H et donne du poids au scénario haussier CTR-01 avant même PDH ; absent du brouillon.",
+    "Nouvelle observation FRED avec DFII10 en hausse sur 5 j et corrélation or/DFII10 20 j toujours 'as_expected' : rendrait G1 réellement orienté à court terme (affaiblit CTR-02).",
+    "Passage du flag de corrélation or/DFII10 20 j à 'weak' ou 'inverted' : G1 n'est plus orienté, plus aucune famille indépendante directionnelle."
+  ],
+  "data_quality": {
+    "missing": [
+      "futures:GC (écart XAUUSD vs GC non vérifié)",
+      "calendrier recoupé pour 2026-07-31 (mode rejeu)"
+    ],
+    "warnings": [
+      "Structure, sessions et règle A reposent sur les mêmes bougies XAU/USD Twelve Data (proxy) : un seul groupe d'indépendance (G4).",
+      "setup_stats.json porte sur l'entraînement 2023-11-01..2025-06-30 ; pas d'horodatage propre, horodaté ici à celui du run."
+    ],
+    "sources": [
+      {"name": "twelvedata:XAU/USD:H1", "status": "ok", "proxy": true, "timestamp": "2026-07-31T05:00:00Z"},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "proxy": false, "timestamp": "2026-07-30T22:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "stale", "proxy": false, "timestamp": "2026-01-01T00:00:00Z"}
+    ]
+  }
+}

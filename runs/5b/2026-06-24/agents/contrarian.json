@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-06-24T07:00:00+02:00",
+  "as_of": "2026-06-24T07:00:00+02:00",
+  "status": "ok",
+  "summary": "Le brouillon est globalement solide : groupes G1/G5 correctement séparés, pas de double comptage, décision no_trade cohérente avec un catalogue sans avantage et une base statistique de 52.5 %. Le scénario opposé le plus sous-estimé est un retour à la moyenne haussier (Asie étendue, CHoCH 5m haussier, seule liquidité intacte au-dessus), mais il repose sur les mêmes bougies (G5) et n'a ni déclencheur ni confirmation. Seule objection : le groupe taux G1 date du 2026-06-22 et ne couvre pas la séance XAU du 2026-06-23.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé (retour à la moyenne haussier) : range Asie en cours 79.76 contre une moyenne de 53.54 (médiane 51.90), CHoCH haussier 5m au-dessus de 4066.48476 à 05:00 UTC, prix de référence 4066.55553 sous la VAL du jour en formation (4068.5) et sous le POC du jour (4097.5), aucune liquidité sell-side intacte en dessous et liquidité buy-side intacte au-dessus (PDH 4195.86288). Un rebond vers le PDL cassé (4092.15534) ou le POC du jour est plausible ; ce scénario n'est PAS indépendant de G5 (mêmes bougies XAU) et n'a ni déclencheur ni confirmation à as_of.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/volatility.json#session_ranges[asia]", "timestamp": "2026-06-24T05:00:00Z", "value": 79.75526999999965, "proxy": true},
+        {"source": "computed/structure.json#last_break_5m", "timestamp": "2026-06-24T05:00:00Z", "value": 4066.48476, "proxy": true},
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-06-24T05:00:00Z", "value": 4066.55553, "proxy": true},
+        {"source": "computed/liquidity.json#pdh", "timestamp": "2026-06-24T05:00:00Z", "value": 4195.86288, "proxy": true}
+      ],
+      "depends_on_data": ["twelvedata:XAU/USD", "computed/volatility.json", "computed/structure.json", "computed/liquidity.json"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Le groupe taux G1 (DFII10 +7 pb, DGS2 +5 pb sur 1 j) reflète la séance du 2026-06-22 ; la séance XAU du 2026-06-23 (PDH 4195.86288, PDL 4092.15534, clôture 4110.44546) n'a pas de pendant taux observable à as_of. Le signal baissier des taux peut être déjà intégré dans le prix ou s'être inversé le 2026-06-23 sans qu'on le sache ; la corrélation or/DFII10 n'est que de -0.3678 (20 j).",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#DFII10", "timestamp": "2026-06-23T22:00:00Z", "value": "last_date 2026-06-22, 2.28"},
+        {"source": "computed/sessions.json#pdc", "timestamp": "2026-06-23T21:00:00Z", "value": 4110.44546, "proxy": true},
+        {"source": "computed/correlations.json", "timestamp": "2026-06-24T05:00:00Z", "value": -0.3678}
+      ],
+      "depends_on_data": ["FRED:DFII10", "computed/rates.json", "computed/correlations.json"]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MAC-01",
+      "argument": "Le brouillon compte G1 comme un groupe baissier actuel au même titre que G5, alors que la dernière observation FRED date du 2026-06-22 et ne couvre pas la séance XAU du 2026-06-23 ni la nuit asiatique ; avec une corrélation or/DFII10 modérée (-0.3678 sur 20 j), G1 est un contexte d'arrière-plan plutôt qu'un second pilier de même poids. Cela ne change pas la décision no_trade mais plaide pour ne pas relever la confiance au-dessus de la base statistique sur la seule foi de G1.",
+      "evidence": [
+        {"source": "computed/rates.json#DFII10", "timestamp": "2026-06-23T22:00:00Z", "value": "last_date 2026-06-22"},
+        {"source": "data_quality.json#freshness:DFII10", "timestamp": "2026-06-23T22:00:00Z", "value": "DFII10 : dernière valeur 2026-06-22 = 2.28"},
+        {"source": "computed/correlations.json", "timestamp": "2026-06-24T05:00:00Z", "value": -0.3678}
+      ]
+    }
+  ],
+  "levels": [
+    {"label": "Swing haut 15m : clôture 15m au-dessus = début de réfutation du biais baissier", "price": 4070.09586, "source_ref": "computed/structure.json#swing_high_15m_0", "timeframe": "15m"},
+    {"label": "PDL cassé : clôture 1H au-dessus = biais baissier réfuté", "price": 4092.15534, "source_ref": "computed/sessions.json#pdl", "timeframe": "1D"},
+    {"label": "POC du jour en formation (cible d'un retour à la moyenne)", "price": 4097.5, "source_ref": "computed/volume_profile.json#poc_today_developing"},
+    {"label": "Plus bas Asie : clôture en dessous avec acceptation = scénario opposé réfuté", "price": 4050.56143, "source_ref": "computed/sessions.json#asia_low"}
+  ],
+  "invalidations": [
+    "Biais baissier du brouillon réfuté si clôture 15m au-dessus de 4070.09586 (computed/structure.json#swing_high_15m_0) puis clôture 1H au-dessus du PDL 4092.15534 (computed/sessions.json#pdl).",
+    "Groupe G1 réfuté si les valeurs FRED du 2026-06-23 (non disponibles à as_of) montrent une baisse de DFII10.",
+    "Scénario opposé CTR-01 réfuté si clôture sous le plus bas Asie 4050.56143 (computed/sessions.json#asia_low) avec perte du CHoCH 5m (clôture 5m sous 4066.48476)."
+  ],
+  "data_quality": {
+    "missing": [
+      "FRED séance du 2026-06-23 : not_found à as_of",
+      "futures:GC (écart XAUUSD vs GC non vérifié)",
+      "bid/ask (spread non vérifié)"
+    ],
+    "warnings": [
+      "evidence_matrix.json marque MAC-06 stale: false alors que age_hours = 4181 > stale_after_hours = 168 ; le brouillon traite déjà ce calendrier avec prudence (unresolved_conflicts, abstain_when).",
+      "La raison d'abstention du brouillon parle d'une « probabilité (55 %) » : 55 est confidence_pct ; la seule probabilité calculée est 52.5 % (regle_A, n = 305).",
+      "Données XAU/USD agrégateur : proxy ; profil TPO sans volume."
+    ],
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-06-24T05:00:00Z"},
+      {"name": "twelvedata:XAU/USD:H1 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-06-24T05:00:00Z"},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "timestamp": "2026-06-23T22:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "ok", "timestamp": "2026-01-01T00:00:00Z"}
+    ]
+  }
+}

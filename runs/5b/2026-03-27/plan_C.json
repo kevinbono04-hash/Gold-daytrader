@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-03-27T07:00:00+01:00",
+  "as_of": "2026-03-27T07:00:00+01:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Deux groupes indépendants s'opposent sans trancher : G5 (bougies XAU) haussier en intraday mais en conflit avec le 1D baissier, G2 (taux réels) baissier mais affaibli par une corrélation or/DFII10 weak sur 60 j ; la règle A (4H=1H) n'est juste que 52.5 % du temps (n=305, valeur présente dans computed/setup_stats.json). Les objections du contradicteur affaiblissent le côté haussier de G5 sans faire passer la lecture baissière au-dessus de 50 %, car elle repose sur les mêmes bougies (G5) et sur des taux au lien faible (G2). Revue : CTR-01 acceptée comme scénario sous-estimé mais pas comme biais, car c'est une hypothèse sur les mêmes bougies sans déclencheur du catalogue exploitable ; objection MS-02 (CHoCH 1H marginal) acceptée, MS-02 est lu comme une preuve haussière faible ; objection MS-02 (CHoCH 4H retracé, 4H en range) acceptée, ce qui rend G5 ambigu plutôt que haussier ; objection MS-04 (ordre de l'invalidation) acceptée et corrigée ; objection MAC-01 (calendrier daté du 2026-01-01) acceptée, déjà une raison d'abstention ; la remarque « regle_A non retrouvée » est réfutée, la valeur figure dans computed/setup_stats.json.",
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [],
+  "evidence_for": ["MS-02"],
+  "evidence_against": ["MAC-02"],
+  "unresolved_conflicts": [
+    "G5 interne : 1D baissier (MS-01) contre intraday haussier (MS-02) ; le contradicteur montre que le CHoCH 1H est marginal et que le CHoCH 4H est entièrement retracé (4H en range), donc G5 est ambigu plutôt que haussier.",
+    "CTR-01 (hypothèse baissière : sommets 1H décroissants, prix sous une bande de résistance plus haut Asie / PWL cassé / VAH veille / swing haut 1H) : plausible, mais aucun déclencheur du catalogue n'est exploitable (va_rejection a un R moyen d'entraînement négatif), elle reste donc non tradée.",
+    "G2 (taux réels en hausse sur 5 j et 20 j, MAC-02/MAC-06) est baissier mais compte peu, car la corrélation or/DFII10 est weak sur 60 j (MAC-05).",
+    "MAC-01 : l'absence d'événement vient d'un calendrier manuel daté du 2026-01-01 (au-delà de 168 h) ; « 0 événement » ne prouve pas qu'il n'y a pas d'événement."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Biais undecided : aucune famille de données indépendante ne tranche (G5 ambigu après les objections du contradicteur, G2 affaibli par une corrélation weak sur 60 j).",
+      "Statistiques d'entraînement sans avantage démontré : asia_break R moyen -0.1956 (n=270) et va_rejection R moyen -0.0305 (n=389) négatifs ; eq_sweep R moyen 0.0198 (n=77), trop proche de zéro sur un petit échantillon.",
+      "Volatilité implicite élevée (GVZ, MAC-04) et range Asie supérieur à sa moyenne 20 j (MS-06).",
+      "Calendrier manuel périmé (daté du 2026-01-01) : absence de blackout non garantie.",
+      "Qualité des données dégradée : profil TPO sans volume réel, XAUUSD vs GC non vérifié, spikes signalés (data_quality.json)."
+    ]
+  },
+  "abstain_when": [
+    "Biais undecided et aucun setup du catalogue à R moyen d'entraînement nettement positif.",
+    "Entrée dans une fenêtre de blackout (rang 1 ou 2) ou publication macro non saisie dans le calendrier.",
+    "Données XAU en retard ou incohérentes (freshness / ohlc_sanity en échec)."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H sous les equal lows 15m (computed/liquidity.json#eql_15m_1) puis sous le CHoCH 1H (computed/structure.json#last_break_1h) : la lecture haussière intraday tombe et le conflit se résout en baissier.",
+    "Clôture 15m/1H avec acceptation au-dessus de la VAH veille (computed/volume_profile.json#vah_prev_day) et du swing haut 1H (computed/structure.json#swing_high_1h_3) : la séquence de sommets 1H décroissants (CTR-01) est rompue ; à réévaluer.",
+    "Clôture 4H au-dessus du swing haut 4H (computed/structure.json#swing_high_4h_1) : la lecture « retracement dans une tendance 1D baissière » est remise en cause.",
+    "Apparition d'un événement macro de rang 1 non saisi dans le calendrier manuel."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

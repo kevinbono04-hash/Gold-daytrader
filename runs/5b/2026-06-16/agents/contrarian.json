@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-06-16T07:00:00+02:00",
+  "as_of": "2026-06-16T07:00:00+02:00",
+  "status": "degraded",
+  "summary": "La décision no_trade du brouillon est solide et je ne la conteste pas ; c'est l'étiquette 'bearish' qui est fragile. Le groupe G5 n'est baissier que via l'hypothèse MS-02 (force 1), alors que le constat MS-01 (force 2) est 'unclear' et que l'agent source conclut 'indécis', et le groupe G1 n'est baissier que sur l'horizon 20 j, l'horizon 5 j penchant à l'inverse. Il reste donc au plus un groupe baissier faible : 'undecided' serait plus cohérent avec 52 %, et un scénario haussier (continuation du CHoCH 4H vers le PDH) est sous-estimé.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé (haussier) : l'événement de structure le plus récent au-dessus du 1H est le CHoCH haussier 4H à 4245.20292 (cassure le 15/06 01:00 UTC, clôture 4294.11045), posé après le swing bas 1D 4023.49722 confirmé le 15/06 21:00 UTC. En Asie, le BOS haussier 15m a clôturé à 4331.15437 (16/06 03:45 UTC), au-dessus du niveau du CHoCH baissier 1H 4325.82082, et le swing bas 1H 4306.21952 tient. Le PWH 4359.95814 est marqué 'broken'. Une clôture 1H au-dessus des EQH 15m 4333.50667 avec maintien ouvrirait la voie vers le PDH 4367.57512 et contredirait la lecture correctrice de MS-02.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#last_break_4h", "timestamp": "2026-06-16T05:00:00Z", "value": 4245.20292, "proxy": true},
+        {"source": "computed/structure.json#swing_low_1d_0", "timestamp": "2026-06-16T05:00:00Z", "value": 4023.49722, "proxy": true},
+        {"source": "computed/structure.json#last_break_15m", "timestamp": "2026-06-16T05:00:00Z", "value": "BOS haussier 4325.70059, clôture 4331.15437 à 03:45 UTC", "proxy": true},
+        {"source": "computed/liquidity.json#pools.pwh", "timestamp": "2026-06-16T05:00:00Z", "value": "status broken", "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "twelvedata:XAU/USD", "computed/liquidity.json"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Le canal taux ne penche pas clairement à la baisse : sur 5 jours, DFII10 -2.0 pb, DGS2 -8.0 pb, DGS10 -7.0 pb. Avec une corrélation or/taux négative 'as_expected' (DFII10 -0.5032 sur 20 j), ce repli est plutôt favorable à l'or. La hausse de DFII10 sur 20 jours (+17.0 pb) s'accompagne d'une baisse du point mort T10YIE (-16.0 pb) avec un DGS10 quasi stable (+1.0 pb) : elle reflète surtout un recul des anticipations d'inflation, pas une hausse des taux nominaux.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#DFII10", "timestamp": "2026-06-13T22:00:00Z", "value": 2.17},
+        {"source": "computed/rates.json#DGS2", "timestamp": "2026-06-13T22:00:00Z", "value": 4.09},
+        {"source": "computed/rates.json#DGS10", "timestamp": "2026-06-13T22:00:00Z", "value": 4.48},
+        {"source": "computed/rates.json#T10YIE", "timestamp": "2026-06-13T22:00:00Z", "value": 2.31},
+        {"source": "computed/correlations.json#XAU vs DFII10:20", "timestamp": "2026-06-16T05:00:00Z", "value": -0.5032}
+      ],
+      "depends_on_data": ["computed/rates.json", "FRED:DFII10", "FRED:DGS2", "FRED:DGS10", "FRED:T10YIE", "computed/correlations.json"]
+    }
+  ],
+  "levels": [
+    {"label": "PDH / swing haut 1H (cible du scénario haussier)", "price": 4367.57512, "source_ref": "computed/structure.json#swing_high_1h_1", "timeframe": "1H"},
+    {"label": "Equal highs 15m (déclencheur du scénario haussier)", "price": 4333.50667, "source_ref": "computed/liquidity.json#eqh_15m_0", "timeframe": "15m"},
+    {"label": "CHoCH baissier 1H", "price": 4325.82082, "source_ref": "computed/structure.json#last_break_1h", "timeframe": "1H"},
+    {"label": "Swing bas 1H (invalide le scénario haussier)", "price": 4306.21952, "source_ref": "computed/structure.json#swing_low_1h_0", "timeframe": "1H"},
+    {"label": "CHoCH haussier 4H", "price": 4245.20292, "source_ref": "computed/structure.json#last_break_4h", "timeframe": "4H"}
+  ],
+  "challenges": [
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-02",
+      "argument": "Le brouillon compte G5 comme groupe baissier. Or cette direction ne vient que de l'hypothèse MS-02 (force 1), alors que le constat MS-01 (force 2) est 'unclear' et que l'agent market-structure conclut lui-même 'biais structurel : indécis'. Il y a aussi un biais de confirmation : l'événement de structure le plus récent au-dessus du 1H est haussier (CHoCH 4H du 15/06 01:00 UTC), et la clôture du BOS 15m (4331.15437) est repassée au-dessus du niveau du CHoCH baissier 1H. Au mieux, G5 est neutre ou mixte.",
+      "evidence": [
+        {"source": "computed/structure.json#trend_conflicts", "timestamp": "2026-06-16T05:00:00Z", "value": "1D bearish vs 4H bullish ; 4H bullish vs 1H bearish ; 1H bearish vs 15m/5m bullish", "proxy": true},
+        {"source": "computed/structure.json#last_break_4h", "timestamp": "2026-06-16T05:00:00Z", "value": 4245.20292, "proxy": true},
+        {"source": "computed/structure.json#last_break_15m", "timestamp": "2026-06-16T05:00:00Z", "value": "clôture 4331.15437", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-01",
+      "argument": "Le brouillon choisit l'horizon des taux qui l'arrange. MAC-01 n'est baissier que sur 20 jours, alors que les trois séries reculent sur 5 jours. Les deux autres constats de G1 (MAC-02, MAC-03) sont 'unclear'. La direction 'bearish' de G1 repose donc sur un seul constat de force 1, contredit à court terme. Avec G5 neutre, il reste au plus un groupe baissier faible : 52 % 'bearish' n'est pas cohérent, 'undecided' l'est.",
+      "evidence": [
+        {"source": "computed/rates.json#DFII10", "timestamp": "2026-06-13T22:00:00Z", "value": "2.17 ; -2.0 pb 5 j ; +17.0 pb 20 j"},
+        {"source": "computed/rates.json#DGS2", "timestamp": "2026-06-13T22:00:00Z", "value": "4.09 ; -8.0 pb 5 j"},
+        {"source": "computed/rates.json#DGS10", "timestamp": "2026-06-13T22:00:00Z", "value": "4.48 ; -7.0 pb 5 j"}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-06",
+      "argument": "Incohérence dans evidence_matrix.json : MAC-06 a age_hours 3989.0, au-dessus de stale_after_hours 168.0, mais porte stale: false. data_quality.json indique aussi upcoming_events 'ok' à partir de cette même saisie manuelle du 2026-01-01. Le brouillon traite déjà ce calendrier comme non vérifié et en fait une raison d'abstention, ce qui est correct ; le drapeau doit toutefois passer à stale: true, et l'absence de blackout ne doit pas être lue comme une information.",
+      "evidence": [
+        {"source": "calendar:calendar_manual.yaml", "timestamp": "2026-01-01T00:00:00Z", "value": "events: []"}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-01",
+      "argument": "Le 2e point de plan_invalidated_if parle d'un 'réalignement 1H baissier' en cas de clôture 1H sous 4306.21952. Or la tendance 1H est déjà 'bearish' dans structure.json. Une telle clôture alignerait en réalité les 15m et 5m sur le 1H et le 1D, contre le 4H. Il faut corriger la formulation.",
+      "evidence": [
+        {"source": "computed/structure.json#timeframes.1H.trend", "timestamp": "2026-06-16T05:00:00Z", "value": "bearish", "proxy": true},
+        {"source": "computed/structure.json#swing_low_1h_0", "timestamp": "2026-06-16T05:00:00Z", "value": 4306.21952, "proxy": true}
+      ]
+    }
+  ],
+  "invalidations": [
+    "Clôture 1H au-dessus des EQH 15m 4333.50667 (computed/liquidity.json#eqh_15m_0) avec maintien, puis progression vers 4367.57512 : la lecture baissière du brouillon est réfutée et le scénario CTR-01 est confirmé.",
+    "Clôture 1H sous le swing bas 1H 4306.21952 (computed/structure.json#swing_low_1h_0) : le 15m et le 5m s'alignent sur le 1H et le 1D, ce qui réfute le scénario haussier CTR-01 et donne raison à l'inclinaison baissière du brouillon.",
+    "Prochaine observation FRED avec reprise de la hausse de DFII10 et DGS2 à court terme : CTR-02 devient caduc.",
+    "Vérification du calendrier révélant un événement de rang 1 ou 2 dans la séance : blackout à appliquer quel que soit le biais."
+  ],
+  "data_quality": {
+    "missing": [
+      "futures GC/MGC : not_found (écart XAUUSD vs GC non vérifié)",
+      "bid/ask : spread non vérifié",
+      "calendrier vérifié : not_found (saisie manuelle du 2026-01-01)"
+    ],
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-06-16T05:00:00Z"},
+      {"name": "twelvedata:XAU/USD:H1 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-06-16T05:00:00Z"},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "proxy": false, "timestamp": "2026-06-13T22:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "stale", "proxy": false, "timestamp": "2026-01-01T00:00:00Z"}
+    ],
+    "warnings": [
+      "CTR-01 repose sur les mêmes bougies XAU/USD (proxy) que G5 : ce n'est pas une preuve indépendante.",
+      "Spikes M5 les 11/06 et 14/06 signalés par data_quality.json."
+    ]
+  }
+}
