@@ -2,15 +2,22 @@
   "run_id": "2026-12-04T12:43:36Z",
   "plan_file": "plan.json",
   "plan_sha256": "4e3135f986232922f9418aae4d2f5b83d8c66c349d683190b2f4619a42c5cc75",
-  "data_until": "2026-12-04T12:55:00Z",
+  "data_until": "2026-12-04T13:30:00Z",
   "final": false,
   "scenarios": [
     {
       "scenario_id": "S1",
       "label": "NON TESTÉ",
-      "status": "EN ATTENTE",
+      "status": "INVALIDÉ",
       "confirmation": "non observée",
-      "events": []
+      "events": [
+        {
+          "time": "2026-12-04T13:05:00Z",
+          "kind": "invalide_avant_declenchement",
+          "price": 3643.63235,
+          "detail": "clôture 5m"
+        }
+      ]
     },
     {
       "scenario_id": "S2",
@@ -43,6 +50,38 @@
       "level_price": 3646.57404,
       "importance": "haute",
       "distance_usd": 1.6
+    },
+    {
+      "time": "2026-12-04T13:05:00Z",
+      "kind": "touche",
+      "level_label": "CHoCH baissier 1H / equal lows 1H",
+      "level_price": 3646.57404,
+      "importance": "haute",
+      "distance_usd": null
+    },
+    {
+      "time": "2026-12-04T13:05:00Z",
+      "kind": "approche",
+      "level_label": "Plus bas de la veille (PDL)",
+      "level_price": 3636.66547,
+      "importance": "moyenne",
+      "distance_usd": 3.54
+    },
+    {
+      "time": "2026-12-04T13:10:00Z",
+      "kind": "touche",
+      "level_label": "Plus bas de la veille (PDL)",
+      "level_price": 3636.66547,
+      "importance": "moyenne",
+      "distance_usd": null
+    },
+    {
+      "time": "2026-12-04T13:15:00Z",
+      "kind": "approche",
+      "level_label": "Plus bas de Londres",
+      "level_price": 3631.08206,
+      "importance": "haute",
+      "distance_usd": 0.4
     }
   ],
   "notes": []
