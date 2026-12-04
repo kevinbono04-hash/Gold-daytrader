@@ -10,8 +10,9 @@ max_spread_points: 40          # à calibrer sur ton broker
 slippage_assumption_points: 10
 stop_noise_atr_15m: 0.5        # stop plus court → signalé « dans le bruit »
 stop_wide_atr_1h: 3.0          # stop plus long → signalé « large »
+min_invalidation_distance_atr_15m: 0.5  # invalidation trop près du prix → BLOCK (leçon du 2026-12-04)
 # Le Risk Manager est CONSULTATIF : il signale (WARN) et ne bloque (BLOCK) que les scénarios
-# déjà invalidés par le prix ou géométriquement impossibles. Il ne gère pas le capital.
+# déjà invalidés par le prix, géométriquement impossibles ou dont l'invalidation est collée au prix. Il ne gère pas le capital.
 contract:                      # à remplir avec les specs de ton broker
   symbol: XAUUSD
   contract_size: 100

@@ -151,6 +151,9 @@ class RiskConfig(StrictModel):
     contract: ContractSpec
     stop_noise_atr_15m: float = Field(default=0.5, ge=0, description="Stop < x × ATR 15m → WARN (dans le bruit)")
     stop_wide_atr_1h: float = Field(default=3.0, gt=0, description="Stop > x × ATR 1H → WARN (large)")
+    min_invalidation_distance_atr_15m: float = Field(
+        default=0.5, ge=0, description="Invalidation à moins de x × ATR 15m du prix → BLOCK (tombera sur le bruit)"
+    )
 
     @model_validator(mode="after")
     def _daily_vs_trade(self) -> RiskConfig:

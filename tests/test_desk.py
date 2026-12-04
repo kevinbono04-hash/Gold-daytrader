@@ -254,3 +254,26 @@ def test_level_alerts_skip_low_importance() -> None:
     bars = _bars([(2003.5, 2001, 2002), (2005.5, 2002, 2003), (1991, 1989, 1990)])
     rep = _track(plan, bars, T0 + timedelta(hours=1))
     assert [(e.kind, e.level_label) for e in rep.levels] == [("approche", "PDH"), ("touche", "PDH")]
+
+
+# --- leçon du 2026-12-04 : invalidations collées au prix avant le NFP
+
+
+def test_risk_blocks_invalidation_too_close_real_case() -> None:
+    import json
+
+    from gold_daytrader.risk.manager import evaluate_scenario
+    from gold_daytrader.schemas.config import load_config
+
+    run = ROOT / "runs" / "2026-12-04"
+    plan = Plan.model_validate_json((run / "plan.json").read_text())
+    vol = json.loads((run / "computed_v1" / "volatility.json").read_text())
+    atr15 = next(a["value"] for a in vol["atr"] if a["timeframe"] == "15m")
+    risk = load_config(ROOT / "config").risk
+    for s in plan.scenarios:  # prix de référence du plan du matin : 3646.93443
+        c = evaluate_scenario(s, risk, 3646.93443, atr15, None)
+        assert c.verdict == "BLOCK" and any(r.rule == "invalidation_too_close" for r in c.rules), s.id
+    far = plan.scenarios[0].model_copy(update={"invalidation": 3631.08206})
+    assert not any(
+        r.rule == "invalidation_too_close" for r in evaluate_scenario(far, risk, 3646.93443, atr15, None).rules
+    )

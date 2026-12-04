@@ -50,6 +50,12 @@ def direction_of(s: Scenario) -> str | None:
     return None
 
 
+def _invalidation_gap(s: Scenario, ref: float) -> float:
+    """Distance entre le prix de référence et l'invalidation la plus proche (les deux côtés pour un range)."""
+    sides = [s.invalidation] + ([s.invalidation_other_side] if s.invalidation_other_side is not None else [])
+    return min(abs(ref - x) for x in sides)
+
+
 def evaluate_scenario(
     s: Scenario, risk: RiskConfig, ref: float | None, atr15: float | None, atr1h: float | None
 ) -> ScenarioRiskCheck:
@@ -132,6 +138,15 @@ def evaluate_scenario(
                     rule="target_reached",
                     verdict="WARN",
                     detail=f"prix de référence {ref:.2f} déjà au-delà du 1er objectif {s.targets[0]:.2f}",
+                )
+            )
+        elif atr15 and (gap := _invalidation_gap(s, ref)) < risk.min_invalidation_distance_atr_15m * atr15:
+            rules.append(
+                RuleResult(
+                    rule="invalidation_too_close",
+                    verdict="BLOCK",
+                    detail=f"invalidation à {gap:.2f} $ du prix de référence {ref:.2f} "
+                    f"< {risk.min_invalidation_distance_atr_15m} × ATR 15m ({atr15:.2f}) : tombera sur le bruit",
                 )
             )
         else:

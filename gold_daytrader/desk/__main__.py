@@ -79,9 +79,9 @@ def main(argv: list[str] | None = None) -> int:
     lab = _labels(run_dir, plan)
     cfg = load_config(a.config, sources_path=a.sources)
     run = load_run(run_dir)
-    until = datetime.fromisoformat(a.until) if a.until else min(default_until(run.as_of), datetime.now(UTC))
+    until = datetime.fromisoformat(a.until) if a.until else min(default_until(plan.as_of), datetime.now(UTC))
     entry = next(e for e in sorted(cfg.sources.feeds["xauusd_bars"], key=lambda e: e.priority) if e.enabled)
-    bars = build_adapter(entry, "xauusd_bars").get(as_of=until, start=run.as_of - timedelta(minutes=5)).data
+    bars = build_adapter(entry, "xauusd_bars").get(as_of=until, start=plan.as_of - timedelta(minutes=5)).data
     vol = run.computed.get("volatility")
     atr15 = (
         next((x.value for x in vol.atr if x.timeframe == "15m"), None) if isinstance(vol, VolatilityOutput) else None
