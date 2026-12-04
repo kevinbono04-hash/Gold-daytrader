@@ -115,6 +115,20 @@ def build_desk(run_dir: Path, bars: pd.DataFrame | None = None, until: datetime 
         if decisions_path.exists()
         else []
     )
+    signals = None
+    if plan:
+        from ..desk.signals import build_cards
+        from ..schemas.desk import ScenarioLabels, TrackingReport
+        from ..schemas.risk_check import RiskCheckReport
+
+        sl = run_dir / "scenario_labels.json"
+        signals = build_cards(
+            plan,
+            plan_file,
+            ScenarioLabels.model_validate_json(sl.read_text(encoding="utf-8")) if sl.exists() else None,
+            RiskCheckReport.model_validate(risk) if risk else None,
+            TrackingReport.model_validate(tracking) if tracking else None,
+        ).model_dump(mode="json")
     until = until or datetime.now(UTC)
     payload = bars_payload(bars, until)
     return {
@@ -136,6 +150,7 @@ def build_desk(run_dir: Path, bars: pd.DataFrame | None = None, until: datetime 
         ),
         "risk": {k: risk.get(k) for k in ("reference_price", "avoid_windows_paris", "daily_rules", "warnings")},
         "tracking": tracking or NOT_FOUND,
+        "signals": signals or NOT_FOUND,
         "agents": agents,
         "roles": roles,
         "calendar": cal.get("events", []),

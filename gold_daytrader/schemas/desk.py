@@ -112,3 +112,43 @@ class ManualDecision(StrictModel):
     recorded_at: AwareDatetime
     text: str = Field(min_length=1)
     scenario_id: str | None = None
+
+
+class SignalTarget(StrictModel):
+    price: Price
+    reward_risk: float | None = Field(description="R:R calculé par le Risk Manager (None si non calculé)")
+
+
+class SignalCard(StrictModel):
+    """Fiche signal d'un scénario : conditions explicites, toutes recopiées ou calculées par le code."""
+
+    scenario_id: str
+    side: Literal["ACHAT", "VENTE", "RANGE"]
+    label: TestLabel
+    status: str = Field(description="Statut du suivi au moment du rapport, ou 'non suivi'")
+    status_at: AwareDatetime | None = Field(description="Clôture de la dernière bougie lue par le suivi")
+    active_from: AwareDatetime | None
+    active_until: AwareDatetime | None
+    entry_condition: str = Field(description="Condition d'entrée en clair, générée depuis trigger_rule")
+    check_times: str = Field(description="Quand vérifier la clôture (minutes de l'heure, heure de Paris)")
+    trigger_level: Price
+    entry_reference: float | None = Field(description="Entrée de référence du Risk Manager (glissement inclus)")
+    confirmation: str
+    invalidation: Price
+    invalidation_rule: str
+    stop_distance_usd: float | None
+    stop_atr_15m: float | None
+    targets: list[SignalTarget]
+    risk_verdict: str | None
+    risk_notes: list[str] = Field(default_factory=list)
+    do_not_enter: list[str] = Field(default_factory=list)
+    management: str
+    basis: str = Field(description="Données sur lesquelles repose la fiche (prix de référence, heure, source)")
+
+
+class SignalCards(StrictModel):
+    run_id: AwareDatetime
+    plan_file: str
+    generated_at: AwareDatetime
+    cards: list[SignalCard]
+    disclaimer: str

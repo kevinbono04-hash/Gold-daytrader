@@ -136,6 +136,22 @@ const scenHTML = s => {
   </article>`;
 };
 
+const SIG = (D.signals && D.signals.cards) ? D.signals : null;
+const sigHTML = c => {
+  const sc = c.side==='ACHAT'?'bull':c.side==='VENTE'?'bear':'neu';
+  const win = `${c.active_from?hm(c.active_from):'dès le gel'} → ${c.active_until?hm(c.active_until):'fin de séance'}`;
+  return `<article class="card sig">
+    <div class="row"><h3 style="margin:0;font-size:18px" class="${sc==='bull'?'ok':sc==='bear'?'ko':''}">${esc(c.scenario_id)} · ${esc(c.side)}</h3>${pill(c.status+(c.status_at?' · '+hm(c.status_at):''), ST[c.status]||'neu')}${pill(c.label, c.label==='TESTÉ'?'bull':'warn')}</div>
+    <dl><dt>Entrée</dt><dd><b>${esc(c.entry_condition)}</b> <span class="mute small">(${dist(c.trigger_level)})</span><br><span class="mute small">${esc(c.check_times)} · actif ${win}</span></dd>
+    <dt>Confirmation</dt><dd>${esc(c.confirmation)}</dd>
+    <dt>Stop</dt><dd><b>${f2(c.invalidation)}</b>${c.stop_distance_usd!=null?` <span class="mute small">${c.stop_distance_usd} $ · ${c.stop_atr_15m} × ATR 15m</span>`:''}<br><span class="mute small">${esc(c.invalidation_rule)}</span></dd>
+    <dt>Objectifs</dt><dd>${c.targets.map((t,i)=>`T${i+1} <b>${f2(t.price)}</b>${t.reward_risk!=null?` <span class="mute small">R:R ${t.reward_risk}</span>`:''}`).join(' · ')} ${c.risk_verdict?pill('Risk '+c.risk_verdict, c.risk_verdict==='PASS'?'bull':c.risk_verdict==='BLOCK'?'bear':'warn'):NF}</dd>
+    <dt>Ne pas entrer</dt><dd><ul class="small" style="margin:0">${c.do_not_enter.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></dd>
+    <dt>Gestion</dt><dd class="small">${esc(c.management)}</dd></dl>
+  </article>`;
+};
+const sigBlock = () => SIG ? `<div class="cards">${SIG.cards.map(sigHTML).join('')}</div><p class="mute small" style="margin-top:8px">${esc(SIG.disclaimer)} ${esc(SIG.cards[0]?.basis||'')}</p>` : '<p class="mute">Fiches signal non disponibles pour cette version du plan.</p>';
+
 const lineSpecs = () => {
   const L = [];
   (P.scenarios||[]).forEach(s => {
@@ -187,13 +203,13 @@ const views = {
       <div class="fg"><span>Suivi jusqu'à</span><b>${hm(D.tracking?.data_until)}</b><span>${D.tracking?.final?'final':'en séance'}</span></div>
     </div></section>
     <div class="grid2" style="margin-top:16px"><div><div class="chart" id="c1"></div>${legend}</div>
-      <div class="cards">${(P.scenarios||[]).map(scenHTML).join('')}</div></div>
+      <div>${sigBlock()}</div></div>
     <h2>Niveaux à surveiller</h2><p class="mute small">Choisis par le Director, recopiés des calculs ; écart au dernier cours 5m exporté.</p>${levelsHTML()}
     <h2>Plan intraday</h2><p>${esc(S.intraday||'—')}</p>
     ${(D.tracking?.levels||[]).length?`<h3>Alertes de niveaux</h3>${D.tracking.levels.map(e=>`<div class="ev"><span class="mute">${hm(e.time)}</span><span>${e.kind==='touche'?'Touché':'Approche'} : ${esc(e.level_label)} ${f2(e.level_price)}</span></div>`).join('')}`:''}`],
   chart: ['Graphique', () => `<div class="chart big" id="c2"></div>${legend}<p class="mute small" style="margin-top:8px">Bougies 5m XAU/USD de la source du moteur, figées au moment de l'export (pas de flux en direct dans cette version). Volume : indisponible.</p>`],
   scen: ['Scénarios', () => `<h1>Scénarios</h1><p class="mute">Un niveau n'est jamais un signal : il faut le déclencheur, puis la confirmation. NON TESTÉ = hypothèse sans statistique.</p>
-    <div class="cards">${(P.scenarios||[]).map(scenHTML).join('')}</div>
+    ${sigBlock()}<h2>Détail des scénarios et suivi</h2><div class="cards">${(P.scenarios||[]).map(scenHTML).join('')}</div>
     ${(P.catalog_scenarios||[]).length?`<h2>Setups du catalogue</h2>${P.catalog_scenarios.map(c=>`<p>${esc(c.id)} · ${esc(c.setup_id)} (${esc(c.direction)})</p>`).join('')}`:'<p class="mute small" style="margin-top:12px">Aucun setup du catalogue retenu aujourd\'hui. Rappel du labo (phase 5b) : aucun setup n\'a d\'avantage démontré.</p>'}
     ${(P.plan_invalidated_if||[]).length?`<h2>Le plan tombe si</h2><ul>${P.plan_invalidated_if.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}`],
   room: ['Analystes', () => `<h1>Salle des analystes</h1>

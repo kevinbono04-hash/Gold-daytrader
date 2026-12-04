@@ -52,6 +52,12 @@ class Scenario(StrictModel):
         default=None, description="Scénario neutre (range) : invalidation de l'autre côté de la zone"
     )
     risk_management: str = Field(default="", description="Gestion du risque en clair (ex. stop au point mort après T1)")
+    active_from: AwareDatetime | None = Field(
+        default=None, description="Avant cette heure, ni déclenchement ni invalidation (ex. fin du blackout d'une news)"
+    )
+    active_until: AwareDatetime | None = Field(
+        default=None, description="Après cette heure sans déclenchement : EXPIRÉ (ex. fin de la séance US)"
+    )
     related_setup: str | None = Field(
         default=None,
         pattern=r"^[a-z][a-z0-9_]*$",
@@ -61,6 +67,8 @@ class Scenario(StrictModel):
     @model_validator(mode="after")
     def _geometry(self) -> Scenario:
         _check_zone(self.zone_of_interest, f"{self.id}.zone_of_interest")
+        if self.active_from and self.active_until and self.active_from >= self.active_until:
+            raise ValueError(f"{self.id}: active_from doit précéder active_until")
         low, high = self.zone_of_interest
         if self.name == "bullish":
             if self.invalidation >= low:

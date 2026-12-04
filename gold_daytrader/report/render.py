@@ -72,6 +72,45 @@ def _desk_files(run: Run) -> tuple[ScenarioLabels | None, TrackingReport | None]
     return lab, trk
 
 
+def signal_sections(run: Run, plan: Plan, risk: RiskCheckReport | None) -> list[Section]:
+    from ..desk.freeze import latest
+    from ..desk.signals import build_cards
+
+    lab, trk = _desk_files(run)
+    rec = latest(run.dir)
+    sc = build_cards(plan, rec.file if rec else "plan.json", lab, risk, trk)
+    head = Section("Signaux du jour")
+    head.paragraphs.append(sc.disclaimer)
+    head.paragraphs.append(sc.cards[0].basis if sc.cards else "**Aucun signal** : pas de scénario suivable.")
+    out = [head]
+    tz = ZoneInfo(PARIS)
+    for c in sc.cards:
+        state = c.status + (f" à {c.status_at.astimezone(tz):%H:%M}" if c.status_at else "")
+        window = (f"{c.active_from.astimezone(tz):%H:%M}" if c.active_from else "dès le gel") + (
+            f" → {c.active_until.astimezone(tz):%H:%M}" if c.active_until else " → fin de séance"
+        )
+        sec = Section(f"Signal {c.scenario_id} · {c.side} — {c.label}")
+        sec.paragraphs.append(f"État : **{state}** · actif {window} (heure de Paris)")
+        tg = " · ".join(
+            f"T{i + 1} {_p(t.price)}" + (f" (R:R {t.reward_risk})" if t.reward_risk is not None else "")
+            for i, t in enumerate(c.targets)
+        )
+        stop = f"{_p(c.invalidation)}" + (
+            f" ({c.stop_distance_usd} $, {c.stop_atr_15m} × ATR 15m)" if c.stop_distance_usd is not None else ""
+        )
+        sec.bullets += [
+            f"**Entrée** : {c.entry_condition}. {c.check_times}.",
+            f"**Confirmation** : {c.confirmation}",
+            f"**Stop** : {stop}. {c.invalidation_rule}.",
+            f"**Objectifs** : {tg}. Risk Manager : {c.risk_verdict or 'not_found'}"
+            + (f" ({' ; '.join(c.risk_notes)})" if c.risk_notes else ""),
+            "**Ne pas entrer** : " + " ; ".join(c.do_not_enter),
+            f"**Gestion** : {c.management}",
+        ]
+        out.append(sec)
+    return out
+
+
 def _evidence_line(lab: object) -> str:
     ev = getattr(lab, "evidence", None)
     if ev is None:
@@ -99,6 +138,9 @@ def build_sections(
     )
     val, _poc, vah = _profile(run, "prev_day")
     secs: list[Section] = []
+
+    # --- Signaux : fiches générées par le code (gelées, état du suivi au moment du rapport)
+    secs += signal_sections(run, plan, risk)
 
     # --- A. Direction du jour
     a = Section("A. Direction du jour")

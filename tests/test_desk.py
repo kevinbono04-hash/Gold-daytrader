@@ -277,3 +277,35 @@ def test_risk_blocks_invalidation_too_close_real_case() -> None:
     assert not any(
         r.rule == "invalidation_too_close" for r in evaluate_scenario(far, risk, 3646.93443, atr15, None).rules
     )
+
+
+def test_activity_window_ignores_pre_news_noise_and_expires() -> None:
+    start, end = T0 + timedelta(minutes=10), T0 + timedelta(minutes=30)
+    plan = Plan.model_validate(
+        _plan(scenarios=[_scenario(active_from=start.isoformat(), active_until=end.isoformat())])
+    )
+    # 06:00-06:10 : clôture sous l'invalidation (bruit avant la news) → ignorée ; ensuite rien ne déclenche
+    path: list[tuple[float, float, float]] = [(2001.0, 1990.0, 1992.0), (1996.0, 1990.0, 1993.0)] + [
+        (2003.0, 2001.0, 2002.0)
+    ] * 6
+    bars = _bars(path)
+    t = _track(plan, bars, T0 + timedelta(hours=1)).scenarios[0]
+    assert t.status == "EXPIRÉ" and t.events[-1].time == end
+    assert "invalide_avant_declenchement" not in [e.kind for e in t.events]
+    with pytest.raises(ValidationError, match="active_from"):
+        Plan.model_validate(_plan(scenarios=[_scenario(active_from=end.isoformat(), active_until=start.isoformat())]))
+
+
+def test_signal_cards_are_explicit() -> None:
+    from gold_daytrader.desk.signals import build_cards
+    from gold_daytrader.schemas.risk_check import RiskCheckReport
+
+    run = ROOT / "runs" / "2026-12-04"
+    plan = Plan.model_validate_json((run / "plan_update_1.json").read_text())
+    risk = RiskCheckReport.model_validate_json((run / "risk_check_plan_update_1.json").read_text())
+    sc = build_cards(plan, "plan_update_1.json", None, risk, None)
+    s1, s2 = sc.cards
+    assert s1.side == "ACHAT" and s2.side == "VENTE" and s1.label == "NON TESTÉ"
+    assert s1.entry_condition == "ACHAT seulement après clôture 15m au-dessus de 3712.50"
+    assert s1.targets[0].reward_risk == 1.88 and s1.status == "non suivi"
+    assert any("T1" in x for x in s1.do_not_enter) and "pas des prévisions" in sc.disclaimer

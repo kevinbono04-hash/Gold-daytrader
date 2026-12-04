@@ -1,0 +1,265 @@
+{
+  "$defs": {
+    "SignalCard": {
+      "additionalProperties": false,
+      "description": "Fiche signal d'un scénario : conditions explicites, toutes recopiées ou calculées par le code.",
+      "properties": {
+        "active_from": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Active From"
+        },
+        "active_until": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Active Until"
+        },
+        "basis": {
+          "description": "Données sur lesquelles repose la fiche (prix de référence, heure, source)",
+          "title": "Basis",
+          "type": "string"
+        },
+        "check_times": {
+          "description": "Quand vérifier la clôture (minutes de l'heure, heure de Paris)",
+          "title": "Check Times",
+          "type": "string"
+        },
+        "confirmation": {
+          "title": "Confirmation",
+          "type": "string"
+        },
+        "do_not_enter": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Do Not Enter",
+          "type": "array"
+        },
+        "entry_condition": {
+          "description": "Condition d'entrée en clair, générée depuis trigger_rule",
+          "title": "Entry Condition",
+          "type": "string"
+        },
+        "entry_reference": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Entrée de référence du Risk Manager (glissement inclus)",
+          "title": "Entry Reference"
+        },
+        "invalidation": {
+          "exclusiveMinimum": 0,
+          "title": "Invalidation",
+          "type": "number"
+        },
+        "invalidation_rule": {
+          "title": "Invalidation Rule",
+          "type": "string"
+        },
+        "label": {
+          "enum": [
+            "TESTÉ",
+            "NON TESTÉ"
+          ],
+          "title": "Label",
+          "type": "string"
+        },
+        "management": {
+          "title": "Management",
+          "type": "string"
+        },
+        "risk_notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Risk Notes",
+          "type": "array"
+        },
+        "risk_verdict": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Risk Verdict"
+        },
+        "scenario_id": {
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "side": {
+          "enum": [
+            "ACHAT",
+            "VENTE",
+            "RANGE"
+          ],
+          "title": "Side",
+          "type": "string"
+        },
+        "status": {
+          "description": "Statut du suivi au moment du rapport, ou 'non suivi'",
+          "title": "Status",
+          "type": "string"
+        },
+        "status_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Clôture de la dernière bougie lue par le suivi",
+          "title": "Status At"
+        },
+        "stop_atr_15m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Stop Atr 15M"
+        },
+        "stop_distance_usd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Stop Distance Usd"
+        },
+        "targets": {
+          "items": {
+            "$ref": "#/$defs/SignalTarget"
+          },
+          "title": "Targets",
+          "type": "array"
+        },
+        "trigger_level": {
+          "exclusiveMinimum": 0,
+          "title": "Trigger Level",
+          "type": "number"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "side",
+        "label",
+        "status",
+        "status_at",
+        "active_from",
+        "active_until",
+        "entry_condition",
+        "check_times",
+        "trigger_level",
+        "entry_reference",
+        "confirmation",
+        "invalidation",
+        "invalidation_rule",
+        "stop_distance_usd",
+        "stop_atr_15m",
+        "targets",
+        "risk_verdict",
+        "management",
+        "basis"
+      ],
+      "title": "SignalCard",
+      "type": "object"
+    },
+    "SignalTarget": {
+      "additionalProperties": false,
+      "properties": {
+        "price": {
+          "exclusiveMinimum": 0,
+          "title": "Price",
+          "type": "number"
+        },
+        "reward_risk": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "R:R calculé par le Risk Manager (None si non calculé)",
+          "title": "Reward Risk"
+        }
+      },
+      "required": [
+        "price",
+        "reward_risk"
+      ],
+      "title": "SignalTarget",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "cards": {
+      "items": {
+        "$ref": "#/$defs/SignalCard"
+      },
+      "title": "Cards",
+      "type": "array"
+    },
+    "disclaimer": {
+      "title": "Disclaimer",
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "plan_file": {
+      "title": "Plan File",
+      "type": "string"
+    },
+    "run_id": {
+      "format": "date-time",
+      "title": "Run Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "plan_file",
+    "generated_at",
+    "cards",
+    "disclaimer"
+  ],
+  "title": "SignalCards",
+  "type": "object"
+}

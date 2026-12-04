@@ -11,7 +11,7 @@ from pydantic import BaseModel
 from .agent_report import AgentReport
 from .computed import COMPUTED_MODELS
 from .data_quality import DataQualityReport
-from .desk import FreezeLog, ManualDecision, ScenarioLabels, TrackingReport
+from .desk import FreezeLog, ManualDecision, ScenarioLabels, SignalCards, TrackingReport
 from .plan import Plan
 from .risk_check import RiskCheckReport
 
@@ -25,6 +25,7 @@ MODELS: dict[str, type[BaseModel]] = {
     "desk_scenario_labels": ScenarioLabels,
     "desk_freeze_log": FreezeLog,
     "desk_tracking": TrackingReport,
+    "desk_signals": SignalCards,
     "desk_manual_decision": ManualDecision,
     **{f"computed_{k}": v for k, v in COMPUTED_MODELS.items()},
 }

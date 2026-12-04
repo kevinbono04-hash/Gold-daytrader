@@ -8,6 +8,8 @@ Règles (toutes mécaniques, documentées dans le rapport) :
 - Après déclenchement, l'invalidation agit comme un stop : **mèche** au-delà = stop touché.
 - Objectifs : mèche qui atteint le prix, après la bougie de déclenchement. Si stop et objectif
   tombent dans la même bougie 5m, le stop est compté en premier (hypothèse prudente).
+- Fenêtre d'activité du scénario : avant `active_from`, ni déclenchement ni invalidation ;
+  après `active_until` sans déclenchement, le scénario est EXPIRÉ.
 - Aucune barre dont la clôture est postérieure à `until` n'est lue (pas de look-ahead).
 """
 
@@ -80,6 +82,12 @@ def track_scenario(s: Scenario, candles: list[tuple[datetime, float, float, floa
             st.zone_seen = True
             st.events.append(TrackEvent(time=end, kind="zone_atteinte", price=close))
         if st.entry is None:
+            if s.active_from is not None and end <= s.active_from:
+                continue
+            if s.active_until is not None and end > s.active_until:
+                st.status, st.done = "EXPIRÉ", True
+                st.events.append(TrackEvent(time=s.active_until, kind="expire", detail="fin de la fenêtre d'activité"))
+                continue
             if close < lo_inv or close > hi_inv:
                 st.status, st.done = "INVALIDÉ", True
                 st.events.append(

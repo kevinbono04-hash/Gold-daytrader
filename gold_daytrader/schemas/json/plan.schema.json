@@ -181,6 +181,34 @@
     "Scenario": {
       "additionalProperties": false,
       "properties": {
+        "active_from": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Avant cette heure, ni déclenchement ni invalidation (ex. fin du blackout d'une news)",
+          "title": "Active From"
+        },
+        "active_until": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Après cette heure sans déclenchement : EXPIRÉ (ex. fin de la séance US)",
+          "title": "Active Until"
+        },
         "confirmation": {
           "description": "Confirmation explicite : un niveau seul n'est jamais un signal",
           "minLength": 1,

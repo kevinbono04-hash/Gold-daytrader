@@ -59,6 +59,18 @@ def check_plan(
             errors.append(f"abstention obligatoire : {reason}")
     cal = run.calendar()
     if cal:
+        # leçon du 2026-12-04 : un scénario ne doit pas pouvoir s'invalider sur le bruit d'avant une news de rang 1
+        pending = [
+            ev for ev in cal.events if ev.tier == 1 and ev.blackout_end and ev.blackout_end > plan.as_of
+        ]  # fmt: skip
+        for s in plan.scenarios:
+            for ev in pending:
+                assert ev.blackout_end is not None
+                if s.active_from is None or s.active_from < ev.blackout_end:
+                    errors.append(
+                        f"{s.id} : active_from doit être ≥ fin du blackout de {ev.name} "
+                        f"({ev.blackout_end.astimezone(PARIS):%H:%M} Paris), sinon le scénario s'invalide avant la news"
+                    )
         for z in plan.scalping_zones:
             start, end = _window(run.as_of, z.valid_window_paris[0]), _window(run.as_of, z.valid_window_paris[1])
             for ev in cal.events:
