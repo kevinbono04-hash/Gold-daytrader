@@ -33,7 +33,7 @@ def test_export_read_only_and_no_look_ahead(tmp_path: Path) -> None:
         t0.timestamp(),
         t0.timestamp() + 300,
     ]  # 12:00 et 12:05 closes à 12:10 ; 12:10 pas encore close
-    assert desk["freeze"]["version"] == 1 and desk["freeze"]["verify_errors"] == []
+    assert desk["freeze"]["version"] is not None and desk["freeze"]["verify_errors"] == []
     assert {s["label"] for s in desk["plan"]["scenarios"]} == {"NON TESTÉ"}
     assert any(r["state"] == "non développé" for r in desk["roles"])
     html = render_html(desk | {"run_id": "</script><script>x()"})

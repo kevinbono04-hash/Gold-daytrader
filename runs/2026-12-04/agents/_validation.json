@@ -1,9 +1,5 @@
 {
-  "ok": false,
-  "errors": {
-    "macro-event-risk": [
-      "schéma invalide : 1 erreur(s) — 1 validation error for AgentReport\nfindings.2\n  Value error, MAC-13: un 'expectation' doit citer au moins une preuve [type=value_error, input_value={'id': 'MAC-13', 'stateme...consensus_NFP_2026-11']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
-    ]
-  },
+  "ok": true,
+  "errors": {},
   "warnings": {}
 }

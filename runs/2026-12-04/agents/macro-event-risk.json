@@ -87,17 +87,6 @@
       ]
     },
     {
-      "id": "MAC-13",
-      "statement": "Écart au consensus non établi : aucun consensus vérifié pour novembre 2026 (payrolls, chômage, salaires). La surprise ne peut pas être qualifiée par rapport aux attentes.",
-      "type": "expectation",
-      "xau_implication": "unclear",
-      "strength": 0,
-      "evidence": [],
-      "depends_on_data": [
-        "web:consensus_NFP_2026-11"
-      ]
-    },
-    {
       "id": "MAC-14",
       "statement": "Interprétation : payrolls négatifs, révisions en baisse et salaires modérés (+0,2 % m/m) forment un rapport faible pour l'emploi, ce qui favorise d'ordinaire une baisse des taux courts et du dollar, donc un soutien pour l'or. Conviction basse : la réaction des taux et du dollar n'est pas sourcée, et la corrélation or/taux est faible (flag weak sur 20 et 60 jours, voir l'ancien MAC-05).",
       "type": "hypothesis",
@@ -147,7 +136,7 @@
   ],
   "data_quality": {
     "missing": [
-      "NFP novembre 2026 : consensus payrolls, chômage, salaire horaire",
+      "NFP novembre 2026 : consensus payrolls, chômage, salaire horaire (not_found) ; écart au consensus non établi",
       "Réaction des rendements US (2 ans, 10 ans) et du dollar après publication",
       "Taux de chômage d'octobre 2026 (valeur précédente)",
       "FedWatch : probabilités après publication"

@@ -34,7 +34,11 @@ def _window(day: datetime, hhmm: str) -> datetime:
 
 
 def check_plan(
-    plan_json: str, run: Run, settings: Settings, reports: dict[str, AgentReport]
+    plan_json: str,
+    run: Run,
+    settings: Settings,
+    reports: dict[str, AgentReport],
+    risk_file: str = "risk_check.json",
 ) -> tuple[Plan | None, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
@@ -71,7 +75,7 @@ def check_plan(
                     )
     if plan.bias != "undecided" and not plan.evidence_for:
         warnings.append("biais directionnel sans preuve 'pour'")
-    rc_path = run.dir / "risk_check.json"
+    rc_path = run.dir / risk_file
     rc = RiskCheckReport.model_validate_json(rc_path.read_text(encoding="utf-8")) if rc_path.exists() else None
     rr_by_id = {c.scenario_id: c.reward_risk for c in rc.scenarios} if rc else {}
     for s in plan.scenarios:
@@ -79,5 +83,5 @@ def check_plan(
             continue
         expected = rr_by_id.get(s.id)
         if expected is None or abs(max(0.0, expected) - s.reward_risk) > 1e-6:
-            errors.append(f"{s.id} : reward_risk {s.reward_risk} ne vient pas du Risk Manager (risk_check.json)")
+            errors.append(f"{s.id} : reward_risk {s.reward_risk} ne vient pas du Risk Manager ({risk_file})")
     return plan, errors, warnings

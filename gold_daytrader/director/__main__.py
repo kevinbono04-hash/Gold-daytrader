@@ -76,7 +76,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if a.cmd == "check-plan":
         reports = _reports(a.run, [*analysis, "contrarian"])
-        plan, errors, warnings = check_plan((run.dir / a.file).read_text(), run, cfg.settings, reports)
+        plan, errors, warnings = check_plan(
+            (run.dir / a.file).read_text(),
+            run,
+            cfg.settings,
+            reports,
+            "risk_check.json" if a.file == "plan.json" else f"risk_check_{Path(a.file).stem}.json",
+        )
         print(json.dumps({"ok": not errors, "errors": errors, "warnings": warnings}, ensure_ascii=False, indent=2))
         return 0 if plan and not errors else 1
     if a.cmd == "report":

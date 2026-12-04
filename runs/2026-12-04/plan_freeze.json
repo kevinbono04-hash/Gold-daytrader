@@ -7,6 +7,13 @@
       "sha256": "4e3135f986232922f9418aae4d2f5b83d8c66c349d683190b2f4619a42c5cc75",
       "frozen_at": "2026-12-04T12:49:00.829507Z",
       "reason": "plan du matin"
+    },
+    {
+      "file": "plan_update_1.json",
+      "version": 2,
+      "sha256": "8487827b5a30a0ceb57c0027d4aa6b235472baf742ecc400afed0fe67f7b784d",
+      "frozen_at": "2026-12-04T13:53:04.951273Z",
+      "reason": "NFP publié à 14:30 ; scénarios du matin invalidés avant la news"
     }
   ]
 }

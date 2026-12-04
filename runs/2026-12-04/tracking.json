@@ -1,120 +1,27 @@
 {
-  "run_id": "2026-12-04T12:43:36Z",
-  "plan_file": "plan.json",
-  "plan_sha256": "4e3135f986232922f9418aae4d2f5b83d8c66c349d683190b2f4619a42c5cc75",
-  "data_until": "2026-12-04T13:45:00Z",
+  "run_id": "2026-12-04T13:49:10Z",
+  "plan_file": "plan_update_1.json",
+  "plan_sha256": "8487827b5a30a0ceb57c0027d4aa6b235472baf742ecc400afed0fe67f7b784d",
+  "data_until": null,
   "final": false,
   "scenarios": [
     {
       "scenario_id": "S1",
       "label": "NON TESTÉ",
-      "status": "INVALIDÉ",
+      "status": "EN ATTENTE",
       "confirmation": "non observée",
-      "events": [
-        {
-          "time": "2026-12-04T13:05:00Z",
-          "kind": "invalide_avant_declenchement",
-          "price": 3643.63235,
-          "detail": "clôture 5m"
-        }
-      ]
+      "events": []
     },
     {
       "scenario_id": "S2",
       "label": "NON TESTÉ",
-      "status": "INVALIDÉ",
+      "status": "EN ATTENTE",
       "confirmation": "non observée",
-      "events": [
-        {
-          "time": "2026-12-04T12:50:00Z",
-          "kind": "invalide_avant_declenchement",
-          "price": 3650.96115,
-          "detail": "clôture 5m"
-        }
-      ]
+      "events": []
     }
   ],
-  "levels": [
-    {
-      "time": "2026-12-04T12:50:00Z",
-      "kind": "approche",
-      "level_label": "POC 5 jours (TPO)",
-      "level_price": 3654.5,
-      "importance": "moyenne",
-      "distance_usd": 3.4
-    },
-    {
-      "time": "2026-12-04T12:50:00Z",
-      "kind": "approche",
-      "level_label": "CHoCH baissier 1H / equal lows 1H",
-      "level_price": 3646.57404,
-      "importance": "haute",
-      "distance_usd": 1.6
-    },
-    {
-      "time": "2026-12-04T13:05:00Z",
-      "kind": "touche",
-      "level_label": "CHoCH baissier 1H / equal lows 1H",
-      "level_price": 3646.57404,
-      "importance": "haute",
-      "distance_usd": null
-    },
-    {
-      "time": "2026-12-04T13:05:00Z",
-      "kind": "approche",
-      "level_label": "Plus bas de la veille (PDL)",
-      "level_price": 3636.66547,
-      "importance": "moyenne",
-      "distance_usd": 3.54
-    },
-    {
-      "time": "2026-12-04T13:10:00Z",
-      "kind": "touche",
-      "level_label": "Plus bas de la veille (PDL)",
-      "level_price": 3636.66547,
-      "importance": "moyenne",
-      "distance_usd": null
-    },
-    {
-      "time": "2026-12-04T13:10:00Z",
-      "kind": "approche",
-      "level_label": "Plus bas de Londres",
-      "level_price": 3631.08206,
-      "importance": "haute",
-      "distance_usd": 3.56
-    },
-    {
-      "time": "2026-12-04T13:35:00Z",
-      "kind": "touche",
-      "level_label": "CHoCH haussier 1D",
-      "level_price": 3703.97807,
-      "importance": "moyenne",
-      "distance_usd": null
-    },
-    {
-      "time": "2026-12-04T13:35:00Z",
-      "kind": "touche",
-      "level_label": "Equal highs 1H / CHoCH 4H",
-      "level_price": 3678.36386,
-      "importance": "haute",
-      "distance_usd": null
-    },
-    {
-      "time": "2026-12-04T13:35:00Z",
-      "kind": "touche",
-      "level_label": "VAL de la veille (TPO)",
-      "level_price": 3666.5,
-      "importance": "moyenne",
-      "distance_usd": null
-    },
-    {
-      "time": "2026-12-04T13:35:00Z",
-      "kind": "touche",
-      "level_label": "POC 5 jours (TPO)",
-      "level_price": 3654.5,
-      "importance": "moyenne",
-      "distance_usd": null
-    }
-  ],
-  "notes": []
+  "levels": [],
+  "notes": [
+    "Aucune bougie 5m après as_of : rien à suivre pour l'instant."
+  ]
 }
