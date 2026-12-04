@@ -2,27 +2,51 @@
   "run_id": "2026-12-04T13:49:10Z",
   "plan_file": "plan_update_1.json",
   "plan_sha256": "8487827b5a30a0ceb57c0027d4aa6b235472baf742ecc400afed0fe67f7b784d",
-  "data_until": "2026-12-04T13:55:00Z",
+  "data_until": "2026-12-04T17:15:00Z",
   "final": false,
   "scenarios": [
     {
       "scenario_id": "S1",
       "label": "NON TESTÉ",
-      "status": "EN ATTENTE",
-      "confirmation": "non observée",
+      "status": "OBJECTIF ATTEINT",
+      "confirmation": "observée",
       "events": [
         {
           "time": "2026-12-04T13:55:00Z",
           "kind": "zone_atteinte",
           "price": 3712.34042,
           "detail": ""
+        },
+        {
+          "time": "2026-12-04T14:15:00Z",
+          "kind": "declenche",
+          "price": 3728.85907,
+          "detail": "clôture 15m"
+        },
+        {
+          "time": "2026-12-04T14:45:00Z",
+          "kind": "objectif_atteint",
+          "price": 3733.6651,
+          "detail": "T1"
+        },
+        {
+          "time": "2026-12-04T15:00:00Z",
+          "kind": "confirme",
+          "price": 3727.04355,
+          "detail": ""
+        },
+        {
+          "time": "2026-12-04T16:10:00Z",
+          "kind": "objectif_atteint",
+          "price": 3752.9085,
+          "detail": "T2"
         }
       ]
     },
     {
       "scenario_id": "S2",
       "label": "NON TESTÉ",
-      "status": "EN ATTENTE",
+      "status": "INVALIDÉ",
       "confirmation": "non observée",
       "events": [
         {
@@ -30,6 +54,12 @@
           "kind": "zone_atteinte",
           "price": 3712.34042,
           "detail": ""
+        },
+        {
+          "time": "2026-12-04T15:40:00Z",
+          "kind": "invalide_avant_declenchement",
+          "price": 3733.70205,
+          "detail": "clôture 5m"
         }
       ]
     }
@@ -58,6 +88,54 @@
       "level_price": 3701.5,
       "importance": "haute",
       "distance_usd": 1.93
+    },
+    {
+      "time": "2026-12-04T14:15:00Z",
+      "kind": "approche",
+      "level_label": "Ouverture du jour",
+      "level_price": 3734.75219,
+      "importance": "haute",
+      "distance_usd": 4.24
+    },
+    {
+      "time": "2026-12-04T14:15:00Z",
+      "kind": "approche",
+      "level_label": "Clôture de la veille",
+      "level_price": 3733.6651,
+      "importance": "moyenne",
+      "distance_usd": 3.16
+    },
+    {
+      "time": "2026-12-04T14:45:00Z",
+      "kind": "touche",
+      "level_label": "Clôture de la veille",
+      "level_price": 3733.6651,
+      "importance": "moyenne",
+      "distance_usd": null
+    },
+    {
+      "time": "2026-12-04T15:50:00Z",
+      "kind": "touche",
+      "level_label": "Ouverture du jour",
+      "level_price": 3734.75219,
+      "importance": "haute",
+      "distance_usd": null
+    },
+    {
+      "time": "2026-12-04T16:05:00Z",
+      "kind": "approche",
+      "level_label": "Plus haut Asie",
+      "level_price": 3752.9085,
+      "importance": "moyenne",
+      "distance_usd": 6.05
+    },
+    {
+      "time": "2026-12-04T16:10:00Z",
+      "kind": "touche",
+      "level_label": "Plus haut Asie",
+      "level_price": 3752.9085,
+      "importance": "moyenne",
+      "distance_usd": null
     }
   ],
   "notes": []
