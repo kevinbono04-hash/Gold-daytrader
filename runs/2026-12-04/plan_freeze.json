@@ -1,0 +1,12 @@
+{
+  "run_id": "2026-12-04T12:43:36Z",
+  "versions": [
+    {
+      "file": "plan.json",
+      "version": 1,
+      "sha256": "4e3135f986232922f9418aae4d2f5b83d8c66c349d683190b2f4619a42c5cc75",
+      "frozen_at": "2026-12-04T12:49:00.829507Z",
+      "reason": "plan du matin"
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.2",
+  "run_id": "2026-12-04T12:43:36Z",
+  "as_of": "2026-12-04T12:43:36Z",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Aucun groupe de preuves directionnel : structure en conflit (1D et 4H haussiers, 1H baissier, 15m et 5m haussiers, MS-01/MS-02), taux US en hausse mais corrélation or/taux faible (MAC-05), consensus NFP not_found (MAC-01). Le labo (Phase 5b) ne mesure aucun avantage au-delà du taux de base : pas de biais annoncé avant la publication. Contradicteur : CTR-01 accepté (le baissier est sous-estimé : 1D et 4H cotent sous leurs niveaux de cassure), sans changer le biais car il repose sur la même famille de données (bougies XAU, G5) et le 1H n'a pas encore cassé 3631.08 ; S2 couvre ce cas. CTR-02 accepté : les sweeps vendeurs ont été suivis de cassures, la synthèse est corrigée. Corrections acceptées : écart de prix calculé de tête retiré, PDL décrit comme cassé, objectif 3588.6 remplacé par le creux 4H 3571.30, inférence de « faux départs » retirée.",
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "Structure : le rebond 15m/5m après les sweeps vendeurs (MS-05, MS-06) reste sous le CHoCH baissier 1H (MS-03) ; non tranché avant le NFP.",
+    "Taux : hausse du taux réel 10 ans (+29 pb sur 20 j, MAC-02) sans lien mesurable avec l'or en ce moment (MAC-05).",
+    "Journée déjà étendue : range du jour au-dessus de l'ADR 20 jours (MS-08), ce qui réduit le potentiel restant dans les deux sens."
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "bullish",
+      "zone_of_interest": [
+        3666.5,
+        3678.36386
+      ],
+      "trigger": "Après 14:45 Paris : clôture 15m au-dessus de 3678.36 (equal highs 1H, CHoCH 4H, haut de la zone de valeur 5 jours).",
+      "confirmation": "Clôture 1H au-dessus de 3678.36, puis retest tenu de la zone 3666.5–3678.36 sans clôture 15m dessous.",
+      "invalidation": 3646.57404,
+      "targets": [
+        3703.97807,
+        3726.11365
+      ],
+      "reward_risk": 0.8,
+      "risk_check_ref": "risk_check.json#S1",
+      "trigger_rule": {
+        "kind": "close_above",
+        "level": 3678.36386,
+        "timeframe": "15m"
+      },
+      "confirmation_rule": {
+        "kind": "close_above",
+        "level": 3678.36386,
+        "timeframe": "1h"
+      },
+      "invalidation_other_side": null,
+      "risk_management": "Rien avant 14:45 Paris. Stop sous 3646.57 (CHoCH 1H) ; au premier objectif, stop au point mort. Taille réduite : journée déjà au-delà de l'ADR.",
+      "related_setup": null
+    },
+    {
+      "id": "S2",
+      "name": "bearish",
+      "zone_of_interest": [
+        3631.08206,
+        3636.66547
+      ],
+      "trigger": "Après 14:45 Paris : clôture 15m sous 3631.08 (plus bas de Londres, sous le plus bas de la veille).",
+      "confirmation": "Clôture 1H sous 3631.08 et échec d'un retour au-dessus de 3636.67 (plus bas de la veille).",
+      "invalidation": 3650.46215,
+      "targets": [
+        3606.5,
+        3571.30102
+      ],
+      "reward_risk": 1.25,
+      "risk_check_ref": "risk_check.json#S2",
+      "trigger_rule": {
+        "kind": "close_below",
+        "level": 3631.08206,
+        "timeframe": "15m"
+      },
+      "confirmation_rule": {
+        "kind": "close_below",
+        "level": 3631.08206,
+        "timeframe": "1h"
+      },
+      "invalidation_other_side": null,
+      "risk_management": "Rien avant 14:45 Paris. Stop au-dessus de 3650.46 (CHoCH 15m) ; au premier objectif, stop au point mort. Taille réduite : journée déjà au-delà de l'ADR.",
+      "related_setup": null
+    }
+  ],
+  "scalping_zones": [],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Entre 14:15 et 14:45 Paris (publication NFP, rang 1).",
+    "Tant que le prix reste entre 3636.67 et 3666.5 : pas de scénario, la zone de valeur des 5 jours est un aimant sans direction.",
+    "Si une bougie 5m de réaction au NFP dépasse l'ATR 1H calculé (19.03) : attendre une clôture 15m avant toute lecture."
+  ],
+  "plan_invalidated_if": [
+    "Le chiffre NFP et ses révisions changent fortement les attentes Fed : relancer /maj-intraday.",
+    "Le prix dépasse 3752.91 (plus haut Asie) ou casse 3571.30 (creux 4H) avant 14:45 Paris."
+  ],
+  "decision": null,
+  "statistical_probability": null,
+  "catalog_scenarios": [],
+  "synthesis": {
+    "direction": "Pas de direction tranchée avant le rapport sur l'emploi US de 14:30. L'or cote 3646.93 à 13:40 Paris, contre une ouverture du jour à 3734.75 : sous l'ouverture, dans la zone de valeur des 5 derniers jours. Le rebond de fin de matinée n'a pas cassé la structure baissière 1H.",
+    "macro": "NFP de novembre à 14:30 Paris (MAC-01). Consensus, chiffre précédent et probabilités Fed : not_found (sources inaccessibles depuis l'environnement). Pas de lecture d'une surprise possible sans consensus vérifié. Réunion FOMC évoquée le 9 décembre, non vérifiée (MAC-06).",
+    "technical": "1D et 4H marqués haussiers par le moteur (CHoCH du 03/12), mais le prix cote déjà sous leurs niveaux de cassure (3703.98 et 3678.36, CTR-01). 1H baissier depuis 08:00 UTC sous 3646.57. Les sweeps vendeurs du matin (bas 1H, bas Asie, bas de la veille) ont été suivis de cassures (CTR-02) ; le rebond 15m/5m part du plus bas de Londres 3631.08. Le 1H reste le pivot : au-dessus de 3678.36 le haussier reprend la main, sous 3631.08 le baissier s'étend.",
+    "dollar_rates": "Taux US en hausse sur 5 et 20 jours (2 ans +23 pb sur 5 j, taux réel 10 ans +29 pb sur 20 j), mais la corrélation or/taux est faible sur 20 et 60 jours (MAC-05) : pas de pression mécanique à en déduire. Dollar : pas de série en temps réel disponible.",
+    "events": "Rang 1 : NFP 14:30 Paris, forte volatilité attendue (MAC-01). Le range du jour est déjà au-dessus de l'ADR 20 jours (MS-08) : constat, pas une probabilité.",
+    "intraday": "Avant 14:15 : rien, la zone 3636.67–3666.5 est sans direction. 14:15–14:45 : fenêtre à éviter. Après 14:45 : surveiller une clôture 15m au-dessus de 3678.36 (S1) ou sous 3631.08 (S2). Niveaux d'alerte : 3678.36 et 3646.57 au-dessus et en dessous du prix, puis 3631.08."
+  },
+  "key_levels": [
+    {
+      "price": 3776.14984,
+      "label": "Plus haut de la veille (PDH)",
+      "justification": "Liquidité acheteuse externe intacte, haut de la zone de valeur de la veille.",
+      "importance": "moyenne"
+    },
+    {
+      "price": 3752.9085,
+      "label": "Plus haut Asie",
+      "justification": "Liquidité acheteuse intacte la plus proche et dernier swing haut 1H.",
+      "importance": "moyenne"
+    },
+    {
+      "price": 3703.97807,
+      "label": "CHoCH haussier 1D",
+      "justification": "Niveau de cassure 1D d'hier, perdu ce matin ; premier objectif haussier.",
+      "importance": "moyenne"
+    },
+    {
+      "price": 3678.36386,
+      "label": "Equal highs 1H / CHoCH 4H",
+      "justification": "Trois contacts 1H, niveau de cassure 4H et haut de la zone de valeur 5 jours : déclencheur de S1.",
+      "importance": "haute"
+    },
+    {
+      "price": 3666.5,
+      "label": "VAL de la veille (TPO)",
+      "justification": "Bas de la zone de valeur d'hier (temps passé par prix, pas du volume).",
+      "importance": "moyenne"
+    },
+    {
+      "price": 3654.5,
+      "label": "POC 5 jours (TPO)",
+      "justification": "Prix le plus fréquenté des 5 derniers jours, juste au-dessus du CHoCH 15m 3650.46.",
+      "importance": "moyenne"
+    },
+    {
+      "price": 3646.57404,
+      "label": "CHoCH baissier 1H / equal lows 1H",
+      "justification": "Pivot de la structure 1H ; invalidation de S1.",
+      "importance": "haute"
+    },
+    {
+      "price": 3636.66547,
+      "label": "Plus bas de la veille (PDL)",
+      "justification": "Balayé à 07:00 UTC, repris, puis cassé (plus bas de Londres 3631.08 en dessous).",
+      "importance": "moyenne"
+    },
+    {
+      "price": 3631.08206,
+      "label": "Plus bas de Londres",
+      "justification": "Plus bas du jour et swing bas 1H : déclencheur de S2.",
+      "importance": "haute"
+    },
+    {
+      "price": 3606.5,
+      "label": "VAL 5 jours (TPO)",
+      "justification": "Bas de la zone de valeur des 5 jours ; premier objectif baissier.",
+      "importance": "faible"
+    },
+    {
+      "price": 3571.30102,
+      "label": "Swing bas 4H (02/12)",
+      "justification": "Creux 4H le plus récent ; le creux 3588.60 du 01/12 a déjà été cassé le 02/12. Second objectif baissier.",
+      "importance": "faible"
+    }
+  ],
+  "agent_disagreements": [
+    {
+      "topic": "Structure",
+      "positions": [
+        "MS-01 : 1D et 4H haussiers",
+        "MS-03 : 1H baissier, rebond 15m non confirmé",
+        "MS-06 : sweeps vendeurs possiblement épuisés (hypothèse)"
+      ],
+      "resolution": "Non tranché : le 1H décide, d'où les deux déclencheurs 3678.36 et 3631.08."
+    },
+    {
+      "topic": "Taux",
+      "positions": [
+        "MAC-02/MAC-03 : taux réels et nominaux en hausse",
+        "MAC-05 : corrélation or/taux faible"
+      ],
+      "resolution": "Pas de biais tiré des taux tant que la corrélation reste faible."
+    },
+    {
+      "topic": "Lecture des sweeps vendeurs",
+      "positions": [
+        "MS-06 : liquidité vendeuse intraday possiblement épuisée (hypothèse)",
+        "CTR-02 : chaque sweep a été suivi d'une cassure"
+      ],
+      "resolution": "CTR-02 retenu : le rebond n'est pas une preuve de retournement."
+    }
+  ]
+}
