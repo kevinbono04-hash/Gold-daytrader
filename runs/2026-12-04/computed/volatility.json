@@ -1,19 +1,19 @@
 {
   "schema_version": "1.0",
   "module": "volatility",
-  "run_id": "2026-12-04T12:43:36Z",
-  "as_of": "2026-12-04T12:43:36Z",
+  "run_id": "2026-12-04T13:49:10Z",
+  "as_of": "2026-12-04T13:49:10Z",
   "status": "ok",
   "inputs": [
     {
       "name": "twelvedata:XAU/USD:M5",
-      "timestamp": "2026-12-04T12:40:00Z",
+      "timestamp": "2026-12-04T13:45:00Z",
       "proxy": true,
       "status": "ok"
     },
     {
       "name": "twelvedata:XAU/USD:H1",
-      "timestamp": "2026-12-04T12:00:00Z",
+      "timestamp": "2026-12-04T13:00:00Z",
       "proxy": true,
       "status": "ok"
     }
@@ -26,7 +26,7 @@
     {
       "timeframe": "1D",
       "period": 14,
-      "value": 106.64858603191773
+      "value": 106.64771691768773
     },
     {
       "timeframe": "4H",
@@ -36,17 +36,17 @@
     {
       "timeframe": "1H",
       "period": 14,
-      "value": 19.0341418326482
+      "value": 18.71247955888762
     },
     {
       "timeframe": "15m",
       "period": 14,
-      "value": 7.084363021574914
+      "value": 12.609887578333485
     },
     {
       "timeframe": "5m",
       "period": 14,
-      "value": 3.42599352966183
+      "value": 9.898862602729881
     }
   ],
   "adr_20": 110.36949649999997,

@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "agent": "macro-event-risk",
+  "run_id": "2026-12-04T12:43:36Z",
+  "as_of": "2026-12-04T12:43:36+00:00",
+  "status": "degraded",
+  "summary": "Rapport sur l'emploi US (NFP, novembre 2026) à 14:30 Paris, rang 1 : blackout 14:15-14:45 Paris, risque de volatilité élevé sur l'or ; consensus, valeur précédente et probabilités Fed non vérifiables (pages sources inaccessibles), donc not_found. Les taux US montent sur 5 et 20 jours (DFII10 +12 pb / +29 pb, DGS2 +23 pb / +27 pb), mais la corrélation or/taux est faible sur 20 et 60 jours : ce signal ne doit pas être lu comme baissier pour l'or par défaut.",
+  "events": [
+    {
+      "name": "Employment Situation (NFP)",
+      "time_paris": "2026-12-04T14:30:00+01:00",
+      "tier": 1,
+      "blackout": {
+        "start": "2026-12-04T13:15:00Z",
+        "end": "2026-12-04T13:45:00Z"
+      },
+      "consensus": {
+        "status": "not_found",
+        "note": "Recherche web du 2026-12-04 : des pages de prévisualisation (Newsquawk, TMGM, Admiral Markets, MUFG) citent un consensus pour novembre 2026, mais avec des chiffres divergents selon le panel (Bloomberg, Dow Jones, FactSet) et les pages n'ont pas pu être ouvertes (domaines www.newsquawk.com et www.tmgm.com non autorisés dans la session) : mois de référence et date de publication non vérifiés, aucun chiffre retenu."
+      },
+      "previous": {
+        "status": "not_found",
+        "note": "Valeur d'octobre 2026 mentionnée uniquement dans des extraits de recherche non vérifiés ; source officielle BLS non consultée."
+      },
+      "revision": {
+        "status": "not_found",
+        "note": "Aucune source vérifiée."
+      },
+      "scenarios": {
+        "above": "Emplois nettement au-dessus du consensus : renforce l'anticipation d'une Fed restrictive (taux et dollar en hausse), pression baissière probable sur l'or à chaud ; à relativiser car la corrélation or/taux est faible actuellement.",
+        "inline": "Chiffre conforme : réaction souvent dictée par le salaire horaire, le taux de chômage et les révisions ; mouvement initial bref et à double sens possible, pas de direction attendue.",
+        "below": "Emplois nettement sous le consensus : baisse des taux courts et du dollar attendue, soutien probable pour l'or ; réaction amplifiée si les révisions des mois précédents sont aussi négatives."
+      },
+      "xau_volatility_risk": "high",
+      "market_probabilities": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "MAC-01",
+      "statement": "Publication NFP (novembre 2026) à 14:30 Paris, rang 1 : ne pas trader entre 14:15 et 14:45 Paris (blackout calculé). Volatilité de l'or attendue élevée autour de la publication.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 3,
+      "evidence": [
+        {
+          "source": "computed/calendar.json (calendar_manual.yaml, heure officielle BLS)",
+          "timestamp": "2026-12-04T12:43:36Z",
+          "url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+          "value": "2026-12-04T13:30:00Z ; blackout 13:15Z-13:45Z"
+        }
+      ],
+      "depends_on_data": [
+        "computed/calendar.json",
+        "https://www.bls.gov/schedule/news_release/empsit.htm"
+      ]
+    },
+    {
+      "id": "MAC-02",
+      "statement": "Taux réel 10 ans (DFII10) à 2,91 % au 2026-12-02 : +3 pb sur 1 jour, +12 pb sur 5 jours, +29 pb sur 20 jours. Hausse marquée du taux réel ; implication pour l'or incertaine car la corrélation or/DFII10 est faible (voir MAC-05).",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/rates.json#DFII10",
+          "timestamp": "2026-12-03T22:00:00Z",
+          "value": "2.91 ; 1d +3.0 pb ; 5d +12.0 pb ; 20d +29.0 pb"
+        }
+      ],
+      "depends_on_data": [
+        "FRED:DFII10",
+        "computed/rates.json"
+      ]
+    },
+    {
+      "id": "MAC-03",
+      "statement": "Taux nominaux au 2026-12-02 : DGS2 à 4,86 % (+2 pb 1j, +23 pb 5j, +27 pb 20j) et DGS10 à 5,07 % (+1 pb 1j, +16 pb 5j, +16 pb 20j). La partie courte monte plus que la longue sur 5 jours, cohérent avec un repricing de la Fed vers plus restrictif (interprétation non confirmée par une source de marché).",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/rates.json#DGS2",
+          "timestamp": "2026-12-03T22:00:00Z",
+          "value": "4.86 ; 1d +2.0 pb ; 5d +23.0 pb ; 20d +27.0 pb"
+        },
+        {
+          "source": "computed/rates.json#DGS10",
+          "timestamp": "2026-12-03T22:00:00Z",
+          "value": "5.07 ; 1d +1.0 pb ; 5d +16.0 pb ; 20d +16.0 pb"
+        }
+      ],
+      "depends_on_data": [
+        "FRED:DGS2",
+        "FRED:DGS10",
+        "computed/rates.json"
+      ]
+    },
+    {
+      "id": "MAC-04",
+      "statement": "Point mort d'inflation 10 ans (T10YIE) à 2,16 % (-2 pb 1j, +4 pb 5j, -13 pb 20j) et volatilité implicite de l'or GVZ à 28,26 (-1,04 1j, -5,38 5j, +2,44 20j) au 2026-12-02. La hausse des taux réels sur 20 jours s'accompagne d'une baisse des anticipations d'inflation ; la GVZ a reculé sur 5 jours avant le NFP.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {
+          "source": "computed/rates.json#T10YIE",
+          "timestamp": "2026-12-03T22:00:00Z",
+          "value": "2.16 ; 1d -2.0 pb ; 5d +4.0 pb ; 20d -13.0 pb"
+        },
+        {
+          "source": "computed/rates.json#GVZCLS",
+          "timestamp": "2026-12-03T22:00:00Z",
+          "value": "28.26 ; 1d -1.04 ; 5d -5.38 ; 20d +2.44"
+        }
+      ],
+      "depends_on_data": [
+        "FRED:T10YIE",
+        "FRED:GVZCLS",
+        "computed/rates.json"
+      ]
+    },
+    {
+      "id": "MAC-05",
+      "statement": "Corrélation or/taux faible (flag weak) sur toutes les fenêtres : XAU vs DFII10 -0,0172 (20j) et -0,0625 (60j), XAU vs DGS10 -0,0445 / -0,0883, XAU vs DGS2 -0,0982 / -0,1196. On ne peut pas supposer que la hausse des taux réels pèse sur l'or en ce moment : les findings fondés sur les taux sont ramenés à strength 1.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 2,
+      "evidence": [
+        {
+          "source": "computed/correlations.json",
+          "timestamp": "2026-12-04T12:43:36Z",
+          "value": "Tous les couples flag=weak (20 et 60 jours)"
+        }
+      ],
+      "depends_on_data": [
+        "computed/correlations.json",
+        "FRED:DFII10",
+        "twelvedata:XAU/USD:M5"
+      ]
+    },
+    {
+      "id": "MAC-06",
+      "statement": "Attentes de marché sur la Fed (FedWatch) non vérifiées : aucune probabilité retenue. Des extraits de recherche mentionnent une réunion FOMC le 9 décembre 2026, hors de l'horizon de 48 h du calendrier et non vérifiée sur le site officiel de la Fed.",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 0,
+      "evidence": [],
+      "depends_on_data": [
+        "web:search_results_unverified"
+      ]
+    }
+  ],
+  "levels": [],
+  "challenges": [],
+  "invalidations": [
+    "Une surprise NFP forte dans un sens ou dans l'autre rend ces constats caducs : mise à jour intraday (MAC-I-xx) requise après 14:45 Paris.",
+    "Si la corrélation or/taux redevient significative (flag non weak), réévaluer la strength des findings MAC-02 à MAC-04."
+  ],
+  "data_quality": {
+    "missing": [
+      "NFP novembre 2026 : consensus (pages inaccessibles, chiffres divergents dans les extraits)",
+      "NFP : valeur précédente (octobre 2026)",
+      "NFP : révisions",
+      "FedWatch : probabilités FOMC décembre 2026",
+      "Taux de chômage et salaire horaire : consensus"
+    ],
+    "warnings": [
+      "Domaines www.newsquawk.com et www.tmgm.com non résolus dans la session : à autoriser dans les réglages réseau pour vérifier le consensus.",
+      "Données FRED arrêtées au 2026-12-02 (décalage habituel de publication).",
+      "FOMC du 9 décembre 2026 mentionné par des sources secondaires, à vérifier (hors horizon 48 h)."
+    ],
+    "sources": [
+      {"name": "computed/calendar.json", "status": "ok", "timestamp": "2026-12-04T12:43:36Z"},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "timestamp": "2026-12-03T22:00:00Z"},
+      {"name": "FRED:GVZCLS", "status": "ok", "timestamp": "2026-12-03T22:00:00Z"},
+      {"name": "computed/correlations.json", "status": "ok", "timestamp": "2026-12-04T12:43:36Z"},
+      {"name": "web:consensus_NFP_2026-11", "status": "not_found"},
+      {"name": "web:CME_FedWatch", "status": "not_found"}
+    ]
+  }
+}

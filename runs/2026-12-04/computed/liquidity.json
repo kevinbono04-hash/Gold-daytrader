@@ -1,19 +1,19 @@
 {
   "schema_version": "1.0",
   "module": "liquidity",
-  "run_id": "2026-12-04T12:43:36Z",
-  "as_of": "2026-12-04T12:43:36Z",
+  "run_id": "2026-12-04T13:49:10Z",
+  "as_of": "2026-12-04T13:49:10Z",
   "status": "ok",
   "inputs": [
     {
       "name": "twelvedata:XAU/USD:M5",
-      "timestamp": "2026-12-04T12:40:00Z",
+      "timestamp": "2026-12-04T13:45:00Z",
       "proxy": true,
       "status": "ok"
     },
     {
       "name": "twelvedata:XAU/USD:H1",
-      "timestamp": "2026-12-04T12:00:00Z",
+      "timestamp": "2026-12-04T13:00:00Z",
       "proxy": true,
       "status": "ok"
     }
@@ -40,15 +40,6 @@
       "time": "2026-12-03T06:00:00Z",
       "label": "Equal highs 1H (3 touches)",
       "status": "broken"
-    },
-    {
-      "id": "eql_1h_0",
-      "price": 3646.57404,
-      "kind": "equal_lows",
-      "timeframe": "1H",
-      "time": "2026-12-03T10:00:00Z",
-      "label": "Equal lows 1H (2 touches)",
-      "status": "broken"
     }
   ],
   "pools": [
@@ -73,17 +64,6 @@
       "scope": "internal",
       "status": "broken",
       "formed_at": "2026-12-03T06:00:00Z"
-    },
-    {
-      "id": "eql_1h_0",
-      "side": "sell_side",
-      "price": 3646.57404,
-      "timeframe": "1H",
-      "source": "equal_lows",
-      "touches": 2,
-      "scope": "internal",
-      "status": "broken",
-      "formed_at": "2026-12-03T10:00:00Z"
     },
     {
       "id": "pdh",
@@ -161,16 +141,6 @@
       "penetration": 11.841769999999997,
       "sweep_time": "2026-12-03T06:00:00Z",
       "reclaim_time": "2026-12-03T08:00:00Z",
-      "timeframe": "1H"
-    },
-    {
-      "pool_id": "eql_1h_0",
-      "side": "sell_side",
-      "level": 3646.57404,
-      "extreme": 3644.31487,
-      "penetration": 2.2591699999998127,
-      "sweep_time": "2026-12-04T05:00:00Z",
-      "reclaim_time": "2026-12-04T06:00:00Z",
       "timeframe": "1H"
     },
     {

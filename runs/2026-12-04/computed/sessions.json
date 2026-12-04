@@ -1,19 +1,19 @@
 {
   "schema_version": "1.0",
   "module": "sessions",
-  "run_id": "2026-12-04T12:43:36Z",
-  "as_of": "2026-12-04T12:43:36Z",
+  "run_id": "2026-12-04T13:49:10Z",
+  "as_of": "2026-12-04T13:49:10Z",
   "status": "ok",
   "inputs": [
     {
       "name": "twelvedata:XAU/USD:M5",
-      "timestamp": "2026-12-04T12:40:00Z",
+      "timestamp": "2026-12-04T13:45:00Z",
       "proxy": true,
       "status": "ok"
     },
     {
       "name": "twelvedata:XAU/USD:H1",
-      "timestamp": "2026-12-04T12:00:00Z",
+      "timestamp": "2026-12-04T13:00:00Z",
       "proxy": true,
       "status": "ok"
     }
@@ -43,7 +43,7 @@
     },
     {
       "id": "london_high",
-      "price": 3658.44735,
+      "price": 3712.50371,
       "kind": "session_high",
       "timeframe": null,
       "time": null,
@@ -57,6 +57,24 @@
       "timeframe": null,
       "time": null,
       "label": "Plus bas london (en cours)",
+      "status": "n/a"
+    },
+    {
+      "id": "new_york_high",
+      "price": 3712.50371,
+      "kind": "session_high",
+      "timeframe": null,
+      "time": null,
+      "label": "Plus haut new_york (en cours)",
+      "status": "n/a"
+    },
+    {
+      "id": "new_york_low",
+      "price": 3631.23371,
+      "kind": "session_low",
+      "timeframe": null,
+      "time": null,
+      "label": "Plus bas new_york (en cours)",
       "status": "n/a"
     },
     {
@@ -142,7 +160,7 @@
       "start_paris": "09:00",
       "end_paris": "17:30",
       "state": "in_progress",
-      "high": 3658.44735,
+      "high": 3712.50371,
       "low": 3631.08206
     },
     {
@@ -151,9 +169,9 @@
       "end": "2026-12-04T22:00:00Z",
       "start_paris": "14:00",
       "end_paris": "23:00",
-      "state": "upcoming",
-      "high": null,
-      "low": null
+      "state": "in_progress",
+      "high": 3712.50371,
+      "low": 3631.23371
     }
   ],
   "lbma_fixings_paris": {
@@ -161,6 +179,6 @@
     "pm": "16:00"
   },
   "dst_mismatch_us_eu": false,
-  "reference_price": 3646.93443,
-  "reference_time": "2026-12-04T12:40:00Z"
+  "reference_price": 3709.5085,
+  "reference_time": "2026-12-04T13:45:00Z"
 }

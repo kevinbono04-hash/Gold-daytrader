@@ -2,7 +2,7 @@
   "run_id": "2026-12-04T12:43:36Z",
   "plan_file": "plan.json",
   "plan_sha256": "4e3135f986232922f9418aae4d2f5b83d8c66c349d683190b2f4619a42c5cc75",
-  "data_until": "2026-12-04T13:30:00Z",
+  "data_until": "2026-12-04T13:45:00Z",
   "final": false,
   "scenarios": [
     {
@@ -76,12 +76,44 @@
       "distance_usd": null
     },
     {
-      "time": "2026-12-04T13:15:00Z",
+      "time": "2026-12-04T13:10:00Z",
       "kind": "approche",
       "level_label": "Plus bas de Londres",
       "level_price": 3631.08206,
       "importance": "haute",
-      "distance_usd": 0.4
+      "distance_usd": 3.56
+    },
+    {
+      "time": "2026-12-04T13:35:00Z",
+      "kind": "touche",
+      "level_label": "CHoCH haussier 1D",
+      "level_price": 3703.97807,
+      "importance": "moyenne",
+      "distance_usd": null
+    },
+    {
+      "time": "2026-12-04T13:35:00Z",
+      "kind": "touche",
+      "level_label": "Equal highs 1H / CHoCH 4H",
+      "level_price": 3678.36386,
+      "importance": "haute",
+      "distance_usd": null
+    },
+    {
+      "time": "2026-12-04T13:35:00Z",
+      "kind": "touche",
+      "level_label": "VAL de la veille (TPO)",
+      "level_price": 3666.5,
+      "importance": "moyenne",
+      "distance_usd": null
+    },
+    {
+      "time": "2026-12-04T13:35:00Z",
+      "kind": "touche",
+      "level_label": "POC 5 jours (TPO)",
+      "level_price": 3654.5,
+      "importance": "moyenne",
+      "distance_usd": null
     }
   ],
   "notes": []

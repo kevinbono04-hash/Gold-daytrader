@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "run_id": "2026-12-04T12:43:36Z",
-  "as_of": "2026-12-04T12:43:36Z",
-  "status": "ok",
+  "run_id": "2026-12-04T13:49:10Z",
+  "as_of": "2026-12-04T13:49:10Z",
+  "status": "degraded",
   "checks": [
     {
       "name": "availability",
@@ -33,14 +33,14 @@
       "feed": "xauusd_bars",
       "status": "ok",
       "detail": "retard 4 min (marché ouvert)",
-      "metric": 3.6,
+      "metric": 4.166666666666667,
       "threshold": 20.0
     },
     {
       "name": "gaps",
       "feed": "xauusd_bars",
       "status": "ok",
-      "detail": "0/1268 barres manquantes (0.0 %), plus long trou 0 min — jours fériés non modélisés",
+      "detail": "0/1281 barres manquantes (0.0 %), plus long trou 0 min — jours fériés non modélisés",
       "metric": 0.0,
       "threshold": 2.0
     },
@@ -55,9 +55,9 @@
     {
       "name": "spikes",
       "feed": "xauusd_bars",
-      "status": "ok",
-      "detail": "0 saut(s) de clôture > 15.0 × médiane (1.91)",
-      "metric": 0.0,
+      "status": "warn",
+      "detail": "1 saut(s) de clôture > 15.0 × médiane (1.93) : 04/12 13:30 UTC (écart 54.03)",
+      "metric": 1.0,
       "threshold": null
     },
     {
@@ -96,15 +96,15 @@
       "name": "freshness",
       "feed": "xauusd_bars_h1",
       "status": "ok",
-      "detail": "retard 44 min (marché ouvert)",
-      "metric": 43.6,
+      "detail": "retard 49 min (marché ouvert)",
+      "metric": 49.166666666666664,
       "threshold": 75.0
     },
     {
       "name": "gaps",
       "feed": "xauusd_bars_h1",
       "status": "ok",
-      "detail": "0/105 barres manquantes (0.0 %), plus long trou 0 min — jours fériés non modélisés",
+      "detail": "0/106 barres manquantes (0.0 %), plus long trou 0 min — jours fériés non modélisés",
       "metric": 0.0,
       "threshold": 2.0
     },
@@ -137,7 +137,7 @@
       "feed": "us_rates",
       "status": "ok",
       "detail": "DGS2 : dernière valeur 2026-12-02 = 4.86",
-      "metric": 2.53,
+      "metric": 2.58,
       "threshold": 5.0
     },
     {
@@ -145,7 +145,7 @@
       "feed": "us_rates",
       "status": "ok",
       "detail": "DGS10 : dernière valeur 2026-12-02 = 5.07",
-      "metric": 2.53,
+      "metric": 2.58,
       "threshold": 5.0
     },
     {
@@ -153,7 +153,7 @@
       "feed": "us_rates",
       "status": "ok",
       "detail": "DFII10 : dernière valeur 2026-12-02 = 2.91",
-      "metric": 2.53,
+      "metric": 2.58,
       "threshold": 5.0
     },
     {
@@ -161,7 +161,7 @@
       "feed": "us_rates",
       "status": "ok",
       "detail": "T10YIE : dernière valeur 2026-12-02 = 2.16",
-      "metric": 2.53,
+      "metric": 2.58,
       "threshold": 5.0
     },
     {
@@ -169,15 +169,15 @@
       "feed": "gold_drivers",
       "status": "ok",
       "detail": "GVZCLS : dernière valeur 2026-12-02 = 28.26",
-      "metric": 2.53,
+      "metric": 2.58,
       "threshold": 5.0
     },
     {
       "name": "upcoming_events",
       "feed": "economic_calendar",
       "status": "ok",
-      "detail": "1 événement(s) dans les 24 h dont 1 de rang 1 ; 1 consensus not_found",
-      "metric": 1.0,
+      "detail": "0 événement(s) dans les 24 h dont 0 de rang 1 ; 0 consensus not_found",
+      "metric": 0.0,
       "threshold": null
     },
     {
@@ -200,13 +200,13 @@
   "sources": [
     {
       "name": "twelvedata:XAU/USD:M5",
-      "timestamp": "2026-12-04T12:40:00Z",
+      "timestamp": "2026-12-04T13:45:00Z",
       "proxy": true,
       "status": "ok"
     },
     {
       "name": "twelvedata:XAU/USD:H1",
-      "timestamp": "2026-12-04T12:00:00Z",
+      "timestamp": "2026-12-04T13:00:00Z",
       "proxy": true,
       "status": "ok"
     },
