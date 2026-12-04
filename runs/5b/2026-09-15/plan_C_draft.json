@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-09-15T07:00:00+02:00",
+  "as_of": "2026-09-15T07:00:00+02:00",
+  "bias": "bearish",
+  "confidence_pct": 54,
+  "confidence_rationale": "Deux groupes indépendants penchent baissier : G1 (taux US en hausse sur 5 et 20 j, corrélation XAU/DGS2 conforme et non weak sur 20 et 60 j) et G4 (4H et 1H baissiers, rebond 15m jugé correctif sous les equal highs 15m). La règle A (4H=1H) n'a été juste que 52,5 % des jours d'entraînement, le 1D reste haussier, les unités de temps se contredisent (6 conflits) et le calendrier n'est pas vérifié : avantage faible, confiance juste au-dessus de 50.",
+  "decision": "bearish",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Seul setup non quarantined à R moyen positif sur l'entraînement (r_moyen 0.0198, taux de gain 50.6 %, n=77 : avantage marginal). Cohérent avec MS-04 : sweep des equal highs 15m puis réintégration. Pas d'asia_break (R moyen -0.1956) ni de va_rejection (R moyen -0.0305)."
+    }
+  ],
+  "evidence_for": ["MAC-01", "MS-02"],
+  "evidence_against": ["MS-01"],
+  "unresolved_conflicts": [
+    "Structure multi-timeframe contradictoire (MS-01) : 1D haussier contre 4H/1H baissiers, 15m haussier contre 5m baissier ; G4 compte pour une seule preuve.",
+    "Corrélation or/taux réels (DFII10) et or/DGS10 flaggée weak sur 60 j : seul le lien XAU/DGS2 soutient pleinement la macro (MAC-01 vs MAC-02/MAC-03).",
+    "Calendrier saisi le 2026-01-01 et vide sur 48 h (MAC-06) : absence de blackout non garantie."
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Un événement US de rang 1 ou une décision de banque centrale est identifié sur la séance (calendrier non vérifié).",
+    "Aucun sweep des equal highs 15m suivi d'une réintégration n'est validé par le code selon le catalogue eq_sweep.",
+    "Acceptation en clôture 1H au-dessus des equal highs 15m / swing haut 1H (lecture MS-02 invalidée)."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus des equal highs 15m / swing haut 1H (computed/liquidity.json#eqh_15m_0).",
+    "Nouvelle publication FRED montrant un recul marqué de DGS2/DFII10.",
+    "Découverte d'un événement de rang 1 non saisi dans le calendrier sur l'horizon."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

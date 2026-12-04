@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-09-24T07:00:00+02:00",
+  "as_of": "2026-09-24T07:00:00+02:00",
+  "bias": "bearish",
+  "confidence_pct": 55,
+  "confidence_rationale": "Deux groupes indépendants baissiers (G5 structure alignée 1D→5m, G1 taux réels/nominaux en hausse sur 20 j, corrélation or/taux 'as_expected' donc la macro compte), aucun groupe haussier. Avantage mince : taux quasi stables sur 1–5 j, prix en équilibre dans la valeur du jour et de la veille (MS-02/MS-05), et la règle naïve 4H=1H n'est juste qu'à 52.5 % sur l'entraînement ; calendrier non vérifié.",
+  "decision": "bearish",
+  "statistical_probability": {
+    "value_pct": 50.6,
+    "source": "backtest_entrainement:eq_sweep:2023-11-01..2025-06-30",
+    "sample_n": 77
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Seul setup du catalogue à R moyen positif sur l'entraînement (+0.0198, n=77), avantage quasi nul. Short = sweep d'un pool d'equal highs puis réintégration, dans le sens du biais (schéma déjà observé cette nuit, MS-04). va_rejection (R moyen −0.0305) et asia_break (R moyen −0.1956) écartés ; bos_retest en quarantaine ; pas de long contre le biais."
+    }
+  ],
+  "evidence_for": ["MS-01", "MAC-01"],
+  "evidence_against": ["MS-02"],
+  "unresolved_conflicts": [
+    "Taux : hausse de fond sur 20 j (G1 bearish) mais quasi stables sur 1 et 5 j (DFII10 +1 pb, DGS10 −4 pb sur 5 j) : le vent contraire macro n'est pas en accélération.",
+    "Structure baissière sur 5 unités de temps (une seule preuve, mêmes bougies) mais ralentissement intraday : swings bas 15m/5m au-dessus du plus bas Asie, prix dans la valeur du jour et de la veille près du POC de la veille.",
+    "CHoCH 1D du 16/09 potentiellement affecté par 3 sauts de clôture M5 signalés par data_quality (spikes=warn)."
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Publication ou annonce macro US non saisie dans le calendrier manuel (calendrier daté 2026-01-01, non recoupé en rejeu) : aucune entrée dans la fenêtre concernée.",
+    "Fenêtre de blackout calculée par le code (règle du catalogue).",
+    "Aucun pool d'equal highs confirmé disponible pour le sweep : pas de trade."
+  ],
+  "plan_invalidated_if": [
+    "CHoCH haussier 15m/1H : clôture 15m au-dessus du swing haut 15m puis du plus haut Asie (niveaux de computed/structure.json et computed/sessions.json, cf. MS invalidations).",
+    "Sweep du PDL / plus bas Asie avec clôture 15m de retour au-dessus (prise de liquidité vendeuse suggérant un rebond).",
+    "Retournement des taux réels (DFII10) à la baisse."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

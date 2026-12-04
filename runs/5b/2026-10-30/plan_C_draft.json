@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-10-30T07:00:00+01:00",
+  "as_of": "2026-10-30T07:00:00+01:00",
+  "bias": "bearish",
+  "confidence_pct": 53,
+  "confidence_rationale": "Une seule preuve indépendante : le groupe G3 (bougies XAU/USD) est baissier (1D/4H/1H alignés, PDL cassé, valeur du jour sous celle de la veille) ; MS-01/03/04/05 sont les mêmes bougies et ne comptent qu'une fois. Base statistique : règle A (biais 4H=1H, ici tous deux baissiers) juste 52.5 % des jours sur l'entraînement (n=305). La macro (G2) ne compte pas : corrélations or/taux 'weak' (MAC-02, MAC-03). Le calendrier (G1) est neutre et d'exhaustivité non vérifiée. Le 15m/5m haussier (MS-02) et un range du jour déjà large (MS-06) limitent la confiance à peine au-dessus de la base.",
+  "decision": "bearish",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Sweep des equal highs (1H/15m, liquidité interne au-dessus, MS-04) puis reprise sous le pool : vente dans le sens de la structure supérieure. Seul setup du catalogue à R moyen positif sur l'entraînement (eq_sweep : 50.6 %, n=77, R moyen +0.0198, avantage très mince)."
+    }
+  ],
+  "evidence_for": ["MS-01", "MS-03", "MS-04", "MS-05"],
+  "evidence_against": ["MS-02"],
+  "unresolved_conflicts": [
+    "15m et 5m haussiers (CHoCH 15m, BOS 5m) contre 1D/4H/1H baissiers (MS-02) : même groupe G3, conflit non tranché par une autre famille de données.",
+    "Macro (G2) : baisse des taux réels et nominaux sur 20 jours, mais corrélation or/taux faible ou de signe inattendu : non utilisable comme preuve dans un sens ou l'autre.",
+    "Calendrier manuel (G1) horodaté 2026-01-01, exhaustivité non vérifiée : l'absence de blackout n'est pas garantie."
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Publication macro US non prévue au calendrier ou blackout détecté : pas d'entrée.",
+    "Aucun sweep + reprise conforme aux conditions du catalogue eq_sweep : pas de trade (pas de vente au marché sur simple lecture de biais).",
+    "Clôture 1H au-dessus des equal highs 1H (MS-04) avant tout déclenchement : la lecture baissière ne tient plus.",
+    "Setups va_rejection (R moyen -0.0305) et asia_break (R moyen -0.1956) non proposés : R moyen négatif sur l'entraînement ; bos_retest est en quarantaine."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus des equal highs 1H 4030.80 suivie d'un maintien au-dessus de la VAL de la veille 4018.5 (invalidation MS).",
+    "Balayage de la zone plus bas Asie / equal lows 1H (3988.10 / 3988.67) suivi d'une clôture 15m de retour au-dessus et d'une reprise de la VAL du jour 3993.5 : risque de retournement haussier intraday.",
+    "Retour de la corrélation or/taux réels au signe attendu sur 20 jours (la macro redeviendrait une preuve à intégrer)."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

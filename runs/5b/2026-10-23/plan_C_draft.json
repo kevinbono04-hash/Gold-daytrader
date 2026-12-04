@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-10-23T07:00:00+02:00",
+  "as_of": "2026-10-23T07:00:00+02:00",
+  "bias": "bearish",
+  "confidence_pct": 55,
+  "confidence_rationale": "Une seule preuve indépendante directionnelle : la structure XAU (groupe G5, bougies Twelve Data proxy) est baissière sur toutes les unités de temps, avec prix sous la zone de valeur de la veille. MS-01/MS-03/MS-04 comptent pour une seule preuve. La macro (G2) est mitigée (taux réel -8 pb sur 5 j mais +13 pb sur 20 j) malgré une corrélation or/taux active (G3, non weak) : elle ne tranche pas. Asie déjà large et ADR largement consommé avant Londres : risque de range/retour vers la moyenne. Probabilité à peine au-dessus de l'aléatoire, cohérente avec la règle A d'entraînement (52.5 %, n=305).",
+  "decision": "bearish",
+  "statistical_probability": {
+    "value_pct": 50.6,
+    "source": "backtest_entrainement:eq_sweep:2023-11-01..2025-06-30",
+    "sample_n": 77
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Seul setup non quarantined à R moyen positif sur l'entraînement (+0.0198 R, n=77, avantage quasi nul). Pool acheteur intact au-dessus (equal highs 15m, MS-02) ; tous les pools vendeurs sont broken, donc pas de eq_sweep long possible. Sens aligné sur la structure baissière. va_rejection (R moyen -0.0305) et asia_break (R moyen -0.1956) écartés pour R négatif à l'entraînement."
+    }
+  ],
+  "evidence_for": [
+    "MS-01",
+    "MS-03",
+    "MS-04"
+  ],
+  "evidence_against": [
+    "MS-06",
+    "MAC-05"
+  ],
+  "unresolved_conflicts": [
+    "Taux réel : détente sur 5 jours (soutien court terme à l'or) contre hausse sur 20 jours (vent contraire) ; G2 reste unclear.",
+    "Range Asie supérieur à sa moyenne 20 j et majeure partie de l'ADR consommée avant Londres (MS-06) : la poursuite baissière peut manquer d'amplitude.",
+    "Calendrier manuel non recoupé en rejeu (MAC-01) : un événement non saisi reste possible.",
+    "Toute la lecture directionnelle repose sur une seule famille de données (bougies XAU OTC proxy, TPO sans volume en status degraded)."
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Événement macro de rang 1 ou 2 découvert dans la journée (blackout du catalogue).",
+    "Aucun sweep du pool acheteur suivi des confirmations reclaim et trigger_close du catalogue : pas d'entrée.",
+    "Données XAU en retard ou en échec (freshness / gaps) au moment du déclenchement."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus du plus haut Asie / equal highs 15m (computed/sessions.json#asia_high) sans reclaim : la lecture baissière court terme est invalidée (MS-05).",
+    "Retour accepté au-dessus de la VAL TPO de la veille (computed/volume_profile.json#val_prev_day) : l'acceptation sous la valeur ne tient plus (MS-04).",
+    "Reprise de la hausse de DFII10 non suivie par une baisse de l'or, ou rupture du signe de corrélation or/taux."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

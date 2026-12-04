@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-09-18T07:00:00+02:00",
+  "as_of": "2026-09-18T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "decision": "neutral",
+  "statistical_probability": {
+    "value_pct": 50.6,
+    "source": "backtest_entrainement:eq_sweep:2023-11-01..2025-06-30",
+    "sample_n": 77
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Pool d'equal highs 15m intact confondu avec le PDH (MS-03) : un sweep suivi d'une réintégration irait dans le sens du 1D baissier (MS-01) et des taux (MAC-02). Déclencheur, stop et objectif appliqués par le code."
+    },
+    {
+      "id": "S2",
+      "setup_id": "eq_sweep",
+      "direction": "long",
+      "note": "Uniquement si un nouveau pool d'equal lows 15m confirmé est balayé puis réintégré (les equal lows actuels sont déjà balayés, MS-04). Déclencheur, stop et objectif appliqués par le code."
+    }
+  ],
+  "confidence_rationale": "Deux groupes indépendants s'opposent : taux US (G1, corrélation or/DGS2 conforme sur 20 j et 60 j) baissiers, structure XAU (G4, une seule preuve) haussière en intraday mais baissière en 1D. Aucune ne domine : biais indécis, 50 %. Seul eq_sweep a un R moyen d'entraînement positif (0.0198, n=77), quasi nul : scénarios réactifs dans les deux sens, sans pari directionnel. va_rejection (R moyen -0.0305) et asia_break (R moyen -0.1956) écartés ; bos_retest en quarantaine.",
+  "evidence_for": ["MS-02", "MS-04"],
+  "evidence_against": ["MAC-02", "MS-01"],
+  "unresolved_conflicts": [
+    "G4 (bougies XAU) : 1D baissier (CHoCH 1D) contre 4H/1H/15m/5m haussiers ; rebond intraday possible retracement dans une structure journalière baissière (MS-01, MS-02).",
+    "G1 (taux) baissier contre G4 intraday haussier : une preuve indépendante de chaque côté.",
+    "Corrélations or/DFII10 et or/DGS10 faibles sur 60 j : seul DGS2 (MAC-02) est retenu côté macro, MAC-01 et MAC-03 appartiennent au même groupe G1 et ne comptent pas en plus.",
+    "Calendrier manuel daté du 2026-01-01 et non vérifié (MAC-06) : absence de blackout non garantie."
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Un événement macro de rang 1 ou 2 est identifié dans la journée (calendrier non vérifié en rejeu) : pas d'entrée dans sa fenêtre de blackout.",
+    "Saut de prix anormal ou donnée XAU en retard / dégradée au moment du déclencheur.",
+    "Plus d'un trade par côté déjà pris dans la journée."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H nette au-dessus du PDH / equal highs (computed/sessions.json#pdh) sans réintégration : le pool est consommé, S1 n'a plus d'objet.",
+    "Clôture 15m sous le plus bas Asie (computed/sessions.json#asia_low) : le scénario de sweep bas haussier (MS-04) est invalidé.",
+    "Publication d'un événement macro majeur non présent dans le calendrier saisi."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

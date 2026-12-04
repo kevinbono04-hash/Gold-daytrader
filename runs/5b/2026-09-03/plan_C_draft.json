@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-09-03T07:00:00+02:00",
+  "as_of": "2026-09-03T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Deux groupes indépendants s'opposent sans hiérarchie claire : G4 (bougies XAU, une seule preuve malgré 5 timeframes) haussier mais fragile (CHoCH récent dans une correction 4H, prix sous le PWL cassé), G1 (taux) baissier et recevable car la corrélation or/DGS2 est as_expected (pas weak), bien que d'intensité modeste et le taux réel soit weak. La règle A (biais naïf 4H=1H, ici haussier) n'a que 52,5 % de réussite à l'entraînement : pas d'avantage directionnel exploitable. Biais non tranché.",
+  "decision": "neutral",
+  "statistical_probability": {
+    "value_pct": 50.6,
+    "source": "backtest_entrainement:eq_sweep:2023-11-01..2025-06-30",
+    "sample_n": 77
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "long",
+      "note": "Seul setup non quarantined à R moyen positif à l'entraînement (+0,0198, n=77). Pool d'equal lows 15m intact sous le prix (MS-03) ; conditions, stop et objectif appliqués par le code."
+    },
+    {
+      "id": "S2",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Symétrique de S1, biais non tranché ; ne se déclenche que si le code détecte un pool d'equal highs confirmé."
+    }
+  ],
+  "scenarios": [],
+  "scalping_zones": [],
+  "evidence_for": ["MS-01", "MS-05"],
+  "evidence_against": ["MAC-01", "MAC-02", "MAC-03"],
+  "unresolved_conflicts": [
+    "G4 (structure XAU) haussier vs G1 (taux nominaux en hausse, corrélation or/DGS2 as_expected) baissier : un groupe contre un groupe, aucun ne domine.",
+    "À l'intérieur de G4 : biais haussier sur tous les timeframes (MS-01) mais CHoCH 4H/1H après des BOS baissiers et prix butant sous le PWL cassé (MS-02, MS-04).",
+    "Calendrier manuel non vérifiable en rejeu (MAC-06) : l'absence de blackout calculé ne garantit pas l'absence d'événement macro."
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Un événement macro de rang 1 non saisi au calendrier est connu avant l'entrée : ne prendre aucun scénario dans sa fenêtre.",
+    "Le code ne détecte aucun pool d'equal highs/lows confirmé : aucun scénario n'existe.",
+    "va_rejection et asia_break exclus volontairement : R moyen négatif à l'entraînement (-0,0305 et -0,1956) ; bos_retest est quarantined."
+  ],
+  "plan_invalidated_if": [
+    "Publication d'un événement macro de rang 1 absent de calendar.json (MAC-06).",
+    "Une clôture 1H au-dessus du PWL ou sous le PDH/CHoCH 4H tranche la structure : le biais devrait être réévalué (MS-04, invalidations du rapport market-structure).",
+    "Retournement des taux nominaux DGS2/DGS10 dans les prochaines données FRED (MAC-01, MAC-02)."
+  ]
+}

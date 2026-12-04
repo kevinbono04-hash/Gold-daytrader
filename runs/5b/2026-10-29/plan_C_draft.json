@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-10-29T07:00:00+01:00",
+  "as_of": "2026-10-29T07:00:00+01:00",
+  "bias": "undecided",
+  "confidence_pct": 48,
+  "confidence_rationale": "Un seul groupe indépendant orienté (G5, bougies XAU : 1D, 1H, 15m, 5m baissiers, prix sous la VAL de la veille) ; ces lectures multi-unités de temps comptent pour une seule preuve et sont contredites par le CHoCH 4H haussier. La macro (G1/G2) ne compte pas : corrélation or/taux weak, signe positif sur 20 j. La règle A (4H=1H) ne s'applique pas puisque 4H et 1H divergent. Sans seconde famille de données, une lecture baissière ne dépasse pas nettement 50 % : biais undecided.",
+  "decision": "no_trade",
+  "statistical_probability": null,
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": [],
+  "evidence_for": ["MS-01", "MAC-03", "MAC-05"],
+  "evidence_against": ["MS-02", "MS-04", "MS-05"],
+  "unresolved_conflicts": [
+    "MS-01 : 4H haussier (CHoCH 4029.98307) contre 1D/1H/15m/5m baissiers ; le CHoCH 1H sous 4029.62988 n'a pas encore invalidé la structure 4H en clôture 4H.",
+    "MS-03/MS-04 : balayage de PDL à 05:50 UTC réintégré à 05:55 puis clôture de référence 4025.14802 de nouveau sous PDL : rejet haussier ou continuation baissière non tranché ; asia_low 4023.17348 intact juste sous le prix.",
+    "MS-05 : prix sous la zone de valeur de la veille mais à l'intérieur de celle des 5 jours (POC 5 j 4013.5)."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Une seule famille de données indépendante (G5) porte une orientation, baissière, et elle est contredite en interne par la structure 4H.",
+      "Macro inexploitable : corrélation or/taux weak (MAC-03), donc MAC-01/MAC-02 ne comptent pas.",
+      "Statistiques d'entraînement défavorables : asia_break R moyen -0.1956 (n=270), va_rejection R moyen -0.0305 (n=389) ; eq_sweep R moyen 0.0198 (n=77) n'est pas distinguable de zéro après coûts.",
+      "Calendrier manuel périmé et non vérifiable en rejeu (MAC-05, groupe G4 stale) : absence d'événement non confirmée.",
+      "Qualité des données degraded : spike 5m du 28/10 18:35 UTC, spread non vérifié, profil TPO sans volume, décalage DST US/EU."
+    ]
+  },
+  "abstain_when": [
+    "Événement de rang 1 ou 2 découvert dans la journée (calendrier non vérifié).",
+    "Aucune clôture 1H ne tranche entre reprise de 4029.62988 / PDL et cassure d'asia_low 4023.17348.",
+    "Setups du catalogue à R moyen d'entraînement négatif (asia_break, va_rejection) : non proposés."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H sous asia_low 4023.17348 et clôture 4H sous 4029.98307 : la structure 4H haussière est invalidée et le 1D domine ; la lecture baissière devient réévaluable.",
+    "Clôture 1H au-dessus de 4029.62988 avec retour au-dessus de PDL 4028.01402 : le mouvement sous la veille devient un balayage ; la lecture haussière 4H devient réévaluable.",
+    "Passage du flag de corrélation or/DFII10 à as_expected : la macro redevient une preuve."
+  ]
+}

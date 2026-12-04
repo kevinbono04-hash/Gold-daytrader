@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-10-28T07:00:00+01:00",
+  "as_of": "2026-10-28T07:00:00+01:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Deux groupes indépendants seulement s'orientent, en sens opposés et avec une force faible : G1 (taux réels en baisse, haussier) est neutralisé car la corrélation or/DFII10 est flag weak (MAC-01, MAC-03) ; G5 (bougies XAU, une seule preuve malgré 5 timeframes) est classé baissier uniquement via l'hypothèse MS-03 (force 1), alors que les faits de structure sont en conflit (1D baissier, 4H/1H haussiers, 15m/5m baissiers). Aucun avantage directionnel identifiable : biais indécis, pas de trade. Le seul setup à R moyen positif (eq_sweep, 50.6 %, R +0.0198, n=77) a un avantage quasi nul, et les pools equal highs/lows 15m proches sont déjà balayés ou cassés (MS-03, MS-04).",
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": [],
+  "evidence_for": ["MS-01", "MAC-03"],
+  "evidence_against": ["MAC-01"],
+  "unresolved_conflicts": [
+    "G5 (bougies XAU) : 1D bearish vs 4H/1H bullish vs 15m/5m bearish (MS-01, MS-02) ; la direction 'bearish' du groupe dans evidence_matrix ne repose que sur l'hypothèse MS-03 de force 1.",
+    "G1 (taux) haussier en théorie (DFII10 -14 pb sur 5 j) mais corrélation or/taux weak (MAC-03) : ne compte pas comme preuve.",
+    "Prix de référence collé au plus bas Asie / CHoCH 4H-1H (zone MS-06 a) : la réaction à cette zone n'est pas encore observée à as_of."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Aucun biais directionnel : groupes indépendants en conflit (G1 haussier mais neutralisé par corrélation weak, G5 en conflit interne).",
+      "Setups du catalogue sans avantage démontré sur l'entraînement : va_rejection R moyen -0.0305, asia_break R moyen -0.1956, eq_sweep R moyen +0.0198 (quasi nul) ; bos_retest en quarantaine.",
+      "Pools equal highs 15m (4064.38) et equal lows 15m (4053.97) déjà balayés/cassés : pas de pool 15m proche identifié pour eq_sweep (MS-03, MS-04).",
+      "Calendrier manuel daté du 2026-01-01, complétude non garantie (MAC-05) ; spread et écart XAUUSD/GC non vérifiés (data_quality degraded)."
+    ]
+  },
+  "abstain_when": [
+    "Calendrier économique non vérifié pour la journée (MAC-05).",
+    "Structure multi-timeframe en conflit sans résolution par clôture 1H.",
+    "Setup disponible uniquement à R moyen d'entraînement négatif ou nul."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus du plus haut Asie (computed/sessions.json#asia_high) : la lecture intraday baissière est invalidée et le 1H haussier relancé (MS-06 b).",
+    "Clôture 1H sous le CHoCH haussier 1H (computed/structure.json#last_break_1h) : le scénario 4H/1H haussier est invalidé, alignement baissier possible (MS-06 a).",
+    "Publication d'un événement macro de rang 1 non saisi dans calendar.json.",
+    "Retour d'une corrélation or/taux réels as_expected (non weak), qui redonnerait du poids au groupe G1."
+  ]
+}

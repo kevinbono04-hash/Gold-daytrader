@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-10-13T07:00:00+02:00",
+  "as_of": "2026-10-13T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Un seul groupe indépendant directionnel (G2, taux réels : baissier de fond, mais stabilisé sur 5 j et sans catalyseur au calendrier ; corrélation or/taux as_expected donc la macro compte). Le groupe structure (G5, mêmes bougies XAU) est mixte : 1D/4H baissiers contre 1H/15m/5m haussiers après sweep/réintégration du PDL, prix au contact du VAH de la veille. Aucune lecture ne dépasse un pile ou face ; règle A d'entraînement = 52.5 % seulement.",
+  "decision": "no_trade",
+  "statistical_probability": null,
+  "catalog_scenarios": [],
+  "evidence_for": ["MS-04", "MAC-01", "MAC-04"],
+  "evidence_against": ["MAC-02", "MS-02"],
+  "unresolved_conflicts": [
+    "G5 (une seule preuve, mêmes bougies XAU) : MS-01 (1D/4H baissiers) contre MS-02/MS-03 (1H/15m/5m haussiers après sweep du PDL) ; MS-04 laisse ouverts acceptation au-dessus du VAH veille ou rejet vers le POC veille.",
+    "G2 (taux réels, baissier) contre momentum intraday haussier de G5 : le vent contraire macro est de fond (20 j) et non une impulsion de séance (5 j stable, calendrier vide)."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Biais undecided : conflit de timeframes non résolu dans G5 et une seule preuve indépendante directionnelle (G2), d'intensité modérée.",
+      "Setups du catalogue sans avantage sur l'entraînement : va_rejection R moyen -0.0305 (n=389), asia_break R moyen -0.1956 (n=270) ; eq_sweep R moyen +0.0198 (n=77, taux de gain 50.6 %), non distinguable de zéro.",
+      "eq_sweep : aucun pool d'equal highs/lows intact à as_of dans computed/liquidity.json (seul eqh_15m_0 est broken), condition de marché du setup non remplie.",
+      "va_rejection short au VAH veille cohérent avec le fond baissier, mais R moyen négatif à l'entraînement et biais non tranché : pas de raison écrite suffisante pour le proposer.",
+      "Calendrier manuel non recoupé (mode rejeu) : blackouts éventuels non vérifiables."
+    ]
+  },
+  "abstain_when": [
+    "Biais undecided ou une seule famille de données directionnelle.",
+    "Setup disponible uniquement avec R moyen d'entraînement négatif ou nul.",
+    "Événement macro de rang 1 ou 2 non saisi au calendrier découvert en séance."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 4H au-dessus du PDH 4216.2071 (computed/sessions.json#pdh) : fond baissier remis en cause (MS, invalidations).",
+    "Clôture 1H sous 4150.51827 (computed/sessions.json#asia_low) : reprise du biais baissier de fond, conflit de timeframes levé.",
+    "Formation d'un pool d'equal highs/lows confirmé par le code pendant la séance (condition du setup eq_sweep), à réévaluer en révision.",
+    "Mise à jour FRED montrant un retournement net de DFII10."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}
