@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-10-23T07:00:00+02:00",
+  "as_of": "2026-10-23T07:00:00+02:00",
+  "status": "ok",
+  "summary": "Le brouillon est globalement honnête : il ne double-compte pas G5, signale le calendrier périmé et ne transforme aucune zone en signal. Deux faiblesses : une confiance de 55 % supérieure aux deux statistiques qu'il cite (50.6 % n=77 ; 52.5 % n=305, cette dernière introuvable dans les fichiers du run) pour un seul groupe directionnel, et des niveaux Asie encore en cours de formation à as_of. Le scénario opposé le plus sous-estimé est un retour vers la valeur de la veille, porté par une séance asiatique déjà étendue, des sweeps vendeurs repris et un taux réel en détente sur 5 jours.",
+  "events": [],
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé (hypothèse) : retour vers la valeur de la veille. Le prix de référence 4005.06536 est sous la VAL du jour en développement 4012.5, au-dessus du seul plus bas de référence (Asie 3987.71783), après une séance asiatique de 57.84 contre une moyenne 20 j de 42.25 ; les deux derniers sweeps vendeurs (4111.50399 le 21/10, PWL 4073.81757 le 22/10) ont été suivis d'une clôture de retour (reclaim_time renseigné). Au-dessus du plus haut Asie 4032.25806, les LVN 5 jours 4033.5 et 4041.5 encadrent la VAL de la veille 4038.5 : une cassure acceptée pourrait y voyager vite.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-10-23T05:00:00Z", "value": 4005.06536, "proxy": true},
+        {"source": "computed/volume_profile.json#val_today_developing", "timestamp": "2026-10-23T05:00:00Z", "value": 4012.5, "proxy": true},
+        {"source": "computed/volatility.json#session_ranges.asia", "timestamp": "2026-10-23T05:00:00Z", "value": "last_range 57.84373 ; mean_range 42.2512065", "proxy": true},
+        {"source": "computed/liquidity.json#sweeps", "timestamp": "2026-10-23T05:00:00Z", "value": "eql_1h_1 reclaim 2026-10-21T20:00Z ; pwl reclaim 2026-10-22T06:00Z", "proxy": true},
+        {"source": "computed/volume_profile.json#lvn_last_5_days_0 / lvn_last_5_days_1 / val_prev_day", "timestamp": "2026-10-23T05:00:00Z", "value": "4033.5 / 4041.5 / 4038.5", "proxy": true}
+      ],
+      "depends_on_data": ["twelvedata:XAU/USD:M5", "computed/sessions.json", "computed/volatility.json", "computed/liquidity.json", "computed/volume_profile.json"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Soutien macro court terme au scénario opposé (hypothèse) : DFII10 -8 pb sur 5 j avec une corrélation or/taux réel négative conforme (-0.474 sur 20 j) ; si la détente se poursuit, le canal taux joue contre la vente. Ce soutien reste faible car la hausse sur 20 j (+13 pb) pèse en sens inverse (G2 unclear).",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#DFII10 (FRED:DFII10)", "timestamp": "2026-10-22T22:00:00Z", "value": "5d -8.0 pb ; 20d +13.0 pb"},
+        {"source": "computed/correlations.json#XAU vs DFII10 20j", "timestamp": "2026-10-23T05:00:00Z", "value": -0.474}
+      ],
+      "depends_on_data": ["FRED:DFII10", "computed/rates.json", "computed/correlations.json"]
+    }
+  ],
+  "levels": [
+    {"label": "Plus haut Asie (en cours)", "price": 4032.25806, "source_ref": "computed/sessions.json#asia_high"},
+    {"label": "Plus bas Asie (en cours)", "price": 3987.71783, "source_ref": "computed/sessions.json#asia_low"},
+    {"label": "VAL de la veille", "price": 4038.5, "source_ref": "computed/volume_profile.json#val_prev_day"},
+    {"label": "LVN 5 jours", "price": 4033.5, "source_ref": "computed/volume_profile.json#lvn_last_5_days_0"},
+    {"label": "LVN 5 jours", "price": 4041.5, "source_ref": "computed/volume_profile.json#lvn_last_5_days_1"}
+  ],
+  "challenges": [
+    {
+      "target_agent": "trading-director",
+      "finding_id": "CTR-03",
+      "argument": "Confiance incohérente avec les preuves : 55 % dépasse la probabilité statistique retenue par le plan lui-même (50.6 %, n=77, R moyen +0.0198) et le chiffre de règle A cité dans la justification (52.5 %, n=305), qui n'apparaît dans aucun fichier du run (computed/, evidence_matrix) : non traçable. Avec un seul groupe directionnel (G5) et un avantage statistique indiscernable du hasard, la confiance devrait être au plus égale à la statistique citée, ou le biais ramené à undecided avec le scénario eq_sweep en option conditionnelle.",
+      "evidence": [
+        {"source": "plan_C_draft.json#statistical_probability", "timestamp": "2026-10-23T07:00:00+02:00", "value": "50.6 % ; sample_n 77"},
+        {"source": "evidence_matrix.json#independent_groups_by_direction", "timestamp": "2026-10-23T07:00:00+02:00", "value": "bullish 0 ; bearish 1 ; neutral 3 ; unclear 1"}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "CTR-04",
+      "argument": "Niveaux non figés : la session Asie est in_progress jusqu'à 06:00 UTC, donc asia_high/asia_low (et le pool eqh_15m_0 au même prix) peuvent encore bouger après as_of. Le déclencheur du scénario S1 et la première invalidation du plan reposent sur ce niveau ; il faut les reconfirmer à la clôture de la séance asiatique avant d'en faire une référence.",
+      "evidence": [
+        {"source": "computed/sessions.json#windows.asia", "timestamp": "2026-10-23T05:00:00Z", "value": "state in_progress ; end 2026-10-23T06:00:00Z ; high 4032.25806", "proxy": true},
+        {"source": "computed/liquidity.json#eqh_15m_0", "timestamp": "2026-10-23T05:00:00Z", "value": 4032.25806, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "CTR-05",
+      "argument": "MS-03 (reprise dans evidence_for) lit les sweeps vendeurs comme de simples pauses, alors que liquidity.json enregistre pour chacun une clôture de retour au-dessus du niveau ; c'est une hypothèse de même famille de données que MS-01 et elle n'ajoute aucune force indépendante. Le brouillon le reconnaît pour le comptage, mais l'utilise comme argument directionnel sans mentionner le reclaim, ce qui relève d'une lecture de confirmation.",
+      "evidence": [
+        {"source": "computed/liquidity.json#sweeps", "timestamp": "2026-10-23T05:00:00Z", "value": "eql_1h_1 sweep 2026-10-21T19:00Z reclaim 20:00Z ; pwl sweep 2026-10-22T05:45Z reclaim 06:00Z", "proxy": true}
+      ]
+    }
+  ],
+  "invalidations": [
+    "Clôture 1H acceptée au-dessus de computed/sessions.json#asia_high puis de computed/volume_profile.json#val_prev_day (4038.5) : le scénario de retour vers la valeur prend le dessus sur la lecture baissière.",
+    "Sweep de computed/sessions.json#asia_low (3987.71783) suivi d'une clôture 15m de retour au-dessus : prise de liquidité vendeuse, contraire au biais.",
+    "Nouvelle baisse de DFII10 à la prochaine publication FRED avec corrélation négative maintenue (computed/correlations.json) : canal taux favorable à l'or.",
+    "Événement macro de rang 1 ou 2 découvert pour le 2026-10-23 (calendrier manuel périmé, MAC-01 stale) : blackout et abstention."
+  ],
+  "data_quality": {
+    "missing": [
+      "Source du chiffre 'règle A 52.5 %, n=305' cité par le brouillon : not_found dans les fichiers du run",
+      "GC/MGC (futures:GC) : not_found, écart XAUUSD vs GC non vérifié"
+    ],
+    "warnings": [
+      "Toutes les données prix sont des bougies OTC Twelve Data (proxy: true).",
+      "Profil de volume en TPO, module volume_profile en status degraded.",
+      "Calendrier manuel horodaté 2026-01-01 (stale)."
+    ],
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique long)", "timestamp": "2026-10-23T05:00:00Z", "proxy": true, "status": "ok"},
+      {"name": "twelvedata:XAU/USD:H1 (historique long)", "timestamp": "2026-10-23T05:00:00Z", "proxy": true, "status": "ok"},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "timestamp": "2026-10-22T22:00:00Z", "proxy": false, "status": "ok"},
+      {"name": "calendar:calendar_manual.yaml", "timestamp": "2026-01-01T00:00:00Z", "proxy": false, "status": "stale"}
+    ]
+  }
+}

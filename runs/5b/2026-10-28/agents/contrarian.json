@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-10-28T07:00:00+01:00",
+  "as_of": "2026-10-28T07:00:00+01:00",
+  "status": "degraded",
+  "summary": "Le brouillon (undecided, no_trade) est solide : il ne double-compte pas le groupe G5, signale le calendrier périmé et ne traite aucune zone comme un signal ; je ne fabrique pas d'objection de fond. Le scénario le plus sous-estimé est une reprise haussière 4H/1H depuis la confluence 4024.79-4030.15 (CHoCH 4H/1H, plus bas Asie, VAH veille), mais il n'a ni déclencheur ni confirmation à as_of et ne justifie pas de changer la décision. Seule remarque formelle : evidence_for contient deux findings 'unclear' (MS-01, MAC-03) et G2 partage computed/correlations.json avec G1, ce qui ne doit pas être lu comme une preuve indépendante.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé sous-estimé (haussier conditionnel) : le prix de référence 4030.28 est au contact d'une confluence de supports calculés (plus bas Asie 4030.15 intact, CHoCH haussier 4H 4029.98, CHoCH haussier 1H 4024.79, VAH veille 4026.5, HVN veille 4023.5) et reste au-dessus de la zone de valeur de la veille ; avec 4H/1H haussiers et DFII10 -14 pb sur 5 j, un rejet de cette zone serait la continuation du rebond 4H. Ce scénario n'a ni déclencheur ni confirmation à as_of (il faudrait la clôture 15m de retour au-dessus du plus bas Asie décrite en MS-06 a) et aucun setup du catalogue ne le couvre avec un R moyen positif : il ne contredit pas l'abstention.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "depends_on_data": ["computed/structure.json", "computed/sessions.json", "computed/volume_profile.json", "computed/rates.json", "twelvedata:XAU/USD"],
+      "evidence": [
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-10-28T06:00:00Z", "value": 4030.28331, "proxy": true},
+        {"source": "computed/sessions.json#asia_low", "timestamp": "2026-10-28T06:00:00Z", "value": 4030.14549, "proxy": true},
+        {"source": "computed/structure.json#last_break_4h", "timestamp": "2026-10-28T06:00:00Z", "value": 4029.98307, "proxy": true},
+        {"source": "computed/structure.json#last_break_1h", "timestamp": "2026-10-28T06:00:00Z", "value": 4024.79272, "proxy": true},
+        {"source": "computed/volume_profile.json#vah_prev_day", "timestamp": "2026-10-28T06:00:00Z", "value": 4026.5, "proxy": true},
+        {"source": "computed/volume_profile.json#hvn_prev_day_1", "timestamp": "2026-10-28T06:00:00Z", "value": 4023.5, "proxy": true},
+        {"source": "computed/rates.json#DFII10", "timestamp": "2026-10-27T22:00:00Z", "value": "2.66 ; 5j -14.0 pb"}
+      ]
+    }
+  ],
+  "levels": [
+    {"label": "Plus bas Asie (confluence support)", "price": 4030.14549, "source_ref": "computed/sessions.json#asia_low", "timeframe": null},
+    {"label": "CHoCH haussier 4H", "price": 4029.98307, "source_ref": "computed/structure.json#last_break_4h", "timeframe": "4H"},
+    {"label": "VAH TPO veille", "price": 4026.5, "source_ref": "computed/volume_profile.json#vah_prev_day", "timeframe": null},
+    {"label": "CHoCH haussier 1H", "price": 4024.79272, "source_ref": "computed/structure.json#last_break_1h", "timeframe": "1H"},
+    {"label": "Plus haut Asie", "price": 4070.16973, "source_ref": "computed/sessions.json#asia_high", "timeframe": null}
+  ],
+  "challenges": [
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MAC-03",
+      "argument": "Remarque formelle, sans effet sur la décision : evidence_for liste MS-01 et MAC-03, tous deux d'implication 'unclear', tandis que MAC-01 (seul 'bullish' de G1) est en evidence_against. De plus G2 (MAC-03) partage computed/correlations.json et fred_rates avec G1 (MAC-01) : independent_groups_by_direction (neutral 2, unclear 1) surestime l'indépendance des groupes macro. La confiance et l'abstention n'en dépendent pas, mais le classement for/against devrait être neutre ou vidé pour un biais undecided.",
+      "evidence": [
+        {"source": "evidence_matrix.json#groups.G1", "timestamp": "2026-10-28T06:00:00Z", "value": "data: correlations, fred_rates ; findings MAC-01, MAC-02"},
+        {"source": "evidence_matrix.json#groups.G2", "timestamp": "2026-10-28T06:00:00Z", "value": "data: correlations, fred_rates, xau_bars ; findings MAC-03 ; direction unclear"},
+        {"source": "computed/correlations.json", "timestamp": "2026-10-28T06:00:00Z", "value": "XAU vs DFII10 20j -0.1006 weak ; 60j -0.2413 weak"}
+      ]
+    }
+  ],
+  "invalidations": [
+    "Clôture 15m sous le plus bas Asie puis clôture 1H sous le CHoCH 1H (computed/structure.json#last_break_1h) : le scénario haussier CTR-01 est réfuté.",
+    "Rejet de la confluence 4024.79-4030.15 confirmé par une clôture 15m de retour au-dessus du plus bas Asie : l'abstention reste valide (aucun setup catalogue à R positif ne le couvre) mais le biais undecided devrait être réexaminé.",
+    "Clôture 1H au-dessus du plus haut Asie (computed/sessions.json#asia_high) : la lecture intraday baissière (MS-03) tombe.",
+    "Événement macro de rang 1 non saisi dans le calendrier manuel (daté du 2026-01-01) : le plan entier est à refaire."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-10-28T06:00:00Z"},
+      {"name": "twelvedata:XAU/USD:H1 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-10-28T06:00:00Z"},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "proxy": false, "timestamp": "2026-10-27T22:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "stale", "proxy": false, "timestamp": "2026-01-01T00:00:00Z"}
+    ],
+    "missing": ["futures:GC (écart XAUUSD vs GC non vérifié)", "bid/ask (spread non vérifié)", "volume réel (profil TPO uniquement)"],
+    "warnings": ["Calendrier manuel périmé (MAC-05, stale: true)", "Décalage DST US/EU : sessions NY décalées d'1 h vs Paris", "statistical_probability du brouillon (regle_A, n=305) non vérifiable dans les entrées autorisées"]
+  }
+}

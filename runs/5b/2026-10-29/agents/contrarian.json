@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-10-29T07:00:00+01:00",
+  "as_of": "2026-10-29T07:00:00+01:00",
+  "status": "degraded",
+  "summary": "Le brouillon (undecided, no_trade, confiance 48) est solide : un seul groupe orienté (G5), pas de double comptage, aucune zone proposée sans déclencheur, faits périmés (MAC-05) signalés. Le scénario sous-estimé est haussier : la structure 4H garde des plus hauts et plus bas ascendants, le prix est dans la valeur 5 jours, et les CHoCH 1H se sont souvent retournés dans la zone 4000–4030 ces derniers jours ; mais tout cela vient des mêmes bougies (G5) et ne justifie pas de biais. Une seule correction : l'invalidation 4H du plan doit se lire sur le dernier swing bas 4H 4029.62988, pas sur le niveau du CHoCH 4029.98307.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario sous-estimé, haussier : la jambe 4H reste ascendante (swings bas 3988.99039 puis 4028.01402 puis 4029.62988 ; swings hauts 4070.16973 puis 4081.96587) et aucune clôture 4H n'a encore cassé le dernier swing bas 4H 4029.62988. Le prix de référence 4025.14802 se trouve dans la zone de valeur 5 jours (VAL 3992.5, VAH 4054.5), juste au-dessus du HVN 5 jours 4023.5 et d'asia_low 4023.17348. Le balayage de PDL suivi d'un rejet depuis la zone 4023–4028 relancerait la jambe 4H. Même groupe G5 que la lecture baissière : ce n'est pas une preuve indépendante.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#swing_low_4h_0", "timestamp": "2026-10-29T05:00:00Z", "value": 4029.62988, "proxy": true},
+        {"source": "computed/structure.json#swing_high_4h_1", "timestamp": "2026-10-29T05:00:00Z", "value": 4081.96587, "proxy": true},
+        {"source": "computed/structure.json#swing_low_4h_2", "timestamp": "2026-10-28T17:00:00Z", "value": 4028.01402, "proxy": true},
+        {"source": "computed/volume_profile.json#hvn_last_5_days_2", "timestamp": "2026-10-28T21:00:00Z", "value": 4023.5, "proxy": true},
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-10-29T06:00:00Z", "value": 4025.14802, "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "computed/volume_profile.json", "computed/sessions.json", "twelvedata:XAU/USD"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Les CHoCH 1H sont peu persistants dans la zone 4000–4030 : entre le 26/10 14:00 et le 27/10 14:00 UTC, quatre CHoCH 1H se sont succédé en alternant de sens (baissier 4003.26123, haussier 4022.20256, baissier 4003.75719, haussier 4024.79272). Le CHoCH 1H baissier du 29/10 06:00 (4029.62988, clôture 4025.14802) se forme dans la même zone : à lui seul, ce n'est pas un signal fiable.",
+      "type": "fact",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#timeframes[1H].recent_events", "timestamp": "2026-10-27T14:00:00Z", "value": "choch bullish 4024.79272", "proxy": true},
+        {"source": "computed/structure.json#last_break_1h", "timestamp": "2026-10-29T06:00:00Z", "value": 4029.62988, "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "twelvedata:XAU/USD"]
+    }
+  ],
+  "levels": [
+    {"label": "Dernier swing bas 4H : une clôture 4H en dessous fait basculer le 4H (méthode : cassure = clôture au-delà du dernier swing confirmé)", "price": 4029.62988, "source_ref": "computed/structure.json#swing_low_4h_0", "timeframe": "4H"},
+    {"label": "HVN 5 jours (TPO) juste sous le prix", "price": 4023.5, "source_ref": "computed/volume_profile.json#hvn_last_5_days_2"},
+    {"label": "Plus bas asia", "price": 4023.17348, "source_ref": "computed/sessions.json#asia_low"}
+  ],
+  "challenges": [
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MS-01",
+      "argument": "Le 1er critère de plan_invalidated_if exige une « clôture 4H sous 4029.98307 ». Or 4029.98307 est le niveau du CHoCH haussier, c'est-à-dire un ancien swing haut 4H (swing_high_4h_5). Selon la méthode de structure.json, le 4H bascule sur une clôture sous le dernier swing bas confirmé, swing_low_4h_0 4029.62988. Il faut donc remplacer 4029.98307 par 4029.62988 dans cette condition. L'écart est faible, mais c'est le mauvais niveau de référence.",
+      "evidence": [
+        {"source": "computed/structure.json#swing_low_4h_0", "timestamp": "2026-10-29T05:00:00Z", "value": 4029.62988, "proxy": true},
+        {"source": "computed/structure.json#swing_high_4h_5", "timestamp": "2026-10-27T05:00:00Z", "value": 4029.98307, "proxy": true}
+      ]
+    }
+  ],
+  "invalidations": [
+    "Clôture 4H sous swing_low_4h_0 4029.62988 : le 4H rejoint le 1D et le 1H en baissier (règle A 4H=1H). L'abstention fondée sur le conflit 4H/1H tombe et la lecture baissière doit être réévaluée.",
+    "Clôture 1H au-dessus de last_break_1h 4029.62988 : le CHoCH 1H est annulé. Un retour 15m au-dessus de last_break_15m 4035.83824 rend le scénario haussier CTR-01 réévaluable.",
+    "Découverte d'un événement de rang 1 ou 2 dans la journée (calendrier G4 périmé) : le no_trade reste justifié quel que soit le sens."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-10-29T06:00:00Z"},
+      {"name": "twelvedata:XAU/USD:H1 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-10-29T06:00:00Z"}
+    ],
+    "missing": [
+      "Statistiques d'entraînement des setups (R moyen, n) citées dans le brouillon : fichier source non localisé parmi les computed lus, non vérifiées par le contradicteur"
+    ],
+    "warnings": [
+      "Tous les findings CTR viennent du groupe G5 (bougies XAU) : aucune preuve indépendante de plus",
+      "Profil TPO sans volume (volume_profile.json degraded)",
+      "Spike 5m le 28/10 à 18:35 UTC : il peut affecter les swings du 28/10 au soir"
+    ]
+  }
+}

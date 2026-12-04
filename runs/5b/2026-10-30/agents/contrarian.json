@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-10-30T07:00:00+01:00",
+  "as_of": "2026-10-30T07:00:00+01:00",
+  "status": "degraded",
+  "summary": "Le brouillon est globalement honnête (G3 compté une fois, confiance 53 cohérente avec un seul groupe et une base de 52.5 %), mais le scénario sous-estimé est un range de semaine avec rebond depuis le plancher 3977-3989 (equal lows 1H 3988.67, plus bas Asie 3988.10, prix au niveau de l'ouverture de semaine 3993.62). Trois objections sourcées : le CHoCH baissier 4H/1H à 4029.63 repose sur une barre contenant le spike signalé du 28/10 18:35 UTC, seul le côté vente d'eq_sweep est envisagé alors que le pool le plus proche est côté vente (achat sur sweep), et le calendrier de 2026-01-01 est périmé mais l'abstention reste inactive.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé : la semaine est un range plutôt qu'une tendance. En 4H, les derniers événements alternent (BOS baissier 26/10 01:00 à 3987.72, CHoCH haussier 27/10 17:00 à 4029.98, CHoCH baissier 29/10 09:00 à 4029.63) et le 1H a enchaîné 4 CHoCH de sens alternés les 26-27/10. Les plus bas 4H de la semaine (3977.58, 3988.67, 3988.99) ont tenu, et le prix de référence 3991.57 est au niveau de l'ouverture de semaine 3993.62 : un rebond depuis ce plancher vers la VAL de la veille 4018.5 / equal highs 1H 4030.80 est un scénario au moins aussi plausible qu'une extension sous 3975.83.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#timeframes[4H].recent_events", "timestamp": "2026-10-30T06:00:00Z", "value": "bos bearish 3987.71783 (26/10 01:00) ; choch bullish 4029.98307 (27/10 17:00) ; choch bearish 4029.62988 (29/10 09:00)", "proxy": true},
+        {"source": "computed/structure.json#timeframes[1H].recent_events", "timestamp": "2026-10-30T06:00:00Z", "value": "choch bearish 4003.26 / bullish 4022.20 / bearish 4003.76 / bullish 4024.79 (26-27/10)", "proxy": true},
+        {"source": "computed/structure.json#swing_low_4h_6", "timestamp": "2026-10-30T06:00:00Z", "value": 3988.67217, "proxy": true},
+        {"source": "computed/structure.json#swing_low_4h_7", "timestamp": "2026-10-30T06:00:00Z", "value": 3977.58455, "proxy": true},
+        {"source": "computed/sessions.json#week_open", "timestamp": "2026-10-30T06:00:00Z", "value": 3993.61979, "proxy": true},
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-10-30T06:00:00Z", "value": 3991.57234, "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "twelvedata:XAU/USD", "computed/sessions.json"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Setup du catalogue symétrique non examiné : eq_sweep s'applique aussi aux equal lows. Le pool côté vente eql_1h_0 3988.67 (intact, scope external) et le plus bas Asie 3988.10 sont les pools les plus proches du prix ; un sweep 15m puis reclaim de ce pool donnerait un déclencheur d'achat conforme au catalogue, alors que le brouillon ne l'utilise que comme invalidation.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/liquidity.json#eql_1h_0", "timestamp": "2026-10-30T06:00:00Z", "value": 3988.67217, "proxy": true},
+        {"source": "computed/liquidity.json#asia_low", "timestamp": "2026-10-30T06:00:00Z", "value": 3988.10127, "proxy": true},
+        {"source": "config/setups_catalog.yaml#eq_sweep", "timestamp": "2026-10-30T07:00:00+01:00", "value": "Sweep d'equal highs / equal lows (15m), status exploratory"}
+      ],
+      "depends_on_data": ["computed/liquidity.json", "twelvedata:XAU/USD", "computed/sessions.json"]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-01",
+      "argument": "Le CHoCH baissier 4H (et 1H) à 4029.63 est la cassure du swing bas formé par la barre 4H du 28/10 17:00 et la barre 1H du 28/10 18:00, qui contiennent le saut de clôture M5 signalé le 28/10 18:35 UTC (écart 30.32). Le 4H haussier/baissier dépend donc d'une barre à qualité douteuse ; le brouillon présente 1D/4H/1H comme 'alignés' sans mentionner ce warning.",
+      "evidence": [
+        {"source": "data_quality.json#spikes(xauusd_bars)", "timestamp": "2026-10-30T07:00:00+01:00", "value": "1 saut > 15 × médiane : 28/10 18:35 UTC (écart 30.32)", "proxy": true},
+        {"source": "computed/structure.json#swing_low_4h_0", "timestamp": "2026-10-30T06:00:00Z", "value": "4029.62988, swing time 2026-10-28T17:00:00Z", "proxy": true},
+        {"source": "computed/structure.json#timeframes[1H].recent_swings", "timestamp": "2026-10-30T06:00:00Z", "value": "low 4029.62988 time 2026-10-28T18:00:00Z ; high 4081.96587 time 2026-10-28T20:00:00Z", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MS-04",
+      "argument": "Biais de confirmation dans catalog_scenarios : seul eq_sweep short sur les equal highs 1H 4030.80 est retenu, alors que le pool côté vente le plus proche (eql_1h_0 3988.67, plus bas Asie 3988.10) ouvre le même setup en sens inverse. Le plan devrait soit lister les deux sens, soit justifier l'exclusion du long par une donnée calculée.",
+      "evidence": [
+        {"source": "computed/liquidity.json#eqh_1h_0", "timestamp": "2026-10-30T06:00:00Z", "value": 4030.79528, "proxy": true},
+        {"source": "computed/liquidity.json#eql_1h_0", "timestamp": "2026-10-30T06:00:00Z", "value": 3988.67217, "proxy": true},
+        {"source": "computed/sessions.json#reference_price", "timestamp": "2026-10-30T06:00:00Z", "value": 3991.57234, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MAC-01",
+      "argument": "Fait périmé traité comme non périmé : la source du calendrier est horodatée 2026-01-01, bien au-delà de stale_after_hours 168, mais evidence_matrix marque MAC-01 stale=false (horodatage du fichier calculé). Le brouillon le note comme 'exhaustivité non vérifiée' mais laisse l'abstention inactive ; l'absence de blackout n'est pas établie pour un vendredi de fin de mois.",
+      "evidence": [
+        {"source": "data_quality.json#sources[calendar:calendar_manual.yaml]", "timestamp": "2026-01-01T00:00:00Z", "value": "timestamp 2026-01-01T00:00:00Z"},
+        {"source": "evidence_matrix.json#MAC-01", "timestamp": "2026-10-30T07:00:00+01:00", "value": "stale false ; stale_after_hours 168.0"}
+      ]
+    }
+  ],
+  "levels": [
+    {"label": "Plus bas semaine précédente / swing bas 1D", "price": 3975.82697, "source_ref": "computed/sessions.json#pwl", "timeframe": "1D"},
+    {"label": "Plus bas Asie", "price": 3988.10127, "source_ref": "computed/sessions.json#asia_low", "timeframe": null},
+    {"label": "Equal lows 1H (intact)", "price": 3988.67217, "source_ref": "computed/liquidity.json#eql_1h_0", "timeframe": "1H"},
+    {"label": "Ouverture de la semaine", "price": 3993.61979, "source_ref": "computed/sessions.json#week_open", "timeframe": "1D"},
+    {"label": "VAL TPO veille", "price": 4018.5, "source_ref": "computed/volume_profile.json#val_prev_day", "timeframe": null},
+    {"label": "Equal highs 1H (intact)", "price": 4030.79528, "source_ref": "computed/liquidity.json#eqh_1h_0", "timeframe": "1H"}
+  ],
+  "invalidations": [
+    "Le scénario range/rebond (CTR-01, CTR-02) est réfuté par une clôture 1H sous 3988.67 / 3988.10 sans reclaim 15m, ouvrant 3975.83 : le biais baissier du brouillon serait alors confirmé.",
+    "Le biais baissier du brouillon est réfuté par un sweep de 3988.67 / 3988.10 suivi d'une clôture 15m de retour au-dessus et d'une reprise de la VAL du jour 3993.5, puis d'une clôture 1H au-dessus de 4030.80.",
+    "L'objection CTR sur MS-01 tombe si le spike du 28/10 18:35 UTC est vérifié comme mouvement réel (comparaison GC/MGC, actuellement not_found).",
+    "Toute publication macro US non présente dans calendar_manual.yaml rend le plan caduc pendant sa fenêtre."
+  ],
+  "data_quality": {
+    "missing": [
+      "futures:GC (vérification du spike 28/10 18:35 UTC impossible)",
+      "Calendrier économique à jour (source manuelle 2026-01-01)",
+      "Volume réel : profil TPO uniquement"
+    ],
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-10-30T06:00:00Z"},
+      {"name": "twelvedata:XAU/USD:H1 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-10-30T06:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "stale", "proxy": false, "timestamp": "2026-01-01T00:00:00Z"}
+    ],
+    "warnings": [
+      "Comptage des groupes et confiance (53 pour 1 groupe, base 52.5 %) jugés cohérents : pas d'objection de double comptage.",
+      "Décalage DST US/EU : sessions NY décalées d'1 h vs Paris (data_quality.json dst_offset)."
+    ]
+  }
+}

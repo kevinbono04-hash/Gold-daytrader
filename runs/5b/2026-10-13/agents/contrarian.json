@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-10-13T07:00:00+02:00",
+  "as_of": "2026-10-13T07:00:00+02:00",
+  "status": "ok",
+  "summary": "Le brouillon undecided / no_trade est solide : un seul groupe directionnel indépendant (G2), G5 mixte, setups du catalogue sans avantage ni condition eq_sweep remplie ; aucune objection de fond. Le scénario sous-estimé est la continuation haussière (prix au-dessus du VAH 5 jours et de l'ouverture hebdo, LVN au-dessus du VAH veille), qui reste une hypothèse sans déclencheur. Deux réserves de forme : la source du calendrier (MAC-01) date du 2026-01-01 et n'est pas signalée périmée, et G3 (MAC-04) partage ses données avec G2 et G5.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario sous-estimé (hypothèse) : continuation haussière. Le prix de référence 4195.11042 est au-dessus du VAH des 5 derniers jours 4177.5 et de l'ouverture de semaine 4194.12948 ; au-dessus du VAH veille 4196.5, le profil veille montre des LVN à 4200.5 (veille) et 4201.5 (5 jours) avant le HVN 4205.5 et le PDH 4216.2071 intact. Une acceptation au-dessus de 4196.5 pourrait donc traverser rapidement vers le PDH. Mêmes bougies XAU que G5 : ne constitue pas une preuve indépendante et n'est pas un signal sans déclencheur.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/volume_profile.json#vah_last_5_days", "timestamp": "2026-10-12T21:00:00Z", "value": 4177.5, "proxy": true},
+        {"source": "computed/sessions.json#week_open", "timestamp": "2026-10-11T21:00:00Z", "value": 4194.12948, "proxy": true},
+        {"source": "computed/sessions.json (reference_price)", "timestamp": "2026-10-13T05:00:00Z", "value": 4195.11042, "proxy": true},
+        {"source": "computed/volume_profile.json#lvn_prev_day_2", "timestamp": "2026-10-12T21:00:00Z", "value": 4200.5, "proxy": true},
+        {"source": "computed/volume_profile.json#lvn_last_5_days_2", "timestamp": "2026-10-12T21:00:00Z", "value": 4201.5, "proxy": true},
+        {"source": "computed/liquidity.json (pool pdh, intact)", "timestamp": "2026-10-13T05:00:00Z", "value": 4216.2071, "proxy": true}
+      ],
+      "depends_on_data": ["computed/volume_profile.json", "computed/sessions.json", "computed/liquidity.json", "twelvedata:XAU/USD:M5"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Fragilité du 4H baissier (hypothèse) : le dernier CHoCH baissier 4H (niveau 4156.44873, clôture 4154.792 le 13/10 01:00 UTC) repose sur la même cassure que le sweep du PDL, réintégré à 01:05 UTC ; le prix de référence est depuis revenu au-dessus du CHoCH haussier 1H 4175.19101. Le fond 4H baissier est donc récent et déjà contesté.",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#last_break_4h", "timestamp": "2026-10-13T05:00:00Z", "value": "choch bearish 4156.44873, close 4154.792, break 2026-10-13T01:00:00Z", "proxy": true},
+        {"source": "computed/liquidity.json (sweeps, pool pdl)", "timestamp": "2026-10-13T01:05:00Z", "value": "extreme 4154.04354, reclaim 2026-10-13T01:05:00Z", "proxy": true},
+        {"source": "computed/structure.json#last_break_1h", "timestamp": "2026-10-13T05:00:00Z", "value": 4175.19101, "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "computed/liquidity.json", "twelvedata:XAU/USD:H1"]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-01",
+      "argument": "Fait périmé non signalé : la source du calendrier (calendar_manual.yaml) est horodatée 2026-01-01, bien au-delà de stale_after_hours = 168, alors que la matrice marque MAC-01 stale: false (age 0 h) et que le brouillon le range dans evidence_for. « 0 événement » ne doit pas servir d'argument ; le brouillon le reconnaît en abstention, ce qui suffit à ne pas changer la décision.",
+      "evidence": [
+        {"source": "data_quality.json (sources: calendar:calendar_manual.yaml)", "timestamp": "2026-01-01T00:00:00Z", "value": "timestamp source 2026-01-01T00:00:00Z"},
+        {"source": "evidence_matrix.json (MAC-01: stale false, age_hours 0.0 ; stale_after_hours 168.0)", "timestamp": "2026-10-13T07:00:00+02:00", "value": "stale: false"}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-04",
+      "argument": "Double comptage partiel : G3 (MAC-04) dépend de fred_rates (comme G2) et de xau_bars (comme G5). Le brouillon l'utilise pour renforcer G2 (« la macro compte ») et le place dans evidence_for ; ce n'est pas une preuve indépendante. Sans effet sur la confiance de 50 %, déjà cohérente avec un seul groupe directionnel.",
+      "evidence": [
+        {"source": "evidence_matrix.json (groups G2, G3, G5 data)", "timestamp": "2026-10-13T07:00:00+02:00", "value": "G2: correlations+fred_rates ; G3: correlations+fred_rates+xau_bars ; G5: xau_bars"}
+      ]
+    }
+  ],
+  "levels": [
+    {"label": "VAH veille (TPO) : acceptation = scénario CTR-01", "price": 4196.5, "source_ref": "computed/volume_profile.json#vah_prev_day"},
+    {"label": "LVN veille au-dessus du VAH", "price": 4200.5, "source_ref": "computed/volume_profile.json#lvn_prev_day_2"},
+    {"label": "Ouverture de la semaine", "price": 4194.12948, "source_ref": "computed/sessions.json#week_open", "timeframe": "1D"},
+    {"label": "VAH 5 jours", "price": 4177.5, "source_ref": "computed/volume_profile.json#vah_last_5_days"},
+    {"label": "CHoCH haussier 1H", "price": 4175.19101, "source_ref": "computed/structure.json#last_break_1h", "timeframe": "1H"},
+    {"label": "PDH (liquidité acheteuse externe intacte)", "price": 4216.2071, "source_ref": "computed/sessions.json#pdh", "timeframe": "1D"}
+  ],
+  "invalidations": [
+    "Le no_trade serait remis en cause par une acceptation confirmée au-dessus du VAH veille 4196.5 (2 clôtures 15m, critère market-structure) avec clôture 1H au-dessus de 4216.2071 (PDH) : le scénario CTR-01 deviendrait un signal avec déclencheur.",
+    "Le conflit de timeframes est levé dès une clôture 1H sous 4175.19101 (CHoCH 1H, invalidation market-structure), avant le seuil 4150.51827 retenu par le brouillon.",
+    "Découverte en séance d'un événement macro de rang 1 ou 2 absent du calendrier manuel (source datée 2026-01-01)."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5", "status": "ok", "proxy": true, "timestamp": "2026-10-13T05:00:00Z"},
+      {"name": "twelvedata:XAU/USD:H1", "status": "ok", "proxy": true, "timestamp": "2026-10-13T05:00:00Z"},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "proxy": false, "timestamp": "2026-10-10T22:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "stale", "proxy": false, "timestamp": "2026-01-01T00:00:00Z"}
+    ],
+    "missing": ["volume réel (profil TPO uniquement)", "futures:GC (écart XAUUSD vs GC non vérifié)", "bid/ask (spread non vérifié)"],
+    "warnings": ["volume_profile.json en statut degraded (TPO)", "Mode rejeu : calendrier non recoupé"]
+  }
+}

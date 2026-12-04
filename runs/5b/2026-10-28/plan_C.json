@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-10-28T07:00:00+01:00",
+  "as_of": "2026-10-28T07:00:00+01:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Deux groupes seulement prennent une direction, en sens opposés et avec une force faible. G1 (taux réels en baisse, haussier) est neutralisé parce que la corrélation or/DFII10 est flag weak (MAC-01, MAC-03). G5 (bougies XAU) ne compte que pour une preuve malgré ses 5 timeframes ; il n'est classé baissier que via l'hypothèse MS-03 (force 1), alors que les faits de structure se contredisent. Aucun avantage directionnel identifiable, donc biais indécis et pas de trade. CTR-01 (scénario haussier conditionnel depuis la confluence plus bas Asie/CHoCH 4H-1H/VAH veille) est accepté comme risque noté, mais il ne change pas la décision : il n'a ni déclencheur ni confirmation à as_of, et aucun setup du catalogue à R moyen positif ne le couvre. La remarque formelle sur MAC-03 est acceptée : pour un biais undecided, evidence_for/evidence_against sont vidées, et G2 n'est pas traité comme indépendant de G1 puisqu'ils partagent correlations/fred_rates. statistical_probability est retirée, car la règle A mesure le biais naïf 4H=1H, que ce plan n'adopte pas. Le seul setup à R moyen positif (eq_sweep, 50.6 %, R +0.0198, n=77) a un avantage quasi nul, et les pools equal highs/lows 15m proches sont déjà balayés ou cassés (MS-03, MS-04).",
+  "decision": "no_trade",
+  "statistical_probability": null,
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": [],
+  "evidence_for": [],
+  "evidence_against": [],
+  "unresolved_conflicts": [
+    "G5 (bougies XAU) : 1D bearish, 4H/1H bullish, 15m/5m bearish (MS-01, MS-02). La direction 'bearish' du groupe dans evidence_matrix ne repose que sur l'hypothèse MS-03, de force 1.",
+    "G1 (taux) est haussier en théorie (DFII10 -14 pb sur 5 j), mais la corrélation or/taux est weak (MAC-03) : il ne compte pas comme preuve, et G2 partage ses données avec G1, donc les deux ne sont pas indépendants (challenge CTR sur MAC-03, accepté).",
+    "CTR-01 accepté comme scénario opposé non résolu : à as_of, le prix de référence est au contact de la confluence plus bas Asie / CHoCH 4H / VAH veille / CHoCH 1H. Un rejet confirmé par une clôture 15m de retour au-dessus du plus bas Asie justifierait de réexaminer le biais, mais pas d'ouvrir un setup du catalogue."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Aucun biais directionnel : G1 est haussier mais neutralisé par la corrélation weak, et G5 est en conflit interne.",
+      "Les setups du catalogue n'ont pas montré d'avantage sur l'entraînement : va_rejection R moyen -0.0305, asia_break R moyen -0.1956, eq_sweep R moyen +0.0198 (quasi nul), et bos_retest est en quarantaine.",
+      "Les pools equal highs 15m (4064.38) et equal lows 15m (4053.97) sont déjà balayés ou cassés : aucun pool 15m proche identifié pour eq_sweep (MS-03, MS-04).",
+      "Le calendrier manuel est daté du 2026-01-01 et sa complétude n'est pas garantie (MAC-05). Le spread et l'écart XAUUSD/GC ne sont pas vérifiés (data_quality degraded)."
+    ]
+  },
+  "abstain_when": [
+    "Calendrier économique de la journée non vérifié (MAC-05).",
+    "Structure multi-timeframe en conflit, sans résolution par une clôture 1H.",
+    "Seuls des setups à R moyen d'entraînement négatif ou nul sont disponibles."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus du plus haut Asie (computed/sessions.json#asia_high) : la lecture intraday baissière est invalidée et le 1H haussier relancé (MS-06 b).",
+    "Clôture 1H sous le CHoCH haussier 1H (computed/structure.json#last_break_1h) : le scénario 4H/1H haussier (CTR-01) est invalidé et un alignement baissier devient possible (MS-06 a).",
+    "Rejet de la confluence plus bas Asie / CHoCH 4H-1H, confirmé par une clôture 15m de retour au-dessus du plus bas Asie (computed/sessions.json#asia_low) : le biais undecided est à réexaminer (CTR-01).",
+    "Publication d'un événement macro de rang 1 non saisi dans calendar.json.",
+    "Retour d'une corrélation or/taux réels as_expected (et non plus weak), ce qui redonnerait du poids au groupe G1."
+  ]
+}

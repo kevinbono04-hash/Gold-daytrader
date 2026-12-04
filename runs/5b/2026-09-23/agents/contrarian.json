@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-09-23T07:00:00+02:00",
+  "as_of": "2026-09-23T07:00:00+02:00",
+  "status": "ok",
+  "summary": "Le brouillon indécis à 50 % est globalement solide et cohérent avec un seul groupe directionnel indépendant (G2) ; pas d'objection sur le biais. Objections de forme : evidence_for agrège deux constats du même groupe G5 (MS-03, MS-04) plus un fait périmé (MAC-01), evidence_against compte deux fois G2 (MAC-02, MAC-03), et le pool visé par S1 est le plus haut d'une session Asie encore en cours, collé au PDH. Scénario sous-estimé : journée directionnelle de Londres qui traverse les pools sans reclaim, cas où eq_sweep ne déclenche pas ou perd.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario sous-estimé : expansion directionnelle sans reclaim. À as_of, le range du jour (36.664) reste loin de l'ADR20 (101.613) et de l'ATR14 1D (97.602), et Londres a un range moyen de 70.795 (médiane 58.168) sur 20 jours : un mouvement de Londres peut traverser l'un des pools (EQH 4370.43835 / PDH 4375.41019 vers PWH 4399.21898, ou EQL 4315.18081 vers PDL 4290.38053) sans clôture de retour, cas où eq_sweep ne déclenche pas (pas de reclaim) ou est stoppé. Contre ce scénario : GVZ en reflux (-3.91 points sur 20 jours, MAC-05).",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/volatility.json#adr_20", "timestamp": "2026-09-23T05:00:00Z", "value": 101.61344399999993, "proxy": true},
+        {"source": "computed/volatility.json#today_range", "timestamp": "2026-09-23T05:00:00Z", "value": 36.663730000000214, "proxy": true},
+        {"source": "computed/volatility.json#session_ranges.london", "timestamp": "2026-09-23T05:00:00Z", "value": "mean 70.794515 / median 58.167835", "proxy": true},
+        {"source": "computed/rates.json#GVZCLS", "timestamp": "2026-09-22T22:00:00Z", "value": 23.38}
+      ],
+      "depends_on_data": ["computed/volatility.json", "twelvedata:XAU/USD:H1", "computed/liquidity.json"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Si l'on cherche un côté moins faible, c'est le côté baissier : le seul groupe directionnel indépendant (G2) est baissier et le 1D est baissier (MS-01), alors que S2 long va contre les deux. Le brouillon le reconnaît déjà ; ce n'est pas suffisant pour sortir d'indécis (une seule famille, G5 en conflit).",
+      "type": "hypothesis",
+      "xau_implication": "bearish",
+      "strength": 1,
+      "evidence": [
+        {"source": "evidence_matrix.json#independent_groups_by_direction", "timestamp": "2026-09-23T05:00:00+00:00", "value": "bullish 0 / bearish 1 / neutral 4"},
+        {"source": "computed/structure.json#timeframes", "timestamp": "2026-09-23T05:00:00Z", "value": "1D bearish", "proxy": true}
+      ],
+      "depends_on_data": ["computed/rates.json", "computed/correlations.json", "computed/structure.json"]
+    }
+  ],
+  "levels": [
+    {"label": "Equal highs 15m (pool S1)", "price": 4370.43835, "source_ref": "computed/liquidity.json#eqh_15m_0", "timeframe": "15m"},
+    {"label": "Plus haut Asie (en cours)", "price": 4370.1704, "source_ref": "computed/sessions.json#asia_high"},
+    {"label": "PDH", "price": 4375.41019, "source_ref": "computed/sessions.json#pdh", "timeframe": "1D"},
+    {"label": "Equal lows 15m (pool S2)", "price": 4315.18081, "source_ref": "computed/liquidity.json#eql_15m_0", "timeframe": "15m"}
+  ],
+  "challenges": [
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MS-04",
+      "argument": "Double comptage : evidence_for liste MS-03 et MS-04, deux constats du même groupe G5 (xau_bars), et MS-04 est une hypothèse 'unclear' déduite de MS-03. Ils comptent pour une seule preuve.",
+      "evidence": [
+        {"source": "evidence_matrix.json#groups.G5", "timestamp": "2026-09-23T05:00:00+00:00", "value": "MS-01..MS-07, data [xau_bars]"}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MAC-01",
+      "argument": "Fait périmé cité en appui : MAC-01 figure dans evidence_for alors qu'il est stale (calendrier horodaté 2026-01-01). L'absence de blackout n'est pas une preuve favorable ; elle doit rester en conflit non résolu (où elle figure aussi) et non en evidence_for.",
+      "evidence": [
+        {"source": "evidence_matrix.json#MAC-01", "timestamp": "2026-01-01T00:00:00Z", "value": "stale: true, age_hours 6365.0"}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MAC-02",
+      "argument": "Double comptage côté contre : MAC-02 et MAC-03 appartiennent au même groupe G2 (fred_rates) ; MAC-02 est en outre 'unclear' et non baissier. Sans effet sur le biais indécis, mais à compter comme une seule preuve.",
+      "evidence": [
+        {"source": "evidence_matrix.json#groups.G2", "timestamp": "2026-09-23T05:00:00+00:00", "value": "findings MAC-02, MAC-03"}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MS-03",
+      "argument": "Pool de S1 non stabilisé : l'EQH 15m 4370.43835 (formé 01:00 UTC, 1H confirmé 04:00 UTC) se confond avec le plus haut d'une session Asie encore en cours (4370.1704, fin 06:00 UTC), et le PDH 4375.41019 est dans la même bande (écarts de l'ordre de l'ATR 1H ou moins, MS-06). Un sweep de l'EQH peut prendre le PDH dans la même barre : le déclencheur S1 et l'invalidation 'clôture 1H au-dessus du PDH' se chevauchent, à revérifier par le code à l'ouverture de Londres.",
+      "evidence": [
+        {"source": "computed/liquidity.json#eqh_15m_0", "timestamp": "2026-09-23T05:00:00Z", "value": 4370.43835, "proxy": true},
+        {"source": "computed/sessions.json#windows.asia", "timestamp": "2026-09-23T05:00:00Z", "value": "state in_progress, high 4370.1704", "proxy": true},
+        {"source": "computed/sessions.json#pdh", "timestamp": "2026-09-23T05:00:00Z", "value": 4375.41019, "proxy": true}
+      ]
+    }
+  ],
+  "invalidations": [
+    "Clôture 15m au-delà d'un pool (au-dessus de 4375.41019 ou sous 4315.18081) sans clôture de retour dans reclaim_bars : régime d'expansion, eq_sweep hors cadre (CTR-01).",
+    "Le plus haut d'Asie finalisé dépasse l'EQH 4370.43835 avant Londres : pool buy-side déjà balayé, S1 caduc.",
+    "Flag de corrélation or/taux weak ou inverted : CTR-02 tombe."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique long)", "status": "ok", "timestamp": "2026-09-23T05:00:00Z", "proxy": true},
+      {"name": "twelvedata:XAU/USD:H1 (historique long)", "status": "ok", "timestamp": "2026-09-23T05:00:00Z", "proxy": true},
+      {"name": "FRED:GVZCLS", "status": "ok", "timestamp": "2026-09-22T22:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "stale", "timestamp": "2026-01-01T00:00:00Z"}
+    ],
+    "missing": ["futures:GC (not_found)", "bid/ask (spread non vérifié)"],
+    "warnings": ["Session Asie et profil du jour incomplets à as_of", "Mode rejeu : calendrier non recoupé"]
+  }
+}

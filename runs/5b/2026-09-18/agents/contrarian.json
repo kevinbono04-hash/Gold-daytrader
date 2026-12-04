@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-09-18T07:00:00+02:00",
+  "as_of": "2026-09-18T07:00:00+02:00",
+  "status": "ok",
+  "summary": "Le brouillon est globalement solide : biais indécis, groupes G1/G4 correctement comptés, pas de double comptage ni de zone traitée comme signal. Le scénario sous-estimé est la poursuite haussière au-delà du PDH 4380.29 vers le PWH 4443.20 : deux sweeps de liquidité haute 1H des 16 et 17/09 ont été suivis d'une cassure, pas d'un retournement, ce qui fragilise S1. Trois réserves sourcées : MS-01 (CHoCH 1D) date du jour d'un saut de prix anormal, le calendrier périmé n'a enregistré aucun événement malgré ce saut, et les taux (G1) datent du 16/09 alors que l'or a remonté le 17/09.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario sous-estimé : poursuite haussière à travers le PDH/equal highs 4380.28912 vers le PWH 4443.20358 plutôt qu'un sweep-réintégration (S1). Dans les 48 h, les pools d'equal highs 1H eqh_1h_1 (4339.71271, sweep 16/09 10:00 UTC) et eqh_1h_0 (4318.34866, sweep 17/09 07:00 UTC) ont été balayés puis sont passés au statut 'broken' : les sweeps hauts récents n'ont pas produit de retournement. La journée du 17/09 a clôturé à 4341.90205 après un plus bas à 4256.66113, et 4H/1H/15m/5m sont haussiers.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/liquidity.json#eqh_1h_1 (status broken, sweep 2026-09-16T10:00Z)", "timestamp": "2026-09-16T14:00:00Z", "value": 4339.71271, "proxy": true},
+        {"source": "computed/liquidity.json#eqh_1h_0 (status broken, sweep 2026-09-17T07:00Z)", "timestamp": "2026-09-17T09:00:00Z", "value": 4318.34866, "proxy": true},
+        {"source": "computed/sessions.json#pdc", "timestamp": "2026-09-17T21:00:00Z", "value": 4341.90205, "proxy": true},
+        {"source": "computed/sessions.json#pdl", "timestamp": "2026-09-17T21:00:00Z", "value": 4256.66113, "proxy": true}
+      ],
+      "depends_on_data": ["computed/liquidity.json", "computed/sessions.json", "twelvedata:XAU/USD"]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MS-01",
+      "argument": "Le brouillon range MS-01 (CHoCH baissier 1D, clôture 16/09 21:00 UTC, force 2) dans evidence_against sans mentionner que data_quality signale un saut de clôture anormal le même jour (16/09 18:10 UTC, écart 29.68, > 15 × médiane) ; market-structure avertit lui-même que ce saut peut affecter les swings du 16/09. La force de MS-01 comme contrepoids baissier est à réduire tant que ce saut n'est pas expliqué.",
+      "evidence": [
+        {"source": "data_quality.json#spikes (xauusd_bars, status warn)", "timestamp": "2026-09-18T05:00:00Z", "value": "16/09 18:10 UTC, écart 29.68", "proxy": true},
+        {"source": "computed/structure.json#last_break_1d", "timestamp": "2026-09-16T21:00:00Z", "value": 4283.20555, "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MAC-06",
+      "argument": "Le calendrier (stale: true, âge 6245 h) n'enregistre aucun événement, alors qu'un saut de prix anormal s'est produit le 16/09 à 18:10 UTC : preuve concrète que le calendrier peut manquer des événements. Le brouillon garde l'abstention inactive et ne fait du blackout qu'une condition ; l'absence d'événement aujourd'hui devrait être traitée comme not_found et vérifiée avant toute entrée.",
+      "evidence": [
+        {"source": "evidence_matrix.json#MAC-06 (stale true, age_hours 6245.0)", "timestamp": "2026-01-01T00:00:00Z", "value": "0 événement"},
+        {"source": "data_quality.json#spikes (xauusd_bars, status warn)", "timestamp": "2026-09-18T05:00:00Z", "value": "16/09 18:10 UTC, écart 29.68", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MAC-02",
+      "argument": "Le contrepoids baissier G1 (MAC-02) repose sur des valeurs FRED au 2026-09-16 ; aucune valeur du 17/09 n'est disponible, alors que l'or a remonté ce jour-là du PDL 4256.66113 jusqu'à une clôture à 4341.90205. Le signal taux ne couvre donc pas la séance la plus récente : il n'est pas périmé au sens du seuil, mais il ne confirme ni n'infirme le rebond du 17/09.",
+      "evidence": [
+        {"source": "data_quality.json#freshness:DGS2", "timestamp": "2026-09-17T22:00:00Z", "value": "dernière valeur 2026-09-16 = 4.74"},
+        {"source": "computed/sessions.json#pdl", "timestamp": "2026-09-17T21:00:00Z", "value": 4256.66113, "proxy": true},
+        {"source": "computed/sessions.json#pdc", "timestamp": "2026-09-17T21:00:00Z", "value": 4341.90205, "proxy": true}
+      ]
+    }
+  ],
+  "levels": [
+    {"label": "PDH / equal highs 15m (pool de S1)", "price": 4380.28912, "source_ref": "computed/sessions.json#pdh", "timeframe": "1D"},
+    {"label": "PWH (cible du scénario CTR-01)", "price": 4443.20358, "source_ref": "computed/sessions.json#pwh", "timeframe": "1D"},
+    {"label": "Dernier BOS haussier 4H", "price": 4359.57799, "source_ref": "computed/structure.json#last_break_4h", "timeframe": "4H"}
+  ],
+  "invalidations": [
+    "CTR-01 est réfuté par un sweep du PDH/equal highs 4380.28912 suivi d'une réintégration (clôture 15m de retour dessous) : S1 est alors validé.",
+    "CTR-01 est réfuté par une clôture 4H sous le BOS 4H 4359.57799 puis la perte du swing bas 1H 4340.88416 : G4 se réaligne sur le 1D baissier et sur G1.",
+    "La réserve sur MS-01 tombe si le saut du 16/09 18:10 UTC est expliqué par un événement sourcé (et alors le calendrier doit être corrigé)."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-09-18T05:00:00Z"},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "timestamp": "2026-09-17T22:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "stale", "timestamp": "2026-01-01T00:00:00Z"}
+    ],
+    "missing": [
+      "Cause du saut de clôture du 16/09 18:10 UTC",
+      "Valeurs FRED du 2026-09-17",
+      "futures:GC : écart XAUUSD vs GC non vérifié"
+    ],
+    "warnings": [
+      "Volume/structure issus des bougies twelvedata XAU/USD (OTC) : proxy, pas le flux global.",
+      "Session Asie en cours à as_of : asia_low 4335.00954 (invalidation du brouillon) est provisoire."
+    ]
+  }
+}

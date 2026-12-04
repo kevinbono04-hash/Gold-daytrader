@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-10-13T07:00:00+02:00",
+  "as_of": "2026-10-13T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Un seul groupe indépendant directionnel (G2, taux réels : baissier de fond, stabilisé sur 5 j) ; le groupe structure G5 (bougies XAU) est mixte, 1D/4H baissiers contre 1H/15m/5m haussiers, prix au contact du VAH veille : aucune lecture ne dépasse le pile ou face (règle A d'entraînement 52.5 %). CTR-01 acceptée comme hypothèse mais sans effet : même famille de bougies que G5, sans déclencheur, et le seul setup de continuation du catalogue (asia_break) a un R moyen d'entraînement de -0.1956. CTR-02 acceptée : le 4H baissier est récent et contesté, ce qui renforce le caractère mixte de G5 sans faire pencher le biais, puisque le fond 1D et G2 restent baissiers. Challenge MAC-01 accepté : calendrier daté du 2026-01-01, retiré de evidence_for et traité uniquement comme motif d'abstention. Challenge MAC-04 accepté : G3 partage ses données avec G2 et G5, retiré de evidence_for, il ne sert qu'à vérifier que la corrélation or/taux n'est pas weak.",
+  "decision": "no_trade",
+  "statistical_probability": null,
+  "catalog_scenarios": [],
+  "evidence_for": ["MS-04", "MS-02"],
+  "evidence_against": ["MAC-02", "MS-01"],
+  "unresolved_conflicts": [
+    "G5 (une seule preuve, mêmes bougies XAU) : MS-01 (1D/4H baissiers) contre MS-02/MS-03 (1H/15m/5m haussiers après le sweep du PDL) ; MS-04 et CTR-01 laissent ouverte une acceptation au-dessus du VAH veille vers le PDH, contre un rejet vers le POC veille.",
+    "G2 (taux réels, baissier de fond sur 20 j) contre momentum intraday haussier de G5 ; aucune impulsion macro de séance.",
+    "Calendrier manuel périmé (source datée du 2026-01-01, challenge CTR sur MAC-01) : les blackouts du jour ne sont pas vérifiables."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Biais undecided : conflit de timeframes non résolu dans G5, et une seule preuve indépendante directionnelle (G2), d'intensité modérée.",
+      "Setups du catalogue sans avantage à l'entraînement : va_rejection R moyen -0.0305 (n=389), asia_break R moyen -0.1956 (n=270) ; eq_sweep R moyen +0.0198 (n=77, taux de gain 50.6 %), non distinguable de zéro.",
+      "eq_sweep : aucun pool d'equal highs/lows intact à as_of (seul eqh_15m_0, broken), donc la condition du setup n'est pas remplie.",
+      "va_rejection short au VAH veille : cohérent avec le fond baissier, mais R moyen d'entraînement négatif et scénario d'acceptation haussière plausible (CTR-01) ; pas de raison écrite suffisante.",
+      "Calendrier manuel périmé (2026-01-01) et non recoupé en rejeu : un événement de rang 1 ou 2 non saisi est possible."
+    ]
+  },
+  "abstain_when": [
+    "Biais undecided ou une seule famille de données directionnelle.",
+    "Setup disponible uniquement avec un R moyen d'entraînement négatif ou nul.",
+    "Calendrier périmé ou événement de rang 1 ou 2 découvert en séance."
+  ],
+  "plan_invalidated_if": [
+    "Acceptation au-dessus du VAH veille 4196.5 (2 clôtures 15m) puis clôture 1H au-dessus du PDH 4216.2071 : la continuation haussière (CTR-01) devient un fait à réévaluer.",
+    "Clôture 4H au-dessus du PDH 4216.2071 : fond baissier remis en cause.",
+    "Clôture 1H sous le CHoCH 1H 4175.19101 : conflit de timeframes levé en faveur du fond baissier ; confirmation renforcée sous asia_low 4150.51827.",
+    "Formation pendant la séance d'un pool d'equal highs/lows confirmé par le code (condition du setup eq_sweep).",
+    "Mise à jour FRED montrant un retournement net de DFII10."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

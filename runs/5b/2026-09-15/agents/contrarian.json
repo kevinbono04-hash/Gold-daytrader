@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-09-15T07:00:00+02:00",
+  "as_of": "2026-09-15T07:00:00+02:00",
+  "status": "ok",
+  "summary": "Le brouillon baissier est honnête sur ses limites (pas de double comptage : MAC-01 et MS-02 sont dans deux groupes distincts) mais il compte G4 comme un groupe baissier alors que son seul fait fort (MS-01) est contradictoire et que le seul élément baissier (MS-02) est une hypothèse. Le scénario opposé sous-estimé est un rebond haussier : 1D haussier, plus bas 1H ascendant 4282.47 au-dessus du PDL 4253.79, BOS haussier 15m, liquidité acheteuse intacte au-dessus (4317.98, 4340.24) quand la liquidité vendeuse proche est déjà consommée. Le calendrier a 6173 h d'âge pour un seuil de péremption de 168 h : l'absence d'abstention repose sur une donnée périmée.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Scénario opposé (haussier) : le 1D reste haussier (dernier BOS haussier 4449.78419) ; le 1H a formé un plus bas 4282.47184 au-dessus du swing bas 1H 4253.79055 et le 15m a cassé à la hausse 4302.37061 (02:15 UTC). Une clôture 1H au-dessus des equal highs 15m / swing haut 1H 4317.97573 transformerait le rebond « correctif » de MS-02 en reprise de la tendance 1D, avec pour cibles de liquidité les equal highs 1H 4340.23797 puis le PDH 4355.11149.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json#last_break_1d", "timestamp": "2026-08-19T21:00:00Z", "value": 4449.78419, "proxy": true},
+        {"source": "computed/structure.json#swing_low_1h_0", "timestamp": "2026-09-15T01:00:00Z", "value": 4282.47184, "proxy": true},
+        {"source": "computed/structure.json#swing_low_1h_2", "timestamp": "2026-09-14T17:00:00Z", "value": 4253.79055, "proxy": true},
+        {"source": "computed/structure.json#last_break_15m", "timestamp": "2026-09-15T02:15:00Z", "value": 4302.37061, "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "twelvedata:XAU/USD:H1", "twelvedata:XAU/USD:M5"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Asymétrie de liquidité : côté vendeur, le PWL 4297.93269 et les equal lows 15m 4322.3619 sont déjà cassés et le moteur ne détecte aucun sweep ; côté acheteur, eqh_15m_0, eqh_1h_0, PDH et PWH sont intacts. La liquidité proche non consommée est au-dessus du prix, ce qui rend un passage au-dessus de 4317.98 au moins aussi plausible qu'un sweep-rejet.",
+      "type": "hypothesis",
+      "xau_implication": "unclear",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/liquidity.json#pools", "timestamp": "2026-09-15T05:00:00Z", "value": "pwl, eql_15m_0 broken ; eqh_15m_0, eqh_1h_0, pdh, pwh intact ; sweeps = []", "proxy": true}
+      ],
+      "depends_on_data": ["computed/liquidity.json", "twelvedata:XAU/USD:M5", "twelvedata:XAU/USD:H1"]
+    }
+  ],
+  "challenges": [
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MS-02",
+      "argument": "Confiance incohérente avec les groupes indépendants : G4 est compté comme groupe baissier, mais son fait de force 2 (MS-01) est « unclear » avec 6 conflits de tendance, et le seul élément baissier (MS-02) est une hypothèse de force 1. G4 est au mieux mixte ; il ne reste alors qu'un groupe baissier (G1). Une confiance de 54 %, supérieure au taux historique de la règle A (52,5 %, n=305), n'est pas justifiée : la base de 52,5 % et G4 proviennent des mêmes informations de structure 4H/1H.",
+      "evidence": [
+        {"source": "computed/structure.json#trend_conflicts", "timestamp": "2026-09-15T05:00:00Z", "value": "6 conflits : 1D/4H, 1D/1H, 1D/5m, 4H/15m, 1H/15m, 15m/5m", "proxy": true},
+        {"source": "evidence_matrix.json#G4", "timestamp": "2026-09-15T07:00:00+02:00", "value": "implications bearish, neutral, unclear ; seul MS-02 (hypothesis, strength 1) est bearish"}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MAC-01",
+      "argument": "G1 est un signal contemporain et retardé : les corrélations sont calculées sur des variations journalières simultanées (pas de pouvoir prédictif démontré pour la séance), et les dernières valeurs FRED datent du 2026-09-11, avant le BOS baissier 4H du 14/09 (clôture 4271.64536). La hausse des taux sur 5/20 j a pu être déjà intégrée par la baisse du 14/09 ; seul DGS2 garde une corrélation non weak sur 60 j.",
+      "evidence": [
+        {"source": "computed/correlations.json#method_notes", "timestamp": "2026-09-15T07:00:00+02:00", "value": "Pearson : rendements journaliers XAU vs variations journalières des taux"},
+        {"source": "data_quality.json#freshness:DGS2", "timestamp": "2026-09-12T22:00:00Z", "value": "dernière valeur 2026-09-11 = 4.63"},
+        {"source": "computed/structure.json#last_break_4h", "timestamp": "2026-09-14T13:00:00Z", "value": "BOS baissier 4297.93269, close 4271.64536", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MAC-06",
+      "argument": "Fait périmé non signalé : la saisie du calendrier a 6173 h d'âge alors que le seuil de péremption de la matrice est de 168 h, mais la ligne porte stale: false. Le brouillon note le problème en conflit non résolu sans activer l'abstention ni conditionner l'entrée à une vérification du calendrier officiel ; l'absence de blackout n'est pas établie.",
+      "evidence": [
+        {"source": "evidence_matrix.json#MAC-06", "timestamp": "2026-01-01T00:00:00Z", "value": "age_hours 6173.0 ; stale false ; stale_after_hours 168.0"},
+        {"source": "data_quality.json#sources:calendar_manual.yaml", "timestamp": "2026-01-01T00:00:00Z", "value": "calendar:calendar_manual.yaml"}
+      ]
+    },
+    {
+      "target_agent": "trading-director",
+      "finding_id": "MS-04",
+      "argument": "S1 (eq_sweep short) n'a ni déclencheur ni confirmation à as_of : aucun sweep détecté, et les extrêmes Asie ne sont pas définitifs (session en cours). Le brouillon le traite correctement comme conditionnel (abstain_when), mais le biais baissier ne doit pas être présenté comme exécutable avant validation par le code.",
+      "evidence": [
+        {"source": "computed/liquidity.json#sweeps", "timestamp": "2026-09-15T05:00:00Z", "value": "[]", "proxy": true},
+        {"source": "computed/liquidity.json#eqh_15m_0", "timestamp": "2026-09-15T03:45:00Z", "value": 4317.97573, "proxy": true}
+      ]
+    }
+  ],
+  "levels": [
+    {"label": "Equal highs 15m / swing haut 1H : clôture 1H au-dessus = scénario opposé actif", "price": 4317.97573, "source_ref": "computed/liquidity.json#eqh_15m_0", "timeframe": "15m"},
+    {"label": "Equal highs 1H : première cible du scénario haussier", "price": 4340.23797, "source_ref": "computed/liquidity.json#eqh_1h_0", "timeframe": "1H"},
+    {"label": "Plus bas 1H ascendant (soutien du scénario haussier)", "price": 4282.47184, "source_ref": "computed/structure.json#swing_low_1h_0", "timeframe": "1H"},
+    {"label": "Swing bas 1D : clôture 1D dessous invalide le scénario haussier", "price": 4283.20555, "source_ref": "computed/structure.json#swing_low_1d_1", "timeframe": "1D"}
+  ],
+  "invalidations": [
+    "Clôture 1H au-dessus de 4317.97573 (computed/liquidity.json#eqh_15m_0) : réfute le plan baissier et active le scénario CTR-01.",
+    "Découverte, au calendrier officiel, d'un événement de rang 1 ou d'une décision de banque centrale sur la séance : le plan doit passer en abstention.",
+    "Clôture 15m sous 4283.93951 (plus bas Asie) puis sous 4282.47184 (swing bas 1H) : réfute CTR-01 et confirme le plan baissier.",
+    "Publication FRED du 2026-09-14 montrant un recul de DGS2/DFII10 : retire l'appui macro G1."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-09-15T05:00:00Z"},
+      {"name": "twelvedata:XAU/USD:H1 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-09-15T05:00:00Z"},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "timestamp": "2026-09-12T22:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "stale", "timestamp": "2026-01-01T00:00:00Z"}
+    ],
+    "missing": [
+      "futures:GC not_found (écart XAUUSD vs GC non vérifié)",
+      "calendrier officiel vérifié : not_found (mode rejeu, recherche web interdite)"
+    ],
+    "warnings": [
+      "Session Asie en cours à as_of : extrêmes Asie non définitifs.",
+      "Statistiques de backtest de la règle A et d'eq_sweep citées par le brouillon non vérifiées (fichiers hors périmètre de lecture)."
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "agent": "contrarian",
+  "run_id": "2026-09-24T07:00:00+02:00",
+  "as_of": "2026-09-24T07:00:00+02:00",
+  "status": "degraded",
+  "summary": "Le brouillon est honnête sur ses limites (pas de double comptage, calendrier périmé traité en abstention), mais son seul scénario S1 (eq_sweep short) n'a aucun pool éligible : les deux equal highs 15m sont cassés et le seul pool 15m intact est vendeur (eql_15m_0 4281.37175), ce qui rend un eq_sweep long le seul cas conforme au catalogue, écarté sans preuve directionnelle. Les cassures baissières 1D/15m/5m sont déjà réintégrées par le prix de référence, et le groupe taux (G1) est plat sur 1–5 j avec des données au 22/09. Une confiance de 55 % au-dessus de la probabilité statistique (50.6 %) n'est pas justifiée ; 'undecided' ou une confiance au plus égale à la base statistique serait plus cohérent.",
+  "findings": [
+    {
+      "id": "CTR-01",
+      "statement": "Absence de suivi des cassures baissières : le prix de référence 4290.16257 est au-dessus du niveau du CHoCH baissier 1D (4283.20555), du CHoCH baissier 15m (4283.81821) et du BOS baissier 5m (4285.40819), juste sous le niveau CHoCH 4H/1H (4290.38053). Les swings bas 5m montent (4281.50253 puis 4284.24269) et le plus bas Asie 4274.05223 tient au-dessus du PDL 4270.72669, qui vient d'être confirmé comme swing bas 4H à 05:00 UTC. Lecture opposée : retest par en dessous d'une cassure qui n'a pas fait de continuation, pas une reprise baissière.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/structure.json", "timestamp": "2026-09-24T05:00:00Z", "value": "last_break_1d 4283.20555 ; last_break_15m 4283.81821 ; last_break_5m 4285.40819 ; last_break_4h 4290.38053 ; swing_low_4h_0 4270.72669 confirmed_at 05:00Z", "proxy": true},
+        {"source": "computed/sessions.json", "timestamp": "2026-09-24T05:00:00Z", "value": "reference_price 4290.16257 ; asia_low 4274.05223 ; pdl 4270.72669", "proxy": true}
+      ],
+      "depends_on_data": ["computed/structure.json", "computed/sessions.json", "twelvedata:XAU/USD:M5", "twelvedata:XAU/USD:H1"]
+    },
+    {
+      "id": "CTR-02",
+      "statement": "Scénario opposé le plus sous-estimé : le seul pool 15m intact est la liquidité vendeuse eql_15m_0 (4281.37175), avec plus bas Asie 4274.05223 et PDL 4270.72669 en dessous ; un sweep de ce pool puis réintégration (conditions eq_sweep du catalogue) ouvrirait une rotation vers la valeur de la veille (POC 4285.5, VAH 4331.5). C'est le seul eq_sweep conforme au catalogue aujourd'hui ; il reste à confirmer par déclencheur et confirmations, jamais par la zone seule.",
+      "type": "hypothesis",
+      "xau_implication": "bullish",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/liquidity.json", "timestamp": "2026-09-24T05:00:00Z", "value": "pools 15m : eqh_15m_0 broken, eqh_15m_1 broken, eql_15m_0 intact (sell_side 4281.37175)", "proxy": true},
+        {"source": "computed/volume_profile.json", "timestamp": "2026-09-24T05:00:00Z", "value": "poc_prev_day 4285.5 ; vah_prev_day 4331.5 (TPO, degraded)", "proxy": true}
+      ],
+      "depends_on_data": ["computed/liquidity.json", "computed/volume_profile.json", "twelvedata:XAU/USD:M5"]
+    },
+    {
+      "id": "CTR-03",
+      "statement": "Le vent contraire taux est un constat de fond (20 j) sans impulsion à l'horizon intraday : DFII10 +1.0 pb sur 1 et 5 j, DGS10 0.0 pb 1 j et -4.0 pb 5 j, DGS2 -5.0 pb sur la dernière séance ; dernière observation datée 2026-09-22 (séance du 23/09 absente à as_of).",
+      "type": "fact",
+      "xau_implication": "neutral",
+      "strength": 1,
+      "evidence": [
+        {"source": "computed/rates.json#DFII10", "timestamp": "2026-09-23T22:00:00Z", "value": "2.63 ; 1d +1.0 ; 5d +1.0 ; 20d +25.0"},
+        {"source": "computed/rates.json#DGS2", "timestamp": "2026-09-23T22:00:00Z", "value": "4.71 ; 1d -5.0"}
+      ],
+      "depends_on_data": ["FRED:DFII10", "FRED:DGS2", "FRED:DGS10", "computed/rates.json"]
+    }
+  ],
+  "levels": [
+    {"label": "Equal lows 15m (seul pool 15m intact)", "price": 4281.37175, "source_ref": "computed/liquidity.json#eql_15m_0", "timeframe": "15m"},
+    {"label": "Plus bas Asie (en cours)", "price": 4274.05223, "source_ref": "computed/sessions.json#asia_low"},
+    {"label": "Plus bas de la veille (PDL)", "price": 4270.72669, "source_ref": "computed/sessions.json#pdl", "timeframe": "1D"},
+    {"label": "CHoCH baissier 4H (niveau en retest)", "price": 4290.38053, "source_ref": "computed/structure.json#last_break_4h", "timeframe": "4H"},
+    {"label": "Swing haut 15m (dernier)", "price": 4296.82465, "source_ref": "computed/structure.json#swing_high_15m_1", "timeframe": "15m"},
+    {"label": "Plus haut Asie (en cours)", "price": 4304.10576, "source_ref": "computed/sessions.json#asia_high"},
+    {"label": "VAH TPO veille", "price": 4331.5, "source_ref": "computed/volume_profile.json#vah_prev_day"}
+  ],
+  "challenges": [
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-04",
+      "argument": "S1 (eq_sweep short) s'appuie sur MS-04, un sweep déjà consommé (00:30Z) : il n'existe plus aucun pool d'equal highs 15m intact, condition de marché obligatoire du setup eq_sweep. Le seul equal high intact est 1H (4370.43835), hors timeframe du catalogue et collé au PDH. S1 est donc inexécutable tel quel (le brouillon le reconnaît implicitement dans abstain_when), alors que le seul pool éligible est vendeur et appelle un eq_sweep long, écarté 'contre le biais' sans statistique directionnelle citée : biais de confirmation.",
+      "evidence": [
+        {"source": "computed/liquidity.json", "timestamp": "2026-09-24T05:00:00Z", "value": "eqh_15m_0 broken ; eqh_15m_1 broken (sweep 00:30Z) ; eql_15m_0 intact ; eqh_1h_0 intact 4370.43835", "proxy": true},
+        {"source": "config/setups_catalog.yaml#eq_sweep", "timestamp": "2026-09-24T05:00:00Z", "value": "market_conditions: pool d'equal highs/lows confirmé ; title: Sweep d'equal highs / equal lows (15m)"}
+      ]
+    },
+    {
+      "target_agent": "market-structure",
+      "finding_id": "MS-01",
+      "argument": "L'alignement baissier 1D→5m est une seule preuve (G5), et ses niveaux de cassure 1D, 15m et 5m sont déjà repassés à la hausse par le prix de référence ; le CHoCH 1D (clôture du 16/09) et le CHoCH baissier 1H du 16/09 19:00Z tombent sur la fenêtre des 3 sauts de clôture M5 anormaux. Compter MS-01 en force 2 sans décote surestime le côté baissier.",
+      "evidence": [
+        {"source": "computed/structure.json", "timestamp": "2026-09-24T05:00:00Z", "value": "1D choch bearish 4283.20555 break 2026-09-16T21:00Z ; 1H choch bearish 4324.13733 break 2026-09-16T19:00Z", "proxy": true},
+        {"source": "data_quality.json#spikes", "timestamp": "2026-09-24T05:00:00Z", "value": "3 sauts de clôture : 16/09 18:10, 18:30, 19:05 UTC", "proxy": true},
+        {"source": "computed/sessions.json", "timestamp": "2026-09-24T05:00:00Z", "value": "reference_price 4290.16257", "proxy": true}
+      ]
+    },
+    {
+      "target_agent": "macro-event-risk",
+      "finding_id": "MAC-01",
+      "argument": "Confiance incohérente : 55 % est au-dessus de la probabilité statistique du seul setup retenu (50.6 %, n=77) et de la règle naïve (52.5 %), alors que l'un des deux groupes 'bearish' (G1) n'a quasiment aucune variation sur l'horizon de la séance (1–5 j) et repose sur des données au 22/09. Avec un groupe structure dont les cassures sont réintégrées et un groupe taux sans impulsion, la conclusion cohérente est 'undecided' ou une confiance au plus égale à la base statistique.",
+      "evidence": [
+        {"source": "computed/rates.json#DFII10", "timestamp": "2026-09-23T22:00:00Z", "value": "1d +1.0 pb ; 5d +1.0 pb ; last_date 2026-09-22"},
+        {"source": "evidence_matrix.json#independent_groups_by_direction", "timestamp": "2026-09-24T05:00:00Z", "value": "bullish 0 ; bearish 2 ; neutral 3"}
+      ]
+    }
+  ],
+  "invalidations": [
+    "Pour le plan baissier : clôture 15m acceptée au-dessus du niveau CHoCH 4H/1H 4290.38053, puis au-dessus du swing haut 15m 4296.82465 et du plus haut Asie 4304.10576.",
+    "Pour le plan baissier : sweep de eql_15m_0 4281.37175, du plus bas Asie 4274.05223 ou du PDL 4270.72669 suivi d'une clôture 15m de retour au-dessus (conditions eq_sweep long).",
+    "Pour le scénario opposé (CTR-01/CTR-02) : clôture 15m sous le PDL 4270.72669 sans réintégration, qui confirmerait la continuation vers PWL 4238.36569.",
+    "Publication macro US non saisie dans le calendrier manuel (daté 2026-01-01) : aucune des deux lectures n'est exploitable dans sa fenêtre."
+  ],
+  "data_quality": {
+    "sources": [
+      {"name": "twelvedata:XAU/USD:M5 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-09-24T05:00:00Z"},
+      {"name": "twelvedata:XAU/USD:H1 (historique long)", "status": "ok", "proxy": true, "timestamp": "2026-09-24T05:00:00Z"},
+      {"name": "FRED:DGS2+DGS10+DFII10+T10YIE", "status": "ok", "proxy": false, "timestamp": "2026-09-23T22:00:00Z"},
+      {"name": "calendar:calendar_manual.yaml", "status": "stale", "proxy": false, "timestamp": "2026-01-01T00:00:00Z"}
+    ],
+    "missing": [
+      "Statistique eq_sweep ventilée par direction (long/short) : non disponible dans les entrées autorisées",
+      "Données FRED du 2026-09-23",
+      "Calendrier recoupé (rejeu)"
+    ],
+    "warnings": [
+      "Profil TPO (pas de volume) ; bougies proxy OTC.",
+      "3 sauts de clôture M5 le 16/09 (spikes=warn)."
+    ]
+  }
+}

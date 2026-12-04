@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-09-23T07:00:00+02:00",
+  "as_of": "2026-09-23T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "decision": "neutral",
+  "statistical_probability": {
+    "value_pct": 50.6,
+    "source": "backtest_entrainement:eq_sweep:2023-11-01..2025-06-30",
+    "sample_n": 77
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Sweep du pool d'equal highs buy-side puis reclaim et clôture 5m de déclenchement, conditions appliquées par le code ; pool à revalider par le code après la clôture d'Asie (CTR, challenge MS-03)."
+    },
+    {
+      "id": "S2",
+      "setup_id": "eq_sweep",
+      "direction": "long",
+      "note": "Sweep du pool d'equal lows sell-side puis reclaim et clôture 5m de déclenchement, conditions appliquées par le code. Contre le fond macro (G2) et le 1D baissier."
+    }
+  ],
+  "confidence_rationale": "Une seule famille indépendante directionnelle (G2 taux, baissière, comptée car corrélation or/taux as_expected) face à une structure prix (G5, une seule preuve) en conflit multi-timeframe ; la règle naïve 4H=1H ne fait que 52.5 % sur l'entraînement : biais indécis, que le contradicteur ne conteste pas. Seul eq_sweep a un R moyen d'entraînement non négatif (0.0198, n=77, quasi nul) ; va_rejection (R -0.0305) et asia_break (R -0.1956) restent écartés. CTR-01 accepté comme risque mais sans changer le plan : une expansion sans reclaim n'active pas eq_sweep (condition reclaim du catalogue), et les cas stoppés font déjà partie de la statistique d'entraînement. CTR-02 réfuté pour le plan : il reconnaît lui-même qu'une seule famille (G2) ne suffit pas à sortir d'indécis, et eq_sweep est un setup de retour à la moyenne déclenché par le code des deux côtés, pas un pari directionnel ; S2 est conservé avec la mention explicite qu'il va contre G2. Challenge MS-04 accepté : MS-03 et MS-04 (G5) comptent pour une seule preuve, MS-04 retiré d'evidence_for. Challenge MAC-01 accepté : fait périmé retiré d'evidence_for, laissé en conflit non résolu. Challenge MAC-02 accepté : MAC-02 (unclear) retiré d'evidence_against, G2 représenté par MAC-03 seul. Challenge MS-03 accepté : le chevauchement EQH / plus haut d'Asie / PDH est ajouté aux conflits non résolus et aux invalidations, la vérification du pool revenant au code.",
+  "evidence_for": ["MS-03"],
+  "evidence_against": ["MS-01", "MAC-03"],
+  "unresolved_conflicts": [
+    "Structure : 1D baissier vs 4H/1H haussiers vs 15m baissier vs 5m haussier (MS-01) ; une seule famille de données (G5), aucun arbitrage possible par les unités de temps.",
+    "Macro G2 : DGS2 +52 pb sur 20 jours (baissier pour l'or, MAC-03) ; le scénario long S2 va contre ce fond et contre le 1D baissier (CTR-02).",
+    "Avantage statistique d'eq_sweep quasi nul (R moyen 0.0198, n=77) : espérance proche de zéro, pas un avantage démontré.",
+    "Calendrier manuel (horodatage 2026-01-01, stale) non recoupé en rejeu (MAC-01) : l'absence de blackout n'est pas vérifiée et n'est pas une preuve favorable.",
+    "Pool S1 non stabilisé : l'EQH 15m se confond avec le plus haut d'une session Asie encore en cours et le PDH est dans la même bande (écart de l'ordre de l'ATR 1H) ; un sweep peut prendre le PDH dans la même barre (challenge MS-03).",
+    "Régime d'expansion possible à Londres (range du jour loin de l'ADR20) : eq_sweep peut ne pas déclencher ou être stoppé (CTR-01) ; GVZ en reflux (MAC-05) plaide contre."
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Un événement de rang 1 ou 2 non saisi au calendrier apparaît dans la journée (blackout appliqué par le code dès qu'il est connu).",
+    "Aucun pool d'equal highs/lows confirmé par le code au moment du déclencheur (condition pool du catalogue).",
+    "Le pool visé a déjà été balayé et cassé avant l'entrée (pas de reclaim dans reclaim_bars).",
+    "Données XAUUSD dégradées (fraîcheur, trous) au moment du déclencheur."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus du PDH (computed/sessions.json#pdh) : expansion haussière, S1 perd son cadre (MS-04).",
+    "Le plus haut d'Asie finalisé dépasse l'EQH (computed/liquidity.json#eqh_15m_0) avant Londres : pool buy-side déjà balayé, S1 caduc.",
+    "Clôture 15m au-delà d'un pool sans clôture de retour dans reclaim_bars : régime d'expansion, eq_sweep hors cadre pour ce côté (CTR-01).",
+    "Le flag de corrélation or/taux passe à weak ou inverted au prochain calcul (MAC-04) : la lecture macro G2 ne compte plus.",
+    "Publication d'un événement macro majeur non prévu au calendrier."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}
