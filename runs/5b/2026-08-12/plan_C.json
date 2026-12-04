@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-08-12T07:00:00+02:00",
+  "as_of": "2026-08-12T07:00:00+02:00",
+  "bias": "bullish",
+  "confidence_pct": 51,
+  "confidence_rationale": "Deux groupes indépendants s'opposent : G4 (bougies XAU/USD, une seule preuve, MS-01) est haussier en 1D/4H/1H/15m ; G2 (taux) est baissier via DFII10 (MAC-02, corrélation as_expected, donc retenue ; DGS10/DGS2 weak et écartés). Le taux de base de la règle A (4H=1H, ici haussier) est 52.5 % (n=305) ; le vent contraire des taux réels et le 5m baissier ramènent l'estimation à 51 %, ce qui reste au-dessus de 50 %. Contradicteur : challenge MS-04 accepté, MS-04 est retiré de evidence_for car l'acceptation au-dessus de la VAH n'est pas confirmée (sans effet sur le compte, MS-04 appartenant déjà à G4). Challenge MAC-02 (passer en undecided) réfuté : la confiance n'est pas un vote de groupes, et CTR-02 affaiblit lui-même G2, donc l'estimation ne descend pas sous 50 % ; la décision no_trade est inchangée de toute façon. CTR-01 est pris en compte comme scénario opposé plausible, mais il est tiré des mêmes bougies (G4), donc ce n'est pas une preuve baissière indépendante. CTR-02 est accepté comme réserve : le poids de G2 est incertain, ce qui empêche de remonter la confiance sans justifier de la baisser. Aucun setup du catalogue à espérance positive n'est éligible aujourd'hui : no_trade.",
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [],
+  "evidence_for": ["MS-01"],
+  "evidence_against": ["MAC-02", "MS-02"],
+  "unresolved_conflicts": [
+    "Structure haussière 1D/4H/1H/15m (G4) contre taux réels DFII10 en hausse avec une corrélation négative as_expected (G2) : un groupe indépendant de chaque côté.",
+    "CTR-02 (accepté comme réserve) : la hausse de DFII10 date du 2026-08-10, la variation sur 5 j est de 0.0 pb, et les BOS 4H/1H sont postérieurs ; le vent contraire a pu être absorbé, le poids de G2 reste incertain.",
+    "CTR-01 (pris en compte, non compté comme preuve indépendante) : des clôtures 15m acceptées sous 4395.39795 ramèneraient le prix dans la valeur de la veille, vers le POC 4371.5, sans invalider la structure 1H/4H tant que 4361.2892 tient.",
+    "Au sein de G4 (mêmes bougies) : 5m baissier (CHoCH 4401.55838) contre unités de temps supérieures haussières.",
+    "Calendrier manuel horodaté 2026-01-01, non vérifiable en rejeu (MAC-01) ; GVZ en hausse (MAC-05)."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "eq_sweep (seul setup à R moyen positif, +0.0198, sample_n 77) : condition de marché absente, aucun pool d'equal highs/lows dans computed/liquidity.json.",
+      "va_rejection : R moyen d'entraînement négatif (-0.0305) ; vendre sur la VAH de la veille irait contre la structure haussière des unités supérieures, et rien ne justifie par écrit de l'activer.",
+      "asia_break : R moyen d'entraînement nettement négatif (-0.1956, sample_n 270).",
+      "bos_retest : quarantined.",
+      "Biais à 51 % seulement, deux groupes indépendants opposés, calendrier non vérifié et GVZ en hausse."
+    ]
+  },
+  "abstain_when": [
+    "Événement macro de rang 1 ou 2 découvert dans la journée (calendrier manuel non vérifié en rejeu).",
+    "Aucun setup du catalogue à espérance positive dont les conditions de marché sont réunies."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H sous le swing bas 4H 4361.2892 (computed/structure.json#swing_low_4h_0) : invalide la lecture haussière 1H/4H.",
+    "Clôtures 15m acceptées sous le swing bas 5m 4395.39795 et retour dans la valeur de la veille : la lecture haussière intraday tombe et le biais doit passer à undecided.",
+    "Nouveau relevé FRED avec DFII10 en hausse confirmée sur 5 jours : renforce G2 et rend le biais haussier intenable.",
+    "Recul marqué de DFII10, ou passage de la corrélation or/DFII10 en weak/inverted : retire la preuve baissière G2.",
+    "Apparition d'un pool d'equal highs/lows dans computed/liquidity.json : eq_sweep redevient éligible et le plan doit être réévalué."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

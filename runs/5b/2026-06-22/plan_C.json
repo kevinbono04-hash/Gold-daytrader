@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-06-22T07:00:00+02:00",
+  "as_of": "2026-06-22T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Révision après le contradicteur : le brouillon donnait 54 % baissier, je passe en undecided à 50 %, car il ne reste qu'un groupe directionnel peu contesté (G1, taux), lui-même ambigu, et le groupe G5 (bougies xau_bars) est en conflit interne. Défi sur MS-01 accepté : G5 n'est classé bearish dans la matrice que par la strength plus forte de MS-01, alors que MS-02 et MS-05 vont dans l'autre sens ; il ne compte donc pas comme une preuve baissière nette. Défi sur MAC-01 et CTR-02 acceptés en partie : les variations sur 1 jour (-2/-3/-1 pb) sont du bruit face aux 5j/20j, mais la baisse de DGS10 sur 20 jours (-11 pb) et l'ancienneté de la donnée (2026-06-18) affaiblissent bien G1, qui reste compté (corrélation as_expected, MAC-04) mais faiblement. Défi sur MS-03 accepté : le rejet du sweep PDH (01:05 UTC) est antérieur au CHoCH haussier 5m de 04:55 UTC, je ne le traite plus comme un contrepoids de même rang que le CHoCH 1H. CTR-01 est accepté comme scénario plausible, mais il repose sur les mêmes bougies que MS-02 (groupe G5), il n'ajoute donc pas de preuve indépendante, et aucun setup du catalogue n'a d'espérance positive démontrée pour l'exprimer. La décision no_trade est inchangée.",
+  "decision": "no_trade",
+  "statistical_probability": null,
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": [],
+  "evidence_for": ["MAC-01", "MS-01"],
+  "evidence_against": ["MS-02", "CTR-02"],
+  "unresolved_conflicts": [
+    "G5 (mêmes bougies xau_bars) : 1D/4H baissiers (MS-01) contre 1H/15m/5m haussiers et prix au-dessus de la VAH de la veille (MS-02, MS-05, CTR-01) ; à trancher par une acceptation ou un rejet net de la VAH de la veille 4178.5.",
+    "G1 (taux) : hausse 5j/20j de DFII10 et DGS2 (MAC-01, MAC-02) contre une baisse 1 jour de toutes les échéances et -11 pb sur 20 jours pour DGS10 (CTR-02) ; donnée du 2026-06-18, peut-être déjà intégrée au prix.",
+    "CTR-01 (reprise haussière après balayage des equal lows 15m) n'est pas réfuté, mais ce n'est pas une preuve indépendante de MS-02 (même groupe G5)."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Pas de biais exploitable : un seul groupe directionnel (G1), lui-même ambigu (CTR-02), et G5 en conflit interne.",
+      "Aucun setup non quarantined n'a d'espérance positive démontrée sur l'entraînement : eq_sweep R moyen 0.0198 (taux de gain 50.6 %, n=77), va_rejection R moyen -0.0305 (n=389), asia_break R moyen -0.1956 (n=270).",
+      "asia_break exclu en plus : R moyen le plus négatif et range asiatique déjà très large (76.16 contre une moyenne de 48.76, MS-06).",
+      "Calendrier manuel horodaté 2026-01-01 non recoupé (MAC-06, stale) : l'absence de blackout n'est pas garantie."
+    ]
+  },
+  "abstain_when": [
+    "Événement macro US de rang 1 ou 2 découvert dans la journée et absent de calendar.json.",
+    "Corrélation or/taux passant à weak ou inverted (G1 ne compterait plus).",
+    "Volatilité toujours anormale (range du jour déjà 80.92 pour un ADR20 de 115.54, MS-06) : les niveaux sont à l'échelle du bruit."
+  ],
+  "plan_invalidated_if": [
+    "Clôtures 15m qui tiennent au-dessus de la VAH de la veille 4178.5, puis clôture 1H au-dessus de 4216.38487 (plus haut Asie) : le scénario haussier CTR-01 se confirme, et le plan neutre est à revoir.",
+    "Clôture 1H sous 4170.81089 (swing bas 15m), puis sous 4135.46633 (dernier swing bas 1H) : la structure se réaligne sur le 4H baissier (MS-01), et le plan neutre est à revoir.",
+    "Publication d'un événement macro US absent de calendar.json."
+  ]
+}

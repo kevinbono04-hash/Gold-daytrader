@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-06-16T07:00:00+02:00",
+  "as_of": "2026-06-16T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "decision": "no_trade",
+  "statistical_probability": null,
+  "confidence_rationale": "Révision : je passe de bearish 52 % à undecided. Aucun groupe indépendant ne penche nettement d'un côté. Je retiens l'objection MS-02 du contradicteur : G5 n'est baissier que par une hypothèse de force 1 (MS-02), alors que le constat de force 2 (MS-01) est 'unclear' et que l'agent conclut lui-même 'indécis', donc G5 est mixte. Je retiens l'objection MAC-01 : G1 n'est baissier que sur 20 j, et les trois séries reculent sur 5 j, donc G1 est mixte. CTR-01 est retenu comme contrepoids mais pas comme preuve haussière : il vient des mêmes bougies XAU/USD que G5 et ne fait que confirmer que G5 est mixte. CTR-02 n'est que partiellement retenu : le repli des taux sur 5 j est bien favorable à l'or. En revanche, une hausse du taux réel reste défavorable à l'or quelle qu'en soit la cause, nominale ou baisse du point mort, donc l'horizon 20 j garde un poids baissier, d'où G1 mixte et non haussier. La règle A (4H=1H) est inapplicable puisque 4H et 1H divergent.",
+  "evidence_for": ["MAC-01", "MS-02"],
+  "evidence_against": ["MS-01", "MAC-02", "CTR-01", "CTR-02"],
+  "unresolved_conflicts": [
+    "G5 (mêmes bougies XAU/USD) : 1D et 1H baissiers contre 4H, 15m et 5m haussiers (MS-01). La lecture correctrice MS-02 et la continuation haussière CTR-01 sont deux hypothèses opposées tirées du même groupe ; une seule clôture 1H au-delà des EQH 15m ou sous le swing bas 1H tranchera.",
+    "G1 (taux FRED, dernière observation au 2026-06-12) : DFII10 +17 pb sur 20 j (MAC-01) mais DFII10, DGS2 et DGS10 en baisse sur 5 j (MAC-02, CTR-02). Le canal compte, la corrélation étant as_expected, mais sa direction est mixte.",
+    "Objection MAC-06 retenue : avec age_hours 3989 au-dessus du seuil de 168 h, ce constat devrait porter stale: true dans evidence_matrix.json. Le calendrier est traité comme non vérifié, et l'absence de blackout n'est pas une information.",
+    "Objection MS-01 retenue : la formulation de l'invalidation 'clôture 1H sous le swing bas 1H' est corrigée. Une telle clôture alignerait les 15m et 5m sur le 1H et le 1D, contre le 4H ; elle ne marque pas un réalignement 1H, déjà baissier."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Biais undecided (50 %) : G1 et G5 sont tous deux mixtes et aucun groupe indépendant ne penche nettement.",
+      "Statistiques d'entraînement : va_rejection (R moyen -0.0305, n=389) et asia_break (R moyen -0.1956, n=270) sont négatifs ; aucune raison écrite ne justifie de les proposer aujourd'hui.",
+      "eq_sweep, seul setup à R moyen non négatif (0.0198, taux de gain 50.6 %, n=77), a un avantage indiscernable de zéro et aucune direction n'est privilégiée.",
+      "Calendrier économique non vérifié et périmé (MAC-06) : un événement de rang 1 non saisi pourrait tomber pendant la séance.",
+      "Qualité des données dégradée : spikes M5 récents, spread non vérifié, profil TPO sans volume, écart XAUUSD/GC non vérifié."
+    ]
+  },
+  "abstain_when": [
+    "Aucun alignement 1H/4H et aucun groupe indépendant ne penche nettement.",
+    "Le calendrier n'a pas pu être vérifié avant la séance.",
+    "Le seul setup éligible n'a pas d'espérance d'entraînement distinguable de zéro."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus des EQH 15m (computed/liquidity.json#eqh_15m_0) avec maintien puis progression vers le PDH (computed/sessions.json#pdh) : le scénario haussier CTR-01 est confirmé et le biais doit être réévalué.",
+    "Clôture 1H au-dessus du PDH (computed/sessions.json#pdh) : la lecture correctrice MS-02 est invalidée et 1H/4H se réalignent à la hausse.",
+    "Clôture 1H sous le swing bas 1H (computed/structure.json#swing_low_1h_0) : les 15m et 5m s'alignent sur le 1H et le 1D, contre le 4H, ce qui justifie une réévaluation dans le sens baissier.",
+    "Découverte d'un événement macro de rang 1 ou 2 non saisi dans le calendrier.",
+    "Corrélation or/taux qui passe en flag weak ou inverted : G1 ne compterait plus."
+  ],
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": []
+}

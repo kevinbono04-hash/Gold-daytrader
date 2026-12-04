@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-07-02T07:00:00+02:00",
+  "as_of": "2026-07-02T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Révision après contradiction : la seule famille directionnelle (G5, bougies XAU/USD) est en conflit interne et la macro ne compte pas (corrélation or/DFII10 20 j 'weak') ; le taux de base de la règle A (52.5 %, n=305, sans intervalle de confiance fourni) ne suffit pas à le départager, donc biais undecided et no_trade. CTR-01 accepté : le scénario baissier (clôture de la veille 4031.56804 et prix de référence 4061.92557 sous le BOS 4H 4063.05867, CHoCH baissier 15m 4077.9708 non repris) est aussi plausible que le haussier et neutralise MS-04 sans fonder un biais baissier (même groupe G5). CTR-02 accepté : le bas de référence du rebond est le PDL 3959.59368 du 01/07, ce qui affaiblit le récit de MS-04 sur le sweep du PWL du 30/06. Objection sur MS-01 (cohérence du critère) acceptée : je ne peux pas juger eq_sweep à 50.6 % indiscernable du hasard et fonder un biais sur 52.5 % sans IC calculé par le code. Objection sur MAC-01 acceptée : le 'ok' du check upcoming_events ne vaut pas une absence vérifiée d'événement, le calendrier est stale.",
+  "decision": "no_trade",
+  "statistical_probability": null,
+  "catalog_scenarios": [],
+  "evidence_for": ["MS-04"],
+  "evidence_against": ["MS-01", "CTR-01", "CTR-02"],
+  "unresolved_conflicts": [
+    "G5 (une seule preuve) : MS-04 (haussier) contre MS-01 (1D baissier), CTR-01 (échec de la cassure 4H/1H en clôture) et CTR-02 (nouveau plus bas PDL 3959.59368 après le sweep du PWL) ; non tranché avant la séance de Londres.",
+    "Macro (G2/G3) : corrélation or/DFII10 20 j 'weak' (MAC-02, MAC-04) et taux mixtes (MAC-03), donc exclue du biais.",
+    "Calendrier (G1, MAC-01) : 0 événement selon un fichier manuel daté du 2026-01-01, non vérifié (stale) ; le statut 'ok' de data_quality ne prouve pas l'absence d'événement US ce jour.",
+    "Setups : eq_sweep r_moyen +0.0198 (n=77, taux de gain 50.6 %) sans avantage démontré ; va_rejection (-0.0305) et asia_break (-0.1956) négatifs à l'entraînement ; bos_retest quarantined.",
+    "Intervalle de confiance de la règle A (52.5 %, n=305) non fourni par le code : taux de base non distinguable de 50 % en l'état."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Biais undecided : une seule preuve indépendante (G5), en conflit interne (MS-01, CTR-01, CTR-02 contre MS-04).",
+      "Aucun setup du catalogue non quarantined n'a un R moyen d'entraînement significativement positif (eq_sweep +0.0198 sur n=77 ; va_rejection et asia_break négatifs).",
+      "Calendrier économique non vérifié (MAC-01 stale) : risque d'événement US non modélisé, blackout non garanti.",
+      "data_quality en statut degraded (profil TPO sans volume, spread et GC non vérifiés)."
+    ]
+  },
+  "abstain_when": [
+    "Toute publication macro US de rang 1 ou 2 absente de calendar.json apparaît pendant la séance.",
+    "Le conflit 1D baissier / timeframes courts haussiers persiste sans clôture d'acceptation ni rejet net.",
+    "Aucun setup du catalogue ne présente un R moyen d'entraînement positif et significatif."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H puis 4H au-dessus du plus haut Asie 4074.31551 (computed/sessions.json#asia_high) en tenant au-dessus de 4063.05867 (computed/structure.json#last_break_4h) : le scénario baissier CTR-01 tombe et le biais doit être réévalué.",
+    "Clôture 1H sous les equal lows 15m / plus bas Asie 4028.94876 (computed/liquidity.json#eql_15m_0) : la structure courte se réaligne sur le 1D baissier et le biais doit être réévalué.",
+    "Acceptation (clôture 1H puis 4H) au-dessus du PDH 4115.77285 (computed/sessions.json#pdh) : la lecture baissière 1D est remise en cause.",
+    "Découverte d'un événement macro US programmé ce jour et absent de calendar.json."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

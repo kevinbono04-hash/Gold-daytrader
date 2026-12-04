@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-08-06T07:00:00+02:00",
+  "as_of": "2026-08-06T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Une seule famille de données directionnelle (G5, bougies XAU/USD) et elle est 'mixed' : 1D/4H/1H haussiers (MS-01) contre 15m/5m baissiers (MS-02). Les taux FRED s'arrêtent au 2026-08-04 : la macro est un manque d'information, pas une preuve de neutralité. La règle A (4H=1H, ici haussier) n'a que 52.5 % de réussite sur l'entraînement (n=305), un écart à 50 % trop faible face au conflit LTF : pas de biais retenu. Aucun setup du catalogue n'a d'avantage exploitable à as_of : no_trade. Objections du contradicteur : CTR-01 (continuation haussière, valeur du jour au-dessus de la VAH de la veille) est acceptée comme scénario plausible, mais réfutée comme motif de changer le biais, car elle repose sur les mêmes bougies que G5, n'est pas confirmée à as_of (prix de référence sous la VAL du jour) et s'appuie sur un profil incomplet. Le challenge MS-03 est accepté : MS-03 a l'implication 'unclear' et appartient à G5, je le retire donc de evidence_against. Le challenge MAC-01 est accepté : le verdict macro neutre traduit l'absence de données du 05/08 et ne pèse pas comme preuve. Le challenge MS-05 est accepté : l'éloignement du POC de la veille n'est pas un motif valable contre va_rejection, et ce setup est écarté pour son R moyen négatif et l'absence de déclencheur à as_of.",
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": [],
+  "evidence_for": [
+    "MS-01"
+  ],
+  "evidence_against": [
+    "MS-02"
+  ],
+  "unresolved_conflicts": [
+    "G5 (une seule preuve indépendante, mêmes bougies) : MS-01 haussier 1D/4H/1H contre MS-02 baissier 15m/5m ; MS-03 (hypothèse, 'unclear') : cassure asiatique du PDH non acceptée à as_of.",
+    "CTR-01 (hypothèse, même groupe G5) : la migration de la valeur du jour au-dessus de la VAH de la veille et du PDH pourrait faire du repli LTF un simple pullback dans une tendance HTF haussière. Cette lecture n'est ni déclenchée ni confirmée à as_of et n'ajoute aucune preuve indépendante.",
+    "Macro (G1-G3) : taux FRED arrêtés au 2026-08-04, sans la séance du 05/08 (PDL vers PDH). Le moteur de ce mouvement n'est pas expliqué, et la macro est traitée comme non informative, pas comme neutre (challenge MAC-01 accepté).",
+    "Calendrier (G4, MAC-06) : absence d'événement non vérifiée en rejeu, donnée périmée (stale)."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Biais non tranché : la seule famille directionnelle (G5) est contradictoire et la macro est non informative (données du 05/08 absentes).",
+      "va_rejection : R moyen d'entraînement négatif (-0.0305, taux de gain 38.3 %, n=389), et aucun déclencheur à as_of (aucune mèche 15m au-delà de la VAH de la veille suivie d'une clôture de retour dans la valeur).",
+      "asia_break : R moyen d'entraînement nettement négatif (-0.1956, n=270), aucune raison écrite de le proposer.",
+      "eq_sweep : R moyen d'entraînement quasi nul (0.0198, n=77) ; pools côté acheteur déjà 'broken', pools vendeurs intacts très éloignés (MS-04) : pas de configuration pertinente.",
+      "Calendrier économique non vérifié (MAC-06) : risque d'événement omis.",
+      "bos_retest en quarantaine (non proposable)."
+    ]
+  },
+  "abstain_when": [
+    "Toute publication macro de rang 1 ou 2 découverte hors du calendrier saisi.",
+    "Biais non tranché entre unités de temps supérieures et inférieures sur les mêmes bougies.",
+    "Setup disponible uniquement avec R moyen d'entraînement négatif ou nul."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus du plus haut asiatique (CTR-01 validé) : continuation HTF haussière confirmée, le statu quo no_trade est à réévaluer au prochain run.",
+    "Clôture 15m au-dessus de la VAL puis du POC TPO du jour en cours (réacceptation de la valeur au-dessus de la veille, MS-02 affaibli).",
+    "Clôture 15m sous le plus bas asiatique : CTR-01 réfuté, retour vers le cœur de la valeur de la veille.",
+    "Publication FRED du 2026-08-05 montrant un mouvement net de DFII10, ou inversion du flag de corrélation or/taux.",
+    "Découverte d'un événement macro majeur dans la journée."
+  ]
+}

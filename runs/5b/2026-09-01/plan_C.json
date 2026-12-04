@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-09-01T07:00:00+02:00",
+  "as_of": "2026-09-01T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Révision : le brouillon à 53 % baissier passe à undecided, car mon estimation de la probabilité d'un biais baissier juste n'est plus distinguable de 50 % une fois les objections intégrées. La base de la règle A est de 52.5 % (n=305, 4H = 1H baissiers), mais elle repose sur des bougies signalées. evidence_for et evidence_against portent sur la lecture baissière. CTR-01 est acceptée : le plus bas plus haut 4H et la réintégration du PWL neutralisent G4 sans ajouter de groupe indépendant. CTR-02 est acceptée : les BOS 15m/5m clôturent à peine sous leur niveau, sans extension, et le prix reste au-dessus du plus bas Asie. La contestation de MS-01 est acceptée : MS-01 a une implication unclear, il est retiré de evidence_for et reste seulement dans unresolved_conflicts. La contestation de MS-04 est acceptée : G4 est mixte, et non baissier. La contestation de MAC-01 est acceptée : la corrélation or/DGS2 est contemporaine et non prédictive, et la hausse du DGS2 du 28/08 décrit un mouvement déjà inscrit dans les bougies XAU ; G1 ne compte donc plus comme une preuve baissière indépendante pour le 01/09. La contestation de MS-03 est acceptée : le BOS 4H et le CHoCH 1H qui fondent la règle A suivent immédiatement les sauts de clôture du 28/08 à 14:00 et 14:30 UTC, sans GC pour les vérifier. La décision no_trade du brouillon n'est pas contestée et est maintenue.",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "decision": "no_trade",
+  "catalog_scenarios": [],
+  "evidence_for": ["MS-03", "MS-04", "MAC-01"],
+  "evidence_against": ["MS-02", "CTR-01", "CTR-02"],
+  "unresolved_conflicts": [
+    "MS-01 : 1D haussier (BOS haussier 1D, swing bas 1D non cassé) contre 4H/1H/15m/5m baissiers ; implication unclear, pas une preuve.",
+    "G4 mixte : sweep des equal highs 15m puis BOS baissiers 15m/5m marginaux (MS-03, MS-04, CTR-02) contre plus bas plus haut 4H et réintégration du PWL (CTR-01) ; toutes ces lectures viennent des mêmes bougies.",
+    "G1 : la hausse du DGS2 (MAC-01) coïncide avec la baisse XAU du 28/08 déjà présente dans les bougies ; sa valeur prédictive pour le 01/09 n'est pas établie. DFII10 et DGS10 ont une corrélation weak et ne sont pas comptés.",
+    "Qualité des données : sauts de clôture XAU le 28/08 à 14:00 et 14:30 UTC à l'origine du BOS 4H et du CHoCH 1H ; GC non disponible.",
+    "MAC-05 : calendrier manuel non vérifié en rejeu, l'absence d'événement à 48 h n'est pas confirmée."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Biais undecided : aucune direction n'a une probabilité distinguable de 50 % après la révision.",
+      "Aucun setup du catalogue n'a d'avantage démontré dans ce contexte : asia_break a un R moyen de -0.1956 (n=270) et va_rejection de -0.0305 (n=389) sur l'entraînement ; aucune raison écrite ne justifie de les proposer.",
+      "eq_sweep (seul R moyen positif, +0.0198, taux 50.6 %, n=77) n'a pas de pool exploitable : le seul pool 15m (eqh_15m_0) est déjà balayé et aucun pool d'equal lows 15m intact n'est listé dans computed/liquidity.json.",
+      "Qualité de données degraded : sauts de clôture le 28/08, GC non disponible, profil TPO sans volume, calendrier non vérifié."
+    ]
+  },
+  "abstain_when": [
+    "Événement de rang 1 ou 2 découvert dans les 48 h (calendrier manuel non vérifié).",
+    "Aucun pool d'equal highs/lows 15m intact formé avant l'ouverture de Londres.",
+    "Données XAU en retard ou nouveaux sauts de clôture signalés par data_quality."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 15m sous le plus bas Asie (computed/sessions.json#asia_low) avec extension : la lecture baissière intraday serait validée (CTR-02 levée).",
+    "Clôture 15m au-dessus du dernier swing haut 15m (computed/structure.json#swing_high_15m_1) puis du plus haut Asie (computed/sessions.json#asia_high) : CHoCH haussier 15m, la lecture haussière CTR-01 prend le dessus.",
+    "Clôture 4H sous le swing bas 4H (computed/structure.json#swing_low_4h_0) puis sous le PDL (computed/sessions.json#pdl) : le plus bas plus haut 4H disparaît et la lecture baissière redevient cohérente.",
+    "Nouvelle publication FRED (séance du 2026-08-31) modifiant la variation du DGS2 (MAC-01)."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

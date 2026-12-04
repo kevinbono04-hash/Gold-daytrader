@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-07-17T07:00:00+02:00",
+  "as_of": "2026-07-17T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Lecture de reference examinee : baissiere (structure HTF 1D/4H/1H, prix sous la VAL de la veille ; regle A 4H=1H a 52.5 % sur l'entrainement, n=305, recopiee de computed/setup_stats.json), soit a peine au-dessus du hasard. Toute la structure (G5) vient des memes bougies XAU et ne compte que pour UNE preuve, interne-contradictoire (MS-02/MS-03) ; le seul autre groupe directionnel (G2, taux) penche haussier via DGS2 mais le canal est affaibli (MAC-06). Revision apres le contradicteur : CTR-01 accepte comme hypothese, mais il appartient a G5 (memes bougies), n'ajoute donc aucune preuve independante et reste sans declencheur du catalogue (eq_sweep consomme), il ne change ni le biais ni la decision. CTR-02 accepte : les creux 1D de fin juin sous le PDL limitent la poursuite baissiere, ce qui affaiblit encore la lecture baissiere sans creer de biais haussier. Objection sur MS-01 acceptee : les CHoCH 1H alternent depuis le 14/07 (avec un spike signale ce jour-la), donc la composante 1H de la regle A est peu persistante, ce qui conforte l'abstention. Objection sur MAC-03 acceptee : les taux FRED s'arretent au 15/07, avant le BOS baissier 4H du 16/07, ce qui justifie le poids faible deja donne a G2. Brouillon conserve : biais undecided, no_trade.",
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [],
+  "evidence_for": ["MS-01", "MS-05"],
+  "evidence_against": ["MS-02", "MS-03", "MAC-03", "CTR-01", "CTR-02"],
+  "unresolved_conflicts": [
+    "G5 (structure, memes bougies XAU) : 1D/4H/1H baissiers (MS-01, MS-05) contre CHoCH haussiers 15m/5m apres sweep des equal lows 15m (MS-02, MS-03, CTR-01) ; une seule preuve, de direction mixte.",
+    "G2 (taux) : DGS2 en detente avec correlation conforme (MAC-03, haussier) mais DFII10 en hausse sur 20 j avec correlation 20 j 'weak' (MAC-02, MAC-06), et donnees du 15/07 anterieures au BOS 4H du 16/07 (objection du contradicteur acceptee) : canal macro peu fiable.",
+    "G1 (calendrier) : aucun evenement sur 48 h, mais saisie manuelle non verifiee pour cette date (MAC-01, stale) : l'absence de blackout n'est pas garantie.",
+    "CTR-02 (accepte) : une cassure du PDL n'ouvrirait qu'une liquidite baissiere limitee avant les creux 1D du 23/06 et du 29/06, ce qui reduit le potentiel d'un scenario vendeur."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Aucun biais directionnel estime au-dessus de 50 % : la seule famille de donnees structurelle (G5) est en conflit interne (composante 1H peu persistante selon le contradicteur) et le canal taux est affaibli (correlation weak sur DFII10/DGS10, donnees du 15/07).",
+      "Setups du catalogue a R moyen d'entrainement negatif : asia_break (-0.1956, n=270) et va_rejection (-0.0305, n=389) ; non proposes faute de raison ecrite de s'en ecarter.",
+      "eq_sweep, seul setup a R moyen positif (0.0198, n=77, taux de gain 50.6 %), a une esperance quasi nulle sur un petit echantillon ; le pool d'equal lows 15m est deja balaye (MS-03, CTR-01) et aucun pool 15m d'equal highs intact n'est rapporte.",
+      "Calendrier manuel non verifie (MAC-01) : risque d'evenement macro non modelise."
+    ]
+  },
+  "abstain_when": [
+    "Calendrier non verifie par une source officielle pour la date du jour.",
+    "Structure HTF et LTF en conflit sans cassure 1H qui tranche.",
+    "Correlation or/taux reels 20 j 'weak' et aucune autre famille de donnees independante pour arbitrer.",
+    "Aucun setup du catalogue a R moyen positif dont les conditions de marche sont reunies."
+  ],
+  "plan_invalidated_if": [
+    "Cloture 1H au-dessus du swing haut 1H (computed/structure.json#swing_high_1h_2) : lecture baissiere HTF invalidee, reevaluation necessaire.",
+    "Cloture 1H sous le PDL (computed/sessions.json#pdl) sans reintegration : lecture haussiere LTF invalidee, reevaluation necessaire.",
+    "Clotures 15m acceptees au-dessus de la VAL veille (computed/volume_profile.json#val_prev_day) puis cloture au-dessus d'asia_high (computed/sessions.json#asia_high) en seance de Londres : no_trade a reexaminer, seulement si un setup du catalogue se declenche (CTR-01).",
+    "Publication d'un evenement macro US absent du calendrier saisi.",
+    "Retour de la correlation or/DFII10 20 j a 'as_expected' ou passage a 'inverted'."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

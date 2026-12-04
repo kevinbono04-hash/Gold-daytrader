@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-07-31T07:00:00+02:00",
+  "as_of": "2026-07-31T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Une seule famille indépendante est orientée (G1 taux, baissière sur 20 j). La famille prix (G4, mêmes bougies XAU/USD) est en conflit et place le prix en rotation dans la zone de valeur de la veille : aucun sens ne dépasse 50 %. CTR-01 est pris en compte mais ne change pas le biais : l'alignement 4H/1H et la règle A (52.5 %, n=305) viennent des mêmes bougies que MS-01 (G4) et leur avantage est trop mince pour un biais haussier face à G1. Objection CTR-02 / MAC-01 acceptée : à 1 j et 5 j, l'impulsion des taux est plate ou mixte, donc G1 pèse moins que dans le brouillon, ce qui conforte undecided. Objection MAC-06 acceptée : ce constat est périmé et de force 0, je le retire de evidence_for et le garde uniquement comme motif d'abstention.",
+  "decision": "no_trade",
+  "statistical_probability": null,
+  "catalog_scenarios": [],
+  "evidence_for": ["MS-01"],
+  "evidence_against": ["MAC-01"],
+  "unresolved_conflicts": [
+    "G1 (taux réels, MAC-01) est baissier sur 20 j alors que G4 (structure 4H/1H haussière, MS-01 / CTR-01) va dans l'autre sens : pas de hiérarchie justifiable sur un jour, et G1 est affaibli à court terme (CTR-02 accepté).",
+    "Intraday G4 : le BOS baissier 15m et le CHoCH haussier 5m (MS-02) viennent des mêmes bougies, et aucune lecture ne domine.",
+    "Le calendrier (G3, MAC-06) est périmé et n'a pas pu être recoupé : l'absence d'événement à risque n'est pas garantie."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Biais undecided : une seule famille indépendante orientée (G1), affaiblie à court terme (CTR-02) et contredite par la structure 4H/1H (G4).",
+      "eq_sweep (seul setup à R moyen d'entraînement positif, +0.0198, n=77) n'a pas sa condition de marché : aucun pool d'equal highs/lows interne n'est intact (MS-03).",
+      "va_rejection (R moyen −0.0305) et asia_break (R moyen −0.1956) ont un R moyen négatif sur l'entraînement, et le prix est au cœur de la zone de valeur, près du POC (MS-05) : rien ne justifie de les proposer.",
+      "bos_retest est quarantined.",
+      "Le calendrier ne peut pas être vérifié en rejeu (MAC-06, stale) : le risque d'événement n'est pas exclu."
+    ]
+  },
+  "abstain_when": [
+    "Aucune famille de données indépendante autre que les taux n'est orientée.",
+    "Seuls des setups à R moyen d'entraînement négatif sont applicables.",
+    "Le calendrier ne peut pas être vérifié pour la journée."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 15m au-dessus du swing haut 15m (computed/structure.json#swing_high_15m_1) : le 15m se réaligne sur 4H/1H et le scénario haussier CTR-01 gagne du poids.",
+    "Clôture 1H au-dessus de PDH (computed/sessions.json#pdh) : 4H/1H s'alignent à la hausse et la lecture de rotation tombe (MS-07).",
+    "Clôture 1H sous PDL (computed/sessions.json#pdl) : retour au 1D baissier, cohérent avec G1 (MS-07).",
+    "Le flag de corrélation or/DFII10 20 j passe à 'weak' ou 'inverted' : G1 n'est plus orienté.",
+    "Le code confirme un nouveau pool d'equal highs/lows 15m (la condition de eq_sweep est alors remplie).",
+    "Un événement de rang 1 ou 2 apparaît dans le calendrier."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

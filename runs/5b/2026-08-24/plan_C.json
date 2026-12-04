@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-08-24T07:00:00+02:00",
+  "as_of": "2026-08-24T07:00:00+02:00",
+  "bias": "bullish",
+  "confidence_pct": 52,
+  "confidence_rationale": "Une seule preuve directionnelle indépendante (G4, bougies XAU/USD) : structure haussière alignée de 1D à 5m (MS-01) et valeur TPO qui monte (MS-05) ; la macro (G2) ne compte pas car les corrélations or/taux sont weak, et G1 et G3 sont neutres. Le taux de réussite historique de la règle A (52,5 %, n=305) sert d'ancre, et l'essoufflement court terme (MS-02, CTR-01) ainsi que l'amplitude déjà consommée (MS-06) la ramènent à 52 %. CTR-01 (scénario opposé) est accepté comme risque réel, mais il est tiré des mêmes bougies G4 : c'est une lecture concurrente dans la même famille de données, pas une preuve baissière indépendante. Il passe donc dans evidence_against sans faire basculer le biais. L'objection sur MS-03 est acceptée : c'est une hypothèse ambiguë (sweep avec reclaim enregistré par le code), je la retire de evidence_for. Elle ne changeait rien au calcul puisqu'elle appartient au groupe G4, déjà compté une fois. L'objection « undecided serait plus honnête » est réfutée : confidence_pct est une probabilité notée au Brier, mon estimation reste légèrement au-dessus de 50 %, et la règle ne prévoit undecided que sous 50 %. Le faible écart au hasard est déjà exprimé par la valeur 52 et par la décision no_trade.",
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [],
+  "evidence_for": ["MS-01", "MS-05"],
+  "evidence_against": ["MS-02", "MS-06", "CTR-01"],
+  "unresolved_conflicts": [
+    "MS-01/MS-05 vs MS-02/CTR-01 (tous du groupe G4) : la structure est haussière et alignée, mais les sommets 15m baissent sous le plus haut asiatique 4656.14378. Seule une clôture tranchera : 15m au-dessus de 4656.14378, ou 1H sous le PDH/PWH 4631.91226.",
+    "MS-03 : le code enregistre le dépassement du PDH/PWH comme un sweep avec retour sous le niveau (reclaim), puis le BOS 1H clôture juste au-dessus. Acceptation ou rejet n'est pas encore tranché, d'où son retrait de evidence_for.",
+    "Remarque du contradicteur (data_quality) : la quarantaine de bos_retest s'appuie sur un backtest en partie postérieur à as_of (look-ahead potentiel dans la config). Cela ne change rien ici : bos_retest n'est de toute façon pas proposable et n'a pas de statistique d'entraînement dans setup_stats.json."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Aucun setup du catalogue n'est à la fois applicable et à espérance positive aujourd'hui.",
+      "eq_sweep (seul R moyen positif à l'entraînement : +0,0198, n=77, quasi nul) : MS-04 ne recense aucun pool d'equal highs/lows intact, donc la condition de marché n'est pas remplie.",
+      "asia_break : R moyen de −0,1956 à l'entraînement (n=270), et aucune raison écrite ne justifie de le proposer. Une partie du range quotidien est en outre déjà consommée (MS-06).",
+      "va_rejection : R moyen de −0,0305 (n=389). Un short sur la VAH de la veille irait contre la seule preuve directionnelle (G4 haussier). Un long exigerait un retour jusqu'à la VAL de la veille, loin du prix.",
+      "bos_retest : statut quarantined, non proposable.",
+      "Biais directionnel à peine au-dessus du hasard : une seule famille de données, scénario opposé plausible (CTR-01) sur les mêmes bougies."
+    ]
+  },
+  "abstain_when": [
+    "Toute publication ou intervention macro absente de calendar_manual.yaml (calendrier non revérifié en mode rejeu, MAC-01).",
+    "Données XAU/USD dégradées ou retardées (source proxy OTC, écart avec GC non vérifié)."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H sous le PDH/PWH 4631.91226 (computed/sessions.json#pdh) : l'acceptation au-dessus échoue et le biais haussier tombe (scénario CTR-01 activé).",
+    "Clôture 1H sous le plus bas asiatique 4596.85575 (computed/sessions.json#asia_low) : CHoCH baissier 1H, la lecture haussière intraday est invalidée.",
+    "Apparition d'un événement macro de rang 1 absent du calendrier."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}
