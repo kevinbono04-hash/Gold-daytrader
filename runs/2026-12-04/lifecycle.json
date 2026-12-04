@@ -1,0 +1,86 @@
+{
+  "run_id": "2026-12-04T13:49:10Z",
+  "plan_file": "plan_update_1.json",
+  "plan_sha256": "8487827b5a30a0ceb57c0027d4aa6b235472baf742ecc400afed0fe67f7b784d",
+  "data_until": "2026-12-04T17:15:00Z",
+  "final": false,
+  "scenarios": [
+    {
+      "scenario_id": "S1",
+      "side": "BUY",
+      "status": "TP2 ATTEINT",
+      "events": [
+        {
+          "time": "2026-12-04T13:55:00Z",
+          "kind": "zone_atteinte",
+          "price": 3712.34042,
+          "detail": ""
+        },
+        {
+          "time": "2026-12-04T14:15:00Z",
+          "kind": "declencheur_observe",
+          "price": 3728.85907,
+          "detail": "clôture 15m"
+        },
+        {
+          "time": "2026-12-04T14:45:00Z",
+          "kind": "tp1",
+          "price": 3733.6651,
+          "detail": ""
+        },
+        {
+          "time": "2026-12-04T15:00:00Z",
+          "kind": "confirmation",
+          "price": 3727.04355,
+          "detail": ""
+        },
+        {
+          "time": "2026-12-04T15:00:00Z",
+          "kind": "entree_confirmee_non_exploitable",
+          "price": 3727.04355,
+          "detail": "TP1 déjà atteint avant la confirmation"
+        },
+        {
+          "time": "2026-12-04T16:10:00Z",
+          "kind": "tp2",
+          "price": 3752.9085,
+          "detail": ""
+        }
+      ],
+      "trades": [],
+      "entry_now": "AUCUNE ENTRÉE (scénario terminé ou mouvement consommé)"
+    },
+    {
+      "scenario_id": "S2",
+      "side": "SELL",
+      "status": "INVALIDÉ",
+      "events": [
+        {
+          "time": "2026-12-04T13:55:00Z",
+          "kind": "zone_atteinte",
+          "price": 3712.34042,
+          "detail": ""
+        },
+        {
+          "time": "2026-12-04T15:40:00Z",
+          "kind": "invalide",
+          "price": 3733.70205,
+          "detail": "clôture 5m avant déclencheur"
+        }
+      ],
+      "trades": [],
+      "entry_now": "AUCUNE ENTRÉE (scénario terminé ou mouvement consommé)"
+    }
+  ],
+  "rules": [
+    "R1 Déclencheur et confirmation : CLÔTURE de bougie (5m, 15m ou 1h reconstruites depuis le 5m) ; une bougie 15m/1h incomplète n'est pas comptée.",
+    "R2 Avant le déclencheur : invalidation sur clôture 5m au-delà du niveau (pas de mèche).",
+    "R3 Après le déclencheur : stop et TP sur MÈCHE 5m, comptés à partir de la bougie SUIVANTE.",
+    "R4 Stop et TP dans la même bougie 5m : le stop est compté en premier (ordre intrabougie inconnu).",
+    "R5 Déclencheur et confirmation sur la même clôture (ex. 15m et 1h à l'heure pile) : les deux, déclencheur d'abord.",
+    "R6 Entrée anticipée : mèche 5m qui touche son prix, sur une bougie STRICTEMENT antérieure à celle du déclencheur ; si son stop est touché dans la même bougie, le stop compte.",
+    "R7 Entrée confirmée = clôture de la confirmation (ou du déclencheur s'il n'y a pas de règle de confirmation) ; si TP1 est déjà atteint avant, elle est NON EXPLOITABLE (mouvement consommé).",
+    "R8 Avant active_from : rien n'est évalué. Après active_until sans déclencheur : EXPIRÉ.",
+    "R9 Le statut ne recule jamais : une confirmation après TP1 est enregistrée comme événement, le statut reste TP1 ATTEINT. INVALIDÉ, STOP ATTEINT, EXPIRÉ et TP final sont terminaux."
+  ]
+}

@@ -305,7 +305,7 @@ def test_signal_cards_are_explicit() -> None:
     risk = RiskCheckReport.model_validate_json((run / "risk_check_plan_update_1.json").read_text())
     sc = build_cards(plan, "plan_update_1.json", None, risk, None)
     s1, s2 = sc.cards
-    assert s1.side == "ACHAT" and s2.side == "VENTE" and s1.label == "NON TESTÉ"
-    assert s1.entry_condition == "ACHAT seulement après clôture 15m au-dessus de 3712.50"
+    assert s1.side == "BUY" and s2.side == "SELL" and s1.label == "NON TESTÉ"
+    assert s1.entry_condition == "BUY seulement après clôture 15m au-dessus de 3712.50"
     assert s1.targets[0].reward_risk == 1.88 and s1.status == "non suivi"
     assert any("T1" in x for x in s1.do_not_enter) and "pas des prévisions" in sc.disclaimer

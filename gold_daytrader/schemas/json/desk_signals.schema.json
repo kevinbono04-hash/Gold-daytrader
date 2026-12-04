@@ -28,6 +28,11 @@
           ],
           "title": "Active Until"
         },
+        "after_tp1": {
+          "default": "",
+          "title": "After Tp1",
+          "type": "string"
+        },
         "basis": {
           "description": "Données sur lesquelles repose la fiche (prix de référence, heure, source)",
           "title": "Basis",
@@ -49,9 +54,28 @@
           "title": "Do Not Enter",
           "type": "array"
         },
+        "early_entry": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Entrée ANTICIPÉE / AGRESSIVE en clair, si prévue",
+          "title": "Early Entry"
+        },
         "entry_condition": {
           "description": "Condition d'entrée en clair, générée depuis trigger_rule",
           "title": "Entry Condition",
+          "type": "string"
+        },
+        "entry_now": {
+          "default": "AUCUNE ENTRÉE",
+          "description": "Mode d'entrée possible maintenant (cycle de vie v1.3)",
+          "title": "Entry Now",
           "type": "string"
         },
         "entry_reference": {
@@ -65,6 +89,12 @@
           ],
           "description": "Entrée de référence du Risk Manager (glissement inclus)",
           "title": "Entry Reference"
+        },
+        "expiry": {
+          "default": "fin de séance",
+          "description": "Condition d'expiration",
+          "title": "Expiry",
+          "type": "string"
         },
         "invalidation": {
           "exclusiveMinimum": 0,
@@ -111,8 +141,8 @@
         },
         "side": {
           "enum": [
-            "ACHAT",
-            "VENTE",
+            "BUY",
+            "SELL",
             "RANGE"
           ],
           "title": "Side",

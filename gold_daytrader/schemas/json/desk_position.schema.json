@@ -1,0 +1,114 @@
+{
+  "additionalProperties": false,
+  "description": "Position réellement exécutée par l'utilisateur. N'influence jamais le scénario théorique.",
+  "properties": {
+    "comment": {
+      "default": "",
+      "title": "Comment",
+      "type": "string"
+    },
+    "entry_price": {
+      "exclusiveMinimum": 0,
+      "title": "Entry Price",
+      "type": "number"
+    },
+    "entry_time": {
+      "format": "date-time",
+      "title": "Entry Time",
+      "type": "string"
+    },
+    "exit_price": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Exit Price"
+    },
+    "exit_time": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Exit Time"
+    },
+    "recorded_at": {
+      "format": "date-time",
+      "title": "Recorded At",
+      "type": "string"
+    },
+    "scenario_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Scenario Id"
+    },
+    "side": {
+      "enum": [
+        "BUY",
+        "SELL"
+      ],
+      "title": "Side",
+      "type": "string"
+    },
+    "size_lots": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Size Lots"
+    },
+    "stop": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Stop"
+    },
+    "targets": {
+      "items": {
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "title": "Targets",
+      "type": "array"
+    }
+  },
+  "required": [
+    "recorded_at",
+    "scenario_id",
+    "side",
+    "entry_price",
+    "entry_time"
+  ],
+  "title": "ManualPosition",
+  "type": "object"
+}

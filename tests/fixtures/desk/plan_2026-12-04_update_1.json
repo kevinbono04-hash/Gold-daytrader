@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.2",
+  "run_id": "2026-12-04T13:49:10Z",
+  "as_of": "2026-12-04T13:49:10Z",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Mise à jour après le NFP (v2). Ce qui a changé depuis v1 : (1) les deux scénarios du matin ont été invalidés avant la news par des clôtures 5m (S2 à 13:50, S1 à 14:05 Paris) : leurs invalidations étaient collées au prix, erreur de construction reconnue ; (2) NFP publié : payrolls -6 000, chômage 4,0 %, révisions en baisse (MAC-11, MAC-12), consensus not_found, donc la surprise n'est pas mesurable ; (3) le prix a bondi au-dessus du CHoCH 1D 3703.98 (MS-03) mais le range du jour dépasse déjà l'ADR20 (MS-07) et la zone autour du prix est une zone de passage TPO, pas d'acceptation (MS-08). Lecture haussière de la news (MAC-14, force 1) contre extension déjà consommée : non tranché. Une seule famille de données (bougies XAU/USD) pour la structure ; pas de volume, pas de réaction des taux sourcée.",
+  "evidence_for": [
+    "MS-03",
+    "MAC-14"
+  ],
+  "evidence_against": [
+    "MS-02",
+    "MS-07"
+  ],
+  "unresolved_conflicts": [
+    "Le 1H reste baissier (CHoCH 3646.57) tant que la bougie 1H de la news n'a pas clôturé (MS-02).",
+    "Réaction des taux et du dollar au NFP : non trouvée (macro degraded)."
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "bullish",
+      "zone_of_interest": [
+        3703.97807,
+        3712.50371
+      ],
+      "trigger": "Clôture 15m au-dessus de 3712.50 (plus haut de la séance US).",
+      "confirmation": "Clôture 1H au-dessus de 3712.50 ; pas de clôture 15m revenue sous 3703.98.",
+      "invalidation": 3701.5,
+      "targets": [
+        3733.6651,
+        3752.9085
+      ],
+      "reward_risk": 1.88,
+      "risk_check_ref": "risk_check.json#S1",
+      "trigger_rule": {
+        "kind": "close_above",
+        "level": 3712.50371,
+        "timeframe": "15m"
+      },
+      "confirmation_rule": {
+        "kind": "close_above",
+        "level": 3712.50371,
+        "timeframe": "1h"
+      },
+      "invalidation_other_side": null,
+      "risk_management": "Stop sous 3701.5 (bas de la zone de passage). Au premier objectif (clôture de la veille), stop au point mort. Taille réduite : journée au-delà de l'ADR, ATR 5m élevé.",
+      "related_setup": null
+    },
+    {
+      "id": "S2",
+      "name": "bearish",
+      "zone_of_interest": [
+        3701.5,
+        3703.97807
+      ],
+      "trigger": "Clôture 15m sous 3701.5 (retour sous la zone de passage et sous le CHoCH 1D).",
+      "confirmation": "Clôture 1H sous 3703.98.",
+      "invalidation": 3733.6651,
+      "targets": [
+        3658.44735,
+        3654.5
+      ],
+      "reward_risk": 1.33,
+      "risk_check_ref": "risk_check.json#S2",
+      "trigger_rule": {
+        "kind": "close_below",
+        "level": 3701.5,
+        "timeframe": "15m"
+      },
+      "confirmation_rule": {
+        "kind": "close_below",
+        "level": 3703.97807,
+        "timeframe": "1h"
+      },
+      "invalidation_other_side": null,
+      "risk_management": "Contre la lecture de la news : taille réduite. Invalidation au-dessus de la clôture de la veille 3733.67 (assez loin du prix pour ne pas tomber sur le bruit) ; stop large, donc taille d'autant plus petite. Au premier objectif, stop au point mort.",
+      "related_setup": null
+    }
+  ],
+  "scalping_zones": [],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Entre 14:15 et 14:45 Paris (publication NFP, rang 1).",
+    "Tant que le prix reste entre 3636.67 et 3666.5 : pas de scénario, la zone de valeur des 5 jours est un aimant sans direction.",
+    "Si une bougie 5m de réaction au NFP dépasse l'ATR 1H calculé (19.03) : attendre une clôture 15m avant toute lecture."
+  ],
+  "plan_invalidated_if": [
+    "Nouvelle publication de rang 1 avant la clôture US",
+    "Données de prix en échec (Data Steward failed)"
+  ],
+  "decision": null,
+  "statistical_probability": null,
+  "catalog_scenarios": [],
+  "synthesis": {
+    "direction": "Indécis à 50 %. La news a ramené le prix au-dessus du CHoCH 1D (3703.98) et du haut de la zone de valeur du jour, mais la journée a déjà dépassé son amplitude moyenne : la suite peut être une continuation vers la liquidité acheteuse (3752.91 puis 3776.15) ou un retour dans la zone 3654–3658. Rien ne permet de trancher avant une clôture.",
+    "macro": "NFP novembre (BLS) : -6 000 emplois, chômage 4,0 %, salaire horaire +0,2 % m/m, révisions de septembre et octobre en baisse. Consensus not_found : l'écart aux attentes n'est pas établi. Un rapport faible est en général lu comme favorable à l'or (hypothèse, MAC-14), non confirmé par une source de marché.",
+    "technical": "1D, 4H, 15m et 5m haussiers ; 1H encore baissier jusqu'à la clôture de sa bougie de 15:00 Paris. Prix dans une zone de passage (LVN 3701.5 / 3705.5), sous l'ouverture du jour 3734.75 et la clôture de la veille 3733.67.",
+    "dollar_rates": "Pas de réaction des taux ni du dollar sourcée après la publication ; données FRED arrêtées au 2 décembre.",
+    "events": "Plus de publication de rang 1 aujourd'hui dans le calendrier. Volatilité élevée après la news : ATR 15m 12.61, ATR 5m 9.90.",
+    "intraday": "Attendre une clôture 15m hors de la zone 3701.5–3712.50. Au-dessus de 3712.50 : continuation possible vers 3733.67 / 3734.75 (clôture de la veille et ouverture du jour). Sous 3701.5 : retour possible vers 3658.45 / 3654.5. Entre les deux : rien. Taille réduite : journée au-delà de l'ADR."
+  },
+  "key_levels": [
+    {
+      "price": 3776.14984,
+      "label": "Plus haut de la veille (PDH)",
+      "justification": "Liquidité acheteuse externe intacte.",
+      "importance": "moyenne"
+    },
+    {
+      "price": 3752.9085,
+      "label": "Plus haut Asie",
+      "justification": "Liquidité acheteuse intacte la plus proche, aussi swing haut 1H.",
+      "importance": "moyenne"
+    },
+    {
+      "price": 3734.75219,
+      "label": "Ouverture du jour",
+      "justification": "Prix d'ouverture 17:00 NY ; le prix reste en dessous.",
+      "importance": "haute"
+    },
+    {
+      "price": 3733.6651,
+      "label": "Clôture de la veille",
+      "justification": "Premier objectif d'une continuation.",
+      "importance": "moyenne"
+    },
+    {
+      "price": 3712.50371,
+      "label": "Plus haut de la séance US",
+      "justification": "Sommet de la bougie de la news ; déclencheur haussier.",
+      "importance": "haute"
+    },
+    {
+      "price": 3703.97807,
+      "label": "CHoCH haussier 1D",
+      "justification": "Le prix est revenu au-dessus après la news.",
+      "importance": "haute"
+    },
+    {
+      "price": 3701.5,
+      "label": "LVN 5 jours (TPO)",
+      "justification": "Bas de la zone de passage ; déclencheur baissier.",
+      "importance": "haute"
+    },
+    {
+      "price": 3658.44735,
+      "label": "CHoCH haussier 15m",
+      "justification": "Origine du retournement 15m ; une clôture dessous l'annule.",
+      "importance": "moyenne"
+    },
+    {
+      "price": 3654.5,
+      "label": "POC 5 jours (TPO)",
+      "justification": "Prix le plus fréquenté des 5 derniers jours (temps, pas volume).",
+      "importance": "moyenne"
+    }
+  ],
+  "agent_disagreements": [
+    {
+      "topic": "Suite de la news",
+      "positions": [
+        "MAC-14 : rapport faible, lecture haussière pour l'or (hypothèse, force 1)",
+        "MS-07 : range du jour déjà au-delà de l'ADR20, extension consommée"
+      ],
+      "resolution": "Non tranché : deux scénarios symétriques, déclenchés seulement par une clôture 15m."
+    },
+    {
+      "topic": "Structure 1H",
+      "positions": [
+        "MS-03 : le court terme se réaligne sur 1D/4H",
+        "MS-02 : 1H encore baissier"
+      ],
+      "resolution": "Non tranché avant la clôture 1H de 15:00 Paris."
+    }
+  ]
+}

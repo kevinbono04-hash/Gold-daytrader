@@ -78,7 +78,11 @@ def signal_sections(run: Run, plan: Plan, risk: RiskCheckReport | None) -> list[
 
     lab, trk = _desk_files(run)
     rec = latest(run.dir)
-    sc = build_cards(plan, rec.file if rec else "plan.json", lab, risk, trk)
+    from ..schemas.desk import LifecycleReport
+
+    lp = run.dir / "lifecycle.json"
+    life = LifecycleReport.model_validate_json(lp.read_text(encoding="utf-8")) if lp.exists() else None
+    sc = build_cards(plan, rec.file if rec else "plan.json", lab, risk, trk, life=life)
     head = Section("Signaux du jour")
     head.paragraphs.append(sc.disclaimer)
     head.paragraphs.append(sc.cards[0].basis if sc.cards else "**Aucun signal** : pas de scénario suivable.")
@@ -90,21 +94,24 @@ def signal_sections(run: Run, plan: Plan, risk: RiskCheckReport | None) -> list[
             f" → {c.active_until.astimezone(tz):%H:%M}" if c.active_until else " → fin de séance"
         )
         sec = Section(f"Signal {c.scenario_id} · {c.side} — {c.label}")
-        sec.paragraphs.append(f"État : **{state}** · actif {window} (heure de Paris)")
+        sec.paragraphs.append(f"État : **{state}** · actif {window} (heure de Paris) · **{c.entry_now}**")
         tg = " · ".join(
-            f"T{i + 1} {_p(t.price)}" + (f" (R:R {t.reward_risk})" if t.reward_risk is not None else "")
+            f"TP{i + 1} {_p(t.price)}" + (f" (R:R {t.reward_risk})" if t.reward_risk is not None else "")
             for i, t in enumerate(c.targets)
         )
         stop = f"{_p(c.invalidation)}" + (
             f" ({c.stop_distance_usd} $, {c.stop_atr_15m} × ATR 15m)" if c.stop_distance_usd is not None else ""
         )
         sec.bullets += [
-            f"**Entrée** : {c.entry_condition}. {c.check_times}.",
+            f"**Entrée confirmée** : {c.entry_condition}. {c.check_times}.",
+            f"**Entrée anticipée** : {c.early_entry or 'aucune prévue'}",
             f"**Confirmation** : {c.confirmation}",
             f"**Stop** : {stop}. {c.invalidation_rule}.",
             f"**Objectifs** : {tg}. Risk Manager : {c.risk_verdict or 'not_found'}"
             + (f" ({' ; '.join(c.risk_notes)})" if c.risk_notes else ""),
             "**Ne pas entrer** : " + " ; ".join(c.do_not_enter),
+            f"**Après TP1** : {c.after_tp1 or '—'}",
+            f"**Expiration** : {c.expiry}",
             f"**Gestion** : {c.management}",
         ]
         out.append(sec)

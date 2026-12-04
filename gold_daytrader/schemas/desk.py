@@ -123,8 +123,12 @@ class SignalCard(StrictModel):
     """Fiche signal d'un scénario : conditions explicites, toutes recopiées ou calculées par le code."""
 
     scenario_id: str
-    side: Literal["ACHAT", "VENTE", "RANGE"]
+    side: Literal["BUY", "SELL", "RANGE"]
     label: TestLabel
+    entry_now: str = Field(default="AUCUNE ENTRÉE", description="Mode d'entrée possible maintenant (cycle de vie v1.3)")
+    early_entry: str | None = Field(default=None, description="Entrée ANTICIPÉE / AGRESSIVE en clair, si prévue")
+    expiry: str = Field(default="fin de séance", description="Condition d'expiration")
+    after_tp1: str = ""
     status: str = Field(description="Statut du suivi au moment du rapport, ou 'non suivi'")
     status_at: AwareDatetime | None = Field(description="Clôture de la dernière bougie lue par le suivi")
     active_from: AwareDatetime | None
@@ -152,3 +156,81 @@ class SignalCards(StrictModel):
     generated_at: AwareDatetime
     cards: list[SignalCard]
     disclaimer: str
+
+
+# --- v1.3 : cycle de vie (addendum GOLD DESK v1.1)
+
+LifeStatus = Literal[
+    "BROUILLON", "EN ATTENTE", "ZONE ATTEINTE", "DÉCLENCHEUR OBSERVÉ", "CONFIRMÉ",
+    "TP1 ATTEINT", "TP2 ATTEINT", "TP3 ATTEINT", "INVALIDÉ", "STOP ATTEINT", "EXPIRÉ",
+]  # fmt: skip
+LifeEventKind = Literal[
+    "zone_atteinte", "entree_anticipee_possible", "declencheur_observe", "confirmation",
+    "entree_confirmee", "entree_confirmee_non_exploitable", "invalide", "tp1", "tp2", "tp3",
+    "stop_atteint", "expire",
+]  # fmt: skip
+EntryMode = Literal["ANTICIPÉE", "CONFIRMÉE"]
+
+
+class LifeEvent(StrictModel):
+    time: AwareDatetime = Field(description="Clôture (UTC) de la bougie 5m qui constate l'événement")
+    kind: LifeEventKind
+    price: Price | None = None
+    detail: str = ""
+
+
+class TheoreticalTrade(StrictModel):
+    """Trade théorique du scénario (jamais une position réelle). Entrée ANTICIPÉE ou CONFIRMÉE."""
+
+    mode: EntryMode
+    entry_time: AwareDatetime
+    entry_price: Price
+    stop: Price
+    targets_hit: list[int] = Field(default_factory=list, description="Indices TP atteints (1 = TP1)")
+    stop_hit_at: AwareDatetime | None = None
+    closed: bool = False
+
+
+class ScenarioLifecycle(StrictModel):
+    scenario_id: str
+    side: Literal["BUY", "SELL", "RANGE"]
+    status: LifeStatus
+    events: list[LifeEvent] = Field(default_factory=list)
+    trades: list[TheoreticalTrade] = Field(default_factory=list)
+    entry_now: str = Field(description="AUCUNE ENTRÉE / ENTRÉE ANTICIPÉE POSSIBLE / ENTRÉE CONFIRMÉE / …")
+
+
+class LifecycleReport(StrictModel):
+    run_id: AwareDatetime
+    plan_file: str
+    plan_sha256: str
+    data_until: AwareDatetime | None
+    final: bool
+    scenarios: list[ScenarioLifecycle]
+    rules: list[str] = Field(description="Règles de transition et de priorité appliquées (documentation)")
+
+
+class ManualPosition(StrictModel):
+    """Position réellement exécutée par l'utilisateur. N'influence jamais le scénario théorique."""
+
+    recorded_at: AwareDatetime
+    scenario_id: str | None
+    side: Literal["BUY", "SELL"]
+    entry_price: Price
+    entry_time: AwareDatetime
+    size_lots: float | None = Field(default=None, gt=0)
+    stop: Price | None = None
+    targets: list[Price] = Field(default_factory=list)
+    exit_price: Price | None = None
+    exit_time: AwareDatetime | None = None
+    comment: str = ""
+
+
+class PositionReview(StrictModel):
+    """Classement de l'entrée réelle par le code, par rapport au cycle de vie du scénario."""
+
+    entry_type: Literal[
+        "ANTICIPÉE (prévue au plan)", "ANTICIPÉE (hors plan)", "SUR DÉCLENCHEUR (non confirmée)", "CONFIRMÉE",
+        "TARDIVE (TP1 déjà atteint)", "APRÈS INVALIDATION", "HORS SCÉNARIO",
+    ]  # fmt: skip
+    explanation: str

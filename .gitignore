@@ -12,3 +12,5 @@ data_inbox/
 runs/*/
 docs/phase5b/results/progress.txt
 web/build/
+# positions réelles : jamais dans git tant que le dépôt est public
+runs/*/positions.jsonl

@@ -40,7 +40,7 @@ Liste-les. Si un point décisif est ambigu, pose **une** question ciblée à **u
 Référence du labo : `docs/phase5b/rapport.md` — aucun setup n'a d'avantage démontré ; la confiance
 directionnelle reste proche du taux de base (≈ 52 %). N'annonce jamais plus que ce que le labo mesure.
 
-1. Écris `RUN/plan_draft.json` (`schema_version: "1.2"`, schéma `gold_daytrader/schemas/json/plan.schema.json`) :
+1. Écris `RUN/plan_draft.json` (`schema_version: "1.3"`, fiche signal : `docs/gold-desk/signal-v1.3.md`, schéma `gold_daytrader/schemas/json/plan.schema.json`) :
    - `synthesis` : direction, macro (consensus trouvé ou `not_found`), technique multi-unités de
      temps, dollar et taux, événements et risques de surprise, plan intraday (zones, moments à éviter) ;
    - `key_levels` : veille, Asie, semaine, sommets/creux 4H et 1H, liquidité, zone de valeur (TPO,
@@ -51,6 +51,10 @@ directionnelle reste proche du taux de base (≈ 52 %). N'annonce jamais plus qu
      `related_setup` seulement s'il ressemble vraiment à un setup du catalogue (il reste NON TESTÉ) ;
    - `catalog_scenarios` : setups du catalogue (non quarantined) si leurs conditions sont plausibles
      aujourd'hui — ce sont les seuls TESTÉS (prix fixés par le code) ;
+   - v1.3 par scénario : `active_from` (≥ fin du blackout d'une news de rang 1 à venir), `active_until`
+     (expiration), `after_tp1`, `no_entry_if`, 3 objectifs au plus ; `early_entry` (prix + stop + condition)
+     **seulement** si un niveau calculé le justifie — sinon rien (jamais de prix inventé) ;
+     invalidation à plus de 0,5 ATR 15m du prix de référence (sinon le Risk Manager bloque) ;
    - `agent_disagreements` : chaque désaccord entre agents, avec ton arbitrage ou « non tranché » ;
    - `confidence_pct` ≥ 50 si biais directionnel, sinon `neutral` ou `undecided` ; jamais de chiffre de tête.
    - pas de vote : pèse chaque **groupe** par qualité, fraîcheur et indépendance ;
@@ -75,7 +79,8 @@ Les WARN sont des informations pour l'utilisateur : ne les transforme pas en int
 1. `python -m gold_daytrader.desk labels --run RUN` (TESTÉ / NON TESTÉ : le code décide).
 2. `python -m gold_daytrader.desk freeze --run RUN` → `plan.json` devient **immuable** (SHA-256).
 3. `git add -f RUN && git commit -m "Plan du <date>" && git push` (horodatage indépendant).
-4. `python -m gold_daytrader.director matrix --run RUN` (avec contrarian), puis
+4. `python -m gold_daytrader.desk track --run RUN` (état des scénarios au moment de l'envoi : ne jamais
+   envoyer un scénario déjà invalidé sans le dire), puis `python -m gold_daytrader.director matrix --run RUN` (avec contrarian), puis
    `python -m gold_daytrader.director report --run RUN` → `report.md` + `report.html`.
 Termine par un résumé de 5 lignes maximum : biais, confiance, scénarios (verdicts du Risk
 Manager), fenêtres à éviter, limites des données. Ce sont des directions, pas des consignes.

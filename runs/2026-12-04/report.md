@@ -2,26 +2,37 @@
 
 ## Signaux du jour
 
-**S1 · ACHAT** — NON TESTÉ — état : **EN ATTENTE à 14:55** — actif dès le gel → fin de séance (Paris)
-
-**S2 · VENTE** — NON TESTÉ — état : **EN ATTENTE à 14:55** — actif dès le gel → fin de séance (Paris)
+Conditions, pas des prévisions. NON TESTÉ = aucune statistique ne valide le scénario. Exécution manuelle uniquement ; vérifier la clôture sur le graphique du broker (léger écart de prix possible).
 
 Plan plan_update_1.json (données au 04/12 14:49 Paris) ; prix de référence 3709.51 ; bougies XAU/USD Twelve Data (spot OTC, pas de volume)
 
-Conditions, pas des prévisions. NON TESTÉ = aucune statistique ne valide le scénario. Exécution manuelle uniquement ; vérifier la clôture sur le graphique du broker (léger écart de prix possible).
+## Signal S1 · BUY — NON TESTÉ
 
-- **S1 Entrée** : ACHAT seulement après une clôture d'une bougie 15m au-dessus de 3712.50. Clôtures 15m à :00, :15, :30 et :45 (heure de Paris).
-- **S1 Confirmation** : clôture d'une bougie 1h au-dessus de 3712.50 (à chaque heure pile). Clôture 1H au-dessus de 3712.50 ; pas de clôture 15m revenue sous 3703.98.
-- **S1 Stop / invalidation** : 3 701.50 (11.2 $, 0.89 × ATR 15m). avant l'entrée : clôture 5m sous 3701.50 → idée annulée ; après l'entrée : stop à 3701.50.
-- **S1 Objectifs** : T1 3 733.67 (R:R 1.88) · T2 3 752.91 (R:R 3.6). Risk Manager : WARN (ne pas entrer pendant : 14:15–14:45 Employment Situation (NFP) (rang 1))
-- **S1 Ne pas entrer** : pendant 14:15–14:45 Employment Situation (NFP) (rang 1) (heure de Paris) ; si le prix a déjà atteint 3733.67 (T1) avant le déclenchement : mouvement consommé ; si le statut n'est plus « EN ATTENTE » (déjà déclenché, invalidé ou expiré)
-- **S1 Gestion** : Stop sous 3701.5 (bas de la zone de passage). Au premier objectif (clôture de la veille), stop au point mort. Taille réduite : journée au-delà de l'ADR, ATR 5m élevé.
-- **S2 Entrée** : VENTE seulement après une clôture d'une bougie 15m sous 3701.50. Clôtures 15m à :00, :15, :30 et :45 (heure de Paris).
-- **S2 Confirmation** : clôture d'une bougie 1h sous 3703.98 (à chaque heure pile). Clôture 1H sous 3703.98.
-- **S2 Stop / invalidation** : 3 733.67 (32.37 $, 2.57 × ATR 15m). avant l'entrée : clôture 5m au-dessus de 3733.67 → idée annulée ; après l'entrée : stop à 3733.67.
-- **S2 Objectifs** : T1 3 658.45 (R:R 1.33) · T2 3 654.50 (R:R 1.45). Risk Manager : WARN (R:R 1.33 vers le 1er objectif < 1.5 ; ne pas entrer pendant : 14:15–14:45 Employment Situation (NFP) (rang 1))
-- **S2 Ne pas entrer** : pendant 14:15–14:45 Employment Situation (NFP) (rang 1) (heure de Paris) ; si le prix a déjà atteint 3658.45 (T1) avant le déclenchement : mouvement consommé ; si le statut n'est plus « EN ATTENTE » (déjà déclenché, invalidé ou expiré)
-- **S2 Gestion** : Contre la lecture de la news : taille réduite. Invalidation au-dessus de la clôture de la veille 3733.67 (assez loin du prix pour ne pas tomber sur le bruit) ; stop large, donc taille d'autant plus petite. Au premier objectif, stop au point mort.
+État : **TP2 ATTEINT à 18:15** · actif dès le gel → fin de séance (heure de Paris) · **AUCUNE ENTRÉE (scénario terminé ou mouvement consommé)**
+
+- **Entrée confirmée** : BUY seulement après clôture 15m au-dessus de 3712.50. Clôtures 15m à :00, :15, :30 et :45 (heure de Paris).
+- **Entrée anticipée** : aucune prévue
+- **Confirmation** : clôture 1h au-dessus de 3712.50 (à chaque heure pile). Clôture 1H au-dessus de 3712.50 ; pas de clôture 15m revenue sous 3703.98.
+- **Stop** : 3 701.50 (11.2 $, 0.89 × ATR 15m). avant l'entrée : clôture 5m sous 3701.50 → idée annulée ; après l'entrée : stop à 3701.50.
+- **Objectifs** : TP1 3 733.67 (R:R 1.88) · TP2 3 752.91 (R:R 3.6). Risk Manager : WARN (ne pas entrer pendant : 14:15–14:45 Employment Situation (NFP) (rang 1))
+- **Ne pas entrer** : pendant 14:15–14:45 Employment Situation (NFP) (rang 1) (heure de Paris) ; si le prix a déjà atteint 3733.67 (T1) avant le déclenchement : mouvement consommé ; si le statut n'est plus « EN ATTENTE » ou « ZONE ATTEINTE » (déjà déclenché, invalidé ou expiré) ; si les données ont plus de 10 minutes de retard (aucune confirmation sur donnée périmée)
+- **Après TP1** : —
+- **Expiration** : fin de séance
+- **Gestion** : Stop sous 3701.5 (bas de la zone de passage). Au premier objectif (clôture de la veille), stop au point mort. Taille réduite : journée au-delà de l'ADR, ATR 5m élevé.
+
+## Signal S2 · SELL — NON TESTÉ
+
+État : **INVALIDÉ à 18:15** · actif dès le gel → fin de séance (heure de Paris) · **AUCUNE ENTRÉE (scénario terminé ou mouvement consommé)**
+
+- **Entrée confirmée** : SELL seulement après clôture 15m sous 3701.50. Clôtures 15m à :00, :15, :30 et :45 (heure de Paris).
+- **Entrée anticipée** : aucune prévue
+- **Confirmation** : clôture 1h sous 3703.98 (à chaque heure pile). Clôture 1H sous 3703.98.
+- **Stop** : 3 733.67 (32.37 $, 2.57 × ATR 15m). avant l'entrée : clôture 5m au-dessus de 3733.67 → idée annulée ; après l'entrée : stop à 3733.67.
+- **Objectifs** : TP1 3 658.45 (R:R 1.33) · TP2 3 654.50 (R:R 1.45). Risk Manager : WARN (R:R 1.33 vers le 1er objectif < 1.5 ; ne pas entrer pendant : 14:15–14:45 Employment Situation (NFP) (rang 1))
+- **Ne pas entrer** : pendant 14:15–14:45 Employment Situation (NFP) (rang 1) (heure de Paris) ; si le prix a déjà atteint 3658.45 (T1) avant le déclenchement : mouvement consommé ; si le statut n'est plus « EN ATTENTE » ou « ZONE ATTEINTE » (déjà déclenché, invalidé ou expiré) ; si les données ont plus de 10 minutes de retard (aucune confirmation sur donnée périmée)
+- **Après TP1** : —
+- **Expiration** : fin de séance
+- **Gestion** : Contre la lecture de la news : taille réduite. Invalidation au-dessus de la clôture de la veille 3733.67 (assez loin du prix pour ne pas tomber sur le bruit) ; stop large, donc taille d'autant plus petite. Au premier objectif, stop au point mort.
 
 ## A. Direction du jour
 
@@ -133,20 +144,31 @@ Entrée de référence = bord de zone le moins favorable, glissement inclus. Le 
 
 | Scénario | Classement | Suivi | Zone | Déclencheur | Confirmation | Invalidation | Objectifs | R:R | Stop | Risque / lot | Risk Manager |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| S1 bullish | NON TESTÉ | EN ATTENTE (confirmation non observée) | 3 703.98 – 3 712.50 | Clôture 15m au-dessus de 3712.50 (plus haut de la séance US). | Clôture 1H au-dessus de 3712.50 ; pas de clôture 15m revenue sous 3703.98. | 3 701.50 | 3 733.67 / 3 752.91 | 1.88 / 3.60 | 11.20 $ (0.89 ATR15m) | 1 120.37 $ | ⚠️ WARN |
-| S2 bearish | NON TESTÉ | EN ATTENTE (confirmation non observée) | 3 701.50 – 3 703.98 | Clôture 15m sous 3701.5 (retour sous la zone de passage et sous le CHoCH 1D). | Clôture 1H sous 3703.98. | 3 733.67 | 3 658.45 / 3 654.50 | 1.33 / 1.45 | 32.37 $ (2.57 ATR15m) | 3 236.51 $ | ⚠️ WARN |
+| S1 bullish | NON TESTÉ | OBJECTIF ATTEINT (confirmation observée) | 3 703.98 – 3 712.50 | Clôture 15m au-dessus de 3712.50 (plus haut de la séance US). | Clôture 1H au-dessus de 3712.50 ; pas de clôture 15m revenue sous 3703.98. | 3 701.50 | 3 733.67 / 3 752.91 | 1.88 / 3.60 | 11.20 $ (0.89 ATR15m) | 1 120.37 $ | ⚠️ WARN |
+| S2 bearish | NON TESTÉ | INVALIDÉ (confirmation non observée) | 3 701.50 – 3 703.98 | Clôture 15m sous 3701.5 (retour sous la zone de passage et sous le CHoCH 1D). | Clôture 1H sous 3703.98. | 3 733.67 | 3 658.45 / 3 654.50 | 1.33 / 1.45 | 32.37 $ (2.57 ATR15m) | 3 236.51 $ | ⚠️ WARN |
 
 ## Plan intraday
 
 Attendre une clôture 15m hors de la zone 3701.5–3712.50. Au-dessus de 3712.50 : continuation possible vers 3733.67 / 3734.75 (clôture de la veille et ouverture du jour). Sous 3701.5 : retour possible vers 3658.45 / 3654.5. Entre les deux : rien. Taille réduite : journée au-delà de l'ADR.
 
-Suivi par le code jusqu'à 14:55 Paris (plan_update_1.json).
+Suivi par le code jusqu'à 18:15 Paris (plan_update_1.json).
 
 - 14:55 — S1 zone atteinte à 3 712.34
+- 15:15 — S1 déclenché à 3 728.86 (clôture 15m)
+- 15:45 — S1 objectif atteint à 3 733.67 (T1)
+- 16:00 — S1 confirmé à 3 727.04
+- 17:10 — S1 objectif atteint à 3 752.91 (T2)
 - 14:55 — S2 zone atteinte à 3 712.34
+- 16:40 — S2 invalidé avant déclenchement à 3 733.70 (clôture 5m)
 - 14:55 — touche Plus haut de la séance US 3 712.50 (importance haute)
 - 14:55 — touche CHoCH haussier 1D 3 703.98 (importance haute)
 - 14:55 — approche LVN 5 jours (TPO) 3 701.50 (importance haute)
+- 15:15 — approche Ouverture du jour 3 734.75 (importance haute)
+- 15:15 — approche Clôture de la veille 3 733.67 (importance moyenne)
+- 15:45 — touche Clôture de la veille 3 733.67 (importance moyenne)
+- 16:50 — touche Ouverture du jour 3 734.75 (importance haute)
+- 17:05 — approche Plus haut Asie 3 752.91 (importance moyenne)
+- 17:10 — touche Plus haut Asie 3 752.91 (importance moyenne)
 - 14:59 — décision manuelle (S1) : Position(s) placée(s) par l'utilisateur ; S1 déclaré ouvert et en cours (prix d'entrée et taille non communiqués)
 
 ## E. Confrontation des agents et limites

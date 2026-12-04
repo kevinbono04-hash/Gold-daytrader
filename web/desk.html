@@ -138,15 +138,19 @@ const scenHTML = s => {
 
 const SIG = (D.signals && D.signals.cards) ? D.signals : null;
 const sigHTML = c => {
-  const sc = c.side==='ACHAT'?'bull':c.side==='VENTE'?'bear':'neu';
+  const sc = c.side==='BUY'?'bull':c.side==='SELL'?'bear':'neu';
   const win = `${c.active_from?hm(c.active_from):'dès le gel'} → ${c.active_until?hm(c.active_until):'fin de séance'}`;
   return `<article class="card sig">
     <div class="row"><h3 style="margin:0;font-size:18px" class="${sc==='bull'?'ok':sc==='bear'?'ko':''}">${esc(c.scenario_id)} · ${esc(c.side)}</h3>${pill(c.status+(c.status_at?' · '+hm(c.status_at):''), ST[c.status]||'neu')}${pill(c.label, c.label==='TESTÉ'?'bull':'warn')}</div>
-    <dl><dt>Entrée</dt><dd><b>${esc(c.entry_condition)}</b> <span class="mute small">(${dist(c.trigger_level)})</span><br><span class="mute small">${esc(c.check_times)} · actif ${win}</span></dd>
+    <p style="margin:4px 0 6px"><b>${esc(c.entry_now)}</b></p>
+    <dl><dt>Entrée confirmée</dt><dd><b>${esc(c.entry_condition)}</b> <span class="mute small">(${dist(c.trigger_level)})</span><br><span class="mute small">${esc(c.check_times)} · actif ${win}</span></dd>
+    <dt>Entrée anticipée</dt><dd>${esc(c.early_entry||'aucune prévue')}</dd>
     <dt>Confirmation</dt><dd>${esc(c.confirmation)}</dd>
     <dt>Stop</dt><dd><b>${f2(c.invalidation)}</b>${c.stop_distance_usd!=null?` <span class="mute small">${c.stop_distance_usd} $ · ${c.stop_atr_15m} × ATR 15m</span>`:''}<br><span class="mute small">${esc(c.invalidation_rule)}</span></dd>
-    <dt>Objectifs</dt><dd>${c.targets.map((t,i)=>`T${i+1} <b>${f2(t.price)}</b>${t.reward_risk!=null?` <span class="mute small">R:R ${t.reward_risk}</span>`:''}`).join(' · ')} ${c.risk_verdict?pill('Risk '+c.risk_verdict, c.risk_verdict==='PASS'?'bull':c.risk_verdict==='BLOCK'?'bear':'warn'):NF}</dd>
+    <dt>Objectifs</dt><dd>${c.targets.map((t,i)=>`TP${i+1} <b>${f2(t.price)}</b>${t.reward_risk!=null?` <span class="mute small">R:R ${t.reward_risk}</span>`:''}`).join(' · ')} ${c.risk_verdict?pill('Risk '+c.risk_verdict, c.risk_verdict==='PASS'?'bull':c.risk_verdict==='BLOCK'?'bear':'warn'):NF}</dd>
     <dt>Ne pas entrer</dt><dd><ul class="small" style="margin:0">${c.do_not_enter.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></dd>
+    <dt>Après TP1</dt><dd class="small">${esc(c.after_tp1||'—')}</dd>
+    <dt>Expiration</dt><dd class="small">${esc(c.expiry)}</dd>
     <dt>Gestion</dt><dd class="small">${esc(c.management)}</dd></dl>
   </article>`;
 };

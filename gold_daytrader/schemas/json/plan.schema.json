@@ -90,6 +90,37 @@
       "title": "Disagreement",
       "type": "object"
     },
+    "EarlyEntry": {
+      "additionalProperties": false,
+      "description": "v1.3 — entrée ANTICIPÉE / AGRESSIVE : prix fixé avant le mouvement, confirmation encore absente.",
+      "properties": {
+        "condition": {
+          "description": "Conditions en clair (contexte requis avant de l'utiliser)",
+          "minLength": 1,
+          "title": "Condition",
+          "type": "string"
+        },
+        "price": {
+          "description": "Prix limite : l'entrée est possible si une mèche 5m le touche avant le déclencheur",
+          "exclusiveMinimum": 0,
+          "title": "Price",
+          "type": "number"
+        },
+        "stop": {
+          "description": "Stop propre à l'entrée anticipée",
+          "exclusiveMinimum": 0,
+          "title": "Stop",
+          "type": "number"
+        }
+      },
+      "required": [
+        "price",
+        "stop",
+        "condition"
+      ],
+      "title": "EarlyEntry",
+      "type": "object"
+    },
     "KeyLevel": {
       "additionalProperties": false,
       "description": "Niveau à surveiller (v1.2) : prix recopié de computed/, justification et importance.",
@@ -209,6 +240,12 @@
           "description": "Après cette heure sans déclenchement : EXPIRÉ (ex. fin de la séance US)",
           "title": "Active Until"
         },
+        "after_tp1": {
+          "default": "",
+          "description": "v1.3 : gestion après TP1 (obligatoire en v1.3)",
+          "title": "After Tp1",
+          "type": "string"
+        },
         "confirmation": {
           "description": "Confirmation explicite : un niveau seul n'est jamais un signal",
           "minLength": 1,
@@ -226,6 +263,18 @@
           ],
           "default": null,
           "description": "Facultatif : sans règle, la confirmation reste à observer manuellement"
+        },
+        "early_entry": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EarlyEntry"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "v1.3 : entrée anticipée (facultative)"
         },
         "id": {
           "pattern": "^S\\d+$",
@@ -259,6 +308,14 @@
           ],
           "title": "Name",
           "type": "string"
+        },
+        "no_entry_if": {
+          "description": "v1.3 : conditions propres où ne pas entrer",
+          "items": {
+            "type": "string"
+          },
+          "title": "No Entry If",
+          "type": "array"
         },
         "related_setup": {
           "anyOf": [
@@ -604,7 +661,8 @@
       "enum": [
         "1.0",
         "1.1",
-        "1.2"
+        "1.2",
+        "1.3"
       ],
       "title": "Schema Version",
       "type": "string"

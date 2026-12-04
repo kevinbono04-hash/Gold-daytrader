@@ -1,0 +1,240 @@
+{
+  "$defs": {
+    "LifeEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "default": "",
+          "title": "Detail",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "zone_atteinte",
+            "entree_anticipee_possible",
+            "declencheur_observe",
+            "confirmation",
+            "entree_confirmee",
+            "entree_confirmee_non_exploitable",
+            "invalide",
+            "tp1",
+            "tp2",
+            "tp3",
+            "stop_atteint",
+            "expire"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "price": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Price"
+        },
+        "time": {
+          "description": "Clôture (UTC) de la bougie 5m qui constate l'événement",
+          "format": "date-time",
+          "title": "Time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "time",
+        "kind"
+      ],
+      "title": "LifeEvent",
+      "type": "object"
+    },
+    "ScenarioLifecycle": {
+      "additionalProperties": false,
+      "properties": {
+        "entry_now": {
+          "description": "AUCUNE ENTRÉE / ENTRÉE ANTICIPÉE POSSIBLE / ENTRÉE CONFIRMÉE / …",
+          "title": "Entry Now",
+          "type": "string"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/$defs/LifeEvent"
+          },
+          "title": "Events",
+          "type": "array"
+        },
+        "scenario_id": {
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "side": {
+          "enum": [
+            "BUY",
+            "SELL",
+            "RANGE"
+          ],
+          "title": "Side",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "BROUILLON",
+            "EN ATTENTE",
+            "ZONE ATTEINTE",
+            "DÉCLENCHEUR OBSERVÉ",
+            "CONFIRMÉ",
+            "TP1 ATTEINT",
+            "TP2 ATTEINT",
+            "TP3 ATTEINT",
+            "INVALIDÉ",
+            "STOP ATTEINT",
+            "EXPIRÉ"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "trades": {
+          "items": {
+            "$ref": "#/$defs/TheoreticalTrade"
+          },
+          "title": "Trades",
+          "type": "array"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "side",
+        "status",
+        "entry_now"
+      ],
+      "title": "ScenarioLifecycle",
+      "type": "object"
+    },
+    "TheoreticalTrade": {
+      "additionalProperties": false,
+      "description": "Trade théorique du scénario (jamais une position réelle). Entrée ANTICIPÉE ou CONFIRMÉE.",
+      "properties": {
+        "closed": {
+          "default": false,
+          "title": "Closed",
+          "type": "boolean"
+        },
+        "entry_price": {
+          "exclusiveMinimum": 0,
+          "title": "Entry Price",
+          "type": "number"
+        },
+        "entry_time": {
+          "format": "date-time",
+          "title": "Entry Time",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "ANTICIPÉE",
+            "CONFIRMÉE"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "stop": {
+          "exclusiveMinimum": 0,
+          "title": "Stop",
+          "type": "number"
+        },
+        "stop_hit_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stop Hit At"
+        },
+        "targets_hit": {
+          "description": "Indices TP atteints (1 = TP1)",
+          "items": {
+            "type": "integer"
+          },
+          "title": "Targets Hit",
+          "type": "array"
+        }
+      },
+      "required": [
+        "mode",
+        "entry_time",
+        "entry_price",
+        "stop"
+      ],
+      "title": "TheoreticalTrade",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "data_until": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Data Until"
+    },
+    "final": {
+      "title": "Final",
+      "type": "boolean"
+    },
+    "plan_file": {
+      "title": "Plan File",
+      "type": "string"
+    },
+    "plan_sha256": {
+      "title": "Plan Sha256",
+      "type": "string"
+    },
+    "rules": {
+      "description": "Règles de transition et de priorité appliquées (documentation)",
+      "items": {
+        "type": "string"
+      },
+      "title": "Rules",
+      "type": "array"
+    },
+    "run_id": {
+      "format": "date-time",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "scenarios": {
+      "items": {
+        "$ref": "#/$defs/ScenarioLifecycle"
+      },
+      "title": "Scenarios",
+      "type": "array"
+    }
+  },
+  "required": [
+    "run_id",
+    "plan_file",
+    "plan_sha256",
+    "data_until",
+    "final",
+    "scenarios",
+    "rules"
+  ],
+  "title": "LifecycleReport",
+  "type": "object"
+}

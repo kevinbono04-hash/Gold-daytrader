@@ -29,6 +29,16 @@ class TriggerRule(StrictModel):
     timeframe: Timeframe
 
 
+class EarlyEntry(StrictModel):
+    """v1.3 — entrée ANTICIPÉE / AGRESSIVE : prix fixé avant le mouvement, confirmation encore absente."""
+
+    price: Price = Field(
+        description="Prix limite : l'entrée est possible si une mèche 5m le touche avant le déclencheur"
+    )
+    stop: Price = Field(description="Stop propre à l'entrée anticipée")
+    condition: str = Field(min_length=1, description="Conditions en clair (contexte requis avant de l'utiliser)")
+
+
 class Scenario(StrictModel):
     id: Annotated[str, Field(pattern=r"^S\d+$")]
     name: ScenarioDirection
@@ -52,6 +62,9 @@ class Scenario(StrictModel):
         default=None, description="Scénario neutre (range) : invalidation de l'autre côté de la zone"
     )
     risk_management: str = Field(default="", description="Gestion du risque en clair (ex. stop au point mort après T1)")
+    early_entry: EarlyEntry | None = Field(default=None, description="v1.3 : entrée anticipée (facultative)")
+    after_tp1: str = Field(default="", description="v1.3 : gestion après TP1 (obligatoire en v1.3)")
+    no_entry_if: list[str] = Field(default_factory=list, description="v1.3 : conditions propres où ne pas entrer")
     active_from: AwareDatetime | None = Field(
         default=None, description="Avant cette heure, ni déclenchement ni invalidation (ex. fin du blackout d'une news)"
     )
@@ -85,6 +98,23 @@ class Scenario(StrictModel):
             if not (lo < low and hi > high):
                 raise ValueError(f"{self.id}: un range s'invalide de part et d'autre de la zone")
         return self
+
+
+def _check_v13(s: Scenario) -> None:
+    """Fiche opérationnelle v1.3 : TP1–TP3, expiration, gestion après TP1, entrée anticipée cohérente."""
+    if len(s.targets) > 3:
+        raise ValueError(f"{s.id} : v1.3 : trois objectifs au plus (TP1, TP2, TP3)")
+    if s.active_until is None:
+        raise ValueError(f"{s.id} : v1.3 exige active_until (expiration)")
+    if not s.after_tp1.strip():
+        raise ValueError(f"{s.id} : v1.3 exige after_tp1 (gestion après TP1)")
+    e, tr = s.early_entry, s.trigger_rule
+    if e is None or tr is None or s.name == "neutral":
+        return
+    if s.name == "bullish" and not (e.stop < e.price < tr.level):
+        raise ValueError(f"{s.id} : entrée anticipée BUY : stop < prix < déclencheur")
+    if s.name == "bearish" and not (tr.level < e.price < e.stop):
+        raise ValueError(f"{s.id} : entrée anticipée SELL : déclencheur < prix < stop")
 
 
 class ScalpingZone(StrictModel):
@@ -161,7 +191,7 @@ class Disagreement(StrictModel):
 
 
 class Plan(StrictModel):
-    schema_version: Literal["1.0", "1.1", "1.2"] = SCHEMA_VERSION
+    schema_version: Literal["1.0", "1.1", "1.2", "1.3"] = SCHEMA_VERSION
     run_id: AwareDatetime
     as_of: AwareDatetime
     bias: Bias
@@ -188,7 +218,7 @@ class Plan(StrictModel):
     def _consistency(self) -> Plan:
         if self.schema_version == "1.1":
             return self._check_v11()
-        if self.schema_version == "1.2":
+        if self.schema_version in ("1.2", "1.3"):
             return self._check_v12()
         ids = [s.id for s in self.scenarios]
         if len(ids) != len(set(ids)):
@@ -257,6 +287,8 @@ class Plan(StrictModel):
                 raise ValueError(f"{s.id} : v1.2 exige trigger_rule (déclencheur suivi par le code)")
             if s.name == "neutral" and s.invalidation_other_side is None:
                 raise ValueError(f"{s.id} : un scénario neutre exige invalidation_other_side")
+            if self.schema_version == "1.3":
+                _check_v13(s)
         return self
 
     @property
@@ -272,6 +304,11 @@ class Plan(StrictModel):
             out += [(f"{s.id}.zone_of_interest[{i}]", p) for i, p in enumerate(s.zone_of_interest)]
             out.append((f"{s.id}.invalidation", s.invalidation))
             out += [(f"{s.id}.targets[{i}]", p) for i, p in enumerate(s.targets)]
+            if s.early_entry is not None:
+                out += [
+                    (f"{s.id}.early_entry.price", s.early_entry.price),
+                    (f"{s.id}.early_entry.stop", s.early_entry.stop),
+                ]
             for name in ("trigger_rule", "confirmation_rule"):
                 rule = getattr(s, name)
                 if rule is not None:
