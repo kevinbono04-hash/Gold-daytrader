@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-10-30T07:00:00+01:00",
+  "as_of": "2026-10-30T07:00:00+01:00",
+  "bias": "bearish",
+  "confidence_pct": 51,
+  "confidence_rationale": "Une seule preuve indépendante, le groupe G3 (bougies XAU/USD), est baissière : 1D, 1H (BOS du 30/10 sous le PDL) et valeur du jour sous celle de la veille ; MS-01/03/04/05 ne comptent qu'une fois. La base statistique est la règle A (biais 4H=1H), juste 52.5 % des jours sur l'entraînement (n=305). La macro (G2) ne compte pas car les corrélations or/taux sont « weak ». J'accepte la contestation de MS-01 : le CHoCH baissier 4H/1H à 4029.63 casse un swing bas formé sur les barres qui contiennent le spike signalé du 28/10 18:35 UTC, que je ne peux pas vérifier (GC not_found), donc la composante 4H et la règle A s'affaiblissent ; le 1D et le BOS 1H du 30/10 n'en dépendent pas. J'accepte en partie CTR-01 : le range de semaine, avec des plus bas 4H qui tiennent et un prix revenu près de l'ouverture de semaine, est plausible, mais il vient des mêmes bougies G3 et ne renverse pas le biais. Ces deux points ramènent la confiance de 53 à 51, à peine au-dessus d'un tirage à pile ou face. J'accepte CTR-02 : eq_sweep est symétrique et aucune donnée calculée ne justifie d'exclure l'achat sur sweep puis reprise des equal lows avec un biais aussi faible, donc la décision passe à neutral (deux sens, filtrés par le code).",
+  "decision": "neutral",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Sweep des equal highs (1H/15m, MS-04) puis reprise sous le pool, dans le sens de la structure 1D/1H. eq_sweep sur l'entraînement : 50.6 %, n=77, R moyen +0.0198 (avantage très mince)."
+    },
+    {
+      "id": "S2",
+      "setup_id": "eq_sweep",
+      "direction": "long",
+      "note": "Ajouté après CTR-02 : sweep des equal lows 1H / plus bas Asie puis reprise au-dessus du pool (scénario de range CTR-01). Contre la structure supérieure, donc seulement si toutes les confirmations du catalogue sont validées par le code."
+    }
+  ],
+  "evidence_for": ["MS-01", "MS-03", "MS-04", "MS-05"],
+  "evidence_against": ["MS-02", "CTR-01", "CTR-02"],
+  "unresolved_conflicts": [
+    "15m et 5m haussiers contre 1D/4H/1H baissiers (MS-02). C'est le même groupe G3, et aucune autre famille de données ne permet de trancher.",
+    "CTR-01 (range de semaine contre tendance baissière) : hypothèse plausible, acceptée en partie, mais tirée des mêmes bougies que MS-01. Elle baisse la confiance sans créer de preuve indépendante.",
+    "Contestation de MS-01 (spike du 28/10 18:35 UTC) : acceptée. La fiabilité du CHoCH 4H à 4029.63 n'est pas vérifiable sans GC/MGC (not_found).",
+    "Contestation de MAC-01 (calendrier périmé) : acceptée sur le fond, réfutée sur l'abstention. Le blackout des setups est appliqué par le code sur ce même calendrier, et activer l'abstention reviendrait à ne jamais trader en rejeu faute de meilleure source. Le risque d'une publication non listée (vendredi de fin de mois) reste donc ouvert et figure dans abstain_when.",
+    "Macro (G2) : les taux baissent sur 20 jours mais la corrélation or/taux est faible ou de signe inattendu, donc la macro n'est pas utilisable comme preuve."
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Publication macro US connue hors du calendrier manuel (périmé, source 2026-01-01) ou blackout détecté : pas d'entrée pendant sa fenêtre.",
+    "Aucun sweep suivi d'une reprise conforme aux conditions eq_sweep du catalogue : pas de trade, et jamais d'entrée au marché sur la seule lecture du biais.",
+    "Un seul trade par côté ; si S1 et S2 se déclenchent tous les deux, le marché est en range sans direction : on ne réarme pas.",
+    "Setups non proposés : va_rejection (R moyen -0.0305) et asia_break (R moyen -0.1956), à R moyen négatif sur l'entraînement ; bos_retest, en quarantaine."
+  ],
+  "plan_invalidated_if": [
+    "Lecture baissière : invalidée par une clôture 1H au-dessus des equal highs 1H 4030.80, suivie d'un maintien au-dessus de la VAL de la veille 4018.5.",
+    "Lecture de range (CTR-01) : invalidée par une clôture 1H sous 3988.67 / 3988.10 sans reprise en 15m, qui ouvre la liquidité externe 3975.83.",
+    "Une publication macro US absente du calendrier rend le plan caduc pendant sa fenêtre.",
+    "Si la corrélation or/taux réels revient au signe attendu sur 20 jours, la macro redevient une preuve à intégrer."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

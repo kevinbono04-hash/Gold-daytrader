@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-09-15T07:00:00+02:00",
+  "as_of": "2026-09-15T07:00:00+02:00",
+  "bias": "bearish",
+  "confidence_pct": 52,
+  "confidence_rationale": "Base : règle A (4H=1H, ici baissier) juste 52,5 % des jours d'entraînement (n=305) ; G1 (DGS2, corrélation non weak) ajoute un appui faible. Objection sur MS-02 acceptée : G4 est mixte et déjà contenu dans la règle A, donc je ne le compte plus comme preuve supplémentaire et je ramène la confiance de 54 à 52. Objection sur MAC-01 acceptée en partie : les données FRED datent du 11/09 et la corrélation est contemporaine, donc G1 ne justifie pas de dépasser le taux de base, mais il reste orienté dans le même sens. Objection sur MS-04 acceptée : S1 est purement conditionnel, le code ne l'active qu'après un sweep puis une réintégration validés. CTR-01 est retenu comme scénario opposé crédible, d'où une confiance à peine au-dessus de 50.",
+  "decision": "bearish",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Conditionnel : non exécutable tant que le code n'a pas détecté un sweep des equal highs 15m suivi d'une réintégration et d'une clôture 5m de déclenchement. Seul setup non quarantined à R moyen positif sur l'entraînement (r_moyen 0.0198, taux de gain 50.6 %, n=77 : avantage marginal). asia_break (R moyen -0.1956) et va_rejection (R moyen -0.0305) sont exclus."
+    }
+  ],
+  "evidence_for": ["MAC-01", "MS-02"],
+  "evidence_against": ["MS-01", "CTR-01"],
+  "unresolved_conflicts": [
+    "Structure multi-timeframe contradictoire (MS-01) : 1D haussier contre 4H/1H baissiers, 15m haussier contre 5m baissier ; G4 est traité comme mixte, pas comme une preuve baissière indépendante.",
+    "CTR-01 (rebond haussier vers les equal highs 1H puis le PDH) reste plausible ; une clôture 1H au-dessus des equal highs 15m l'activerait et invaliderait le plan.",
+    "CTR-02 n'est accepté qu'en partie : la liquidité intacte au-dessus rend un passage au-dessus des equal highs 15m probable, mais c'est précisément le préalable du sweep exigé par eq_sweep short ; l'acceptation au-dessus (clôture 1H) est déjà une invalidation.",
+    "Objection sur MAC-06 acceptée sur le fond, mais réfutée quant à l'abstention : le calendrier (saisi le 2026-01-01) est périmé et ne peut pas être vérifié en mode rejeu, donc une abstention automatique reviendrait à ne jamais trader ; l'entrée est donc conditionnée à une vérification du calendrier officiel (abstain_when).",
+    "Corrélations XAU/DFII10 et XAU/DGS10 flaggées weak sur 60 j : seul le lien XAU/DGS2 soutient pleinement la macro."
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Le calendrier officiel n'a pas été vérifié avant l'entrée, ou un événement US de rang 1 ou une décision de banque centrale tombe sur la séance.",
+    "Le code n'a validé aucun sweep des equal highs 15m suivi d'une réintégration selon le catalogue eq_sweep.",
+    "Acceptation en clôture 1H au-dessus des equal highs 15m / swing haut 1H (computed/liquidity.json#eqh_15m_0)."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H au-dessus des equal highs 15m / swing haut 1H (computed/liquidity.json#eqh_15m_0) : scénario CTR-01 actif.",
+    "Nouvelle publication FRED montrant un recul marqué de DGS2/DFII10.",
+    "Découverte d'un événement de rang 1 non saisi dans le calendrier sur l'horizon."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

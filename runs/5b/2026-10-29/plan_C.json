@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-10-29T07:00:00+01:00",
+  "as_of": "2026-10-29T07:00:00+01:00",
+  "bias": "undecided",
+  "confidence_pct": 48,
+  "confidence_rationale": "Un seul groupe indépendant orienté (G5, bougies XAU) : les lectures baissières 1D, 1H, 15m et 5m et la lecture haussière 4H en font toutes partie, elles comptent donc pour une seule preuve, contradictoire en interne. La macro (G1/G2) ne compte pas : corrélation or/taux weak, signe positif sur 20 j. La règle A (4H=1H) ne s'applique pas puisque 4H et 1H divergent. CTR-01 est accepté comme scénario haussier plausible, mais il vient du même groupe G5 : il renforce l'indécision sans justifier de biais. CTR-02 est accepté : l'alternance des CHoCH 1H dans la zone 4000–4030 retire du poids au CHoCH baissier de 06:00, ce qui confirme undecided. L'objection sur MS-01 est acceptée : le basculement 4H se lit sur le dernier swing bas 4H 4029.62988 (swing_low_4h_0) et non sur 4029.98307 ; plan_invalidated_if est corrigé. Les R moyens cités viennent de computed/setup_stats.json (période d'entraînement), ce qui répond au point manquant du contradicteur.",
+  "decision": "no_trade",
+  "statistical_probability": null,
+  "catalog_scenarios": [],
+  "scenarios": [],
+  "scalping_zones": [],
+  "evidence_for": ["MS-01", "MAC-03", "MAC-05"],
+  "evidence_against": ["MS-02", "MS-04", "MS-05"],
+  "unresolved_conflicts": [
+    "MS-01 : 4H haussier contre 1D/1H/15m/5m baissiers ; aucune clôture 4H n'a encore cassé le dernier swing bas 4H 4029.62988.",
+    "MS-03/MS-04 contre CTR-01 : le balayage de PDL à 05:50 UTC, réintégré à 05:55, est suivi d'une clôture de référence 4025.14802 de nouveau sous PDL. Il peut s'agir d'une continuation baissière vers asia_low 4023.17348 et eql_1h_0, ou d'un rejet depuis la zone 4023–4028 (HVN 5 jours 4023.5) qui relancerait la jambe 4H. Non tranché, et tout vient du même groupe G5.",
+    "MS-05 : le prix est sous la zone de valeur de la veille, mais à l'intérieur de celle des 5 jours (VAL 3992.5, VAH 4054.5).",
+    "CTR-02 (accepté) : le CHoCH 1H baissier du 29/10 se forme dans une zone où les CHoCH 1H ont alterné de sens quatre fois entre le 26/10 14:00 et le 27/10 14:00 UTC."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Une seule famille de données indépendante (G5) est orientée, et elle se contredit en interne (4H haussier, CTR-01, contre 1D et intraday baissiers).",
+      "Macro inexploitable : corrélation or/taux weak (MAC-03), donc MAC-01 et MAC-02 ne comptent pas.",
+      "Statistiques d'entraînement (computed/setup_stats.json) défavorables : asia_break R moyen -0.1956 (n=270), va_rejection R moyen -0.0305 (n=389) ; le R moyen d'eq_sweep, 0.0198 (n=77), n'est pas distinguable de zéro après coûts.",
+      "Calendrier manuel périmé et non vérifiable en rejeu (MAC-05, groupe G4 stale) : l'absence d'événement n'est pas confirmée.",
+      "Qualité des données degraded : spike 5m du 28/10 à 18:35 UTC, spread non vérifié, profil TPO sans volume, décalage DST US/EU."
+    ]
+  },
+  "abstain_when": [
+    "Un événement de rang 1 ou 2 est découvert dans la journée (calendrier non vérifié).",
+    "Aucune clôture 1H ne tranche entre la reprise de 4029.62988 / PDL et la cassure d'asia_low 4023.17348.",
+    "Setups du catalogue à R moyen d'entraînement négatif (asia_break, va_rejection) : non proposés."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 4H sous le dernier swing bas 4H 4029.62988 (swing_low_4h_0) et clôture 1H sous asia_low 4023.17348 : le 4H rejoint le 1D et le 1H en baissier, le conflit 4H/1H qui fonde l'abstention tombe, et la lecture baissière doit être réévaluée.",
+    "Clôture 1H au-dessus de 4029.62988 avec retour au-dessus de PDL 4028.01402, puis retour 15m au-dessus de 4035.83824 : le mouvement sous la veille devient un balayage, et le scénario haussier 4H (CTR-01) devient réévaluable.",
+    "Passage du flag de corrélation or/DFII10 à as_expected : la macro redevient une preuve."
+  ]
+}

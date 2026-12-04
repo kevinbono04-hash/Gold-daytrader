@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-09-18T07:00:00+02:00",
+  "as_of": "2026-09-18T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "decision": "neutral",
+  "statistical_probability": {
+    "value_pct": 50.6,
+    "source": "backtest_entrainement:eq_sweep:2023-11-01..2025-06-30",
+    "sample_n": 77
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Pool d'equal highs 15m intact confondu avec le PDH (MS-03). Ne vaut que si le code observe le sweep PUIS la réintégration et la clôture 5m de déclenchement ; une poursuite haussière (CTR-01) ne le déclenche pas. Prix appliqués par le code."
+    },
+    {
+      "id": "S2",
+      "setup_id": "eq_sweep",
+      "direction": "long",
+      "note": "Uniquement si un nouveau pool d'equal lows 15m confirmé est balayé puis réintégré (les equal lows actuels sont déjà balayés, MS-04). Prix appliqués par le code."
+    }
+  ],
+  "confidence_rationale": "Deux groupes indépendants s'opposent : taux US (G1, seul DGS2 a une corrélation non faible) baissiers, bougies XAU (G4, une seule preuve) haussières en intraday mais baissières en 1D. Révision : CTR-01 accepté comme risque (sweeps hauts 1H récents cassés et non retournés), mais il appartient au même groupe G4 et S1 est maintenu, car eq_sweep exige réintégration et clôture de déclenchement, ce qui filtre une poursuite. Objection sur MS-01 acceptée : le CHoCH 1D date du jour du saut anormal du 16/09 18:10 UTC, son poids baissier est réduit. Objection sur MAC-02 acceptée : les taux s'arrêtent au 16/09 et ne couvrent pas le rebond du 17/09, poids de G1 réduit. Les deux contrepoids baissiers affaiblis ne créent pas pour autant de preuve haussière indépendante (G4 seul), donc le biais reste indécis à 50 %. Objection sur MAC-06 acceptée : l'absence d'événement est traitée comme not_found et la vérification du calendrier devient une condition d'abstention avant toute entrée. Seul eq_sweep a un R moyen d'entraînement positif (0.0198, n=77, quasi nul) ; va_rejection (-0.0305) et asia_break (-0.1956) sont écartés, bos_retest est en quarantaine.",
+  "evidence_for": ["MS-02", "MS-04", "CTR-01"],
+  "evidence_against": ["MAC-02", "MS-01"],
+  "unresolved_conflicts": [
+    "G4 (bougies XAU) : 1D baissier (MS-01) contre 4H/1H/15m/5m haussiers (MS-02) ; MS-01 fragilisé par le saut de clôture anormal du 16/09 18:10 UTC (objection du contradicteur acceptée, cause not_found).",
+    "CTR-01 (poursuite haussière vers le PWH) contre S1 (sweep-réintégration du PDH) : même groupe G4, tranché par le code au moment du déclencheur, pas par le plan.",
+    "G1 (taux) baissier mais daté du 2026-09-16, sans valeur FRED du 17/09 (objection acceptée) ; corrélations or/DFII10 et or/DGS10 faibles sur 60 j, seul MAC-02 retenu.",
+    "Calendrier manuel daté du 2026-01-01 (MAC-06, stale) : absence d'événement traitée comme not_found (objection acceptée)."
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Le calendrier économique du jour n'a pas été vérifié sur une source à jour avant l'entrée (calendrier manuel périmé, événements not_found).",
+    "Un événement macro de rang 1 ou 2 est identifié dans la journée : pas d'entrée dans sa fenêtre de blackout.",
+    "Saut de prix anormal ou donnée XAU en retard / dégradée au moment du déclencheur.",
+    "Plus d'un trade par côté déjà pris dans la journée."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H nette au-dessus du PDH / equal highs (computed/sessions.json#pdh) sans réintégration : le pool est consommé, S1 n'a plus d'objet et le scénario CTR-01 prend la main.",
+    "Clôture 15m sous le plus bas Asie (computed/sessions.json#asia_low, provisoire à as_of) : le scénario de sweep bas haussier (MS-04) est invalidé.",
+    "Publication d'un événement macro majeur absent du calendrier saisi."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

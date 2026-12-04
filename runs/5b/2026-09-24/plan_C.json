@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-09-24T07:00:00+02:00",
+  "as_of": "2026-09-24T07:00:00+02:00",
+  "bias": "bearish",
+  "confidence_pct": 52,
+  "confidence_rationale": "Biais baissier de justesse : G5 (structure 1D→5m) et G1 (taux, corrélation 'as_expected') penchent à la baisse, aucun groupe haussier, mais la base de référence est la règle naïve 4H=1H (52.5 %, n=305) et rien ne justifie de s'en écarter nettement. CTR-01 accepté : le prix de référence est repassé au-dessus des niveaux de cassure 1D, 15m et 5m sans continuation, ce qui décote G5. CTR-03 accepté : les taux sont plats sur 1–5 j avec une dernière donnée au 22/09, donc G1 est un contexte de fond sans impulsion intraday. Le challenge sur MS-04/S1 est accepté : aucun pool d'equal highs 15m n'est intact, donc S1 (eq_sweep short) n'est pas exécutable et je le retire. CTR-02 est accepté comme scénario possible, mais je refuse d'en faire un trade : un eq_sweep long irait contre le biais, son avantage est quasi nul (R moyen +0.0198, n=77) et aucune statistique par direction n'est disponible. Le challenge sur MAC-01 est en partie réfuté, car le taux de gain d'un setup (50.6 %) ne mesure pas la justesse du biais ; il est en partie accepté, car la confiance est ramenée de 55 à 52, au niveau de la règle A. Faute de setup aligné exécutable, la décision est no_trade.",
+  "decision": "no_trade",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [],
+  "evidence_for": ["MS-01", "MAC-01"],
+  "evidence_against": ["MS-02", "CTR-01", "CTR-02", "CTR-03"],
+  "unresolved_conflicts": [
+    "G5 est une seule preuve : la structure est baissière sur 5 unités de temps, mais les niveaux de cassure 1D/15m/5m sont réintégrés et les swings bas 5m montent (MS-02, CTR-01). Je n'ai pas tranché entre un retest par en dessous et une reprise baissière.",
+    "Le seul pool 15m intact est vendeur (eql_15m_0), ce qui n'offre qu'un eq_sweep long, contraire au biais (CTR-02).",
+    "Le CHoCH 1D et le CHoCH 1H du 16/09 tombent dans la fenêtre des 3 sauts de clôture M5 signalés par data_quality (spikes=warn).",
+    "Le calendrier manuel est daté du 2026-01-01 et n'a pas été recoupé en rejeu : l'absence d'événement n'est pas confirmée (MAC-06)."
+  ],
+  "abstention": {
+    "active": true,
+    "reasons": [
+      "Aucun setup du catalogue n'est exécutable dans le sens du biais : il n'y a pas de pool d'equal highs 15m intact pour un eq_sweep short.",
+      "Le seul setup éligible (eq_sweep long sur eql_15m_0) est contraire au biais, son avantage d'entraînement est quasi nul et il n'existe pas de statistique par direction.",
+      "va_rejection (R moyen −0.0305) et asia_break (R moyen −0.1956) ont un R moyen négatif à l'entraînement ; bos_retest est en quarantaine.",
+      "Le biais tient à 52 %, au niveau de la base naïve, et le calendrier n'est pas vérifié."
+    ]
+  },
+  "abstain_when": [
+    "Publication ou annonce macro US non saisie dans le calendrier manuel.",
+    "Fenêtre de blackout calculée par le code."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 15m acceptée au-dessus du niveau CHoCH 4H/1H, puis du swing haut 15m et du plus haut Asie (CHoCH haussier 15m/1H) : le biais baissier tombe.",
+    "Sweep de eql_15m_0, du plus bas Asie ou du PDL suivi d'une clôture 15m de retour au-dessus : le biais baissier est affaibli.",
+    "Retournement des taux réels (DFII10) à la baisse."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}

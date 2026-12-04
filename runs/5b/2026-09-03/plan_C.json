@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-09-03T07:00:00+02:00",
+  "as_of": "2026-09-03T07:00:00+02:00",
+  "bias": "undecided",
+  "confidence_pct": 50,
+  "confidence_rationale": "Deux groupes indépendants s'opposent sans hiérarchie claire : G4 (bougies XAU, une seule preuve malgré 5 timeframes) haussier mais fragile, G1 (taux) baissier, et la règle A (biais naïf 4H=1H, ici haussier) n'a que 52,5 % de réussite à l'entraînement : biais non tranché. CTR-01 est accepté comme hypothèse : le rejet baissier sous le PWL cassé est plausible, mais il appartient au groupe G4 et n'apporte pas de preuve indépendante, il renforce donc le undecided sans le faire basculer. La réserve sur MAC-01 est acceptée en partie : les dernières valeurs FRED (2026-09-01) précèdent la reprise de l'or des 02-03/09, donc G1 n'est pas pondéré contre G4, ce qui confirme le undecided plutôt que de le modifier. La réserve sur MS-03 est acceptée sur le fond mais ne retire pas S1 : eq_sweep est par construction un setup de retournement mécanique sur sweep de liquidité, indépendant du biais, et c'est le seul setup non quarantined à R moyen positif à l'entraînement.",
+  "decision": "neutral",
+  "statistical_probability": {
+    "value_pct": 50.6,
+    "source": "backtest_entrainement:eq_sweep:2023-11-01..2025-06-30",
+    "sample_n": 77
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "long",
+      "note": "Retournement mécanique sur sweep du pool d'equal lows 15m (MS-03), indépendant du biais ; ne se déclenche qu'après un passage sous le CHoCH 4H/PDH, donc après invalidation de la lecture haussière G4 (objection du contradicteur sur MS-03 acceptée). R moyen d'entraînement +0,0198, n=77 : avantage quasi nul."
+    },
+    {
+      "id": "S2",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Aucun pool d'equal highs dans liquidity.json à as_of (constat du contradicteur) : S2 n'existe que si le code en détecte un en séance."
+    }
+  ],
+  "scenarios": [],
+  "scalping_zones": [],
+  "evidence_for": ["MS-01", "MS-05"],
+  "evidence_against": ["MAC-01", "MAC-02", "MAC-03", "CTR-01"],
+  "unresolved_conflicts": [
+    "G4 (structure XAU) haussier vs G1 (taux nominaux en hausse, corrélation or/DGS2 as_expected) baissier : un groupe contre un groupe, aucun ne domine.",
+    "À l'intérieur de G4 : biais haussier sur tous les timeframes (MS-01) mais CHoCH 4H vieux d'une barre, CHoCH 4H d'août vite inversés et prix sous le PWL cassé (MS-02, MS-04, CTR-01) ; CTR-01 est compté dans G4, pas comme preuve séparée.",
+    "Décalage temporel G1/G4 (objection sur MAC-01) : les taux FRED s'arrêtent au 2026-09-01, avant la reprise de l'or ; non résoluble à as_of.",
+    "Calendrier manuel non vérifiable en rejeu (MAC-06) : l'absence de blackout calculé ne garantit pas l'absence d'événement macro."
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Un événement macro de rang 1 non saisi au calendrier est connu avant l'entrée : ne prendre aucun scénario dans sa fenêtre.",
+    "Le code ne détecte aucun pool d'equal highs/lows confirmé : aucun scénario n'existe.",
+    "va_rejection et asia_break exclus volontairement : R moyen négatif à l'entraînement (-0,0305 et -0,1956) ; bos_retest est quarantined."
+  ],
+  "plan_invalidated_if": [
+    "Publication d'un événement macro de rang 1 absent de calendar.json (MAC-06).",
+    "Une clôture 1H au-dessus du PWL ou sous le PDH/CHoCH 4H tranche la structure : le biais devrait être réévalué (MS-04, CTR-01, invalidations du rapport market-structure).",
+    "Retournement des taux nominaux DGS2/DGS10 dans les prochaines données FRED (MAC-01, MAC-02)."
+  ]
+}

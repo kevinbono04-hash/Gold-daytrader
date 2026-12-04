@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.1",
+  "run_id": "2026-10-23T07:00:00+02:00",
+  "as_of": "2026-10-23T07:00:00+02:00",
+  "bias": "bearish",
+  "confidence_pct": 53,
+  "confidence_rationale": "Une seule preuve directionnelle indépendante : la structure XAU (G5, bougies OTC proxy) est baissière sur toutes les unités de temps et le prix est sous la valeur de la veille ; la macro (G2) n'est pas tranchée malgré une corrélation or/taux active (G3). La probabilité de base du biais est la règle A d'entraînement (52.5 %, n=305), applicable ici puisque 4H et 1H sont tous deux baissiers ; l'alignement des autres unités de temps vient des mêmes bougies et n'ajoute presque rien. CTR-03 est acceptée sur le fond (confiance abaissée de 55 à 53, ce qui la ramène au niveau de la règle A) mais réfutée sur la traçabilité : le chiffre 52.5 %/n=305 figure dans computed/setup_stats.json (regle_A), et le taux de gain d'eq_sweep (50.6 %) mesure un setup, pas la justesse du biais. CTR-05 est acceptée : MS-03 est retiré des preuves favorables, car les deux sweeps vendeurs ont bien été repris (reclaim) avant les nouveaux BOS, et c'est de toute façon la même famille de données que MS-01.",
+  "decision": "bearish",
+  "statistical_probability": {
+    "value_pct": 52.5,
+    "source": "regle_A_entrainement:2023-11-01..2025-06-30",
+    "sample_n": 305
+  },
+  "catalog_scenarios": [
+    {
+      "id": "S1",
+      "setup_id": "eq_sweep",
+      "direction": "short",
+      "note": "Seul setup non quarantined à R moyen positif sur l'entraînement (taux de gain 50.6 %, n=77, R moyen +0.0198 : avantage quasi nul). Le pool acheteur intact au-dessus (equal highs 15m) en fait la seule option. Tous les pools vendeurs sont cassés, donc pas d'eq_sweep à l'achat. Le pool et les seuils sont ceux que le code observe au moment du déclenchement, pas les valeurs de 05:00 UTC (CTR-04). va_rejection (R moyen -0.0305) et asia_break (R moyen -0.1956) sont écartés car leur R moyen est négatif à l'entraînement."
+    }
+  ],
+  "evidence_for": [
+    "MS-01",
+    "MS-04"
+  ],
+  "evidence_against": [
+    "MS-06",
+    "MAC-05",
+    "CTR-01"
+  ],
+  "unresolved_conflicts": [
+    "CTR-01 acceptée comme risque principal : un retour vers la valeur de la veille est plausible (séance Asie étendue, sweeps vendeurs repris, LVN au-dessus du plus haut Asie). Elle repose sur la même famille de bougies que G5 et ne fait donc que réduire la confiance, sans créer de preuve haussière indépendante.",
+    "CTR-02 acceptée mais non comptée en plus : elle reprend MAC-05 (groupe G2, unclear). Le taux réel en baisse sur 5 jours joue contre la vente, sa hausse sur 20 jours joue pour elle.",
+    "CTR-04 acceptée : la séance Asie est encore en cours à as_of (fin 06:00 UTC), donc le plus haut/plus bas Asie et le pool d'equal highs 15m au même prix peuvent bouger. Toute référence à ces niveaux vaut à la clôture de la séance asiatique.",
+    "Calendrier manuel non recoupé en rejeu (MAC-01, stale) : un événement non saisi reste possible.",
+    "Toute la lecture directionnelle repose sur une seule famille de données (bougies XAU OTC proxy, TPO sans volume en status degraded)."
+  ],
+  "abstention": {
+    "active": false,
+    "reasons": []
+  },
+  "abstain_when": [
+    "Événement macro de rang 1 ou 2 découvert dans la journée (blackout du catalogue).",
+    "Aucun sweep du pool acheteur suivi des confirmations reclaim et trigger_close du catalogue : pas d'entrée.",
+    "Données XAU en retard ou en échec (freshness / gaps) au moment du déclenchement."
+  ],
+  "plan_invalidated_if": [
+    "Clôture 1H acceptée au-dessus du plus haut Asie, tel qu'il est figé à la clôture de la séance asiatique (computed/sessions.json#asia_high), sans reclaim : la lecture baissière court terme est invalidée (MS-05, CTR-04).",
+    "Retour accepté au-dessus de la VAL TPO de la veille (computed/volume_profile.json#val_prev_day) : l'acceptation sous la valeur ne tient plus (MS-04, CTR-01).",
+    "Sweep du plus bas Asie (computed/sessions.json#asia_low) suivi d'une clôture 15m de retour au-dessus : prise de liquidité vendeuse, contraire au biais.",
+    "Nouvelle baisse de DFII10 avec corrélation négative maintenue (computed/correlations.json) : le canal taux devient favorable à l'or."
+  ],
+  "scenarios": [],
+  "scalping_zones": []
+}
